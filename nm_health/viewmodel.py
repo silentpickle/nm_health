@@ -892,6 +892,21 @@ def _reopening(place: Place, spell: ClosedSpell) -> Reopening | None:
     return Reopening(place, spell, closure, reopening)
 
 
+def _ends(spell: ClosedSpell, inspection: Inspection) -> bool:
+    return (spell.end, spell.end_time, spell.end_status) == (inspection.date, inspection.time, inspection.status)
+
+
+def reopening_of(place: Place, closure: Inspection) -> Reopening | None:
+    """What reopened the place after this closure inspection, if anything has; None while still closed."""
+    ordered = chronological(place.inspections)
+    later = ordered[ordered.index(closure) + 1 :]
+    reopening = next((i for i in later if is_open(i.status)), None)
+    if reopening is None:
+        return None
+    spell = next((s for s in place.spells if _ends(s, reopening)), None)
+    return None if spell is None else _reopening(place, spell)
+
+
 def _reopened_between(spell: ClosedSpell, first: str, last: str) -> bool:
     """Reopened on a day first..last, a later day than the closure: closed and reopened the same day never counts."""
     return spell.end is not None and first <= spell.end <= last and spell.start < spell.end

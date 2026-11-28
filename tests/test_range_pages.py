@@ -336,3 +336,30 @@ def test_failing_page_lists_and_is_linked(tmp_path: Path) -> None:
     assert "Closed on 1 day" in page
     assert "most days closed first" in page
     assert '<a href="worst.html">Most failing results</a>' in week_page(data).body
+
+
+def closed_card(body: str, slug: str) -> str:
+    """The Closed section's card for a place's closure inspection."""
+    match = re.search(rf'<a class="notice" href="place/{slug}\.html#insp-\d+">.*?</a>', body)
+    assert match is not None
+    return match.group(0)
+
+
+def test_closed_card_says_reopened_since(tmp_path: Path) -> None:
+    """A Closed card whose place reopened later says when and as what; still closed, or another permit passed: no line."""
+    inspections = (
+        at(visit(MONDAY, status=CLOSED), "FAILING", COVERING),
+        at(visit(TUESDAY, status=FAILED), "FAILING", COVERING),
+        at(visit(MONDAY, status=CLOSED), "PASSING", COVERING),
+        at(visit(TUESDAY), "PASSING", COVERING),
+        at(visit(MONDAY, status=CLOSED), "SHUT", COVERING),
+        replace(at(visit(MONDAY, status=CLOSED), "TWO PERMITS", COVERING), permit_number="PT1"),
+        replace(at(visit(TUESDAY), "TWO PERMITS", COVERING), permit_number="PT2"),
+    )
+    body = week_page(data_for(tmp_path, Rebuilt(inspections, (COVERING,)))).body
+    failing = f'<span class="since">Reopened Oct 27, still failing: <span class="chip o">{FAILED}</span></span>'
+    assert failing in closed_card(body, "failing-7-failing-st")
+    passing = '<span class="since">Reopened Oct 27 as <span class="chip g">Approved</span></span>'
+    assert passing in closed_card(body, "passing-7-passing-st")
+    assert "since" not in closed_card(body, "shut-4-shut-st")
+    assert "since" not in closed_card(body, "two-permits-11-two-permits-st")
