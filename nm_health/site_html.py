@@ -14,7 +14,7 @@ from nm_health.news import NewsLink
 from nm_health.news_fold import news_days, news_inspections
 from nm_health.rebuild import Rebuilt, Report, permit_line_pages, report_text
 from nm_health.settings import Settings
-from nm_health.signals import is_closed, is_red
+from nm_health.signals import is_red
 from nm_health.viewmodel import (
     CELL_CLASSES,
     CLOSED_GROUP,
@@ -39,7 +39,6 @@ from nm_health.viewmodel import (
     plural,
     recent_text,
     reopened_flag,
-    reopening_of,
     reports_in_window,
     short_date,
     source_label,
@@ -393,19 +392,8 @@ def notice_html(place: Place, inspection: Inspection, *, pest: bool) -> str:
         f'<a class="notice{kind}" href="{place_href(place)}#insp-{place.inspections.index(inspection)}">'
         f'<span class="eyebrow">{nice_date(inspection.date)}</span>'
         f'<span class="nm">{esc(place.name)}</span><span class="data muted">{esc(place.address)}</span>'
-        f"<span>{chip(inspection.status)}</span>{why}{_since_html(place, inspection)}</a>"
+        f"<span>{chip(inspection.status)}</span>{why}</a>"
     )
-
-
-def _since_html(place: Place, inspection: Inspection) -> str:
-    """On a closure card: the place reopened since, when and as what, so the card doesn't read as closed today."""
-    reopened = reopening_of(place, inspection) if is_closed(inspection.status) else None
-    if reopened is None:
-        return ""
-    when = f"Reopened {short_date(reopened.reopening.date)}"
-    status = chip(reopened.reopening.status)
-    words = f"{when}, still failing: {status}" if reopened.still_failing else f"{when} as {status}"
-    return f'<span class="since">{words}</span>'
 
 
 STILL_FAILING = "Open again, still failing:"
