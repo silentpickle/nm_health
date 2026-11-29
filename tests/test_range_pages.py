@@ -338,28 +338,49 @@ def test_failing_page_lists_and_is_linked(tmp_path: Path) -> None:
     assert '<a href="worst.html">Most failing results</a>' in week_page(data).body
 
 
-def closed_card(body: str, slug: str) -> str:
-    """The Closed section's card for a place's closure inspection."""
-    match = re.search(rf'<a class="notice" href="place/{slug}\.html#insp-\d+">.*?</a>', body)
-    assert match is not None
-    return match.group(0)
+CLOSED_SECTION = re.compile(r"<h2>Closed.*?(?=\n<h2>)", re.DOTALL)
 
 
-def test_closed_card_says_reopened_since(tmp_path: Path) -> None:
-    """A Closed card whose place reopened later says when and as what; still closed, or another permit passed: no line."""
+def closed_names(body: str) -> list[str]:
+    """The place names in a page's Closed section, in order."""
+    return re.findall(r'<span class="nm">([^<]*)</span>', closed_section(body))
+
+
+@pytest.mark.parametrize("time_range", [WEEK_RANGE, MONTH_RANGE, ALL_RANGE], ids=["week", "month", "all"])
+def test_closed_lists_only_places_still_closed(tmp_path: Path, time_range: TimeRange) -> None:
+    """Reopened since (Unsatisfactory, Approved, or the same day): not under Closed. Still closed: listed.
+
+    Another permit passing doesn't reopen the closed one, so TWO PERMITS stays under Closed.
+    """
     inspections = (
         at(visit(MONDAY, status=CLOSED), "FAILING", COVERING),
         at(visit(TUESDAY, status=FAILED), "FAILING", COVERING),
         at(visit(MONDAY, status=CLOSED), "PASSING", COVERING),
         at(visit(TUESDAY), "PASSING", COVERING),
-        at(visit(MONDAY, status=CLOSED), "SHUT", COVERING),
+        at(visit(MONDAY, status=CLOSED), "SAME DAY", COVERING),
+        at(visit(MONDAY, status=CONDITIONAL), "SAME DAY", COVERING),
+        at(visit(TUESDAY, status=CLOSED), "SHUT", COVERING),
         replace(at(visit(MONDAY, status=CLOSED), "TWO PERMITS", COVERING), permit_number="PT1"),
         replace(at(visit(TUESDAY), "TWO PERMITS", COVERING), permit_number="PT2"),
     )
+    body = body_for(tmp_path, Rebuilt(inspections, (COVERING,)), time_range)
+    assert closed_names(body) == ["SHUT", "TWO PERMITS"]
+    assert '<h2>Closed <span class="n">2</span></h2>' in body
+
+
+def test_closed_empty_when_all_reopened(tmp_path: Path) -> None:
+    """Every closure in the week reopened: Closed is empty and says no place is still closed, not that none closed."""
+    inspections = (
+        at(visit(MONDAY, status=CLOSED), "BACK", COVERING),
+        at(visit(TUESDAY), "BACK", COVERING),
+    )
     body = week_page(data_for(tmp_path, Rebuilt(inspections, (COVERING,)))).body
-    failing = f'<span class="since">Reopened Oct 27, still failing: <span class="chip o">{FAILED}</span></span>'
-    assert failing in closed_card(body, "failing-7-failing-st")
-    passing = '<span class="since">Reopened Oct 27 as <span class="chip g">Approved</span></span>'
-    assert passing in closed_card(body, "passing-7-passing-st")
-    assert "since" not in closed_card(body, "shut-4-shut-st")
-    assert "since" not in closed_card(body, "two-permits-11-two-permits-st")
+    assert closed_names(body) == []
+    assert "No place closed in these dates is still closed in the city&#x27;s records." in closed_section(body)
+
+
+def closed_section(body: str) -> str:
+    """A page's Closed section."""
+    match = CLOSED_SECTION.search(body)
+    assert match is not None
+    return match.group(0)
