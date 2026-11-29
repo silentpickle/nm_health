@@ -783,8 +783,8 @@ class Period:
 
     @property
     def red(self) -> list[Visit]:
-        """Closure results."""
-        return [v for v in self.visits if level(v[1].status) == LEVEL_RED]
+        """Closure results at places still closed: one reopened since is listed by its reopening, not here."""
+        return [v for v in self.visits if level(v[1].status) == LEVEL_RED and reopening_of(*v) is None]
 
     @property
     def unsatisfactory(self) -> list[Visit]:

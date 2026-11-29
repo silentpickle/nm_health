@@ -275,6 +275,10 @@ def _reopened_section(data: SiteData, period: Period) -> str:
     return heading(REOPENED_IN_RANGE, len(cards)) + _cards(cards, NO_REOPENED_IN_RANGE)
 
 
+# Closed lists only places still closed; one closed in the range and reopened since is under its reopening.
+NO_STILL_CLOSED = "No place closed in these dates is still closed in the city's records."
+
+
 def _range_body(data: SiteData, time_range: TimeRange, period: Period) -> str:
     red = [notice_html(p, i, pest=False) for p, i in period.red]
     unsatisfactory = [notice_html(p, i, pest=False) for p, i in period.unsatisfactory]
@@ -284,7 +288,7 @@ def _range_body(data: SiteData, time_range: TimeRange, period: Period) -> str:
         f'<p class="eyebrow">Inspections {date_span(period.start, period.end)}</p>',
         "" if period.covered else f'<p class="banner">{esc(time_range.banner)}</p>',
         heading(CLOSED_GROUP, len(red)),
-        _cards(red, "None in the city's records for these dates."),
+        _cards(red, NO_STILL_CLOSED),
         heading(UNSATISFACTORY_GROUP, len(unsatisfactory)),
         _cards(unsatisfactory, "None in the city's records for these dates."),
         _reopened_section(data, period),
