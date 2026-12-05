@@ -5,7 +5,7 @@ import pytest
 
 from nm_health.details import Details, detail, details_for
 
-# Verbatim from the archived PDFs (pdftotext -layout), line breaks joined with a space as the parser does.
+# Verbatim from the archived PDFs, line breaks joined with a space as the parser does.
 CHURCHS_701 = (  # 2026-09-20_2026-09-26_4526d9bed974.pdf, CHURCHS CHICKEN #701
     "Observed pests allowed to accumulate in traps. Location: Several location throughout facility Pest Type: Cockroaches"
     " Pest Condition: Dead Number of Pests Present: 30 plus"

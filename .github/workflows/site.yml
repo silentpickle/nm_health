@@ -1,6 +1,8 @@
 # Rebuild the static site from every archived PDF and publish it to GitHub Pages.
 # Runs on pushes to main, by hand, and from collect.yml after it archives a new report (pushes made by a workflow's
 # own token don't start other workflows, so collect.yml calls this one directly).
+# A report the build can't read is left off and the site still deploys; the `unreadable` job then fails the run, naming
+# the report, so collect.yml's alert opens an issue (docs/DESIGN.md#one-bad-report-never-stops-the-site).
 name: site
 on:
   push:
@@ -18,15 +20,22 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      unreadable: ${{ steps.unreadable.outputs.list }}
     steps:
       - uses: actions/checkout@v5
         with:
           ref: main # collect.yml's new commit, not the commit that started the run
       - uses: astral-sh/setup-uv@v6
-      - name: pdftotext / pdfinfo
-        run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
       - run: uv sync --frozen --no-dev
       - run: uv run --no-dev nm-health site
+      - name: Note the reports left off the site
+        id: unreadable
+        run: |
+          list=data/unreadable_reports.txt  # config.toml [paths] unreadable_list
+          if [ -s "$list" ]; then
+            { echo "list<<END_OF_LIST"; cat "$list"; echo "END_OF_LIST"; } >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
@@ -39,3 +48,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  unreadable:
+    needs: [build, deploy]
+    if: needs.build.outputs.unreadable != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail, naming each report the site left out
+        env:
+          LIST: ${{ needs.build.outputs.unreadable }}
+        run: |
+          { echo "## Reports left off the site (unreadable)"; echo; printf '%s\n' "$LIST" | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "$LIST"
+          exit 1

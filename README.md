@@ -38,7 +38,7 @@ Three report layouts are parsed: the current one (late 2025 on), the early-2025 
 
 ## Use it
 
-Needs `uv`, `node` (site JS checks only) and poppler (`brew install poppler`).
+Needs `uv` and `node` (site JS checks only). PDFs are read with pdfplumber, installed by `uv sync`.
 
 ```bash
 uv sync && npm ci && uv run pre-commit install

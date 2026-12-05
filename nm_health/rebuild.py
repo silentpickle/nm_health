@@ -9,7 +9,6 @@ keyed by (ID, date).
 import json
 import logging
 import re
-import subprocess
 from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
@@ -18,6 +17,8 @@ from typing import Any
 from nm_health.feed import FeedRecord, load_records
 from nm_health.identity import normalized_address, split_dba
 from nm_health.ingest.parser import InspectionReportParser
+from nm_health.ingest.pdf_pages import UnreadablePdfError, misnumbered_page, missing_pages, page_texts
+from nm_health.ingest.summary import SummaryLayoutError
 from nm_health.legacy_parser import is_legacy, parse_legacy
 from nm_health.model import Inspection, Violation
 from nm_health.settings import Settings
@@ -30,6 +31,10 @@ CURRENT_MARKER = "Inspection Result:"
 LAYOUT_CURRENT = "current"
 LAYOUT_LEGACY = "legacy"
 LAYOUT_UNREADABLE = "unreadable"
+NO_KNOWN_LAYOUT = "no known report layout"
+# A dated weekly report in the current layout whose summary table gave no rows: untagged, or a new table layout.
+FILE_MISSING = "the archived file is missing"
+EMPTY_SUMMARY = "the summary table gave no inspection rows (is the PDF untagged, or is the table laid out anew?)"
 
 
 @dataclass(frozen=True)
@@ -46,6 +51,7 @@ class Report:
     inspections: int
     amended_on: str | None = None  # the date the header says it was amended, as printed
     letterhead: bool = False  # page 1 carries the Environmental Health Department letterhead
+    problem: str = ""  # why an unreadable report could not be read; it is skipped, and the site build flags it
 
 
 @dataclass(frozen=True)
@@ -68,9 +74,8 @@ def read_manifest(path: Path) -> dict[str, dict[str, Any]]:
 
 
 def report_text(pdf: Path) -> str:
-    """All pages' text via pdftotext, pages separated by form feeds."""
-    result = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, check=True)
-    return result.stdout.decode("utf-8", errors="replace")
+    """All pages' text, pages separated by form feeds."""
+    return PAGE_BREAK.join(page_texts(pdf))
 
 
 def _violation(raw: dict[str, Any]) -> Violation:
@@ -115,17 +120,51 @@ def parse_report(pdf: Path) -> tuple[str, list[Inspection]]:
     if is_legacy(text):
         return LAYOUT_LEGACY, parse_legacy(text, pdf.name)
     if CURRENT_MARKER not in text:
-        LOG.warning("%s: no known report layout, skipped", pdf.name)
+        LOG.warning("%s: %s, skipped", pdf.name, NO_KNOWN_LAYOUT)
         return LAYOUT_UNREADABLE, []
+    if missing := missing_pages(pdf):
+        msg = f"{pdf.name}: {missing}"
+        raise UnreadablePdfError(msg)
     parsed = InspectionReportParser(pdf).parse()
     return LAYOUT_CURRENT, [_from_current(raw, pdf.name) for raw in parsed["inspections"]]
+
+
+def file_problem(pdf: Path) -> str:
+    """Why the file can't be trusted before any parsing: missing, or pages out of their printed order; "" if none."""
+    if not pdf.is_file():
+        return FILE_MISSING
+    return misnumbered_page(pdf)
+
+
+def read_report(pdf: Path) -> tuple[str, list[Inspection], str]:
+    """(layout, inspections, problem): one report that can't be read is skipped and named, never fatal to the run.
+
+    Why: docs/DESIGN.md#one-bad-report-never-stops-the-site
+    """
+    try:
+        problem = file_problem(pdf)
+        layout, inspections = (LAYOUT_UNREADABLE, []) if problem else parse_report(pdf)
+    except (SummaryLayoutError, UnreadablePdfError) as error:
+        problem = str(error)
+    if problem:
+        LOG.error("%s skipped: %s", pdf.name, problem)
+        return LAYOUT_UNREADABLE, [], problem
+    return layout, inspections, NO_KNOWN_LAYOUT if layout == LAYOUT_UNREADABLE else ""
+
+
+def _read_entry(settings: Settings, entry: dict[str, Any]) -> tuple[str, list[Inspection], str]:
+    """read_report, and a dated current-layout report that reads no inspections is unreadable, not a quiet week."""
+    layout, inspections, problem = read_report(settings.archive_dir / str(entry["file"]))
+    if layout == LAYOUT_CURRENT and not inspections and entry.get("week_end"):
+        return LAYOUT_UNREADABLE, [], EMPTY_SUMMARY
+    return layout, inspections, problem
 
 
 def _order_key(entry: dict[str, Any]) -> tuple[str, str]:
     return (str(entry.get("week_end") or ""), str(entry.get("seen_at") or ""))
 
 
-def _report(entry: dict[str, Any], layout: str, count: int) -> Report:
+def _report(entry: dict[str, Any], layout: str, count: int, problem: str) -> Report:
     return Report(
         file=str(entry["file"]),
         sha256=str(entry["sha256"]),
@@ -137,6 +176,7 @@ def _report(entry: dict[str, Any], layout: str, count: int) -> Report:
         inspections=count,
         amended_on=entry.get("amended_on"),
         letterhead=bool(entry.get("letterhead", False)),
+        problem=problem,
     )
 
 
@@ -213,8 +253,8 @@ def rebuild(settings: Settings, since: date | None = None, *, feed_details: bool
     latest: dict[tuple[str, str], Inspection] = {}
     reports: list[Report] = []
     for entry in entries:
-        layout, inspections = parse_report(settings.archive_dir / str(entry["file"]))
-        reports.append(_report(entry, layout, len(inspections)))
+        layout, inspections, problem = _read_entry(settings, entry)
+        reports.append(_report(entry, layout, len(inspections), problem))
         for inspection in map(_prepare, inspections):
             key = (inspection.inspection_id, inspection.date)
             latest[key] = _supersede(latest.get(key), inspection)

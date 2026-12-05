@@ -13,9 +13,8 @@
   "id_num": "PT0161595",
   "type": "Routine Retail Food Inspection",
   "status": "Approved",
-  "page_str": "Pg. 6",
   "page_num": 6,
-  "raw": "01/09/2026            PT0161595                Routine Retail Food Inspection               Approved           6"
+  "raw": "01/09/2026  PT0161595  Routine Retail Food Inspection  Approved  6"
  },
  {
   "establishment": {
@@ -31,9 +30,8 @@
   "id_num": "PT0161594",
   "type": "Routine Food Establishment Inspection",
   "status": "Conditional Approved",
-  "page_str": "Pg. 6",
   "page_num": 6,
-  "raw": "01/09/2026            PT0161594             Routine Food Establishment Inspection    Conditional Approved      6"
+  "raw": "01/09/2026  PT0161594  Routine Food Establishment Inspection  Conditional Approved  6"
  },
  {
   "establishment": {
@@ -49,9 +47,8 @@
   "id_num": "PT0132540",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 8",
   "page_num": 8,
-  "raw": "01/07/2026            PT0132540             Routine Food Establishment Inspection           Approved           8"
+  "raw": "01/07/2026  PT0132540  Routine Food Establishment Inspection  Approved  8"
  },
  {
   "establishment": {
@@ -67,9 +64,8 @@
   "id_num": "PT0126119",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 8",
   "page_num": 8,
-  "raw": "01/07/2026            PT0126119             Routine Food Establishment Inspection           Approved           8"
+  "raw": "01/07/2026  PT0126119  Routine Food Establishment Inspection  Approved  8"
  },
  {
   "establishment": {
@@ -85,9 +81,8 @@
   "id_num": "PT0126120",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 8",
   "page_num": 8,
-  "raw": "01/07/2026            PT0126120             Routine Food Establishment Inspection           Approved           8"
+  "raw": "01/07/2026  PT0126120  Routine Food Establishment Inspection  Approved  8"
  },
  {
   "establishment": {
@@ -103,9 +98,8 @@
   "id_num": "RT-FOODEST-036018-2025",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 10",
   "page_num": 10,
-  "raw": "01/07/2026      RT-FOODEST-036018-2025      Routine Food Establishment Inspection           Approved           10"
+  "raw": "01/07/2026  RT-FOODEST-036018-2025  Routine Food Establishment Inspection  Approved  10"
  },
  {
   "establishment": {
@@ -121,9 +115,8 @@
   "id_num": "RT-FOODEST-029664-2025",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 11",
   "page_num": 11,
-  "raw": "01/08/2026      RT-FOODEST-029664-2025      Routine Food Establishment Inspection           Approved           11"
+  "raw": "01/08/2026  RT-FOODEST-029664-2025  Routine Food Establishment Inspection  Approved  11"
  },
  {
   "establishment": {
@@ -139,9 +132,8 @@
   "id_num": "PT0139466",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 12",
   "page_num": 12,
-  "raw": "01/09/2026            PT0139466             Routine Food Establishment Inspection           Approved           12"
+  "raw": "01/09/2026  PT0139466  Routine Food Establishment Inspection  Approved  12"
  },
  {
   "establishment": {
@@ -157,9 +149,8 @@
   "id_num": "RT-RET-074609-2025",
   "type": "Routine Retail Food Inspection",
   "status": "Approved",
-  "page_str": "Pg. 13",
   "page_num": 13,
-  "raw": "01/09/2026        RT-RET-074609-2025           Routine Retail Food Inspection               Approved           13"
+  "raw": "01/09/2026  RT-RET-074609-2025  Routine Retail Food Inspection  Approved  13"
  },
  {
   "establishment": {
@@ -175,9 +166,8 @@
   "id_num": "PT0161124",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 14",
   "page_num": 14,
-  "raw": "01/05/2026            PT0161124             Routine Food Establishment Inspection           Approved           14"
+  "raw": "01/05/2026  PT0161124  Routine Food Establishment Inspection  Approved  14"
  },
  {
   "establishment": {
@@ -193,9 +183,8 @@
   "id_num": "RT-FOODEST-044645-2025",
   "type": "Routine Food Establishment Inspection",
   "status": "Conditional Approved",
-  "page_str": "Pg. 15",
   "page_num": 15,
-  "raw": "01/06/2026      RT-FOODEST-044645-2025   Routine Food Establishment Inspection          Conditional Approved                15"
+  "raw": "01/06/2026  RT-FOODEST-044645-2025  Routine Food Establishment Inspection  Conditional Approved  15"
  },
  {
   "establishment": {
@@ -211,9 +200,8 @@
   "id_num": "RT-FOODEST-107286-2025",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 16",
   "page_num": 16,
-  "raw": "01/07/2026      RT-FOODEST-107286-2025   Routine Food Establishment Inspection                Approved                      16"
+  "raw": "01/07/2026  RT-FOODEST-107286-2025  Routine Food Establishment Inspection  Approved  16"
  },
  {
   "establishment": {
@@ -229,9 +217,8 @@
   "id_num": "PT0152233",
   "type": "Routine Food Establishment Inspection",
   "status": "Conditional Approved",
-  "page_str": "Pg. 17",
   "page_num": 17,
-  "raw": "01/09/2026            PT0152233          Routine Food Establishment Inspection          Conditional Approved                17"
+  "raw": "01/09/2026  PT0152233  Routine Food Establishment Inspection  Conditional Approved  17"
  },
  {
   "establishment": {
@@ -247,9 +234,8 @@
   "id_num": "CAC-Food-002353-2026",
   "type": "Corrective Action Compliance",
   "status": "Approved",
-  "page_str": "Pg. 17",
   "page_num": 17,
-  "raw": "01/09/2026       CAC-Food-002353-2026        Corrective Action Compliance                    Approved                       17"
+  "raw": "01/09/2026  CAC-Food-002353-2026  Corrective Action Compliance  Approved  17"
  },
  {
   "establishment": {
@@ -265,9 +251,8 @@
   "id_num": "PT0152235",
   "type": "Routine Retail Food Inspection",
   "status": "Approved",
-  "page_str": "Pg. 17",
   "page_num": 17,
-  "raw": "01/09/2026            PT0152235             Routine Retail Food Inspection                    Approved                      17"
+  "raw": "01/09/2026  PT0152235  Routine Retail Food Inspection  Approved  17"
  },
  {
   "establishment": {
@@ -283,9 +268,8 @@
   "id_num": "CAC-Food-001666-2026",
   "type": "Corrective Action Compliance",
   "status": "Approved",
-  "page_str": "Pg. 19",
   "page_num": 19,
-  "raw": "01/07/2026       CAC-Food-001666-2026        Corrective Action Compliance                    Approved                       19"
+  "raw": "01/07/2026  CAC-Food-001666-2026  Corrective Action Compliance  Approved  19"
  },
  {
   "establishment": {
@@ -301,9 +285,8 @@
   "id_num": "PT0159336",
   "type": "Routine Food Establishment Inspection",
   "status": "Conditional Approved",
-  "page_str": "Pg. 19",
   "page_num": 19,
-  "raw": "01/07/2026            PT0159336          Routine Food Establishment Inspection          Conditional Approved                19"
+  "raw": "01/07/2026  PT0159336  Routine Food Establishment Inspection  Conditional Approved  19"
  },
  {
   "establishment": {
@@ -319,9 +302,8 @@
   "id_num": "PT0138822",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 21",
   "page_num": 21,
-  "raw": "01/09/2026            PT0138822          Routine Food Establishment Inspection                Approved                      21"
+  "raw": "01/09/2026  PT0138822  Routine Food Establishment Inspection  Approved  21"
  },
  {
   "establishment": {
@@ -337,9 +319,8 @@
   "id_num": "PT0138823",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 21",
   "page_num": 21,
-  "raw": "01/09/2026            PT0138823          Routine Food Establishment Inspection                Approved                      21"
+  "raw": "01/09/2026  PT0138823  Routine Food Establishment Inspection  Approved  21"
  },
  {
   "establishment": {
@@ -355,9 +336,8 @@
   "id_num": "CAC-Food-001823-2026",
   "type": "Corrective Action Compliance",
   "status": "Approved",
-  "page_str": "Pg. 22",
   "page_num": 22,
-  "raw": "01/08/2026       CAC-Food-001823-2026        Corrective Action Compliance                     Approved                      22"
+  "raw": "01/08/2026  CAC-Food-001823-2026  Corrective Action Compliance  Approved  22"
  },
  {
   "establishment": {
@@ -373,9 +353,8 @@
   "id_num": "CAC-Food-001603-2026",
   "type": "Corrective Action Compliance",
   "status": "Unsatisfactory Re-Inspection required",
-  "page_str": "Pg. 22",
   "page_num": 22,
-  "raw": "01/07/2026       CAC-Food-001603-2026        Corrective Action Compliance        Unsatisfactory Re-Inspection required      22"
+  "raw": "01/07/2026  CAC-Food-001603-2026  Corrective Action Compliance  Unsatisfactory Re-Inspection required  22"
  },
  {
   "establishment": {
@@ -391,9 +370,8 @@
   "id_num": "PT0083546",
   "type": "Routine Food Establishment Inspection",
   "status": "Closure Re-Inspection Required",
-  "page_str": "Pg. 22",
   "page_num": 22,
-  "raw": "01/07/2026            PT0083546          Routine Food Establishment Inspection     Closure Re-Inspection Required           22"
+  "raw": "01/07/2026  PT0083546  Routine Food Establishment Inspection  Closure Re-Inspection Required  22"
  },
  {
   "establishment": {
@@ -409,9 +387,8 @@
   "id_num": "RT-FOODEST-119683-2025",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 24",
   "page_num": 24,
-  "raw": "01/08/2026      RT-FOODEST-119683-2025   Routine Food Establishment Inspection                Approved                      24"
+  "raw": "01/08/2026  RT-FOODEST-119683-2025  Routine Food Establishment Inspection  Approved  24"
  },
  {
   "establishment": {
@@ -427,9 +404,8 @@
   "id_num": "PT0044802",
   "type": "Routine Food Establishment Inspection",
   "status": "Conditional Approved",
-  "page_str": "Pg. 24",
   "page_num": 24,
-  "raw": "01/08/2026            PT0044802          Routine Food Establishment Inspection          Conditional Approved                24"
+  "raw": "01/08/2026  PT0044802  Routine Food Establishment Inspection  Conditional Approved  24"
  },
  {
   "establishment": {
@@ -445,9 +421,8 @@
   "id_num": "RT-FOODEST-000191-2026",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 26",
   "page_num": 26,
-  "raw": "01/08/2026      RT-FOODEST-000191-2026   Routine Food Establishment Inspection                 Approved                     26"
+  "raw": "01/08/2026  RT-FOODEST-000191-2026  Routine Food Establishment Inspection  Approved  26"
  },
  {
   "establishment": {
@@ -463,9 +438,8 @@
   "id_num": "CAC-Food-002225-2026",
   "type": "Corrective Action Compliance",
   "status": "Unsatisfactory Re-Inspection required",
-  "page_str": "Pg. 27",
   "page_num": 27,
-  "raw": "01/05/2026       CAC-Food-002225-2026        Corrective Action Compliance        Unsatisfactory Re-Inspection required      27"
+  "raw": "01/05/2026  CAC-Food-002225-2026  Corrective Action Compliance  Unsatisfactory Re-Inspection required  27"
  },
  {
   "establishment": {
@@ -481,9 +455,8 @@
   "id_num": "RT-FOODEST-001067-2026",
   "type": "Routine Food Establishment Inspection",
   "status": "Conditional Approved",
-  "page_str": "Pg. 27",
   "page_num": 27,
-  "raw": "01/06/2026      RT-FOODEST-001067-2026   Routine Food Establishment Inspection          Conditional Approved                27"
+  "raw": "01/06/2026  RT-FOODEST-001067-2026  Routine Food Establishment Inspection  Conditional Approved  27"
  },
  {
   "establishment": {
@@ -499,9 +472,8 @@
   "id_num": "PT0160225",
   "type": "Routine Food Establishment Inspection",
   "status": "Closure Re-Inspection Required",
-  "page_str": "Pg. 29",
   "page_num": 29,
-  "raw": "01/06/2026            PT0160225          Routine Food Establishment Inspection     Closure Re-Inspection Required           29"
+  "raw": "01/06/2026  PT0160225  Routine Food Establishment Inspection  Closure Re-Inspection Required  29"
  },
  {
   "establishment": {
@@ -517,9 +489,8 @@
   "id_num": "PT0152669",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 33",
   "page_num": 33,
-  "raw": "01/05/2026            PT0152669          Routine Food Establishment Inspection                Approved                      33"
+  "raw": "01/05/2026  PT0152669  Routine Food Establishment Inspection  Approved  33"
  },
  {
   "establishment": {
@@ -535,9 +506,8 @@
   "id_num": "PT0139292",
   "type": "Routine Food Processor Inspection",
   "status": "Approved",
-  "page_str": "Pg. 33",
   "page_num": 33,
-  "raw": "01/08/2026            PT0139292           Routine Food Processor Inspection                   Approved                      33"
+  "raw": "01/08/2026  PT0139292  Routine Food Processor Inspection  Approved  33"
  },
  {
   "establishment": {
@@ -553,9 +523,8 @@
   "id_num": "CAC-Food-002229-2026",
   "type": "Corrective Action Compliance",
   "status": "Unsatisfactory Re-Inspection required",
-  "page_str": "Pg. 34",
   "page_num": 34,
-  "raw": "01/08/2026       CAC-Food-002229-2026        Corrective Action Compliance        Unsatisfactory Re-Inspection required      34"
+  "raw": "01/08/2026  CAC-Food-002229-2026  Corrective Action Compliance  Unsatisfactory Re-Inspection required  34"
  },
  {
   "establishment": {
@@ -571,9 +540,8 @@
   "id_num": "PT0124358",
   "type": "Routine Food Establishment Inspection",
   "status": "Closure Re-Inspection Required",
-  "page_str": "Pg. 34",
   "page_num": 34,
-  "raw": "01/07/2026            PT0124358          Routine Food Establishment Inspection     Closure Re-Inspection Required           34"
+  "raw": "01/07/2026  PT0124358  Routine Food Establishment Inspection  Closure Re-Inspection Required  34"
  },
  {
   "establishment": {
@@ -589,9 +557,8 @@
   "id_num": "PT0160314",
   "type": "Routine Retail Food Inspection",
   "status": "Approved",
-  "page_str": "Pg. 38",
   "page_num": 38,
-  "raw": "01/08/2026            PT0160314             Routine Retail Food Inspection                    Approved                      38"
+  "raw": "01/08/2026  PT0160314  Routine Retail Food Inspection  Approved  38"
  },
  {
   "establishment": {
@@ -607,9 +574,8 @@
   "id_num": "PT0160313",
   "type": "Routine Food Establishment Inspection",
   "status": "Closure Re-Inspection Required",
-  "page_str": "Pg. 38",
   "page_num": 38,
-  "raw": "01/08/2026            PT0160313          Routine Food Establishment Inspection     Closure Re-Inspection Required           38"
+  "raw": "01/08/2026  PT0160313  Routine Food Establishment Inspection  Closure Re-Inspection Required  38"
  },
  {
   "establishment": {
@@ -625,9 +591,8 @@
   "id_num": "CAC-Food-001063-2026",
   "type": "Corrective Action Compliance",
   "status": "Approved",
-  "page_str": "Pg. 40",
   "page_num": 40,
-  "raw": "01/06/2026       CAC-Food-001063-2026        Corrective Action Compliance                    Approved                       40"
+  "raw": "01/06/2026  CAC-Food-001063-2026  Corrective Action Compliance  Approved  40"
  },
  {
   "establishment": {
@@ -643,9 +608,8 @@
   "id_num": "PT0090593",
   "type": "Routine Food Establishment Inspection",
   "status": "Conditional Approved",
-  "page_str": "Pg. 40",
   "page_num": 40,
-  "raw": "01/06/2026            PT0090593          Routine Food Establishment Inspection          Conditional Approved                40"
+  "raw": "01/06/2026  PT0090593  Routine Food Establishment Inspection  Conditional Approved  40"
  },
  {
   "establishment": {
@@ -661,9 +625,8 @@
   "id_num": "RT-FOODEST-119841-2025",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 42",
   "page_num": 42,
-  "raw": "01/06/2026      RT-FOODEST-119841-2025   Routine Food Establishment Inspection                Approved                      42"
+  "raw": "01/06/2026  RT-FOODEST-119841-2025  Routine Food Establishment Inspection  Approved  42"
  },
  {
   "establishment": {
@@ -679,9 +642,8 @@
   "id_num": "RT-RET-119839-2025",
   "type": "Routine Retail Food Inspection",
   "status": "Approved",
-  "page_str": "Pg. 42",
   "page_num": 42,
-  "raw": "01/06/2026        RT-RET-119839-2025        Routine Retail Food Inspection                    Approved                      42"
+  "raw": "01/06/2026  RT-RET-119839-2025  Routine Retail Food Inspection  Approved  42"
  },
  {
   "establishment": {
@@ -697,9 +659,8 @@
   "id_num": "RT-FOODEST-000618-2026",
   "type": "Routine Food Establishment Inspection",
   "status": "Conditional Approved",
-  "page_str": "Pg. 43",
   "page_num": 43,
-  "raw": "01/05/2026      RT-FOODEST-000618-2026   Routine Food Establishment Inspection          Conditional Approved                43"
+  "raw": "01/05/2026  RT-FOODEST-000618-2026  Routine Food Establishment Inspection  Conditional Approved  43"
  },
  {
   "establishment": {
@@ -715,9 +676,8 @@
   "id_num": "RT-FOODEST-041165-2025",
   "type": "Routine Food Establishment Inspection",
   "status": "Conditional Approved",
-  "page_str": "Pg. 44",
   "page_num": 44,
-  "raw": "01/09/2026      RT-FOODEST-041165-2025   Routine Food Establishment Inspection          Conditional Approved                44"
+  "raw": "01/09/2026  RT-FOODEST-041165-2025  Routine Food Establishment Inspection  Conditional Approved  44"
  },
  {
   "establishment": {
@@ -733,9 +693,8 @@
   "id_num": "PT0126480",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 46",
   "page_num": 46,
-  "raw": "01/07/2026            PT0126480          Routine Food Establishment Inspection                Approved                      46"
+  "raw": "01/07/2026  PT0126480  Routine Food Establishment Inspection  Approved  46"
  },
  {
   "establishment": {
@@ -751,9 +710,8 @@
   "id_num": "RT-FOODEST-064923-2025",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 47",
   "page_num": 47,
-  "raw": "01/07/2026      RT-FOODEST-064923-2025   Routine Food Establishment Inspection                Approved                      47"
+  "raw": "01/07/2026  RT-FOODEST-064923-2025  Routine Food Establishment Inspection  Approved  47"
  },
  {
   "establishment": {
@@ -769,9 +727,8 @@
   "id_num": "PT0158261",
   "type": "Routine Food Establishment Inspection",
   "status": "Conditional Approved",
-  "page_str": "Pg. 48",
   "page_num": 48,
-  "raw": "01/07/2026            PT0158261          Routine Food Establishment Inspection   Conditional Approved      48"
+  "raw": "01/07/2026  PT0158261  Routine Food Establishment Inspection  Conditional Approved  48"
  },
  {
   "establishment": {
@@ -787,9 +744,8 @@
   "id_num": "PT0158262",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 48",
   "page_num": 48,
-  "raw": "01/07/2026            PT0158262          Routine Food Establishment Inspection        Approved             48"
+  "raw": "01/07/2026  PT0158262  Routine Food Establishment Inspection  Approved  48"
  },
  {
   "establishment": {
@@ -805,9 +761,8 @@
   "id_num": "PT0158263",
   "type": "Routine Food Processor Inspection",
   "status": "Approved",
-  "page_str": "Pg. 47",
   "page_num": 47,
-  "raw": "01/07/2026            PT0158263           Routine Food Processor Inspection           Approved             47"
+  "raw": "01/07/2026  PT0158263  Routine Food Processor Inspection  Approved  47"
  },
  {
   "establishment": {
@@ -823,9 +778,8 @@
   "id_num": "PT0158264",
   "type": "Routine Retail Food Inspection",
   "status": "Approved",
-  "page_str": "Pg. 47",
   "page_num": 47,
-  "raw": "01/07/2026            PT0158264             Routine Retail Food Inspection            Approved             47"
+  "raw": "01/07/2026  PT0158264  Routine Retail Food Inspection  Approved  47"
  },
  {
   "establishment": {
@@ -841,9 +795,8 @@
   "id_num": "RT-FOODEST-119576-2025",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 50",
   "page_num": 50,
-  "raw": "01/08/2026      RT-FOODEST-119576-2025   Routine Food Establishment Inspection        Approved             50"
+  "raw": "01/08/2026  RT-FOODEST-119576-2025  Routine Food Establishment Inspection  Approved  50"
  },
  {
   "establishment": {
@@ -859,9 +812,8 @@
   "id_num": "RT-FOODEST-119575-2025",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 51",
   "page_num": 51,
-  "raw": "01/08/2026      RT-FOODEST-119575-2025   Routine Food Establishment Inspection        Approved             51"
+  "raw": "01/08/2026  RT-FOODEST-119575-2025  Routine Food Establishment Inspection  Approved  51"
  },
  {
   "establishment": {
@@ -877,9 +829,8 @@
   "id_num": "PT0155729",
   "type": "Routine Food Establishment Inspection",
   "status": "Approved",
-  "page_str": "Pg. 52",
   "page_num": 52,
-  "raw": "01/05/2026            PT0155729          Routine Food Establishment Inspection        Approved             52"
+  "raw": "01/05/2026  PT0155729  Routine Food Establishment Inspection  Approved  52"
  },
  {
   "establishment": {
@@ -895,9 +846,8 @@
   "id_num": "CAC-Food-001072-2026",
   "type": "Corrective Action Compliance",
   "status": "Approved",
-  "page_str": "Pg. 52",
   "page_num": 52,
-  "raw": "01/06/2026       CAC-Food-001072-2026        Corrective Action Compliance             Approved             52"
+  "raw": "01/06/2026  CAC-Food-001072-2026  Corrective Action Compliance  Approved  52"
  },
  {
   "establishment": {
@@ -913,8 +863,7 @@
   "id_num": "PT0157118",
   "type": "Routine Food Establishment Inspection",
   "status": "Conditional Approved",
-  "page_str": "Pg. 52",
   "page_num": 52,
-  "raw": "01/06/2026            PT0157118          Routine Food Establishment Inspection   Conditional Approved      52"
+  "raw": "01/06/2026  PT0157118  Routine Food Establishment Inspection  Conditional Approved  52"
  }
 ]

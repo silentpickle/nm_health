@@ -37,6 +37,7 @@ from nm_health.viewmodel import (
     notice_count_text,
     notice_quote,
     plural,
+    readable,
     recent_text,
     reopened_flag,
     reports_in_window,
@@ -118,7 +119,8 @@ def site_data(rebuilt: Rebuilt, settings: Settings, today: date, links: tuple[Ne
     then counts as on file, like a report's week.
     """
     since = today - timedelta(days=settings.window_days)
-    city = covered_days(rebuilt.reports)
+    on_file = readable(rebuilt.reports)
+    city = covered_days(on_file)
     news = tuple(link for link in links if any(week.end >= since for week in link.weeks))
     from_news = news_inspections(news, frozenset(map(date.fromisoformat, city)), dict(settings.news_outlets), since)
     places = group_places(stated(rebuilt.inspections, rebuilt.reports) + from_news)
@@ -126,7 +128,7 @@ def site_data(rebuilt: Rebuilt, settings: Settings, today: date, links: tuple[Ne
         settings=settings,
         today=today,
         places=places,
-        reports=reports_in_window(rebuilt.reports, since),
+        reports=reports_in_window(on_file, since),
         all_reports=rebuilt.reports,
         week_starts={r.file: r.week_start for r in rebuilt.reports},
         covered=city | news_days(news),
