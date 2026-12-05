@@ -4,7 +4,9 @@ version = "0.2.0"
 description = "Permanent history of City of Albuquerque food inspection reports"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pdfplumber>=0.11.11",
+]
 
 [project.scripts]
 nm-health = "nm_health.cli:main"
@@ -44,7 +46,7 @@ ignore = [
     "ISC001",  # implicit string concat on one line: the formatter can produce it
     "E501",    # line length: the formatter owns wrapping; strings it cannot wrap stay readable
     "W191", "E111", "E114", "E117", "D206", "D300", "Q000", "Q001", "Q002", "Q003",
-    # subprocess with a list of args (never shell=True) running pdftotext/pdfinfo from PATH is how this project reads PDFs.
+    # subprocess with a list of args (never shell=True) running a tool from PATH: judge_command, and the linters scripts/complexity.py drives.
     "S603", "S607",
 ]
 

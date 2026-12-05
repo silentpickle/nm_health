@@ -23,8 +23,6 @@ jobs:
         with:
           ref: main # collect.yml's new commit, not the commit that started the run
       - uses: astral-sh/setup-uv@v6
-      - name: pdftotext / pdfinfo
-        run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
       - run: uv sync --frozen --no-dev
       - run: uv run --no-dev nm-health site
       - uses: actions/upload-pages-artifact@v4

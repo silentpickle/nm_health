@@ -1,0 +1,45 @@
+# Design decisions
+
+Why the system is shaped the way it is. One section per decision; code points here with `# Why: docs/DESIGN.md#…`.
+Edit a section in place when the decision changes.
+
+## Reading the PDFs
+
+All PDF reading goes through `nm_health/ingest/pdf_pages.py`, using pdfplumber (MIT, jsvine/pdfplumber). Nothing else
+opens a PDF.
+
+**The city's PDFs are tagged.** They are exported from Word (Acrobat PDFMaker). So they carry a structure tree (table
+→ rows → cells, paragraphs), and they mark page decoration, such as the "Page 3 of 22" footer, as `Artifact`. We read
+what the document declares instead of guessing from the look of text lines:
+
+- **Summary table: from the tags.** `table_rows` returns each tagged table row as a list of cell strings. The
+  summary reader (`nm_health/ingest/summary.py`) classifies whole rows: column header, place, permit, inspection.
+  Spacing, line wrapping and page breaks don't matter. A footer can't come between a place and its column headers,
+  because the footer isn't in the table.
+- **Everything else: text by position, artifacts dropped.** `page_texts` gives each page's lines top to bottom, with a
+  blank line where the vertical gap is wider than half a line (the detail parser splits paragraphs on blank lines),
+  and leaves out every `Artifact`-tagged object.
+
+**Rejected:**
+
+- *pdftotext (poppler) + regexes on its layout text*, what we had. The row regex needed two or more spaces between
+  columns, and the place header had to be the line just above the column header. It broke three times in two
+  weeks: curly apostrophes, parentheses, then a page footer that landed between a place and its rows (Nov 22-28
+  2026). It also silently dropped a row whose Page # cell was blank (Whataburger, Dec 30 2025), and wrote "Page 8 of
+  22" into inspectors' observations.
+- *pdfplumber with the same regexes*: its layout text spaces columns differently, so 11 of 16 reports misread.
+  Swapping the extractor under spacing-sensitive regexes only moves the brittleness.
+- *pypdf*: its layout mode places the footer exactly as pdftotext does. Its plain mode loses the columns.
+- *Tags for the detail pages too*: Word's auto-tagging there is out of order (observations before their bullet,
+  headings repeated). The same goes for content-stream order (`use_text_flow`). Position order is right on those pages.
+- *Cropping a bottom margin*: an observation's last line can share the footer's baseline.
+
+**Known quirks, handled where they surface:**
+
+- One untagged value: Dank Grocery's Page # "6" (Dec 2025) is printed but carries no tag, so its summary page is
+  unknown. Its detail page is still found, and the site's link uses that.
+- Tight kerning in the Oct 2025 report reads "Vi olation:"; the heading match allows a space inside the word.
+- Letter-spaced headings ("CAVEMAN  BURGERS") are compared with whitespace collapsed.
+
+**Cost:** pdfplumber is pure Python, several times slower than poppler. Each reading is cached per process, keyed by
+path, size and modification time. The site build takes about a minute; the test suite about three.

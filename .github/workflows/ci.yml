@@ -14,8 +14,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: pdftotext / pdfinfo
-        run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
       - run: uv sync --frozen
       - run: npm ci
       - run: scripts/checks.sh

@@ -1,38 +1,27 @@
 # Copyright (c) 2026 nm_health contributors
 """Read the summary table: which place and permit each inspection row belongs to.
 
-A place's header is found by position, not by the characters in its name: it is the line just above each
-"Inspection Date  Inspection ID Number ..." column header (permit lines in between are passed over). Names have broken a character whitelist twice (curly
-apostrophes, then parentheses); the layout has not changed. A line in that position that is not "NAME - ADDRESS", or
-a row before any place, raises SummaryLayoutError instead of filing rows under the wrong place.
+The rows come from the PDF's own table tags (nm_health.ingest.pdf_pages.table_rows), one string per cell, so nothing
+here depends on spacing, line wrapping or page footers. A place's header is the row just above each "Inspection Date |
+Inspection ID Number | ..." column-header row (permit rows in between are passed over). A row in that position that is
+not "NAME - ADDRESS", or an inspection row before any place, raises SummaryLayoutError instead of filing rows under the
+wrong place.
 """
 
 import re
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable
 from typing import TypedDict
 
-COLUMN_HEADER_RE = re.compile(r"^\s*Inspection Date\s+Inspection ID Number")
+COLUMN_HEADER = "Inspection Date"  # first cell of the column-header row above each place's inspections
 # The name runs to the first " - " that is followed by a street number: "7 - ELEVEN - 123 MAIN" keeps "7 - ELEVEN".
 PLACE_RE = re.compile(r"^(?P<name>\S.*?)\s+-\s+(?P<address>\d.*)$")
 PERMIT_RE = re.compile(
     r"^(.*?)\(Permit\s*#\s*-\s*([A-Za-z0-9-]+)\)\s*-\s*Operational\s*Status\s*[-–]\s*([A-Za-z]+)",  # noqa: RUF001 - the PDF prints an en dash
     re.IGNORECASE,
 )
-ROW_RE = re.compile(
-    r"^\s*(\d{2}/\d{2}/\d{4})\s+([A-Za-z0-9\-]+)\s+(.+?)\s{2,}([A-Za-z\s\-]+?)\s+(?:Pg\.\s*(\d+)|Page\s*(\d+)|(\d+))\s*$",
-    re.IGNORECASE,
-)
-# Letterhead and table-title lines: never a permit or a row.
-LETTERHEAD = (
-    "City of Albuquerque",
-    "Environmental Health",
-    "Consumer Health",
-    "Summary Table",
-    "Inspection Date",
-    "Page ",
-    "This report includes",
-)
-PAGE_GROUPS = (5, 6, 7)  # ROW_RE's three spellings of the page number: "Pg. 4", "Page 4", "4"
+DATE_RE = re.compile(r"^\d{2}/\d{2}/\d{4}$")
+PAGE_NUMBER_RE = re.compile(r"\d+")  # the Page # cell reads "4" or "Pg. 4"
+INSPECTION_CELLS = 5  # date, inspection ID, type, status, page
 
 
 class SummaryLayoutError(ValueError):
@@ -63,23 +52,28 @@ class SummaryRecord(TypedDict):
     id_num: str
     type: str
     status: str
-    page_str: str
     page_num: int | None
     raw: str
 
 
-def place_from(line: str, source: str = "") -> SummaryPlace:
-    """The place named by the line above a column header; `source` names the report in the error."""
-    match = PLACE_RE.match(line.strip())
+def _filled(cells: list[str]) -> list[str]:
+    return [cell for cell in cells if cell]
+
+
+def place_from(cells: list[str], source: str = "") -> SummaryPlace:
+    """The place named by the row above a column header; `source` names the report in the error."""
+    filled = _filled(cells)
+    match = PLACE_RE.match(filled[0]) if len(filled) == 1 else None
     if match is None:
-        msg = f"{source}: Line above a column header is not 'NAME - ADDRESS': {line.strip()!r}"
+        msg = f"{source}: Row above a column header is not 'NAME - ADDRESS': {' | '.join(filled)!r}"
         raise SummaryLayoutError(msg)
     return {"name": match["name"].strip(), "address": match["address"].strip()}
 
 
-def permit_from(line: str) -> SummaryPermit | None:
-    """The permit a line announces, or None when it is not a permit line."""
-    match = PERMIT_RE.match(line.strip())
+def permit_from(cells: list[str]) -> SummaryPermit | None:
+    """The permit a row announces, or None when it is not a permit row."""
+    filled = _filled(cells)
+    match = PERMIT_RE.match(filled[0]) if len(filled) == 1 else None
     if match is None:
         return None
     return {
@@ -89,56 +83,62 @@ def permit_from(line: str) -> SummaryPermit | None:
     }
 
 
+def _first_filled(cells: list[str]) -> int:
+    """Where a row's first non-empty cell is: the table starts each row with an empty spacer cell."""
+    return next(index for index, cell in enumerate(cells) if cell)
+
+
+def _is_inspection(cells: list[str]) -> bool:
+    filled = _filled(cells)
+    return bool(filled) and DATE_RE.match(filled[0]) is not None
+
+
 def record_from(
-    row: re.Match[str], place: SummaryPlace | None, permit: SummaryPermit | None, source: str = ""
+    cells: list[str], place: SummaryPlace | None, permit: SummaryPermit | None, source: str = ""
 ) -> SummaryRecord:
     """One inspection row's record; a row with no place above it is a layout error."""
+    raw = "  ".join(_filled(cells))
     if place is None:
-        msg = f"{source}: Inspection row before any place header: {row.string.strip()!r}"
+        msg = f"{source}: Inspection row before any place header: {raw!r}"
         raise SummaryLayoutError(msg)
-    target_pg = next((row.group(group) for group in PAGE_GROUPS if row.group(group)), "")
+    start = _first_filled(cells)
+    date, id_num, kind, status, page = (cells[start:] + [""] * INSPECTION_CELLS)[:INSPECTION_CELLS]
+    number = PAGE_NUMBER_RE.search(page)
     return {
         "establishment": place,
         "permit": permit,
-        "date": row.group(1),
-        "id_num": row.group(2).strip(),
-        "type": row.group(3).strip(),
-        "status": row.group(4).strip(),
-        "page_str": f"Pg. {target_pg}",
-        "page_num": int(target_pg) if target_pg.isdigit() else None,
-        "raw": row.string.strip(),
+        "date": date,
+        "id_num": id_num,
+        "type": kind,
+        "status": status,
+        "page_num": int(number[0]) if number else None,
+        "raw": raw,
     }
 
 
-def _lines(pages: Iterable[str]) -> Iterator[str]:
-    """Every non-blank line of the summary pages, right-trimmed, in order."""
-    for page in pages:
-        yield from (line.rstrip() for line in page.split("\n") if line.strip())
-
-
-def read_summary(pages: Iterable[str], source: str = "") -> list[SummaryRecord]:
-    """The inspection rows of the summary pages, each with its place and the permit listed above it.
+def read_summary(rows: Iterable[list[str]], source: str = "") -> list[SummaryRecord]:
+    """The inspection rows of the summary table, each with its place and the permit listed above it.
 
     `source` (the report's file name) starts every SummaryLayoutError message, so a failed run names the PDF.
 
-    A permit stays in force until the next permit line, across place headers, as the prototype parser did.
+    A permit stays in force until the next permit row, across place headers, as the prototype parser did.
     """
     records: list[SummaryRecord] = []
     place: SummaryPlace | None = None
     permit: SummaryPermit | None = None
-    previous = ""
-    for line in _lines(pages):
-        if COLUMN_HEADER_RE.match(line):
+    previous: list[str] = []
+    for cells in rows:
+        filled = _filled(cells)
+        if not filled:
+            continue
+        if filled[0] == COLUMN_HEADER:
             place = place_from(previous, source)
             continue
-        line_permit = permit_from(line)
-        if line_permit is not None:
-            permit = line_permit
+        row_permit = permit_from(cells)
+        if row_permit is not None:
+            permit = row_permit
             continue
-        previous = line  # permit lines are skipped: a permit may sit between a place and its column header
-        if any(marker in line for marker in LETTERHEAD):
-            continue
-        row = ROW_RE.match(line)
-        if row is not None:
-            records.append(record_from(row, place, permit, source))
+        previous = cells  # permit rows are skipped: a permit may sit between a place and its column header
+        if _is_inspection(cells):
+            records.append(record_from(cells, place, permit, source))
     return records

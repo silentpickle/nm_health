@@ -9,7 +9,6 @@ keyed by (ID, date).
 import json
 import logging
 import re
-import subprocess
 from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
@@ -18,6 +17,7 @@ from typing import Any
 from nm_health.feed import FeedRecord, load_records
 from nm_health.identity import normalized_address, split_dba
 from nm_health.ingest.parser import InspectionReportParser
+from nm_health.ingest.pdf_pages import page_texts
 from nm_health.legacy_parser import is_legacy, parse_legacy
 from nm_health.model import Inspection, Violation
 from nm_health.settings import Settings
@@ -68,9 +68,8 @@ def read_manifest(path: Path) -> dict[str, dict[str, Any]]:
 
 
 def report_text(pdf: Path) -> str:
-    """All pages' text via pdftotext, pages separated by form feeds."""
-    result = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, check=True)
-    return result.stdout.decode("utf-8", errors="replace")
+    """All pages' text, pages separated by form feeds."""
+    return PAGE_BREAK.join(page_texts(pdf))
 
 
 def _violation(raw: dict[str, Any]) -> Violation:
