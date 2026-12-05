@@ -12,13 +12,21 @@ opens a PDF.
 → rows → cells, paragraphs), and they mark page decoration, such as the "Page 3 of 22" footer, as `Artifact`. We read
 what the document declares instead of guessing from the look of text lines:
 
-- **Summary table: from the tags.** `table_rows` returns each tagged table row as a list of cell strings. The
-  summary reader (`nm_health/ingest/summary.py`) classifies whole rows: column header, place, permit, inspection.
-  Spacing, line wrapping and page breaks don't matter. A footer can't come between a place and its column headers,
-  because the footer isn't in the table.
+- **Summary table: from the tags.** `table_rows` returns each tagged table row as a list of cell strings. It walks
+  the whole document's tag tree from its root: pdfplumber's per-page reader crashes (a TypeError on a null entry) on
+  any copy that pypdf or PDFium has re-saved. The summary reader (`nm_health/ingest/summary.py`) classifies whole
+  rows: column header, place, permit, inspection. Spacing, line wrapping and page breaks don't matter. A footer can't
+  come between a place and its column headers, because the footer isn't in the table.
 - **Everything else: text by position, artifacts dropped.** `page_texts` gives each page's lines top to bottom, with a
   blank line where the vertical gap is wider than half a line (the detail parser splits paragraphs on blank lines),
   and leaves out every `Artifact`-tagged object.
+
+- **The pages must be the ones their footers declare.** Each page's own "Page N of M" (its decoration) must give its
+  position; else the order can't be trusted. A zeroed page tree, for instance, makes pdfminer recover the pages
+  scrambled, and detail blocks then land under the wrong inspection. In a current-layout report the total M must
+  equal the page count, which catches a dropped last page. The older-layout Jan 27-31 2025 report has 32 pages that
+  each say "of 33", so the total isn't checked there. In a tagged PDF, a page number printed as content (not marked
+  as decoration) is refused too: it would end up inside observations. An untagged PDF makes no such promise.
 
 **Rejected:**
 
@@ -42,7 +50,13 @@ what the document declares instead of guessing from the look of text lines:
 - Letter-spaced headings ("CAVEMAN  BURGERS") are compared with whitespace collapsed.
 
 **Cost:** pdfplumber is pure Python, several times slower than poppler. Each reading is cached per process, keyed by
-path, size and modification time. The site build takes about a minute; the test suite about three.
+path, size and modification time. The site build takes about a minute; the test suite about four.
+
+**Tested against damage** (`tests/test_fault_injection.py`): 18 damaged copies of a real report go through the real
+rebuild. Truncated, empty, an HTML page, password-locked, tags stripped or emptied, footer not marked as decoration,
+first, last or detail pages dropped, pages reversed or duplicated, rotated, scanned to images, 20 KB zeroed, file
+missing. Each must be skipped with its reason; the two plain re-saves (pypdf, PDFium) must read exactly as the
+original.
 
 If a future report is not tagged, `table_rows` returns no rows. A dated current-layout report that reads no
 inspections counts as unreadable (`rebuild.EMPTY_SUMMARY`), so the next section's alert names it rather than the site
@@ -51,8 +65,9 @@ as it is.
 
 ## One bad report never stops the site
 
-`rebuild.read_report` catches the two errors that mean "this PDF can't be read as we expect" (`SummaryLayoutError`,
-`UnreadablePdfError`) at the one call that parses it. It logs them and returns the report as `unreadable`, with its
+`rebuild.read_report` first checks the file is there and its pages are in their declared order (`file_problem`). Then
+it catches the two errors that mean "this PDF can't be read as we expect" (`SummaryLayoutError`, `UnreadablePdfError`,
+which also covers a failure inside pdfplumber's tag reader) at the one call that parses it. It logs them and returns the report as `unreadable`, with its
 `problem`. The run goes on with every other report.
 
 - The site counts only readable reports as on file (`viewmodel.readable`). A skipped week reads "No report on file",

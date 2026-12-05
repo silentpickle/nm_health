@@ -38,6 +38,12 @@ EXPECTED_REPORT_INSPECTIONS = {
 }
 
 
+@pytest.fixture
+def files_on_hand(monkeypatch: pytest.MonkeyPatch) -> None:
+    """For tests whose manifests name made-up files and stub the parser: skip the file-level checks."""
+    monkeypatch.setattr(rebuild_module, "file_problem", lambda _pdf: "")
+
+
 def write_manifest(settings: Settings, entries: list[dict[str, str]]) -> None:
     """A manifest with the given entries (plus a blank line, which is ignored)."""
     settings.manifest.write_text("\n".join(json.dumps(e) for e in entries) + "\n\n", encoding="utf-8")
@@ -68,6 +74,7 @@ def test_manifest_keeps_first_entry_per_file(tmp_path: Path) -> None:
     assert read_manifest(settings.manifest) == {"a.pdf": first}
 
 
+@pytest.mark.usefixtures("files_on_hand")
 def test_later_report_wins(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """An amended re-issue (later week_end/seen_at) replaces the earlier statement of the same inspection."""
     settings = make_settings(tmp_path)
@@ -107,18 +114,21 @@ def refuse(pdf: Path) -> tuple[str, list[Inspection]]:
     raise SummaryLayoutError(LAYOUT_PROBLEM.replace("week.pdf", pdf.name))
 
 
+@pytest.mark.usefixtures("files_on_hand")
 def test_unreadable_report_skipped_and_named(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A report the summary reader refuses yields no inspections and the reason, instead of stopping the run."""
     monkeypatch.setattr(rebuild_module, "parse_report", refuse)
     assert read_report(tmp_path / "week.pdf") == (LAYOUT_UNREADABLE, [], LAYOUT_PROBLEM)
 
 
+@pytest.mark.usefixtures("files_on_hand")
 def test_unknown_layout_named(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A PDF that is neither layout is named as such."""
     monkeypatch.setattr(rebuild_module, "report_text", lambda _pdf: "a menu, not an inspection report")
     assert read_report(tmp_path / "menu.pdf") == (LAYOUT_UNREADABLE, [], NO_KNOWN_LAYOUT)
 
 
+@pytest.mark.usefixtures("files_on_hand")
 def test_one_unreadable_report_leaves_the_rest(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """The other reports still rebuild; the skipped one is listed with its problem."""
     settings = make_settings(tmp_path)
@@ -143,6 +153,7 @@ def test_one_unreadable_report_leaves_the_rest(tmp_path: Path, monkeypatch: pyte
     ]
 
 
+@pytest.mark.usefixtures("files_on_hand")
 def test_dated_report_reading_nothing_is_flagged(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A dated current-layout report whose summary gave no rows is unreadable (an untagged PDF), not a quiet week."""
     settings = make_settings(tmp_path)
@@ -249,6 +260,7 @@ def test_unmatched_inspection_gets_coordinates_by_address() -> None:
     assert (enriched.lat, enriched.violation_count, enriched.time) == (35.08, None, None)
 
 
+@pytest.mark.usefixtures("files_on_hand")
 def test_amended_status_and_dba_and_window(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A later report's changed status keeps the first one; DBA names split; `since` drops older inspections."""
     settings = make_settings(tmp_path)

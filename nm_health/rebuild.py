@@ -17,7 +17,7 @@ from typing import Any
 from nm_health.feed import FeedRecord, load_records
 from nm_health.identity import normalized_address, split_dba
 from nm_health.ingest.parser import InspectionReportParser
-from nm_health.ingest.pdf_pages import UnreadablePdfError, page_texts
+from nm_health.ingest.pdf_pages import UnreadablePdfError, misnumbered_page, missing_pages, page_texts
 from nm_health.ingest.summary import SummaryLayoutError
 from nm_health.legacy_parser import is_legacy, parse_legacy
 from nm_health.model import Inspection, Violation
@@ -33,6 +33,7 @@ LAYOUT_LEGACY = "legacy"
 LAYOUT_UNREADABLE = "unreadable"
 NO_KNOWN_LAYOUT = "no known report layout"
 # A dated weekly report in the current layout whose summary table gave no rows: untagged, or a new table layout.
+FILE_MISSING = "the archived file is missing"
 EMPTY_SUMMARY = "the summary table gave no inspection rows (is the PDF untagged, or is the table laid out anew?)"
 
 
@@ -121,8 +122,18 @@ def parse_report(pdf: Path) -> tuple[str, list[Inspection]]:
     if CURRENT_MARKER not in text:
         LOG.warning("%s: %s, skipped", pdf.name, NO_KNOWN_LAYOUT)
         return LAYOUT_UNREADABLE, []
+    if missing := missing_pages(pdf):
+        msg = f"{pdf.name}: {missing}"
+        raise UnreadablePdfError(msg)
     parsed = InspectionReportParser(pdf).parse()
     return LAYOUT_CURRENT, [_from_current(raw, pdf.name) for raw in parsed["inspections"]]
+
+
+def file_problem(pdf: Path) -> str:
+    """Why the file can't be trusted before any parsing: missing, or pages out of their printed order; "" if none."""
+    if not pdf.is_file():
+        return FILE_MISSING
+    return misnumbered_page(pdf)
 
 
 def read_report(pdf: Path) -> tuple[str, list[Inspection], str]:
@@ -131,10 +142,13 @@ def read_report(pdf: Path) -> tuple[str, list[Inspection], str]:
     Why: docs/DESIGN.md#one-bad-report-never-stops-the-site
     """
     try:
-        layout, inspections = parse_report(pdf)
+        problem = file_problem(pdf)
+        layout, inspections = (LAYOUT_UNREADABLE, []) if problem else parse_report(pdf)
     except (SummaryLayoutError, UnreadablePdfError) as error:
-        LOG.error("%s skipped: %s", pdf.name, error)  # noqa: TRY400 - the message is the whole story; no traceback
-        return LAYOUT_UNREADABLE, [], str(error)
+        problem = str(error)
+    if problem:
+        LOG.error("%s skipped: %s", pdf.name, problem)
+        return LAYOUT_UNREADABLE, [], problem
     return layout, inspections, NO_KNOWN_LAYOUT if layout == LAYOUT_UNREADABLE else ""
 
 

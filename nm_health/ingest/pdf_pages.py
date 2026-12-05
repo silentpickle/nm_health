@@ -3,7 +3,7 @@
 
 Two readings. Page text, in position order, for markers and the detail pages. And the summary table's rows and cells,
 taken from the PDF's own tags. Both leave out what the PDF marks as page decoration ("Artifact"), such as the
-"Page 3 of 22" footer.
+"Page 3 of 22" footer. That footer is still read, to check the pages are the ones, in the order, it declares.
 
 pdfplumber is pure Python and several times slower than poppler, and one run reads each archived PDF several times
 (rebuild, audit, site), so each reading is cached for the life of the process, keyed by the file's path, size and
@@ -11,8 +11,10 @@ modification time.
 Why: docs/DESIGN.md#reading-the-pdfs
 """
 
+import re
 from collections import defaultdict
 from collections.abc import Iterator, Sequence
+from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -25,12 +27,17 @@ from pdfplumber.utils.exceptions import PdfminerException
 ARTIFACT = "Artifact"  # the marked-content tag a PDF gives page decoration: running headers, footers, page numbers
 PARAGRAPH_GAP = 0.5  # a gap between two lines wider than this share of a line's height starts a new paragraph
 TABLE_ROW = "TR"
+STRUCTURE_ROOT = "StructTreeRoot"  # the catalog entry a tagged PDF has
+PAGE_FOOTER_RE = re.compile(r"Page\s*(\d+)\s*of\s*(\d+)")  # "Page 3 of 22": the page's position, the total
+# pdfplumber's tag reader fails on some spec-valid trees with these (a TypeError on a null entry, its own asserts).
+TAG_READER_ERRORS = (TypeError, KeyError, AssertionError)
 
 Element = dict[str, Any]  # a node of pdfplumber's structure tree
+MarkedText = dict[int, str]  # one page's text by marked-content id
 
 
 class UnreadablePdfError(RuntimeError):
-    """The file is not a PDF pdfplumber can open; the message names it."""
+    """The file can't be read as a PDF, or its tags or page order can't be trusted; the message names it."""
 
 
 def _is_content(obj: dict[str, Any]) -> bool:
@@ -54,7 +61,11 @@ def page_text(page: Page) -> str:
     return "\n".join(out)
 
 
-def _open(pdf_path: Path, pages: Sequence[int] | None) -> PDF:
+def _decoration(page: Page) -> str:
+    return "".join(str(char["text"]) for char in page.chars if char.get("tag") == ARTIFACT)
+
+
+def _open(pdf_path: Path, pages: Sequence[int] | None = None) -> PDF:
     try:
         return pdfplumber.open(pdf_path, pages=None if pages is None else list(pages))
     except PdfminerException as error:
@@ -72,53 +83,148 @@ def _pages_key(pages: Sequence[int] | None) -> tuple[int, ...] | None:
     return None if pages is None else tuple(pages)
 
 
-def page_texts(pdf_path: Path, pages: Sequence[int] | None = None) -> list[str]:
-    """The text of each page (or of the 1-based `pages` given), in order."""
-    return list(_page_texts(pdf_path, _version(pdf_path), _pages_key(pages)))
+@dataclass(frozen=True)
+class _Reading:
+    """One pass over a file's pages: each page's text and its decoration, and whether the PDF is tagged."""
+
+    texts: tuple[str, ...]
+    decorations: tuple[str, ...]
+    tagged: bool  # only a tagged PDF promises to mark its decoration
 
 
 @cache
-def _page_texts(pdf_path: Path, _version: tuple[int, int], pages: tuple[int, ...] | None) -> tuple[str, ...]:
+def _reading(pdf_path: Path, _version: tuple[int, int], pages: tuple[int, ...] | None) -> _Reading:
     with _open(pdf_path, pages) as pdf:
-        return tuple(page_text(page) for page in pdf.pages)
+        return _Reading(
+            texts=tuple(page_text(page) for page in pdf.pages),
+            decorations=tuple(_decoration(page) for page in pdf.pages),
+            tagged=STRUCTURE_ROOT in pdf.doc.catalog,
+        )
 
 
-def _marked_text(page: Page) -> dict[int, str]:
-    """Text by marked-content id: the link from the structure tree's elements to the characters they hold."""
-    text: dict[int, str] = defaultdict(str)
-    for char in page.chars:
+def page_texts(pdf_path: Path, pages: Sequence[int] | None = None) -> list[str]:
+    """The text of each page (or of the 1-based `pages` given), in order."""
+    return list(_reading(pdf_path, _version(pdf_path), _pages_key(pages)).texts)
+
+
+@dataclass(frozen=True)
+class _Footer:
+    """What one page says about itself."""
+
+    position: int
+    number: int | None  # N of the "Page N of M" in its decoration
+    total: int | None  # M
+    in_content: bool  # a tagged PDF prints its own "Page <position> of M" as content: not marked as decoration
+
+
+def _footer(position: int, decoration: str, content: str, *, tagged: bool) -> _Footer:
+    match = PAGE_FOOTER_RE.search(decoration)
+    in_content = tagged and any(int(found[1]) == position for found in PAGE_FOOTER_RE.finditer(content))
+    if match is None:
+        return _Footer(position, None, None, in_content)
+    return _Footer(position, int(match[1]), int(match[2]), in_content)
+
+
+def _footers(pdf_path: Path) -> tuple[_Footer, ...]:
+    reading = _reading(pdf_path, _version(pdf_path), None)
+    pages = enumerate(zip(reading.decorations, reading.texts, strict=True), start=1)
+    return tuple(_footer(n, decoration, text, tagged=reading.tagged) for n, (decoration, text) in pages)
+
+
+def _footer_problem(footer: _Footer) -> str:
+    if footer.in_content:
+        return f"page {footer.position}'s page number is not marked as page decoration, so it would mix into the text"
+    if footer.number is not None and footer.number != footer.position:
+        return (
+            f"page {footer.position} is printed 'Page {footer.number} of {footer.total}': pages out of order or missing"
+        )
+    return ""
+
+
+def misnumbered_page(pdf_path: Path) -> str:
+    """The first page whose footer disagrees with its position, or sits in the text, described; "" when none.
+
+    Pages without a footer make no claim. Pages missing from the end are missing_pages' to find.
+    """
+    problems = (_footer_problem(footer) for footer in _footers(pdf_path))
+    return next((problem for problem in problems if problem), "")
+
+
+def missing_pages(pdf_path: Path) -> str:
+    """When the footers count more (or fewer) pages than the file holds, described; "" when they agree or say nothing.
+
+    Only for the current layout: the city's Jan 27-31 2025 report (older layout) has 32 pages that each say "of 33".
+    """
+    footers = _footers(pdf_path)
+    totals = {footer.total for footer in footers if footer.total is not None}
+    if not totals or totals == {len(footers)}:
+        return ""
+    counted = " or ".join(str(total) for total in sorted(totals))
+    return f"the footers count {counted} pages, the file has {len(footers)}: pages are missing or extra"
+
+
+def _marked_text(pdf: PDF, page_number: int, cache_by_page: dict[int, MarkedText]) -> MarkedText:
+    """A page's text by marked-content id: the link from the structure tree's elements to the characters they hold."""
+    if page_number in cache_by_page:
+        return cache_by_page[page_number]
+    text: MarkedText = defaultdict(str)
+    for char in pdf.pages[page_number - 1].chars:
         mcid = char.get("mcid")
         if mcid is not None:
             text[int(mcid)] += str(char["text"])
+    cache_by_page[page_number] = text
     return text
 
 
-def _element_text(element: Element, text: dict[int, str]) -> str:
-    own = " ".join(text[mcid] for mcid in element.get("mcids", []))
-    parts = [own, *(_element_text(child, text) for child in element.get("children", []))]
-    return " ".join(" ".join(parts).split())
+class _Cells:
+    """Reads a tagged element's text: its marked-content ids on its page, then its children's, in order."""
+
+    def __init__(self, pdf: PDF) -> None:
+        self.pdf = pdf
+        self.by_page: dict[int, MarkedText] = {}
+
+    def text(self, element: Element, page_number: int | None = None) -> str:
+        page_number = element.get("page_number", page_number)
+        own = ""
+        if page_number is not None and element.get("mcids"):
+            marked = _marked_text(self.pdf, int(page_number), self.by_page)
+            own = " ".join(marked[mcid] for mcid in element["mcids"])
+        parts = [own, *(self.text(child, page_number) for child in element.get("children", []))]
+        return " ".join(" ".join(parts).split())
 
 
-def _rows(element: Element, text: dict[int, str]) -> Iterator[list[str]]:
+def _first_page(element: Element) -> int | None:
+    if "page_number" in element:
+        return int(element["page_number"])
+    return next((page for child in element.get("children", []) if (page := _first_page(child))), None)
+
+
+def _row_elements(element: Element) -> Iterator[Element]:
     if element["type"] == TABLE_ROW:
-        yield [_element_text(cell, text) for cell in element.get("children", [])]
+        yield element
         return
     for child in element.get("children", []):
-        yield from _rows(child, text)
+        yield from _row_elements(child)
+
+
+def _structure(pdf: PDF, pdf_path: Path) -> list[Element]:
+    """The whole document's tag tree, read from its root: the per-page reader fails on files other tools re-saved."""
+    try:
+        return list(pdf.structure_tree)
+    except TAG_READER_ERRORS as error:
+        msg = f"{pdf_path.name}: its tags could not be read ({type(error).__name__}: {error})"
+        raise UnreadablePdfError(msg) from error
 
 
 def table_rows(pdf_path: Path, pages: Sequence[int]) -> list[list[str]]:
-    """Every tagged table row on the 1-based `pages`, in order, as its cells' text (an empty cell is "")."""
+    """Every tagged table row starting on the 1-based `pages`, in order, as its cells' text (an empty cell is "")."""
     return [list(row) for row in _table_rows(pdf_path, _version(pdf_path), tuple(pages))]
-
-
-def _page_rows(page: Page) -> Iterator[tuple[str, ...]]:
-    text = _marked_text(page)
-    for element in page.structure_tree:
-        yield from (tuple(row) for row in _rows(element, text))
 
 
 @cache
 def _table_rows(pdf_path: Path, _version: tuple[int, int], pages: tuple[int, ...]) -> tuple[tuple[str, ...], ...]:
-    with _open(pdf_path, pages) as pdf:
-        return tuple(row for page in pdf.pages for row in _page_rows(page))
+    with _open(pdf_path) as pdf:
+        cells = _Cells(pdf)
+        rows = (row for element in _structure(pdf, pdf_path) for row in _row_elements(element))
+        wanted = (row for row in rows if _first_page(row) in pages)
+        return tuple(tuple(cells.text(cell) for cell in row.get("children", [])) for row in wanted)
