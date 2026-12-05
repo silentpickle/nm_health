@@ -15,7 +15,8 @@ what the document declares instead of guessing from the look of text lines:
 - **Summary table: from the tags.** `table_rows` returns each tagged table row as a list of cell strings. It walks
   the whole document's tag tree from its root: pdfplumber's per-page reader crashes (a TypeError on a null entry) on
   any copy that pypdf or PDFium has re-saved. The summary reader (`nm_health/ingest/summary.py`) classifies whole
-  rows: column header, place, permit, inspection. Spacing, line wrapping and page breaks don't matter. A footer can't
+  rows: column header, place, permit, inspection. It reads an inspection's cells by the column header's titles, so
+  an inserted or reordered column reads right. Spacing, line wrapping and page breaks don't matter. A footer can't
   come between a place and its column headers, because the footer isn't in the table.
 - **Everything else: text by position, artifacts dropped.** `page_texts` gives each page's lines top to bottom, with a
   blank line where the vertical gap is wider than half a line (the detail parser splits paragraphs on blank lines),
@@ -56,7 +57,7 @@ path, size and modification time. The site build takes about a minute; the test 
 rebuild. Truncated, empty, an HTML page, password-locked, tags stripped or emptied, footer not marked as decoration,
 first, last or detail pages dropped, pages reversed or duplicated, rotated, scanned to images, 20 KB zeroed, file
 missing. Each must be skipped with its reason; the two plain re-saves (pypdf, PDFium) must read exactly as the
-original.
+original. Layout changes at the row level (`tests/test_summary.py`, R1-R6) must read right or refuse.
 
 If a future report is not tagged, `table_rows` returns no rows. A dated current-layout report that reads no
 inspections counts as unreadable (`rebuild.EMPTY_SUMMARY`), so the next section's alert names it rather than the site

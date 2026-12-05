@@ -3,9 +3,10 @@
 
 The rows come from the PDF's own table tags (nm_health.ingest.pdf_pages.table_rows), one string per cell, so nothing
 here depends on spacing, line wrapping or page footers. A place's header is the row just above each "Inspection Date |
-Inspection ID Number | ..." column-header row (permit rows in between are passed over). A row in that position that is
-not "NAME - ADDRESS", or an inspection row before any place, raises SummaryLayoutError instead of filing rows under the
-wrong place.
+Inspection ID Number | ..." column-header row (permit rows in between are passed over), and an inspection row's cells
+are read by that header's column titles, not by position. SummaryLayoutError, never a misfiled row, for: a row in the
+place's position that is not "NAME - ADDRESS", an inspection row before any place, a column header missing a title we
+read, and a row that names a permit in a form we don't know.
 """
 
 import re
@@ -21,7 +22,17 @@ PERMIT_RE = re.compile(
 )
 DATE_RE = re.compile(r"^\d{2}/\d{2}/\d{4}$")
 PAGE_NUMBER_RE = re.compile(r"\d+")  # the Page # cell reads "4" or "Pg. 4"
-INSPECTION_CELLS = 5  # date, inspection ID, type, status, page
+PERMIT_MENTION = "(permit"  # a row holding this (any case) is a permit row, read or refused
+# Each field an inspection row gives, by its column title in the header row. The page column may be left blank.
+REQUIRED_COLUMNS = {
+    "date": "Inspection Date",
+    "id_num": "Inspection ID Number",
+    "type": "Inspection Type",
+    "status": "Inspection Status",
+}
+PAGE_COLUMN = "Page #"
+
+Columns = dict[str, int]  # field -> its cell's index in a row
 
 
 class SummaryLayoutError(ValueError):
@@ -83,9 +94,25 @@ def permit_from(cells: list[str]) -> SummaryPermit | None:
     }
 
 
-def _first_filled(cells: list[str]) -> int:
-    """Where a row's first non-empty cell is: the table starts each row with an empty spacer cell."""
-    return next(index for index, cell in enumerate(cells) if cell)
+def _title(cell: str) -> str:
+    return " ".join(cell.split()).casefold()
+
+
+def columns_from(header: list[str], source: str = "") -> Columns:
+    """Where each field sits, from the column-header row's titles; a missing title is a layout error."""
+    where = {_title(cell): index for index, cell in enumerate(header) if cell}
+    titles = {**REQUIRED_COLUMNS, "page": PAGE_COLUMN}
+    columns = {field: where[_title(title)] for field, title in titles.items() if _title(title) in where}
+    missing = [title for field, title in REQUIRED_COLUMNS.items() if field not in columns]
+    if missing:
+        msg = f"{source}: Column header lacks {missing}: {' | '.join(_filled(header))!r}"
+        raise SummaryLayoutError(msg)
+    return columns
+
+
+def _cell(cells: list[str], columns: Columns, field: str) -> str:
+    index = columns.get(field)
+    return cells[index] if index is not None and index < len(cells) else ""
 
 
 def _is_inspection(cells: list[str]) -> bool:
@@ -94,26 +121,31 @@ def _is_inspection(cells: list[str]) -> bool:
 
 
 def record_from(
-    cells: list[str], place: SummaryPlace | None, permit: SummaryPermit | None, source: str = ""
+    cells: list[str], columns: Columns, place: SummaryPlace | None, permit: SummaryPermit | None, source: str = ""
 ) -> SummaryRecord:
-    """One inspection row's record; a row with no place above it is a layout error."""
+    """One inspection row's record, its cells read by the column header's titles; no place above it is an error."""
     raw = "  ".join(_filled(cells))
     if place is None:
         msg = f"{source}: Inspection row before any place header: {raw!r}"
         raise SummaryLayoutError(msg)
-    start = _first_filled(cells)
-    date, id_num, kind, status, page = (cells[start:] + [""] * INSPECTION_CELLS)[:INSPECTION_CELLS]
-    number = PAGE_NUMBER_RE.search(page)
+    number = PAGE_NUMBER_RE.search(_cell(cells, columns, "page"))
     return {
         "establishment": place,
         "permit": permit,
-        "date": date,
-        "id_num": id_num,
-        "type": kind,
-        "status": status,
+        "date": _cell(cells, columns, "date"),
+        "id_num": _cell(cells, columns, "id_num"),
+        "type": _cell(cells, columns, "type"),
+        "status": _cell(cells, columns, "status"),
         "page_num": int(number[0]) if number else None,
         "raw": raw,
     }
+
+
+def _refuse_unread_permit(filled: list[str], source: str) -> None:
+    """A row that names a permit but doesn't read as one: its permit and operational status would be lost."""
+    if any(PERMIT_MENTION in cell.casefold() for cell in filled):
+        msg = f"{source}: Permit row in a form the reader doesn't know: {' | '.join(filled)!r}"
+        raise SummaryLayoutError(msg)
 
 
 def read_summary(rows: Iterable[list[str]], source: str = "") -> list[SummaryRecord]:
@@ -126,19 +158,21 @@ def read_summary(rows: Iterable[list[str]], source: str = "") -> list[SummaryRec
     records: list[SummaryRecord] = []
     place: SummaryPlace | None = None
     permit: SummaryPermit | None = None
+    columns: Columns = {}
     previous: list[str] = []
     for cells in rows:
         filled = _filled(cells)
         if not filled:
             continue
         if filled[0] == COLUMN_HEADER:
-            place = place_from(previous, source)
+            place, columns = place_from(previous, source), columns_from(cells, source)
             continue
         row_permit = permit_from(cells)
         if row_permit is not None:
             permit = row_permit
             continue
+        _refuse_unread_permit(filled, source)
         previous = cells  # permit rows are skipped: a permit may sit between a place and its column header
         if _is_inspection(cells):
-            records.append(record_from(cells, place, permit, source))
+            records.append(record_from(cells, columns, place, permit, source))
     return records

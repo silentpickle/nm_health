@@ -71,3 +71,56 @@ def test_S6_empty_type_cell() -> None:  # noqa: N802 - test ID keeps its code
     cells = ["", "12/30/2025", "PT1", "", "Approved", "7"]
     (record,) = read_summary([*rows(f"GOOD CAFE - 1 MAIN ST\n{COLUMNS}"), cells])
     assert (record["type"], record["status"], record["page_num"]) == ("", "Approved", 7)
+
+
+# ---------- The city changes the table's layout: read it right, or refuse it ----------
+
+HEADER_CELLS = ["", "Inspection Date", "Inspection ID Number", "Inspection Type", "Inspection Status", "Page #"]
+INSPECTION_CELLS = ["", "11/16/2026", "RT-1", "Routine Food Establishment Inspection", "Approved", "Pg. 4"]
+PLACE_CELLS = ["", "GOOD CAFE - 1 MAIN ST"]
+PERMIT_CELLS = ["", PERMIT]
+
+
+def read(header: list[str], row: list[str], permit: list[str] = PERMIT_CELLS) -> list[tuple[str, str, int | None]]:
+    """(type, status, page) of each inspection row under one place with this header."""
+    records = read_summary([PLACE_CELLS, header, permit, row], "week.pdf")
+    return [(r["type"], r["status"], r["page_num"]) for r in records]
+
+
+def test_R1_header_renamed() -> None:  # noqa: N802 - test ID keeps its code
+    """A renamed first column title: no place is ever opened, so the first row refuses rather than misfiles."""
+    header = ["", "Date of Inspection", *HEADER_CELLS[2:]]
+    with pytest.raises(SummaryLayoutError, match="before any place header"):
+        read(header, INSPECTION_CELLS)
+
+
+def test_R2_column_inserted() -> None:  # noqa: N802 - test ID keeps its code
+    """A new column between type and status: cells are read by title, so the status stays the status."""
+    header = [*HEADER_CELLS[:4], "Score", *HEADER_CELLS[4:]]
+    row = [*INSPECTION_CELLS[:4], "92", *INSPECTION_CELLS[4:]]
+    assert read(header, row) == [("Routine Food Establishment Inspection", "Approved", 4)]
+
+
+def test_R3_columns_reordered() -> None:  # noqa: N802 - test ID keeps its code
+    """Status printed before type: still read by title."""
+    header = [*HEADER_CELLS[:3], HEADER_CELLS[4], HEADER_CELLS[3], HEADER_CELLS[5]]
+    row = [*INSPECTION_CELLS[:3], INSPECTION_CELLS[4], INSPECTION_CELLS[3], INSPECTION_CELLS[5]]
+    assert read(header, row) == [("Routine Food Establishment Inspection", "Approved", 4)]
+
+
+def test_R4_title_missing() -> None:  # noqa: N802 - test ID keeps its code
+    """A column header without "Inspection Status" refuses, naming it."""
+    with pytest.raises(SummaryLayoutError, match="lacks \\['Inspection Status'\\]"):
+        read([*HEADER_CELLS[:4], HEADER_CELLS[5]], INSPECTION_CELLS)
+
+
+def test_R5_permit_reworded() -> None:  # noqa: N802 - test ID keeps its code
+    """A permit row in a new wording refuses: read silently, every permit and operational status would be lost."""
+    with pytest.raises(SummaryLayoutError, match="Permit row in a form"):
+        read(HEADER_CELLS, INSPECTION_CELLS, ["", "Food Establishment (Permit Number PT1), status Open"])
+
+
+def test_R6_title_spacing() -> None:  # noqa: N802 - test ID keeps its code
+    """Titles match whatever their case and spacing."""
+    header = ["", "Inspection Date", "INSPECTION ID  NUMBER", "inspection type", "Inspection  Status", "Page #"]
+    assert read(header, INSPECTION_CELLS) == [("Routine Food Establishment Inspection", "Approved", 4)]
