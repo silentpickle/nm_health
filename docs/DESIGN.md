@@ -43,3 +43,24 @@ what the document declares instead of guessing from the look of text lines:
 
 **Cost:** pdfplumber is pure Python, several times slower than poppler. Each reading is cached per process, keyed by
 path, size and modification time. The site build takes about a minute; the test suite about three.
+
+If a future report is not tagged, `table_rows` returns no rows. A dated current-layout report that reads no
+inspections counts as unreadable (`rebuild.EMPTY_SUMMARY`), so the next section's alert names it rather than the site
+showing an empty week. The one undated Feb 2025 report has no summary table at all and has always read none. It stays
+as it is.
+
+## One bad report never stops the site
+
+`rebuild.read_report` catches the two errors that mean "this PDF can't be read as we expect" (`SummaryLayoutError`,
+`UnreadablePdfError`) at the one call that parses it. It logs them and returns the report as `unreadable`, with its
+`problem`. The run goes on with every other report.
+
+- The site counts only readable reports as on file (`viewmodel.readable`). A skipped week reads "No report on file",
+  never as a quiet week, and closures spanning it claim no length.
+- `nm-health site` writes the skipped reports, one `file: why` per line, to `config.toml [paths] unreadable_list`.
+- `site.yml` deploys anyway, then its `unreadable` job fails the run and lists the reports. `collect.yml`'s alert
+  opens (or comments on) the "Daily collect is failing" issue.
+
+The summary reader still raises on a layout it does not know, rather than filing rows under the wrong place. Getting a
+place wrong is worse than leaving a week out. What changed is the scope of a failure: one week, flagged, instead of
+the whole site going stale. Before this (Dec 3-5 2026), one unreadable week kept every page frozen for three days.

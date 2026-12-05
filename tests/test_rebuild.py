@@ -13,14 +13,18 @@ from nm_health.database import write_database
 from nm_health.db.local_store import LocalStore
 from nm_health.feed import FeedRecord
 from nm_health.identity import split_dba, strip_city
+from nm_health.ingest.summary import SummaryLayoutError
 from nm_health.model import Inspection, Violation
 from nm_health.rebuild import (
+    EMPTY_SUMMARY,
     LAYOUT_CURRENT,
     LAYOUT_UNREADABLE,
+    NO_KNOWN_LAYOUT,
     merge_feed,
     parse_report,
     permit_line_pages,
     read_manifest,
+    read_report,
     rebuild,
 )
 from nm_health.settings import Settings
@@ -93,6 +97,67 @@ def test_unknown_layout_skipped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     """A PDF that is neither layout yields no inspections and is reported as unreadable."""
     monkeypatch.setattr(rebuild_module, "report_text", lambda _pdf: "a menu, not an inspection report")
     assert parse_report(tmp_path / "menu.pdf") == (LAYOUT_UNREADABLE, [])
+
+
+LAYOUT_PROBLEM = "week.pdf: Row above a column header is not 'NAME - ADDRESS': 'Page 1 of 22'"
+
+
+def refuse(pdf: Path) -> tuple[str, list[Inspection]]:
+    """A parse that meets a layout it does not know."""
+    raise SummaryLayoutError(LAYOUT_PROBLEM.replace("week.pdf", pdf.name))
+
+
+def test_unreadable_report_skipped_and_named(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A report the summary reader refuses yields no inspections and the reason, instead of stopping the run."""
+    monkeypatch.setattr(rebuild_module, "parse_report", refuse)
+    assert read_report(tmp_path / "week.pdf") == (LAYOUT_UNREADABLE, [], LAYOUT_PROBLEM)
+
+
+def test_unknown_layout_named(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A PDF that is neither layout is named as such."""
+    monkeypatch.setattr(rebuild_module, "report_text", lambda _pdf: "a menu, not an inspection report")
+    assert read_report(tmp_path / "menu.pdf") == (LAYOUT_UNREADABLE, [], NO_KNOWN_LAYOUT)
+
+
+def test_one_unreadable_report_leaves_the_rest(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The other reports still rebuild; the skipped one is listed with its problem."""
+    settings = make_settings(tmp_path)
+    write_manifest(
+        settings,
+        [
+            {"file": "good.pdf", "sha256": "a", "week_end": "2026-10-31", "seen_at": "2026-11-02"},
+            {"file": "week.pdf", "sha256": "b", "week_end": "2026-11-07", "seen_at": "2026-11-09"},
+        ],
+    )
+    good = inspection("Approved", "good.pdf")
+    monkeypatch.setattr(
+        rebuild_module,
+        "parse_report",
+        lambda pdf: refuse(pdf) if pdf.name == "week.pdf" else (LAYOUT_CURRENT, [good]),
+    )
+    rebuilt = rebuild(settings)
+    assert [i.report_file for i in rebuilt.inspections] == ["good.pdf"]
+    assert [(r.file, r.layout, r.problem) for r in rebuilt.reports] == [
+        ("good.pdf", LAYOUT_CURRENT, ""),
+        ("week.pdf", LAYOUT_UNREADABLE, LAYOUT_PROBLEM),
+    ]
+
+
+def test_dated_report_reading_nothing_is_flagged(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A dated current-layout report whose summary gave no rows is unreadable (an untagged PDF), not a quiet week."""
+    settings = make_settings(tmp_path)
+    write_manifest(
+        settings,
+        [
+            {"file": "dated.pdf", "sha256": "a", "week_end": "2026-11-07", "seen_at": "2026-11-09"},
+            {"file": "undated.pdf", "sha256": "b", "seen_at": "2025-03-10"},
+        ],
+    )
+    monkeypatch.setattr(rebuild_module, "parse_report", lambda _pdf: (LAYOUT_CURRENT, []))
+    assert [(r.file, r.layout, r.problem) for r in rebuild(settings).reports] == [
+        ("undated.pdf", LAYOUT_CURRENT, ""),
+        ("dated.pdf", LAYOUT_UNREADABLE, EMPTY_SUMMARY),
+    ]
 
 
 def test_real_archive_end_to_end(tmp_path: Path) -> None:

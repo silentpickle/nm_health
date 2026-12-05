@@ -11,7 +11,7 @@ from nm_health import audit, feed, judge, news, news_commands, spotcheck
 from nm_health import settings as settings_module
 from nm_health.archive import Archived, archive_current, archive_file
 from nm_health.database import write_database
-from nm_health.rebuild import rebuild
+from nm_health.rebuild import Report, rebuild
 from nm_health.site import write_site
 from nm_health.viewmodel import group_places
 from nm_health.wayback import backfill
@@ -79,8 +79,18 @@ def cmd_site(_args: argparse.Namespace) -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     settings = settings_module.load()
     links = tuple(news.load_links(settings.news_links))
-    places = write_site(rebuild(settings, window_start(settings)), settings, links)
+    rebuilt = rebuild(settings, window_start(settings))
+    places = write_site(rebuilt, settings, links)
     _say(f"{places} place pages ({len(links)} news summaries on file) -> {settings.site_dir}")
+    _list_unreadable(rebuilt.reports, settings.unreadable_list)
+
+
+def _list_unreadable(reports: tuple[Report, ...], path: Path) -> None:
+    """Write (and say) which reports the site left out, one "file: why" per line; an empty file when none."""
+    lines = [f"{report.file}: {report.problem}" for report in reports if report.problem]
+    path.write_text("".join(f"{line}\n" for line in lines), encoding="utf-8")
+    for line in lines:
+        _say(f"Left off the site, unreadable: {line}")
 
 
 def cmd_audit(_args: argparse.Namespace) -> None:

@@ -19,8 +19,9 @@ report_failure() {
   fi
   gh issue create --title "$TITLE" --body "The daily collect run failed: $RUN_URL
 
-The PDF is saved before anything parses it, so a failure in the site build loses no data, but the site stops
-updating until it is fixed. This issue closes itself on the next good run."
+The PDF is saved before anything parses it, so a failure in the site build loses no data. When the run names
+reports left off the site as unreadable, the site still updated without them; their weeks show as having no report on
+file until the reader is fixed. This issue closes itself on the next good run."
 }
 
 main() {

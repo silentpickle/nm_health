@@ -12,7 +12,7 @@ from datetime import date, datetime, timedelta
 
 from nm_health.identity import also_printed, group, journal_printed, title
 from nm_health.model import Inspection, NewsSource, Violation
-from nm_health.rebuild import Report
+from nm_health.rebuild import LAYOUT_UNREADABLE, Report
 from nm_health.settings import DEFAULT_STRIP_WEEKS
 from nm_health.signals import (
     ALL_PESTS,
@@ -607,6 +607,11 @@ def _in_week(inspection: Inspection, week: tuple[str | None, str | None] | None)
         return False
     first, last = week
     return (first or inspection.date) <= inspection.date <= (last or inspection.date)
+
+
+def readable(reports: tuple[Report, ...]) -> tuple[Report, ...]:
+    """The reports that could be read: a skipped report's week has no report on file; it is not a quiet week."""
+    return tuple(r for r in reports if r.layout != LAYOUT_UNREADABLE)
 
 
 def covered_days(reports: tuple[Report, ...]) -> Coverage:

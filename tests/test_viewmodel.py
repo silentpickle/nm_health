@@ -7,7 +7,7 @@ from datetime import date, timedelta
 import pytest
 
 from nm_health.model import Inspection, Violation
-from nm_health.rebuild import Report
+from nm_health.rebuild import LAYOUT_UNREADABLE, Report
 from nm_health.viewmodel import (
     ELLIPSIS,
     MONTH_SPAN_DAYS,
@@ -37,6 +37,7 @@ from nm_health.viewmodel import (
     pest_reading,
     published,
     quote_for,
+    readable,
     recent_text,
     redact,
     reopened_flag,
@@ -546,6 +547,14 @@ def test_same_day_reopening_is_the_latest() -> None:
     assert closed_text(spell, OCTOBER) == (
         "Closed and reopened the same day (1:06 pm \u2192 2:07 pm): Conditional Approved."
     )
+
+
+def test_unreadable_week_not_on_file() -> None:
+    """A report the run could not read leaves its week without a report on file: not a quiet week."""
+    read = report("2026-10-25", "2026-10-31")
+    skipped = replace(report("2026-11-01", "2026-11-07"), layout=LAYOUT_UNREADABLE, inspections=0, problem="why")
+    assert readable((read, skipped)) == (read,)
+    assert "2026-11-03" not in covered_days(readable((read, skipped)))
 
 
 def test_closure_length_only_across_covered_days() -> None:
