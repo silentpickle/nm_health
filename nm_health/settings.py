@@ -64,6 +64,8 @@ class Settings:
     news_outlets: tuple[tuple[str, str], ...] = ()
     # A capture's page on the Internet Archive, for people: {timestamp}, {url}.
     snapshot_url_template: str = "https://web.archive.org/web/{timestamp}/{url}"
+    # Reports the last site build could not read, one "file: why" per line (site.yml fails the run when not empty).
+    unreadable_list: Path = ROOT / "data" / "unreadable_reports.txt"
 
     def __post_init__(self) -> None:
         """Reject a strip longer than the data kept, or empty."""
@@ -86,6 +88,7 @@ def load(path: Path = CONFIG_PATH) -> Settings:
         manifest=base / str(paths["manifest"]),
         db=base / str(paths["db"]),
         site_dir=base / str(paths["site_dir"]),
+        unreadable_list=base / str(paths["unreadable_list"]),
         cdx_url=str(wayback["cdx_url"]),
         raw_url_template=str(wayback["raw_url_template"]),
         pdf_base_url=str(site["pdf_base_url"]),

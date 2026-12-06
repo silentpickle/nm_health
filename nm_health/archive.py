@@ -9,7 +9,6 @@ and is kept beside the first one. ``manifest.jsonl`` records where and when each
 import hashlib
 import json
 import re
-import subprocess
 import tempfile
 import urllib.request
 from collections.abc import Callable
@@ -17,12 +16,13 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
 
+from nm_health.ingest.pdf_pages import page_texts
 from nm_health.settings import Settings
 
 PDF_MAGIC = b"%PDF-"
 SHA_PREFIX_LEN = 12
 ALLOWED_SCHEME = "https://"
-FIRST_PAGE = "1"
+FIRST_PAGE = 1
 UNKNOWN_WEEK = "unknown-week"
 ARCHIVE_FILE_MODE = 0o644  # temp files start owner-only; archived reports are public record
 
@@ -115,13 +115,9 @@ def has_letterhead(text: str) -> bool:
 
 
 def first_page_text(pdf: Path) -> str:
-    """Text of page 1 via poppler's pdftotext."""
-    result = subprocess.run(
-        ["pdftotext", "-f", FIRST_PAGE, "-l", FIRST_PAGE, "-layout", str(pdf), "-"],
-        capture_output=True,
-        check=True,
-    )
-    return result.stdout.decode("utf-8", errors="replace")
+    """Text of page 1."""
+    (text,) = page_texts(pdf, [FIRST_PAGE])
+    return text
 
 
 def archive_name(week: Week | None, seen_at: datetime, sha256: str) -> str:

@@ -6,6 +6,7 @@ data/*.db
 data/*.db-*
 data/*.log
 data/archive/latest_incoming.pdf
+data/unreadable_reports.txt
 site/
 
 # Python

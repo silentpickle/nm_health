@@ -1,24 +1,23 @@
 import re  # noqa: CPY001, D100, I001
-import subprocess
 from typing import Dict, Any, List, Optional  # noqa: F401, UP035
 from pathlib import Path
 from nm_health.ingest.normalizer import normalize_address, normalize_establishment_name, clean_text  # noqa: F401
+from nm_health.ingest.pdf_pages import page_texts, table_rows
 from nm_health.ingest.summary import SummaryRecord, read_summary
 
 # Layout lines that are not part of any inspection's text.
-FOOTER_RE = re.compile(r"^\s*Page \d+ of \d+\s*$")
 CLASS_LINE_RE = re.compile(r"^\s*\S.*\bClass\s+\w+\s*$")  # "Retail Food Establishment Class 5"
-
-
-def _drop_layout_lines(page_text: str) -> str:
-    """Remove page footers from a detail page."""
-    return "\n".join(line for line in page_text.split("\n") if not FOOTER_RE.match(line))
 
 
 def _pop_blank(lines: list[str]) -> None:
     """Drop trailing blank lines (form feeds count as blank)."""
     while lines and not lines[-1].strip():
         lines.pop()
+
+
+def _squeeze(line: str) -> str:
+    """A line with each run of spaces cut to one: letter-spaced headings print extra spaces."""
+    return " ".join(line.split())
 
 
 def _block_end(text: str, next_date_pos: int) -> int:
@@ -29,15 +28,16 @@ def _block_end(text: str, next_date_pos: int) -> int:
         return next_date_pos
     lines.pop()
     _pop_blank(lines)
-    name_line = lines.pop().strip() if lines else ""
+    name_line = _squeeze(lines.pop()) if lines else ""
     _pop_blank(lines)
-    if name_line and lines and lines[-1].strip().startswith(name_line):
+    if name_line and lines and _squeeze(lines[-1]).startswith(name_line):
         lines.pop()  # the "NAME - ADDRESS - <status>" heading above the block
     return len("\n".join(lines))
 
 
-# A violation's heading line; the PDF sometimes prints a stray ". " before it.
-VIOLATION_HEADING = re.compile(r"\n[\s.]*Violation:\s*")
+# A violation's heading line; the PDF sometimes prints a stray ". " before it, and tightly kerned text can read with a
+# space inside the word ("Vi olation:", Oct 2025).
+VIOLATION_HEADING = re.compile(r"\n[\s.]*" + r" ?".join("Violation") + r":\s*")
 BULLETS = ("\u2022", "*")
 OBSERVATION_PREFIXES = (
     "Observed",
@@ -103,17 +103,13 @@ class InspectionReportParser:
         if not self.pdf_path.exists():
             raise FileNotFoundError(f"PDF report not found: {self.pdf_path}")  # noqa: EM102, TRY003
 
-    def extract_text_pages(self) -> List[str]:  # noqa: UP006
-        """Extract text page-by-page using pdftotext with layout preservation."""
-        cmd = ["pdftotext", "-layout", str(self.pdf_path), "-"]
-        try:
-            res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)  # noqa: UP022
-            text = res.stdout.decode("utf-8", errors="ignore")
-            # pdftotext separates pages with form feed \x0c
-            pages = text.split("\x0c")
-            return pages  # noqa: RET504, TRY300
-        except Exception as e:  # noqa: BLE001
-            raise RuntimeError(f"Failed to extract text from PDF: {e}")  # noqa: B904, EM102, TRY003
+    def extract_text_pages(self) -> list[str]:
+        """Each page's text (see nm_health.ingest.pdf_pages)."""
+        return page_texts(self.pdf_path)
+
+    def summary_rows(self, page_numbers: list[int]) -> list[list[str]]:
+        """The summary table's rows on those 1-based pages, as cells (see nm_health.ingest.pdf_pages)."""
+        return table_rows(self.pdf_path, page_numbers)
 
     def parse(self) -> Dict[str, Any]:  # noqa: D102, UP006
         pages = self.extract_text_pages()
@@ -245,7 +241,7 @@ class InspectionReportParser:
 
     def _parse_summary_pages(self, summary_pages: list[tuple[int, str]]) -> list[SummaryRecord]:
         """The summary table's inspection rows, each with its place and permit (see nm_health.ingest.summary)."""
-        return read_summary((text for _page_num, text in summary_pages), self.pdf_path.name)
+        return read_summary(self.summary_rows([page_num for page_num, _text in summary_pages]), self.pdf_path.name)
 
     def _parse_detail_pages(self, detail_pages: list[tuple[int, str]]) -> Dict[str, Any]:  # noqa: UP006
         """
@@ -260,7 +256,7 @@ class InspectionReportParser:
         current_len = 0
         for page_num, text in detail_pages:
             page_offsets.append((current_len, page_num))
-            full_detail_text += _drop_layout_lines(text) + "\n\x0c"
+            full_detail_text += text + "\n\x0c"
             current_len = len(full_detail_text)
 
         def get_page_for_pos(pos: int) -> int:

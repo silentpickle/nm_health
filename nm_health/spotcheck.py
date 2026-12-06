@@ -36,6 +36,7 @@ from nm_health.viewmodel import (
     permit_lines,
     pest_reading,
     plural,
+    readable,
     redact,
     reopened_flag,
     stated,
@@ -328,6 +329,6 @@ def build(settings: Settings, since: date, count: int, seed: int) -> str:
     sources = Sources(
         reports={f: report_text(settings.archive_dir / f) for f in files},
         feed={(r.number, r.date): r for r in load_records(settings, since)},
-        covered=covered_days(rebuilt.reports),
+        covered=covered_days(readable(rebuilt.reports)),
     )
     return packet(samples, sources, seed, read_assumptions())

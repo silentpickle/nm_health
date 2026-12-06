@@ -1,12 +1,14 @@
 # Copyright (c) 2026 nm_health contributors
 """Pin the parser branches the real reports never reach, on small hand-made pages."""
 
+import re
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from nm_health.ingest.parser import InspectionReportParser, _block_end, _drop_layout_lines
+from nm_health.ingest.parser import InspectionReportParser, _block_end
+from nm_health.ingest.pdf_pages import UnreadablePdfError
 
 ARCHIVE = Path(__file__).resolve().parent.parent / "data" / "archive"
 ANY_PDF = ARCHIVE / "2026-10-25_2026-10-31_0e0b9708501f.pdf"
@@ -28,10 +30,20 @@ DETAIL_PAGE = (
 )
 
 
+CELL_GAP = re.compile(r"\s{2,}")  # the fixtures below space their table cells apart by two or more blanks
+
+
+def rows_of(pages: list[str], page_numbers: list[int]) -> list[list[str]]:
+    """The table rows the PDF's tags would give for those pages: an empty spacer cell, then each cell of a line."""
+    lines = (line for number in page_numbers for line in pages[number - 1].split("\n"))
+    return [["", *CELL_GAP.split(line.strip())] for line in lines if line.strip()]
+
+
 def parse_pages(pages: list[str], monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
-    """Run the parser on hand-made page texts instead of a PDF's."""
+    """Run the parser on hand-made page texts (and the table rows they spell out) instead of a PDF's."""
     parser = InspectionReportParser(ANY_PDF)
     monkeypatch.setattr(parser, "extract_text_pages", lambda: pages)
+    monkeypatch.setattr(parser, "summary_rows", lambda numbers: rows_of(pages, numbers))
     return parser.parse()
 
 
@@ -41,11 +53,11 @@ def test_missing_pdf_rejected(tmp_path: Path) -> None:
         InspectionReportParser(tmp_path / "missing.pdf")
 
 
-def test_unreadable_pdf_raises_runtime_error(tmp_path: Path) -> None:
-    """A non-PDF makes pdftotext fail, which surfaces as RuntimeError."""
+def test_unreadable_pdf_raises_named_error(tmp_path: Path) -> None:
+    """A non-PDF surfaces as UnreadablePdfError naming the file."""
     bogus = tmp_path / "bogus.pdf"
     bogus.write_text("not a pdf", encoding="utf-8")
-    with pytest.raises(RuntimeError, match="Failed to extract text"):
+    with pytest.raises(UnreadablePdfError, match=r"^bogus\.pdf: not a readable PDF"):
         InspectionReportParser(bogus).extract_text_pages()
 
 
@@ -179,6 +191,11 @@ NEXT_DATE = "Date: 10/29/2026 - #: PT2 - Inspection Result: Approved"
             id="heading_name_and_class",
         ),
         pytest.param(
+            "  Observed leak.\nNEXT  CAFE - 1 MAIN ST NE - Approved\nNEXT CAFE - 1 MAIN ST NE\nFood Establishment Class C\n",
+            "  Observed leak.",
+            id="letter_spaced_heading",
+        ),
+        pytest.param(
             "  Observed leak.\nOTHER - 2 MAIN ST\nNEXT CAFE - 1 MAIN ST NE\nFood Establishment Class C\n",
             "  Observed leak.\nOTHER - 2 MAIN ST",
             id="unrelated_line_kept",
@@ -194,11 +211,6 @@ def test_block_end_trims_next_heading(before_next_date: str, kept: str) -> None:
     """An inspection's text stops before the next block's heading, name and class lines."""
     text = before_next_date + NEXT_DATE
     assert text[: _block_end(text, len(before_next_date))] == kept
-
-
-def test_footer_lines_dropped() -> None:
-    """Page footers never reach violation text."""
-    assert _drop_layout_lines("a\n      Page 5 of 44\nb") == "a\nb"
 
 
 TWO_BULLET_BLOCK = (
@@ -228,6 +240,13 @@ DOTTED_HEADING_BLOCK = (
     "  - This inspection is the result of a complaint received by the Department.\n"
     "Observed equipment food-contact surface with the buildup of soil residues.\n"
 )
+
+
+def test_spaced_violation_heading_kept() -> None:
+    """Oct 2025: tightly kerned text reads "Vi olation:"; it still starts a violation."""
+    block = DOTTED_HEADING_BLOCK.replace(". Violation:", "Vi olation:")
+    (violation,) = InspectionReportParser(ANY_PDF)._parse_violations(block)  # noqa: SLF001 - pinning a private helper
+    assert (violation["category"], violation["item_title"]) == ("Result of a Complaint", "Complaint")
 
 
 def test_dotted_violation_heading_kept() -> None:

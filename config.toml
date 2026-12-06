@@ -16,6 +16,9 @@ manifest = "data/archive/manifest.jsonl"
 db = "data/nm_health.db"
 # Static site output for GitHub Pages; never committed.
 site_dir = "site"
+# Archived reports the last site build could not read and left out, one "file: why" per line; empty when every report
+# read. site.yml fails the run after deploying when it is not empty, so the daily alert opens an issue. Never committed.
+unreadable_list = "data/unreadable_reports.txt"
 
 [wayback]
 cdx_url = "https://web.archive.org/cdx/search/cdx"

@@ -17,7 +17,6 @@ because GitHub's collector got there first, it does `git pull --rebase` once and
 
 - `uv` (`brew install uv`)
 - `git`
-- poppler, for `pdftotext` (`brew install poppler`)
 - git access to the GitHub repo that works without a prompt (credential helper, `gh auth setup-git`, or an SSH key
   loaded for non-interactive use). The script needs no secrets of its own.
 
