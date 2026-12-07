@@ -1,0 +1,7 @@
+{
+  "tracked_file_count": 240,
+  "comment_docstring_count": 1368,
+  "selected_records": 67,
+  "excluded": "tests, vendored complexity scripts, non-source file types; rationale filter excludes routine comments",
+  "batches": 4
+}

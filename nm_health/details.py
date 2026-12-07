@@ -1,10 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""The labelled fields an inspector filled in, split out of an observation.
+"""Split inspector-filled labels and values out of observations.
 
-Observations read like "Observed pests allowed to accumulate in traps. Location: Back storage room Pest Type: Cockroach
-Pest Condition: Dead". The labels run together with no separator, so the only reliable split is on the labels themselves:
-one table of every label the city's forms print, matched case-sensitively as printed, longest first so "Pest Condition"
-wins over "Condition". The leading sentence before the first label is the form's stock wording and is not a field.
+Why: docs/DESIGN.md#claims-require-positive-evidence
 """
 
 import re
@@ -12,7 +9,7 @@ import re
 Details = tuple[tuple[str, str], ...]
 
 # Every label seen in the archive's observations, spelled and capitalized as printed. Data, not code: add a label here.
-# Left out on purpose: "Current Status", which only appears where the next inspection's header leaked into the text.
+# Rationale in docs/DESIGN.md#claims-require-positive-evidence.
 LABELS: tuple[str, ...] = (
     "Activity",
     "Activity of the Food",

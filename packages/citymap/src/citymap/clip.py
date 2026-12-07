@@ -1,8 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""Clip lines (Liang-Barsky) and rings (Sutherland-Hodgman) to the basemap's bounding box.
+"""Clip lines (Liang-Barsky) and rings (Sutherland-Hodgman) to the basemap box.
 
-Overpass returns whole ways and relations that touch the box; a river or riverbank can run for hundreds of kilometres
-beyond it. Clipping keeps the output about the box and nothing else.
+Why: docs/DESIGN.md#basemap-processing-stays-bounded-and-independent
 """
 
 import itertools

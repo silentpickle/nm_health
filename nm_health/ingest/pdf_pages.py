@@ -1,13 +1,6 @@
 # Copyright (c) 2026 nm_health contributors
-"""Every read of the city's PDFs goes through here, with pdfplumber.
+"""Read PDF text, table tags and page decoration; cache readings per process.
 
-Two readings. Page text, in position order, for markers and the detail pages. And the summary table's rows and cells,
-taken from the PDF's own tags. Both leave out what the PDF marks as page decoration ("Artifact"), such as the
-"Page 3 of 22" footer. That footer is still read, to check the pages are the ones, in the order, it declares.
-
-pdfplumber is pure Python and several times slower than poppler, and one run reads each archived PDF several times
-(rebuild, audit, site), so each reading is cached for the life of the process, keyed by the file's path, size and
-modification time.
 Why: docs/DESIGN.md#reading-the-pdfs
 """
 

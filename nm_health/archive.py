@@ -1,9 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
 """Keep every distinct weekly report PDF the city publishes.
 
-Archiving never parses. A PDF the parser cannot read today is still kept, so a later parser can read it.
-Files are named ``<week_start>_<week_end>_<sha256[:12]>.pdf``; an amended report for the same week has a new hash
-and is kept beside the first one. ``manifest.jsonl`` records where and when each file was seen.
+Why: docs/DESIGN.md#preserve-sources-before-interpreting-them
 """
 
 import hashlib

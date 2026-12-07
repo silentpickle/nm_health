@@ -1,9 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""Fetch the raw OpenStreetMap data for a basemap from the Overpass API: one POST, polite retries, nothing personal.
+"""Fetch basemap data from Overpass, retrying rate limits and gateway timeouts.
 
-The network is the boundary this package does not control, so this module is the one place that catches exceptions:
-it retries rate limits and gateway timeouts with backoff, and turns every other failure into an OverpassError that
-says what was being fetched.
+Why: docs/DESIGN.md#basemap-processing-stays-bounded-and-independent
 """
 
 import json

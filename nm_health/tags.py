@@ -1,9 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""Plain-language tags on violations, one small rule per tag, and the pest evidence state.
+"""Apply plain-language violation tags and classify pest evidence.
 
-Rules read the violation's headline (category + item), the inspector's observation and the labelled fields in it, never
-the rule boilerplate: boilerplate such as "harborage for insects, rodents, and other pests" appears under ordinary
-cleaning violations, and rule text such as "Instructed PIC to remove any dead pests" says nothing about what was seen.
+Why: docs/DESIGN.md#claims-require-positive-evidence
 """
 
 import re
@@ -178,8 +176,7 @@ PEST_STATE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("dead", DEAD),
     ("droppings", DROPPINGS),
 )
-# The inspector's own fields outrank the free text: the form's stock "pests allowed to accumulate in traps" would
-# otherwise read as dead when the Pest Type field says droppings.
+# Rationale in docs/DESIGN.md#claims-require-positive-evidence.
 STATE_LABELS = ("Pest Condition", "Pest Type")
 
 

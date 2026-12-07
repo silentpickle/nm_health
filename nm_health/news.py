@@ -1,11 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""News links: newspaper write-ups of the city's weekly reports, kept apart from the county archive.
+"""Read and write news citations, entries and coverage.
 
-They hold history the archive lacks (weeks whose PDF nobody saved). A news link never supersedes a county report:
-an entry is usable only when none of its dates falls in a week an archived PDF covers (``usable_entries``). Each
-record is a citation (URL, headline, publication date) plus what the article lists: the week, each place's color,
-name, address, dates and results, and each red-listed place's description as printed (shown only as a quote,
-attributed to the paper). See docs/news-links.md.
+Why: docs/DESIGN.md#published-sources-outrank-supplementary-data
 """
 
 import json

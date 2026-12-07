@@ -1,10 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""News links as inspections, for the weeks with no city report on file (docs/news-links.md).
+"""Turn usable news entries into attributed inspections.
 
-The Albuquerque Journal's weekly article restates the city's weekly report. Measured on the two weeks both are on file
-(Jan 4-10 and Sep 20-26, 2026): every inspection the city's report prints is in the article, and all 113 entry-days
-carry the city's status for that day under the mapping below. Only entries no city report can contradict are used
-(``news.usable_entries``), so a city report always wins.
+Why: docs/DESIGN.md#published-sources-outrank-supplementary-data
 """
 
 import re

@@ -1,8 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""What a place's record positively shows: closure episodes, pest evidence, and pest citations later cleared.
+"""Derive closure episodes, pest evidence and later passing inspections.
 
-Absence proves nothing (inspectors never certify a place pest-free), so nothing here is computed from what an
-inspection did NOT cite.
+Why: docs/DESIGN.md#claims-require-positive-evidence
 """
 
 import re

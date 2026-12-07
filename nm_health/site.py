@@ -1,9 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""Static site for GitHub Pages: This week, Last month, All time, Places, Map, About, and one page per place.
+"""Build the static inspection site and its browser assets.
 
-Every page is plain HTML that reads without JavaScript. places.js adds search, filters and strips to the place list
-from places.json; map.js draws the map with packages/citymap (copied in at build time, never forked). Text from the
-PDFs is untrusted: site_html escapes everything, and inspector text arrives already redacted (viewmodel.published).
+Why: docs/DESIGN.md#html-remains-usable-without-scripts
 """
 
 import json

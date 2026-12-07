@@ -1,9 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""Rebuild every inspection from the archived PDFs; nothing derived is ever committed.
+"""Rebuild inspections from archived PDFs.
 
-Reports are read oldest first. When two reports state the same inspection (an amended re-issue, or a later week
-repeating it), the later report wins. Routine inspections reuse the permit number as their ID, so an inspection is
-keyed by (ID, date).
+Why: docs/DESIGN.md#preserve-sources-before-interpreting-them
 """
 
 import json
@@ -225,9 +223,8 @@ def merge_feed(
 ) -> list[Inspection]:
     """Report inspections gain the feed's coordinates and nothing else.
 
-    The weekly report PDFs are the only source of what the site states. With `feed_details` (the audit only) the
-    feed's count and start time are added too, and feed-only inspections are appended, so the feed can be checked
-    against the reports.
+    With `feed_details`, also add counts, times and feed-only inspections for the audit.
+    Why: docs/DESIGN.md#published-sources-outrank-supplementary-data
     """
     by_key = {(r.number, r.date): r for r in records}
     by_address = {normalized_address(r.address): r for r in records if r.lat is not None}

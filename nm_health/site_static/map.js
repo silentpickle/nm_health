@@ -58,7 +58,7 @@ function draw(box, basemap, places) {
     label: `Albuquerque, ${count(points.length)} places`,
     pointRadius: POINT_RADIUS,
   });
-  // Keyboard and screen-reader users browse by name on the Places page; 1,400 focusable dots would be a trap.
+  // Why: docs/DESIGN.md#html-remains-usable-without-scripts
   for (const link of box.querySelectorAll(".cm-point-link")) {
     link.setAttribute("tabindex", "-1");
     link.setAttribute("aria-hidden", "true");

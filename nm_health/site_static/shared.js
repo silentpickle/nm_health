@@ -1,6 +1,6 @@
 // Copyright (c) 2026 nm_health contributors
 // Shared by places.js and map.js: reading places.json, dates, status chips and week strips.
-// The pages work without any of this: every place is listed and linked in the HTML.
+// Why: docs/DESIGN.md#html-remains-usable-without-scripts
 
 /** @typedef {[number, number]} VisitRow  [days before places.json's "today", index into statuses] */
 /**

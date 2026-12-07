@@ -1,9 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
 """Join lines that share endpoints into longer chains.
 
-OpenStreetMap splits one road into many ways (at every change of speed limit, lanes, bridge...). Joining them before
-simplifying lets RDP see the whole road, so fewer points survive and fewer tiny pieces remain. Multipolygon members
-are joined the same way to rebuild their rings.
+Why: docs/DESIGN.md#basemap-processing-stays-bounded-and-independent
 """
 
 from collections import defaultdict

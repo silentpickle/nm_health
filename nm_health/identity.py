@@ -1,9 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""Which inspections belong to the same place.
+"""Group inspection keys into places and select their published names.
 
-A place starts as a key: normalized name + normalized address (establishment_slug). Two keys are one place when the
-records show it: the same permit at the same address (docs/place-identity.md). Names are never compared for
-likeness, and the status feed never decides. A place is shown under its title as the latest report printed it.
+Why: docs/DESIGN.md#place-identity-follows-the-records
 """
 
 import re

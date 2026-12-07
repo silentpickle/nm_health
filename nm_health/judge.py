@@ -1,12 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""A typed second opinion on places whose closure has been in force a long time.
+"""Request typed second opinions on long-standing closures for the audit.
 
-A closure with no reopening inspection on record for weeks usually means the reopening is missing from our records
-(corrective-action visits are only in weekly reports we may not hold), and sometimes that the business shut for good.
-For each such place this asks two questions, with typed answers: is its only trade food service (restaurant-only),
-and, from a web check, is it operating now. Names that say otherwise (hotel, school, gas station...) are ruled out
-without asking. The model is `agy` in print mode with a JSON schema, so it needs the user's login: run
-`nm-health judge` locally and commit `[judge] cache`. Nothing here reaches the public site; the audit lists it.
+Why: docs/DESIGN.md#audits-and-model-opinions-remain-review-aids
 """
 
 import json

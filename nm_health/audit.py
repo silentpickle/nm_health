@@ -1,12 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""Check the site's assumptions against the city's own records, and report where they disagree.
+"""Compare the site assumptions with source records and report disagreements.
 
-Each check is one small function that asks one question of the real archive and status feed, and returns how many
-cases it looked at and the ones that disagree (docs/assumptions.md lists the assumptions). The audit reports; it
-never fails the build, because the city's records disagree with themselves now and then and a person has to judge.
-
-The PDF's permit lines ("Food Establishment (Permit # - PT0156723) - Operational Status - Open") are read straight from
-the text here, not through the parser, which fills a missing status with "Open": the audit needs the city's words.
+Why: docs/DESIGN.md#audits-and-model-opinions-remain-review-aids
 """
 
 import re

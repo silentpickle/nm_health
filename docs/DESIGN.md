@@ -1,6 +1,7 @@
 # Design decisions
 
-Why the system is shaped the way it is. One section per decision; code points here with `# Why: docs/DESIGN.md#…`.
+Why the system is shaped the way it is. Related rationale is consolidated here; code points here with
+`Why: docs/DESIGN.md#…`. Function contracts, type annotations and local algorithm invariants stay beside the code.
 Edit a section in place when the decision changes.
 
 ## Reading the PDFs
@@ -59,6 +60,9 @@ first, last or detail pages dropped, pages reversed or duplicated, rotated, scan
 missing. Each must be skipped with its reason; the two plain re-saves (pypdf, PDFium) must read exactly as the
 original. Layout changes at the row level (`tests/test_summary.py`, R1-R6) must read right or refuse.
 
+Sources: [PDF reader](../nm_health/ingest/pdf_pages.py), [summary reader](../nm_health/ingest/summary.py),
+[detail parser](../nm_health/ingest/parser.py).
+
 If a future report is not tagged, `table_rows` returns no rows. A dated current-layout report that reads no
 inspections counts as unreadable (`rebuild.EMPTY_SUMMARY`), so the next section's alert names it rather than the site
 showing an empty week. The one undated Feb 2025 report has no summary table at all and has always read none. It stays
@@ -80,3 +84,106 @@ which also covers a failure inside pdfplumber's tag reader) at the one call that
 The summary reader still raises on a layout it does not know, rather than filing rows under the wrong place. Getting a
 place wrong is worse than leaving a week out. What changed is the scope of a failure: one week, flagged, instead of
 the whole site going stale. Before this (Dec 3-5 2026), one unreadable week kept every page frozen for three days.
+
+Sources: [report rebuild](../nm_health/rebuild.py), [view model](../nm_health/viewmodel.py),
+[site workflow](../.github/workflows/site.yml).
+
+## Preserve sources before interpreting them
+
+Archive every distinct PDF without parsing it: an unreadable report today may be readable with a later parser.
+The city overwrites one URL weekly, so daily collection catches amendments as well as the next report. Filenames
+`<week_start>_<week_end>_<sha256[:12]>.pdf` preserve amended copies beside originals, and `manifest.jsonl`
+retains where and when each file was seen.
+
+Rebuild derived inspections from those sources, oldest report first. A later report wins for the same `(ID, date)`;
+old routine IDs reuse permit numbers, so ID alone is insufficient. Keep the first reported status in `amended_from`
+when a later report changes it. Derived database and site output are rebuildable, not committed sources.
+
+Sources: [archive](../nm_health/archive.py), [rebuild](../nm_health/rebuild.py),
+[daily collection](../.github/workflows/collect.yml).
+
+## Published sources outrank supplementary data
+
+Weekly PDFs supply the published inspection record. The status feed adds map coordinates; audit mode may also add
+feed counts, times and feed-only inspections so they can be compared against the PDFs. Audit enrichment does not
+change the public source policy.
+
+News summaries fill weeks whose PDF is absent, with the PDF always taking precedence. Keep citations and quoted
+newspaper descriptions distinct from inspectors' notes. Coverage is recalculated when links are read, so recovering
+a PDF automatically retires overlapping news entries without deleting the saved record. The detailed coverage,
+attribution and capture rules live in [News links](news-links.md#the-rule-a-county-report-always-wins).
+The original `news_fold` module comment recorded a comparison of Jan 4–10 and Sep 20–26, 2026: all 113 entry-days
+matched city statuses. That is historical supporting evidence, not a guarantee for future articles.
+
+Sources: [feed merge](../nm_health/rebuild.py), [news records](../nm_health/news.py),
+[news folding](../nm_health/news_fold.py).
+
+## Place identity follows the records
+
+The normalized name-and-address key stays compatible with the prototype store so the CLI and site agree.
+A rename creates another key; grouping may join those keys when the records support it. Shared permits at the same
+address provide evidence; fuzzy name similarity and the status feed do not decide identity. Show the title from
+the latest report while keeping the earliest key's published slug stable. The matching rules and ambiguous cases
+remain in [Place identity](place-identity.md), rather than duplicating them here.
+
+Source: [identity](../nm_health/identity.py).
+
+## Claims require positive evidence
+
+A missing pest citation does not certify a pest-free place. Signals describe what inspections positively show,
+not what they omit. Tagging reads violation headlines, observations and inspector-filled fields, rather than rule
+boilerplate: generic instructions about insects or removing dead pests do not establish a sighting.
+
+Inspector-filled fields outrank free text for pest state; otherwise the form's stock trap wording can override a
+field that actually reports droppings. Keep the individual pattern exclusions and state precedence beside the rules.
+Observation fields are split by known, case-sensitive labels, longest first, because forms run labels together.
+`Current Status` is intentionally excluded: it indicates a following inspection's header leaking into the text.
+
+Sources: [signals](../nm_health/signals.py), [tagging](../nm_health/tags.py),
+[observation fields](../nm_health/details.py).
+
+## HTML remains usable without scripts
+
+Plain HTML supplies the readable record and place links; JavaScript adds search, filters, strips and the map.
+PDF text is untrusted: escape it for HTML and redact inspector text before publication. Map dots are excluded from
+the accessibility tree and tab sequence because thousands of focusable dots impede navigation; the Places page
+provides the named links instead. Status uses words and shapes alongside placard colours, so colour is not the
+only cue. Turquoise is reserved for navigation.
+
+Sources: [site builder](../nm_health/site.py), [shared browser code](../nm_health/site_static/shared.js),
+[map accessibility](../nm_health/site_static/map.js), [styles](../nm_health/site_static/style.css).
+
+## Basemap processing stays bounded and independent
+
+The map builder knows roads, water and a city boundary; callers supply the meaning of their points. The renderer
+uses a self-hosted GeoJSON file and inline SVG, without tiles or runtime dependencies. Keep the package's renderer
+copied from its source during site builds so a second implementation cannot drift.
+
+Clip Overpass's whole ways and relations to the requested box: a touching river may otherwise extend hundreds of
+kilometres beyond it. Join fragmented ways before simplification so RDP sees a whole road and retains fewer points
+and tiny pieces; joining also reconstructs multipolygon rings. Compact GeoJSON retains one feature per line to
+balance file size with readable diffs.
+
+The uncontrolled network boundary belongs in `overpass`: retry rate limits and gateway timeouts with backoff and
+turn other failures into contextual `OverpassError`s. Keep geometry invariants, attribution requirements and wheel
+interaction contracts beside their implementations and in the [package documentation](../packages/citymap/README.md).
+
+Sources: [clipping](../packages/citymap/src/citymap/clip.py),
+[joining](../packages/citymap/src/citymap/merge.py),
+[fetching](../packages/citymap/src/citymap/overpass.py),
+[serialization](../packages/citymap/src/citymap/writer.py).
+
+## Audits and model opinions remain review aids
+
+The audit reports disagreements without failing the build: city records can contradict themselves and require
+human judgment. It reads permit status text independently because the parser fills a missing status with `Open`;
+that default must not become evidence of the city's words. Assumptions remain in [Assumptions](assumptions.md).
+
+A spot-check prints a packet locally; it does not send it to a model. It includes hard cases and an ordinary place,
+numbered claims from the same functions that publish the site, and redacted inspector text. The `judge` command
+separately requests typed second opinions about long-standing closures, which can mean a missing reopening record
+or a permanent shutdown. Non-food-only businesses can be ruled out by name. Judge results are cached for the audit,
+and never reach the public site. The command runs `agy` in print mode with a JSON schema, requires the user's
+login, and is run locally with `nm-health judge`; commit the configured `[judge] cache` for the audit to read.
+
+Sources: [audit](../nm_health/audit.py), [spot-check](../nm_health/spotcheck.py), [judge](../nm_health/judge.py).

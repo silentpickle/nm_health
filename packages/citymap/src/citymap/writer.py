@@ -1,5 +1,8 @@
 # Copyright (c) 2026 nm_health contributors
-"""Serialise a basemap compactly: no spaces, one feature per line, so the file stays small and diffs stay readable."""
+"""Serialize compact GeoJSON with one feature per line.
+
+Why: docs/DESIGN.md#basemap-processing-stays-bounded-and-independent
+"""
 
 import json
 

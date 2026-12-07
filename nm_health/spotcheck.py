@@ -1,10 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""A spot-check packet for any LLM: what the site says about a few places, the city's records for them, and a prompt.
+"""Print a redacted spot-check packet of numbered claims and source records.
 
-`nm-health spotcheck` prints one Markdown document to paste into a model of your choice ("are we out of our minds?").
-Nothing is sent anywhere. Places are sampled so the packet always includes the hard cases (a reopening, a current
-closure, pests, several results in one day) plus an ordinary place. Every statement is numbered so the answer can name
-it, and the claims are built by the same functions that write the site. Inspector text passes through `redact`.
+Why: docs/DESIGN.md#audits-and-model-opinions-remain-review-aids
 """
 
 import random
