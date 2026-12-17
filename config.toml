@@ -30,8 +30,8 @@ snapshot_url_template = "https://web.archive.org/web/{timestamp}/{url}"
 [site]
 # The site's name, everywhere it appears (page titles, header, footer). Rename here and nowhere else.
 name = "Food Inspection History"
-# Search engines stay out until the data is trusted: flip by hand after 4 clean weekly runs and a 10-page spot check.
-indexable = false
+# Search engines may index the site (true = no noindex meta, no robots.txt block). Set false to hide it again.
+indexable = true
 # Only inspections from the last this-many days are collected and shown. Archived PDFs are kept regardless.
 window_days = 365
 # Weeks each place's tick strip covers (one tick per week, newest on the right), on the time-range pages, Places and
