@@ -9,10 +9,10 @@ from dataclasses import dataclass
 from datetime import date
 
 from nm_health.model import Inspection
+from nm_health.statuses import ALBUQUERQUE, Doors, State, meaning
 
-RED_WORDS = ("closure", "unsatisfactory")
-CLOSURE_WORD = "closure"  # only a closure shuts the doors: an unsatisfactory place stays open under a red sticker
-APPROVED_WORD = "approved"  # "Approved" and "Conditional Approved" both reopen a place
+RED_STATES = (State.CLOSED, State.FAILING)
+PASSING_STATES = (State.GOOD, State.FIXES_OWED)  # both reopen a place
 # An untimed corrective-action visit follows the routine inspection it corrects; other untimed visits sort first.
 FOLLOW_UP_WORD = "corrective action"
 START_OF_DAY = ""
@@ -72,23 +72,22 @@ class PestSighting:
 
 def is_red(status: str) -> bool:
     """Closed or failed."""
-    lower = status.lower()
-    return any(word in lower for word in RED_WORDS)
+    return meaning(ALBUQUERQUE, status).state in RED_STATES
 
 
 def is_pass(status: str) -> bool:
-    """Approved or conditionally approved (and not red)."""
-    return APPROVED_WORD in status.lower() and not is_red(status)
+    """Approved or conditionally approved."""
+    return meaning(ALBUQUERQUE, status).state in PASSING_STATES
 
 
 def is_closed(status: str) -> bool:
-    """The place was ordered closed."""
-    return CLOSURE_WORD in status.lower()
+    """The place was ordered closed. An unsatisfactory place stays open under its sticker."""
+    return meaning(ALBUQUERQUE, status).doors is Doors.CLOSED
 
 
 def is_open(status: str) -> bool:
     """A graded result that lets the place operate: approved, conditional or unsatisfactory."""
-    return (is_pass(status) or is_red(status)) and not is_closed(status)
+    return meaning(ALBUQUERQUE, status).doors is Doors.OPEN
 
 
 def is_follow_up(inspection: Inspection) -> bool:

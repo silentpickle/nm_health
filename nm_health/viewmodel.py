@@ -26,10 +26,10 @@ from nm_health.signals import (
     is_closed,
     is_follow_up,
     is_open,
-    is_pass,
     is_red,
     standing,
 )
+from nm_health.statuses import ALBUQUERQUE, State, meaning
 
 WEEKS = DEFAULT_STRIP_WEEKS  # strip span when the caller names none; the site passes settings.strip_weeks
 DAYS_PER_WEEK = 7
@@ -90,7 +90,13 @@ LEVEL_RED, LEVEL_UNSATISFACTORY, LEVEL_CONDITIONAL, LEVEL_APPROVED, LEVEL_OTHER,
     "n",
     "",
 )
-CONDITIONAL_WORD = "conditional"
+LEVEL_BY_STATE = {
+    State.CLOSED: LEVEL_RED,
+    State.FAILING: LEVEL_UNSATISFACTORY,
+    State.FIXES_OWED: LEVEL_CONDITIONAL,
+    State.GOOD: LEVEL_APPROVED,
+    State.NO_GRADE: LEVEL_OTHER,
+}
 # A week's cell shows its worst status. Any status outranks "no inspection".
 LEVEL_RANK = {
     LEVEL_NONE: 0,
@@ -229,15 +235,7 @@ def thousands(count: int) -> str:
 
 def level(status: str) -> str:
     """The status's placard level: r (closure), o (unsatisfactory), y (conditional), g (approved), n (other)."""
-    if is_closed(status):
-        return LEVEL_RED
-    if is_red(status):
-        return LEVEL_UNSATISFACTORY
-    if CONDITIONAL_WORD in status.lower():
-        return LEVEL_CONDITIONAL
-    if is_pass(status):
-        return LEVEL_APPROVED
-    return LEVEL_OTHER
+    return LEVEL_BY_STATE[meaning(ALBUQUERQUE, status).state]
 
 
 def has_headline_pest(kinds: tuple[str, ...]) -> bool:

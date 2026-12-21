@@ -4,6 +4,7 @@ from pathlib import Path
 from nm_health.ingest.normalizer import normalize_address, normalize_establishment_name, clean_text  # noqa: F401
 from nm_health.ingest.pdf_pages import page_texts, table_rows
 from nm_health.ingest.summary import SummaryRecord, read_summary
+from nm_health.signals import is_red
 
 # Layout lines that are not part of any inspection's text.
 CLASS_LINE_RE = re.compile(r"^\s*\S.*\bClass\s+\w+\s*$")  # "Retail Food Establishment Class 5"
@@ -150,10 +151,7 @@ class InspectionReportParser:
 
             violations = detail_info.get("violations", [])
             has_pest = any(v.get("is_pest") for v in violations)
-            has_critical = any(
-                "closure" in item["status"].lower() or "unsatisfactory" in item["status"].lower() or has_pest
-                for _ in [1]
-            )
+            has_critical = has_pest or is_red(item["status"])
 
             # Build establishment entry
             est_name = item["establishment"]["name"]
