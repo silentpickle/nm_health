@@ -115,6 +115,11 @@ attribution and capture rules live in [News links](news-links.md#the-rule-a-coun
 The original `news_fold` module comment recorded a comparison of Jan 4–10 and Sep 20–26, 2026: all 113 entry-days
 matched city statuses. That is historical supporting evidence, not a guarantee for future articles.
 
+An agency's report released on a public records request counts as a published source once the site hosts it, labelled as
+released on request (David, 2026-12-21). NMED, which inspects Rio Rancho, posts no results, so the alternative was to
+wait for a newspaper list or a state website. A reader can still check the document itself and request the same one.
+Nothing uses this yet; the plan is in [Status flows](status-flows.md#what-rio-rancho-would-take).
+
 Sources: [feed merge](../nm_health/rebuild.py), [news records](../nm_health/news.py),
 [news folding](../nm_health/news_fold.py).
 

@@ -41,7 +41,8 @@ section says what was checked against the source on 2026-11-14 and what was not.
   [NMED FAQ](https://www.env.nm.gov/foodprogram/food-faqs/). The county program is confirmed only by a third-party
   directory (AFDO) **(unverified on a county page)**.
 - **NMED has no online inspection lookup.** A 2018 Santa Fe New Mexican report says the state dropped its planned
-  online results, and none was found on 2026-11-14. Records come by IPRA request (docs/ipra.md).
+  online results, and none was found on 2026-11-14 or 2026-12-21. Records come by IPRA request (docs/ipra.md).
+  NMED inspects Rio Rancho; its statuses and what adding it would take are in [status-flows.md](status-flows.md).
 - **The weekly PDF lags about a week.** The report live on 2026-11-14 covers Nov 1–7, 2026 and was created Nov 11,
   so an inspection reaches it 4 to 10 days later.
 - **The city's old open data were flat files, not Socrata.** `https://data.cabq.gov/business/foodinspections/`

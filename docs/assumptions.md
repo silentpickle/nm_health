@@ -9,6 +9,11 @@ Journal's weekly summary of that report: the article, our saved record of what w
 Internet Archive copy (docs/news-links.md). "Don't shoot the messenger": the city makes the declaration, the site
 repeats it. Incomplete is better than wrong, and the record grows by one report a week.
 
+**Released records also count (David, 2026-12-21; not used on the site yet).** Where an agency publishes no results, as
+with the state (NMED) for Rio Rancho, an inspection report it releases on a public records request is a source too. The
+site hosts the released copy, links every statement to it, and labels it "released by NMED on request" with the release
+date, so nobody takes it for something the agency posted. Why: DESIGN.md#published-sources-outrank-supplementary-data.
+
 - A Journal summary never replaces a city report: an entry dated in a week a city report on file covers isn't used
   (`news.usable_entries`). On the two weeks both are on file (Jan 4-10 and Sep 20-26, 2026), every inspection in the
   city's report is in the summary, and all 113 entry-days carry the city's status for that day: GREEN is Approved,
