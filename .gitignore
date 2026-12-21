@@ -8,6 +8,7 @@ data/*.log
 data/archive/latest_incoming.pdf
 data/unreadable_reports.txt
 site/
+page_changes.diff
 
 # Python
 __pycache__/

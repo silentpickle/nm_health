@@ -11,6 +11,7 @@ on:
     paths: [".github/workflows/collect.yml", "nm_health/archive.py", "nm_health/settings.py", "config.toml"]
 permissions:
   contents: write
+  deployments: read
   pages: write
   id-token: write
 concurrency:
@@ -48,6 +49,8 @@ jobs:
     needs: archive
     if: needs.archive.outputs.new == 'true'
     uses: ./.github/workflows/site.yml
+    with:
+      data_only: true
   alert:
     # One open issue while collect is failing, closed by the next good run (scripts/collect_alert.sh).
     needs: [archive, site]

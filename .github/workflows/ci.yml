@@ -1,8 +1,14 @@
-# The same gate as the pre-commit hook (scripts/checks.sh) on every push and pull request.
+# The same gate as the pre-commit hook (scripts/checks.sh) on every push and pull request, plus a list of the site pages
+# a change would alter. On main, site.yml calls this and publishes only if it passes.
 name: ci
 on:
   push:
+    branches-ignore: [main]
   pull_request:
+  workflow_call:
+permissions:
+  contents: read
+  deployments: read
 jobs:
   checks:
     runs-on: ubuntu-latest
@@ -17,3 +23,23 @@ jobs:
       - run: uv sync --frozen
       - run: npm ci
       - run: scripts/checks.sh
+  pages:
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the live code is an older commit
+      - uses: astral-sh/setup-uv@v6
+      - name: List the site pages this code changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          live="$(scripts/passed_code.sh)"
+          scripts/compare_pages.sh "${live:-origin/main}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: page-changes
+          path: page_changes.diff
+          if-no-files-found: ignore

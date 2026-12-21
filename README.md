@@ -81,5 +81,6 @@ uv run nm-health lookup "Little Bear Coffee"
 | `nm_health/news_fold.py`, `site_news.py` | News summaries on the site: entries as inspections for weeks with no PDF, and each article's saved-record page. |
 | `nm_health/audit.py`, `spotcheck.py` | Check the site's assumptions against the city's records, and build an LLM spot-check packet ([docs/assumptions.md](docs/assumptions.md)). |
 | `scripts/checks.sh` | The gate: ruff (all rules), mypy, complexity, shellcheck, ESLint/tsc/Prettier, pytest. Pre-commit and CI run it. |
+| `scripts/compare_pages.sh` | Lists the site pages this code changes, compared with `origin/main` or the commit you name. |
 
 Not affiliated with the City of Albuquerque.

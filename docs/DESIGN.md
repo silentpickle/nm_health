@@ -88,6 +88,30 @@ the whole site going stale. Before this (Dec 3-5 2026), one unreadable week kept
 Sources: [report rebuild](../nm_health/rebuild.py), [view model](../nm_health/viewmodel.py),
 [site workflow](../.github/workflows/site.yml).
 
+## Only code that passed goes live
+
+A push to `main` runs every check first (`site.yml` calls `ci.yml`) and publishes only if they pass. Before this
+(Dec 17 2026) the checks and the publish ran side by side, so a failing push went live anyway.
+
+- **New data doesn't wait for the checks.** The daily collector publishes at once, built with the last code that passed
+  plus `main`'s newest `data/`. Building it from `main` would put failing code live a day late. The `passed` job
+  records each passing commit as a GitHub deployment named `passed-code`; `scripts/passed_code.sh` reads it. Until one
+  is recorded, `main` is used.
+- **A failing push can also hold data in a new format.** The last good code then reads that data; a report it can't
+  read is left off and flagged like any other.
+- **Every pull request lists the pages it changes.** `scripts/compare_pages.sh` builds the live code and the new code on
+  the same data and names the files that differ. It warns and doesn't block, because many changes are meant to change
+  pages. It fails only when the new code can't build the site.
+- **A new report without a test snapshot isn't a failure.** It is new data, and the page comparison covers it. Snapshot
+  new reports when changing the reader (`UPDATE_GOLDEN=1 uv run pytest tests/test_summary_golden.py`). Failing on them
+  kept the checks red for ordinary weeks, which would have hidden a real failure.
+
+Rejected: requiring checks on the `main` branch itself. The daily collector pushes there directly, so it would need an
+exception.
+
+Sources: [site workflow](../.github/workflows/site.yml), [checks](../.github/workflows/ci.yml),
+[page comparison](../scripts/compare_pages.sh).
+
 ## Each agency's words map to shared states
 
 `nm_health/statuses.py` holds one table per agency: each status word it prints, the shared state that means (good
