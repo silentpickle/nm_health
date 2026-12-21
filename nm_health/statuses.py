@@ -4,7 +4,7 @@
 Why: docs/DESIGN.md#each-agencys-words-map-to-shared-states
 """
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from enum import StrEnum
 
@@ -71,5 +71,10 @@ ALBUQUERQUE = _table(
 
 
 def meaning(table: StatusTable, status: str) -> Meaning:
-    """What the word says; a word the table doesn't list says nothing."""
+    """What the word says; a word the table doesn't list says nothing (`unlisted` keeps those out of the record)."""
     return table.get(_key(status), NO_GRADE)
+
+
+def unlisted(table: StatusTable, statuses: Iterable[str]) -> list[str]:
+    """The words the table doesn't list, once each, in order."""
+    return [status for status in dict.fromkeys(statuses) if _key(status) not in table]

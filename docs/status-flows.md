@@ -1,6 +1,7 @@
 # Status flows: one map for every inspector, and what Rio Rancho needs
 
-Started 2026-12-21. A working map: nothing here is built, and only the source rule (section 2 below) is decided.
+Started 2026-12-21. A working map. Decided: the source rule (section 2 below). Built: the status
+table, for Albuquerque only (section 3).
 Anything marked **(inferred)** or **(unverified)** is not stated by a source we read.
 
 **In short**
@@ -149,7 +150,7 @@ from the text it quotes, so decide whether the hosted copy needs the same.
 
 | Area | Today | Needed |
 |---|---|---|
-| Status meaning | `signals.py` and `viewmodel.level` look for words such as "closure" and "approved" | One table per agency: its exact word → common state, doors, owed. An unknown word is an error, not a grey "other" |
+| Status meaning | **Done for Albuquerque:** `nm_health/statuses.py`, one table per agency; an unlisted word leaves that report out and flags it. The command line and the local dashboard still match on word fragments | A table for the state, once its current words are confirmed; choose the table by the record's agency |
 | Inspection record | No agency; no "owed" fields | Agency, follow-up yes/no and date, corrective action yes/no and date |
 | Reader | City weekly PDF, two layouts | A reader for whatever the state sends. Can't be sized until a sample arrives |
 | Place matching | Strips only "ALBUQUERQUE, NM"; city permit numbers | City per place, and permit numbers kept separate per agency |
@@ -157,16 +158,8 @@ from the text it quotes, so decide whether the hosted copy needs the same.
 | Map | One Albuquerque basemap; dots use coordinates from the city's feed | A Rio Rancho basemap (the `citymap` tool takes a box and a boundary name) and a source of coordinates |
 | Wording | "The city", City of Albuquerque and the Journal are written into the pages | Agency name from settings, plus the state's own explanation on About |
 
-What today's code does with the state's words, run on 2026-12-21:
-
-| Word | Read as | Right? |
-|---|---|---|
-| Approved | Approved | Yes, but loses "follow-up owed" |
-| Unsatisfactory | Open, failing | Yes |
-| Immediate Closure | Closed | Yes |
-| Voluntary Closure | Closed | Yes, but looks ordered |
-| Permit Suspended | Other, not closed | **No: the place is shut** |
-| Permanently closed | Other | Needs state 5 |
+The state's words must not be read with Albuquerque's table: "Permit Suspended" means closed, "Voluntary Closure" was
+not ordered, and "Approved" can still owe a follow-up.
 
 ### 4. Things to watch
 
@@ -178,7 +171,7 @@ What today's code does with the state's words, run on 2026-12-21:
 ### Order of work
 
 1. File the pilot request and call the field office.
-2. Build the status table for Albuquerque alone, with no visible change, and test it against today's output.
+2. Done 2026-12-21: the status table for Albuquerque. The built site was identical before and after.
 3. When a sample arrives: check it for personal details, write the reader, then add the agency to
    records, places, coverage and pages.
 

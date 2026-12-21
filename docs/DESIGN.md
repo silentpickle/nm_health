@@ -88,6 +88,26 @@ the whole site going stale. Before this (Dec 3-5 2026), one unreadable week kept
 Sources: [report rebuild](../nm_health/rebuild.py), [view model](../nm_health/viewmodel.py),
 [site workflow](../.github/workflows/site.yml).
 
+## Each agency's words map to shared states
+
+`nm_health/statuses.py` holds one table per agency: each status word it prints, the shared state that means (good
+standing, fixes owed, failing, closed, no grade) and whether the doors are open, closed or unknown. The states come from
+[Status flows](status-flows.md). Everything that asks "is this closed?" goes through the table, and pages still print
+the agency's own word. Albuquerque is the only table so far.
+
+- **State and doors are separate.** Unsatisfactory is failing but open, and some agencies' words don't say whether a
+  place may operate.
+- **Exact words, not fragments.** This used to look for "closure" or "approved" inside the word, which reads the state's
+  "Permit Suspended" as ungraded, not closed. Only case and spacing are ignored.
+- **A word the table lacks makes its report unreadable** (`rebuild.status_problem`): that week is left off and flagged,
+  as in the section above. Showing the place as ungraded could hide a closure. To fix it, add the word to the table.
+
+Rejected: a settings file for the tables. A word's meaning is reviewed knowledge about an agency, not something to tune,
+and in code the type checker covers it.
+
+Sources: [status tables](../nm_health/statuses.py), [signals](../nm_health/signals.py),
+[report gate](../nm_health/rebuild.py).
+
 ## Preserve sources before interpreting them
 
 Archive every distinct PDF without parsing it: an unreadable report today may be readable with a later parser.

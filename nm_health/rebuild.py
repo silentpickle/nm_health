@@ -20,6 +20,7 @@ from nm_health.ingest.summary import SummaryLayoutError
 from nm_health.legacy_parser import is_legacy, parse_legacy
 from nm_health.model import Inspection, Violation
 from nm_health.settings import Settings
+from nm_health.statuses import ALBUQUERQUE, unlisted
 from nm_health.tags import tagged
 
 LOG = logging.getLogger(__name__)
@@ -134,6 +135,12 @@ def file_problem(pdf: Path) -> str:
     return misnumbered_page(pdf)
 
 
+def status_problem(inspections: list[Inspection]) -> str:
+    """Names any status the city's table doesn't list: a guess could show a closed place as open; "" if none."""
+    words = unlisted(ALBUQUERQUE, (i.status for i in inspections))
+    return f"unknown inspection status: {', '.join(map(repr, words))}" if words else ""
+
+
 def read_report(pdf: Path) -> tuple[str, list[Inspection], str]:
     """(layout, inspections, problem): one report that can't be read is skipped and named, never fatal to the run.
 
@@ -142,6 +149,7 @@ def read_report(pdf: Path) -> tuple[str, list[Inspection], str]:
     try:
         problem = file_problem(pdf)
         layout, inspections = (LAYOUT_UNREADABLE, []) if problem else parse_report(pdf)
+        problem = problem or status_problem(inspections)
     except (SummaryLayoutError, UnreadablePdfError) as error:
         problem = str(error)
     if problem:
