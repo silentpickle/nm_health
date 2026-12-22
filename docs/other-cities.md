@@ -5,6 +5,9 @@ Written 2026-11-14 for whoever adds a second city. It keeps what the multi-regio
 section says what was checked against the source on 2026-11-14 and what was not. Treat anything marked
 **(unverified)** as a lead, not a fact.
 
+**Newer:** [expansion-plan.md](expansion-plan.md) (2026-12-21) has the rollout order, and
+[inspection-sources.csv](inspection-sources.csv) lists 228 sources. Where they differ from this page, they are later.
+
 **In short**
 
 - Socrata portals are the easy case: Chicago, NYC, NY State, King County, San Francisco and Austin all publish current
@@ -16,8 +19,8 @@ section says what was checked against the source on 2026-11-14 and what was not.
   project exists to fix for Albuquerque.
 - No Socrata source gives a document per inspection, so a site that links every statement to a document
   (docs/assumptions.md) would have to link to a query or a lookup page instead.
-- MyHealthDepartment (Oregon, Orange County, Virginia, San Francisco's lookup) turns away scripts (HTTP 403 on
-  2026-11-14). Nothing about its API was confirmed.
+- MyHealthDepartment (Oregon, Orange County, Virginia, San Francisco's lookup) tells all bots to stay out in its
+  `robots.txt` (read 2026-12-21). Some requests get through, but we don't use it without permission.
 
 | Jurisdiction | Platform, ID | Newest inspection on 2026-11-14 | History kept | Inspector's words? |
 |---|---|---|---|---|

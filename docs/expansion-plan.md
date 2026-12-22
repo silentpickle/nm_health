@@ -1,0 +1,144 @@
+# Expansion plan: from one city to the top 200 metros
+
+Written 2026-12-21. A recommendation, not yet approved. Nothing here is built except the protections in
+[DESIGN.md](DESIGN.md#only-code-that-passed-goes-live) and Albuquerque's status table.
+
+Two lists go with it: [every top-200 metro](coverage-200-metros.csv) with its status and planned order, and
+[every source found](inspection-sources.csv) with what was checked.
+
+## In short
+
+- **Plan by inspecting agency, track by city.** One agency often covers many cities. Four sources (South Carolina,
+  Florida, Georgia, Louisiana) cover at least half the people in 32 of the 200 metros.
+- **#1 is South Carolina, #2 is Florida.** Both publish current results statewide, in the inspector's words, with a page
+  or PDF per inspection and closures marked. They meet today's source rule without changing it.
+- **About 60 readable sources reach 118 million people, 44%** of everyone in the top 200 metros (267 million).
+- **The next big step is permission, not code.** One vendor, MyHealthDepartment, holds sources for about 34 million more
+  people and tells all bots to stay out.
+- **Hosting: one Postgres database (Supabase) and one small web app.** Albuquerque stays where it is until the new
+  version matches it page for page.
+
+## The order
+
+"Metros" counts those where the sources so far cover at least half the people. Totals include Albuquerque, which is
+live. People are 2025 Census estimates.
+
+| Wave | Agencies | People added | Running total | Metros | Why here |
+|---|---|---|---|---|---|
+| 1 | South Carolina | 4.5M | 2% | 7 | Smallest complete case: 23,764 places, 52,104 inspections in 12 months, one PDF each |
+| 2 | Florida | 21.7M | 10% | 23 | Most people of any one source. Weekly file of closures with close and reopen times |
+| 3 | Georgia, Louisiana | 9.7M | 14% | 33 | Same vendor software: one reader, two states |
+| 4 | 25 open datasets: New York City, New York State, Los Angeles County, Chicago, Seattle, Las Vegas, San Jose, Sacramento and others | 44.5M | 30% | 48 | Easy to read, but most have no document per inspection (decision 2) |
+| 5 | Two shared lookups: North Carolina, Kentucky, Salt Lake and part of Illinois on one; Pennsylvania, Arkansas, the Dakotas, Vermont, Wyoming and Alaska on the other; and Detroit's suburbs | 20.8M | 38% | 68 | Three readers, many agencies |
+| 6 | 18 separate lookups: Mississippi, Alabama, Oklahoma, Philadelphia, Harris County, DC and others | 16.7M | 44% | 84 | One reader each |
+| 7 | Ask first: MyHealthDepartment agencies and sites that refuse scripts | up to 55M | | | Needs a yes from the agency or vendor |
+| 8 | Test, then place: about 85 lookups found but not read, among them Phoenix, San Diego, Dallas, Denver | up to 48M | | | Some will move into wave 6 |
+| 9 | Records requests, and places where nothing was found | 45M | | | Mostly suburbs of big metros, New Jersey, Massachusetts, Connecticut |
+
+**Check first in South Carolina:** its table marks only 21 suspensions, all since March 2025. Compare those
+with its reports before saying anything about how often places are closed.
+
+**Chicago is no longer the pick for second.** Its data is the easiest to read, but it has no result that means "ordered
+closed" and no page per inspection. It moves to wave 4.
+
+**Big metros that stay mostly uncovered after wave 6:** Dallas, Houston city, Phoenix, Boston, Riverside, San Diego,
+Denver, Baltimore, San Antonio, Portland, Minneapolis outside the city. Most are in waves 7 and 8.
+
+**Rio Rancho** stays on its own track: it starts when the state answers a records request
+([status-flows.md](status-flows.md#what-rio-rancho-would-take)).
+
+## Tracking 200 cities
+
+A city's status comes from its agencies, so nobody updates 200 rows by hand.
+
+| City status | Meaning |
+|---|---|
+| Not started | No agency covering it is being worked on |
+| In flux | Some of its people are covered, or an agency is being built, previewed or stalled |
+| Complete | Live agencies cover at least 90% of its people |
+
+| Agency step | What must be true to reach it |
+|---|---|
+| Found | We know who inspects and where results are |
+| Checked | The source answered, its rules allow reading, and a sample is saved |
+| Preview | Every result word has a reviewed meaning; the pages exist, hidden from search engines |
+| Live | A person compared a sample of pages with the source, including every closure in it |
+| Stalled | The source stopped, changed or refused. Pages stay up and say when the last inspection was |
+
+A daily check moves a live agency to Stalled when its newest inspection is older than normal for that agency. This is
+not optional: sources die quietly. Dallas, Pittsburgh, and Prince George's County all stopped or fell months behind, and
+Iowa changed systems in October 2026.
+
+## Hosting
+
+The static site can't grow into this. It writes one file per place, and GitHub Pages caps a site at 1 GB, which is about
+100,000 places. Florida alone has 68,360 licences. The data is small: all of Chicago since 2010 is about 0.4 GB.
+
+**Recommended**
+
+1. **Collect** daily in GitHub Actions, one job per agency, as now. Save the original first, then read it.
+2. **Store** in one Postgres database on Supabase: agencies, places, inspections, violations, and which original each
+   came from. Every row carries its agency. An agency's day loads completely or not at all, so a bad day leaves
+   yesterday's data up and touches no other agency.
+3. **Serve** with one small Python app that draws a page when someone opens it, reusing today's page code, behind a
+   cache.
+4. **Keep** original documents in file storage beside the database.
+
+**Cost.** Supabase starts at $25 a month with 8 GB of database and 100 GB of files; more database is $0.125 per GB a
+month. Waves 1 to 6 should add roughly 2 to 3 GB a year (estimate from Chicago's and South Carolina's real sizes). The
+small app server is extra and not priced yet.
+
+**Not chosen**
+
+- *SQLite.* The closest second: cheaper, and one file per agency isolates failures well. But the daily jobs would have
+  to ship files to a server we run. Fine to switch to if the bill ever matters.
+- *Firebase.* Built for app documents, weak at the counting, sorting and joining these pages do.
+- *One repository and static site per agency.* No database at all, but 200 of everything to look after and no search
+  across cities.
+
+**Albuquerque's risk:** none until we choose. Its site, address and daily job stay as they are. It is also loaded into
+the database, and the new app must produce the same pages before anything moves.
+
+## Rules for every agency
+
+- **Obey the site's bot rules.** If `robots.txt` says no, or a page needs a CAPTCHA, we ask or file a records request.
+  We don't work around it.
+- **Never guess a closure.** Each agency gets its own status table; an unknown word stops that report, not the site.
+  Where an agency doesn't mark closures, the page says so.
+- **Drop private details on arrival.** Harris County's data includes owners' phone numbers and emails, and Santa
+  Clara's notes can name staff.
+- **Only code that passed goes live,** and an agency's change must not alter another agency's pages.
+
+## Building it, in order
+
+1. Merge the protections (done on this branch).
+2. Make the shared code take an agency instead of assuming Albuquerque, in small steps, each showing "No page changed".
+3. Set up the database and app with Albuquerque's data only, and compare with the live site.
+4. Add South Carolina. Fix whatever the design got wrong while there are only two.
+5. Add Florida. This is the size test: search, map and lists must work with 68,000 places.
+6. Then waves 3 to 6, a reader at a time. Start the wave 7 requests early, since answers take time.
+
+## Decisions for David
+
+1. **Hosting:** Supabase and a small app, as above?
+2. **Source rule, needed before wave 4:** open datasets have no document per inspection. Recommended: accept data the
+   agency itself publishes, link to its lookup or the exact record, and keep our saved copy. Today's rule wants a
+   source meant for people.
+3. **Bots, needed before wave 7:** who asks MyHealthDepartment and the agencies, and in whose name.
+4. **What makes this different.** Others already cover much of the country: DineScores says 750,000 kitchens in 46
+   states, and an app called Shiny Fork says 900,000 (their own claims, not checked). They score and summarise. This
+   site keeps the original record, quotes the inspector and tracks how long a place was closed. Worth protecting as we
+   grow.
+
+## How sure this is
+
+- Seven research passes on 2026-12-21 found 228 sources, and two checking passes tried to disprove 77 of them. Of the 59
+  sources in waves 1 to 6, 16 were read once but not checked again; the `second_check` column says which.
+- Coverage is counted by county. Where a city runs its own program and wasn't found, its people are counted under the
+  county, so some totals run high.
+- North Carolina, Kentucky and Georgia are counted statewide, but only some of their counties were opened.
+- Only `robots.txt` was checked for most sources. Terms of use still need reading, agency by agency, at "Checked".
+- This research sent MyHealthDepartment a few dozen small requests, some after its bot rules had been read, which it
+  should not have. None of that data is used, and the plan treats it as off limits until someone says yes.
+- Boston's and Wake County's own data servers also say no to bots. Boston is in wave 7; Raleigh is covered by the North
+  Carolina lookup instead.
