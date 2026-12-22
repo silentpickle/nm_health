@@ -1,7 +1,7 @@
 # Expansion plan: from one city to the top 200 metros
 
 Written 2026-12-21, hosting revised 2026-12-22. A recommendation, not yet approved. Built so far: the protections in
-[DESIGN.md](DESIGN.md#only-code-that-passed-goes-live), and a local database of 32 agencies
+[DESIGN.md](DESIGN.md#only-code-that-passed-goes-live), and a local database of 33 agencies
 ([what it showed](#what-the-local-build-showed)). Nothing from it is published.
 
 Two lists go with it: [every top-200 metro](coverage-200-metros.csv) with its status and planned order, and
@@ -104,15 +104,17 @@ the database, and the new app must produce the same pages before anything moves.
 
 ## What the local build showed
 
-On 2026-12-22, 32 agencies were loaded into one SQLite file on David's computer ([agencies.md](agencies.md)): 380,760
-inspections of 249,957 places in 12 months, from agencies covering about 75 million people in the top 200 metros.
+On 2026-12-22, 33 agencies were loaded into one SQLite file on David's computer ([agencies.md](agencies.md)): 400,584
+inspections of 263,805 places in 12 months, from agencies covering about 77 million people in the top 200 metros.
 
 - **The size is easy.** The database is 0.4 GB. Pages took 3 to 330 ms, Florida included.
 - **Most open data was as easy as hoped:** about 60 to 110 lines per agency, most of it naming columns.
 - **The slow part is meaning, not code.** Many agencies don't say what a result word means or whether a place may stay
   open.
-- **Data goes stale quietly.** Five of the 32 stop between July and September 2026.
+- **Data goes stale quietly.** Five of the 33 stop between July and September 2026.
 - **Alameda County, California has open data after all.** The first survey had it as records requests only.
+- **Mississippi is easier than planned.** Its lookup lists a whole week for the whole state in one page, so it can move
+  from wave 6 to wave 4.
 - **Georgia and Louisiana are harder than planned.** Their portal gives five places at a time, about 45,000 requests for
   Georgia. Ask the states for a file before building wave 3.
 

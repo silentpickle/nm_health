@@ -23,6 +23,7 @@ Every agency's page shows its own caution. These matter most:
 | New York State, Delaware, Cambridge, Anne Arundel | No overall result, so every inspection shows without a grade |
 | Chicago, McKinney, Mobile County, St. Louis, Louisville, Austin, Sioux Falls | Closures aren't marked |
 | Baltimore County | Closures and reopenings only |
+| Mississippi | Letter grades only: no violations or closures |
 | Sioux Falls | Each place's two newest scores only |
 | St. Louis, Los Angeles County, Clark County | No link to the single inspection, only to the dataset or lookup |
 
@@ -38,6 +39,11 @@ them before publishing.
 | Columbus, Ohio; Kitsap County, Washington | Current status or score only, with no inspection date |
 | Pitt County, North Carolina | Nothing in the last 12 months |
 | Berkeley, California | Counts of violations only |
+| El Paso, Texas | Its search asks the visitor to accept a disclaimer first, and its closing score is stated two ways |
+| Maine | A CAPTCHA on the search |
+| Jefferson County, Alabama (Birmingham) | Newest score only, 50 places a page, through a form |
+| Springfield, Missouri | The last seven days only, ten at a time |
+| Thurston County, Washington | One page of tables pasted from Word, with the newest inspection only |
 | Harris County, Texas | Undocumented service that includes owners' phone numbers |
 | Wake County, North Carolina; Boston | Their servers tell bots to stay out |
 

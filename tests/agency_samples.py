@@ -31,6 +31,8 @@ def _file(name: str, content: Any) -> tuple[str, bytes]:  # noqa: ANN401 - a sam
         return name, _zip_bytes(content)
     if name.endswith(".csv"):
         return name, _csv_bytes(content)
+    if name.endswith(".html"):
+        return name, str(content).encode("cp1252")
     if name.endswith(".json"):
         return name, json.dumps(content).encode()
     return f"{name}-0000000.json", json.dumps(content).encode()
