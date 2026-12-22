@@ -10,6 +10,10 @@ uv run nm-health agencies load             # read the downloads into data/inspec
 uv run nm-health agencies serve            # pages at http://localhost:8795
 ```
 
+Four sources answer a few places at a time, so their first fetch takes hours: Rhode Island, Pima County, southwest
+Idaho and the four Michigan counties. A stopped fetch picks up where it left off, and later ones ask only for what is
+new.
+
 Settings are in `[agencies]` in `config.toml`. The list of agencies is `nm_health/agencies/registry.py`; the home page
 shows how many places and inspections each has and its newest date.
 
@@ -20,8 +24,11 @@ Every agency's page shows its own caution. These matter most:
 | Agencies | What's missing |
 |---|---|
 | Alameda, Allegheny (Pittsburgh), Anne Arundel, Boulder, Los Angeles County | Data stops between July and September 2026. Check whether it moves again before publishing |
-| New York State, Delaware, Cambridge, Anne Arundel | No overall result, so every inspection shows without a grade |
-| Chicago, McKinney, Mobile County, St. Louis, Louisville, Austin, Sioux Falls | Closures aren't marked |
+| New York State, Delaware, Cambridge, Anne Arundel, Rhode Island, southwest Idaho; Oakland, Wayne and Washtenaw counties | No overall result, so every inspection shows without a grade |
+| Chicago, McKinney, Mobile County, St. Louis, Louisville, Austin, Sioux Falls, Pima County (Tucson), Livingston County | Closures aren't marked |
+| Omaha | Letters only; an F is a closure, but reopenings aren't given. The violations are in each linked report. Its "Score" column is how well the address matched the map, not an inspection score |
+| Southwest Idaho | The rating is withheld on purpose. The site opens with a notice headed "Disclaimer" (how to search without signing in) that asks for Accept; the data answers without it |
+| Oakland, Wayne, Washtenaw and Livingston counties | Can be posted weeks late, and long rule names arrive cut short |
 | Baltimore County | Closures and reopenings only |
 | Mississippi | Letter grades only: no violations or closures |
 | Sioux Falls | Each place's two newest scores only |

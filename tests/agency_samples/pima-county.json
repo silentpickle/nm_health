@@ -1,0 +1,212 @@
+{
+ "places.json": {
+  "result": [
+   {
+    "id": "0494112c-04aa-4d65-adaf-92add8cc5109",
+    "faxNumber": null,
+    "hazardScore": null,
+    "hazardRating": "Good",
+    "hazardRatingColor": "FFADD8E6",
+    "hazardRatingModelElementId": "7dcbc102-2ed5-4fb0-abf1-af148b067cc2",
+    "totalInfractions": null,
+    "facilityType": "Class 2 Retail/Limited Prepared Food Less than 2500sqft (2000C)",
+    "lastInspectionDate": "2026-03-17T14:25:51.4132488-07:00",
+    "facilityName": "7-Eleven #13048A",
+    "mailingAddress": null,
+    "riskRating": null,
+    "riskRatingColor": "FF008000",
+    "community": null,
+    "website": null,
+    "siteAddress": "5457 E Pima Street, Tucson AZ 85712",
+    "facilityNumber": null,
+    "tags": null,
+    "emailAddress": null,
+    "operationsType": null,
+    "numberOfInspections": null,
+    "phoneNumber": null,
+    "closure": null,
+    "primaryOperator": null,
+    "capacity": null,
+    "latitude": 32.2438608,
+    "longitude": -110.8758453,
+    "outstandingCriticalInfractions": null,
+    "primaryOwner": null,
+    "outstandingNonCriticalInfractions": null,
+    "programAreaId": "00000000-0000-0000-0000-000000000000",
+    "siteNumber": null,
+    "parcelNumber": null
+   },
+   {
+    "id": "106963c1-9a4c-4b45-9d1b-c0440468b1b3",
+    "faxNumber": null,
+    "hazardScore": null,
+    "hazardRating": "Emergency Response",
+    "hazardRatingColor": "FF000000",
+    "hazardRatingModelElementId": "2e7a82f0-74e3-4fbb-8755-cf07a9b9c97c",
+    "totalInfractions": null,
+    "facilityType": "Class 1-Limited Food-Less Than 2500sqft (1000C)",
+    "lastInspectionDate": "2026-01-30T16:40:57.8681949-07:00",
+    "facilityName": "7 PLUS AGUA",
+    "mailingAddress": null,
+    "riskRating": null,
+    "riskRatingColor": "FF008000",
+    "community": null,
+    "website": null,
+    "siteAddress": "6445 S 12th Ave #151, Tucson AZ 85706",
+    "facilityNumber": null,
+    "tags": null,
+    "emailAddress": null,
+    "operationsType": null,
+    "numberOfInspections": null,
+    "phoneNumber": null,
+    "closure": null,
+    "primaryOperator": null,
+    "capacity": null,
+    "latitude": 32.1346704,
+    "longitude": -110.977418,
+    "outstandingCriticalInfractions": null,
+    "primaryOwner": null,
+    "outstandingNonCriticalInfractions": null,
+    "programAreaId": "00000000-0000-0000-0000-000000000000",
+    "siteNumber": null,
+    "parcelNumber": null
+   }
+  ]
+ },
+ "inspections-0494112c-04aa-4d65-adaf-92add8cc5109-2026-03-17t14-25-51-4132488-07-00.json": [
+  {
+   "id": "51deab8b-2e26-42e6-84ac-9108f63710f7",
+   "programAreaId": "f1dad0aa-20ce-47ee-b5da-7b4333b0282c",
+   "facilityName": null,
+   "closingComments": null,
+   "hasInfractions": true,
+   "inspectionDate": "2026-03-17T14:25:51.4132488-07:00",
+   "openingComments": null,
+   "inspectionType": "Standard Frequency Inspection ",
+   "inspectionReason": null,
+   "inspector": null,
+   "criticalInfractionCount": null,
+   "inspectionNumber": "Food Safety -26-368814",
+   "nonCriticalInfractionCount": null,
+   "hazardScore": null,
+   "hazardRating": "Good",
+   "hazardRatingModelElementId": "7dcbc102-2ed5-4fb0-abf1-af148b067cc2",
+   "actionsTaken": null,
+   "actionsTakenList": null,
+   "showInspectionDisclaimer": false,
+   "inspectionDisclaimer": null,
+   "groupingOption": null,
+   "documentId": null
+  }
+ ],
+ "results-51deab8b-2e26-42e6-84ac-9108f63710f7.json": [
+  {
+   "id": "9110e517-4622-4075-b579-921262330b0f",
+   "description": "PIC present, demonstrates knowledge, and performs duties",
+   "result": "In Compliance",
+   "isCritical": true,
+   "writtenComment": null,
+   "responseComment": null,
+   "category": {
+    "id": "afd224a6-337f-4345-ad18-3f5f5433d588",
+    "description": "Supervision"
+   },
+   "cannedComments": null
+  },
+  {
+   "id": "d9d7eb8a-7c50-4819-9200-d4680e45cacd",
+   "description": "Management and food employee knowledge, and conditional employee; Knowledge, responsibility and reporting",
+   "result": "Corrected During Inspection",
+   "isCritical": true,
+   "writtenComment": null,
+   "responseComment": null,
+   "category": {
+    "id": "f07badc9-3ee9-406b-860f-596c382b94cd",
+    "description": "Employee Health"
+   },
+   "cannedComments": [
+    {
+     "id": "e04952dd-a457-4352-b95e-2b9dff4b9d1d",
+     "description": "2-201.11(A) The PERMIT HOLDER shall require FOOD EMPLOYEES and CONDITIONAL EMPLOYEES to report to the PERSON IN CHARGE information about their health and activities as they relate to diseases that are transmissible through FOOD. A FOOD EMPLOYEE or CONDITIONAL EMPLOYEE shall report the information in a manner that allows the PERSON IN CHARGE to reduce the RISK of foodborne disease transmission, including providing necessary additional information, such as the date of onset of symptoms and an illness, or of a diagnosis without symptoms, if the FOOD EMPLOYEE or CONDITIONAL EMPLOYEE: (1) Has any of the following symptoms: (a) Vomiting, (b) Diarrhea, (c) Jaundice, (d) Sore throat with fever, or (e) A lesion containing pus such as a boil or infected wound that is open or draining and is: (i) On the hands or wrists, unless an impermeable cover such as a finger cot or stall protects the lesion and a SINGLE-USE glove is worn over the impermeable cover, (ii) On exposed portions of the arms, unless the lesion is protected by an impermeable cover, or (iii) On other parts of the body, unless the lesion is covered by a dry, durable, tight-fitting bandage;   ",
+     "severity": "Priority",
+     "locationComment": null,
+     "observationComment": " Observed no signed documentation of employee illness- health policy.",
+     "responseComment": null,
+     "readings": null
+    }
+   ]
+  },
+  {
+   "id": "dbcd6be4-db39-409b-b81f-13269e3a44ec",
+   "description": "Clean-up of Vomiting and Diarrheal Events",
+   "result": "Corrected During Inspection",
+   "isCritical": true,
+   "writtenComment": null,
+   "responseComment": null,
+   "category": {
+    "id": "f07badc9-3ee9-406b-860f-596c382b94cd",
+    "description": "Employee Health"
+   },
+   "cannedComments": [
+    {
+     "id": "c4729c9b-f3f8-4e5f-b62c-a0ca3a3c3f0b",
+     "description": "2-501.11 Clean-up of Vomiting and Diarrheal Events. A FOOD ESTABLISHMENT shall have procedures for EMPLOYEES to follow when responding to vomiting or diarrheal events that involve the discharge of vomitus or fecal matter onto surfaces in the FOOD ESTABLISHMENT. The procedures shall address the specific actions EMPLOYEES must take to minimize the spread of contamination and the exposure of EMPLOYEES, consumers, FOOD, and surfaces to vomitus or fecal matter.   ",
+     "severity": "Priority Foundation",
+     "locationComment": null,
+     "observationComment": "Observed no written procedures for cleanup of fecal/ vomit events. Observed no apron and no face shield onsite.",
+     "responseComment": null,
+     "readings": null
+    }
+   ]
+  },
+  {
+   "id": "b1d62620-85c0-4d33-a2f6-edb108e28b21",
+   "description": "Adequate handwashing sinks, properly supplied and accessible",
+   "result": "Corrected During Inspection",
+   "isCritical": true,
+   "writtenComment": null,
+   "responseComment": null,
+   "category": {
+    "id": "4ab9c2e5-0264-4a89-8f1c-08d4d1499647",
+    "description": "Preventing Contamination by Hands"
+   },
+   "cannedComments": [
+    {
+     "id": "67b32bee-55ca-46d0-b573-d305eb9a2eb8",
+     "description": "6-301.14 A sign or poster that notifies FOOD EMPLOYEES to wash their hands shall be provided at all HANDWASHING SINKS used by FOOD EMPLOYEES and shall be clearly visible to FOOD EMPLOYEES.",
+     "severity": "Core",
+     "locationComment": "rear handwashing sink",
+     "observationComment": "Observed no handwashing sign posted.",
+     "responseComment": null,
+     "readings": null
+    }
+   ]
+  }
+ ],
+ "inspections-106963c1-9a4c-4b45-9d1b-c0440468b1b3-2026-01-30t16-40-57-8681949-07-00.json": [
+  {
+   "id": "4c3d2ba4-6f91-4890-950a-cb58ce58fb02",
+   "programAreaId": "f1dad0aa-20ce-47ee-b5da-7b4333b0282c",
+   "facilityName": null,
+   "closingComments": null,
+   "hasInfractions": false,
+   "inspectionDate": "2026-01-30T16:40:57.8681949-07:00",
+   "openingComments": null,
+   "inspectionType": "Standard Frequency Inspection ",
+   "inspectionReason": null,
+   "inspector": null,
+   "criticalInfractionCount": null,
+   "inspectionNumber": "Food Safety -26-364577",
+   "nonCriticalInfractionCount": null,
+   "hazardScore": null,
+   "hazardRating": "Emergency Response",
+   "hazardRatingModelElementId": "2e7a82f0-74e3-4fbb-8755-cf07a9b9c97c",
+   "actionsTaken": null,
+   "actionsTakenList": null,
+   "showInspectionDisclaimer": false,
+   "inspectionDisclaimer": null,
+   "groupingOption": null,
+   "documentId": null
+  }
+ ]
+}

@@ -116,6 +116,51 @@ def test_unfinished_fetch_leaves_last_one(tmp_path: Path) -> None:
     assert collect.fetched_at(folder)
 
 
+def test_saved_record_not_asked_again(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A record that never changes is taken from the last fetch, and is in the new one too."""
+    folder = tmp_path / "agency"
+    first = collect.start(folder, "test", 1, 0)
+    first.keep(b"found", "a", "https://example.test/a")
+    collect.finish(first, folder)
+    asked = answers(monkeypatch, lambda *_: "asked")
+    again = collect.start(folder, "test", 1, 0)
+    assert again.once("https://example.test/a", "a") == b"found"
+    again.once("https://example.test/b", "b")
+    assert asked == ["https://example.test/b"]
+    collect.finish(again, folder)
+    assert {path.name for path in folder.iterdir()} == {"a.gz", "b.gz", collect.MANIFEST}
+
+
+def test_stopped_fetch_is_picked_up(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """What two stopped fetches saved is reused, but only where the next one asks for it."""
+    folder = tmp_path / "agency"
+    for name in ("a", "b"):
+        collect.start(folder, "test", 1, 0).keep(name.encode(), name, f"https://example.test/{name}")
+    asked = answers(monkeypatch, lambda *_: "asked")
+    last = collect.start(folder, "test", 1, 0)
+    assert last.once("https://example.test/a", "a") == b"a"
+    collect.finish(last, folder)
+    assert not asked
+    assert {path.name for path in folder.iterdir()} == {"a.gz", collect.MANIFEST}
+    assert [path.name for path in tmp_path.iterdir()] == ["agency"]
+
+
+def test_question_is_posted(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A question goes with the request as JSON; without one there is none."""
+    sent: list[bytes | None] = []
+
+    def download(*args: object) -> bytes:
+        question = args[-1]
+        assert question is None or isinstance(question, bytes)
+        sent.append(question)
+        return b"[]"
+
+    monkeypatch.setattr(collect, "download", download)
+    saver.get("https://example.test/a", "a", {"page": 1})
+    saver.get("https://example.test/b", "b")
+    assert sent == [b'{"page": 1}', None]
+
+
 def test_csv_row_of_wrong_length_stops(tmp_path: Path) -> None:
     """A shifted row is never read into the wrong columns."""
     (tmp_path / "x.csv.gz").write_bytes(gzip.compress(b"a,b\n1,2\n3\n"))

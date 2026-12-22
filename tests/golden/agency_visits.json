@@ -2290,6 +2290,196 @@
    ]
   }
  ],
+ "oakland-county": [
+  {
+   "id": "880815",
+   "place_id": "063459",
+   "name": "BONEFISH GRILL 8303",
+   "address": "43304 W 11 MILE RD",
+   "date": "2026-10-08",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Novi City",
+   "zip": "48375",
+   "lat": 42.4812,
+   "lng": -83.4679,
+   "score": "",
+   "order": "880815",
+   "link": "https://swordsolutions.com/wp-admin/admin-ajax.php?action=get_details&header_id=880815",
+   "findings": [
+    {
+     "text": "Cold Holding",
+     "code": "3-501.16(A)(2)(B-C)",
+     "note": "1) Sliced tomatoes, cream sauce, buttermilk, raw shrimp and cut lettuce improperly holding at 51F-53F for one hour per person in charge in the top loading cooler across from deep fryers. 2) Orange roughy and cod in the two drawer reach in cooler under grill improperly holding at 49F-51F for one hour per person in charge 3) Cut tomatoes, bang bang sauce, and feta cheese improperly holding at 48F- 56F for one hour per person in charge in the two door top loading cooler across from stovetop. 1-3) Move noted items to a cooler to rapidly cool to 41F or below",
+     "serious": true
+    },
+    {
+     "text": "Hot Water and Chemical.",
+     "code": "4-703.11",
+     "note": "Heat sanitizing dish machine not reaching 160F per irreversible registering temperature indicator. Adjust the dish machine to provide a final heat sanitizing step that is 160F or above at the food contact surface. Use the 3-compartment sink to wash, rinse, and sanitize dishes until repaired",
+     "serious": true
+    },
+    {
+     "text": "Handwashing Sink, Installation.",
+     "code": "5-202.12",
+     "note": "No hot water available at the expo area handwashing sink. Repair the handwashing sink to provided water at least 100F",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "881181",
+   "place_id": "020143",
+   "name": "BOODLES",
+   "address": "935 W 11 MILE RD",
+   "date": "2026-10-15",
+   "result": "No overall result given",
+   "kind": "Consultation",
+   "city": "Madison Heights",
+   "zip": "48071",
+   "lat": 42.4903,
+   "lng": -83.1153,
+   "score": "",
+   "order": "881181",
+   "link": "https://swordsolutions.com/wp-admin/admin-ajax.php?action=get_details&header_id=881181",
+   "findings": []
+  }
+ ],
+ "wayne-county": [
+  {
+   "id": "883929",
+   "place_id": "364495",
+   "name": "ASIA EXPRESS",
+   "address": "21009 MIDDLEBELT RD",
+   "date": "2026-10-07",
+   "result": "No overall result given",
+   "kind": "Follow-up",
+   "city": "New Boston",
+   "zip": "48164",
+   "lat": 42.1521,
+   "lng": -83.3247,
+   "score": "",
+   "order": "883929",
+   "link": "https://swordsolutions.com/wp-admin/admin-ajax.php?action=get_details&header_id=883929",
+   "findings": [
+    {
+     "text": "Ready-to-Eat, Potentially Haza",
+     "code": "3-501.17",
+     "note": "All chicken and other potentially hazardous ready to eat foods are now dated. Corrected",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "883507",
+   "place_id": "353701",
+   "name": "BANANA SPLIT HEAVEN",
+   "address": "18831 ALLEN RD",
+   "date": "2026-10-14",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Melvindale",
+   "zip": "48122",
+   "lat": 42.2789,
+   "lng": -83.1904,
+   "score": "",
+   "order": "883507",
+   "link": "https://swordsolutions.com/wp-admin/admin-ajax.php?action=get_details&header_id=883507",
+   "findings": []
+  }
+ ],
+ "washtenaw-county": [
+  {
+   "id": "882476",
+   "place_id": "028768",
+   "name": "COTTAGE INN PIZZA",
+   "address": "546 PACKARD",
+   "date": "2026-10-27",
+   "result": "No overall result given",
+   "kind": "Routine Inspection",
+   "city": "Ann Arbor",
+   "zip": "48104",
+   "lat": 42.272,
+   "lng": -83.7421,
+   "score": "",
+   "order": "882476",
+   "link": "https://swordsolutions.com/wp-admin/admin-ajax.php?action=get_details&header_id=882476",
+   "findings": [
+    {
+     "text": "Floors, Walls, and Ceilings",
+     "code": "6-201.11",
+     "note": "Ceiling(s). Not constructed, designed, installed to be. Repair/replace to be smooth and easily cleanable. Observed missing grout between the tile in the warewashing area. To correct replace the grout so that the area is smooth and easily cleanable",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "882485",
+   "place_id": "029233",
+   "name": "COTTAGE INN PIZZA",
+   "address": "2900 STATE STREET",
+   "date": "2026-10-14",
+   "result": "No overall result given",
+   "kind": "Routine Inspection",
+   "city": "Ann Arbor",
+   "zip": "48104",
+   "lat": 42.2453,
+   "lng": -83.7405,
+   "score": "",
+   "order": "882485",
+   "link": "https://swordsolutions.com/wp-admin/admin-ajax.php?action=get_details&header_id=882485",
+   "findings": []
+  }
+ ],
+ "livingston-county": [
+  {
+   "id": "884224",
+   "place_id": "263688",
+   "name": "Marco's Pizza #1114",
+   "address": "885 S Old US 23",
+   "date": "2026-10-21",
+   "result": "In compliance",
+   "kind": "Routine Inspection",
+   "city": "Brighton",
+   "zip": "48114",
+   "lat": 42.6163,
+   "lng": -83.748,
+   "score": "",
+   "order": "884224",
+   "link": "https://swordsolutions.com/wp-admin/admin-ajax.php?action=get_details&header_id=884224",
+   "findings": [
+    {
+     "text": "Sanitizers, Criteria",
+     "code": "7-204.11",
+     "note": "3-compartment sink. Sanitizer(s). Do not comply with law. Remove and replace to be in compliance with law. The quaternary ammonia in the sanitize bay of the 3-comp sink registered over 500 ppm with a test strip. Water was added, but it was still over 500 ppm, so it had to be partially drained to add more water to dilute the concentration. Staff will manually adjust the sanitizer level and verify with a test kit that the levels are between 150 and 400 ppm as per manufacturer's label",
+     "serious": true
+    },
+    {
+     "text": "System Maintained in Good Repa",
+     "code": "5-205.15",
+     "note": "at the hand sink. Plumbing system water line(s). Not Maintained. Maintain in good repair. The front hand sink faucet drips. They are planning on replacing the faucet. Maintain plumbing in good repair",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "884211",
+   "place_id": "239165",
+   "name": "MJR Brighton 20",
+   "address": "8200 Murphy Dr",
+   "date": "2026-10-07",
+   "result": "In compliance",
+   "kind": "Routine Inspection",
+   "city": "Brighton",
+   "zip": "48116",
+   "lat": 42.5482,
+   "lng": -83.7993,
+   "score": "",
+   "order": "884211",
+   "link": "https://swordsolutions.com/wp-admin/admin-ajax.php?action=get_details&header_id=884211",
+   "findings": []
+  }
+ ],
  "minneapolis": [
   {
    "id": "4072723",
@@ -2932,6 +3122,304 @@
     {
      "text": "Insects, rodents present",
      "code": "14A",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "omaha": [
+  {
+   "id": "122",
+   "place_id": "60424",
+   "name": "Babeker Halal Supply",
+   "address": "2201 N 90th St Unit 123",
+   "date": "2026-01-13",
+   "result": "A",
+   "kind": "",
+   "city": "Omaha",
+   "zip": "68134",
+   "lat": 41.27888089169895,
+   "lng": -96.05213471143121,
+   "score": "",
+   "order": "0000122",
+   "link": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/122",
+   "findings": []
+  },
+  {
+   "id": "7",
+   "place_id": "53158",
+   "name": "Jinya",
+   "address": "7010 Dodge St",
+   "date": "2025-12-29",
+   "result": "C",
+   "kind": "",
+   "city": "Omaha",
+   "zip": "68132",
+   "lat": 41.26001412423731,
+   "lng": -96.02090816684772,
+   "score": "",
+   "order": "0000007",
+   "link": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/7",
+   "findings": []
+  },
+  {
+   "id": "533",
+   "place_id": "54091",
+   "name": "Ika San",
+   "address": "1114 Jones St",
+   "date": "2026-02-11",
+   "result": "F",
+   "kind": "",
+   "city": "Omaha",
+   "zip": "68102",
+   "lat": 41.25349424440455,
+   "lng": -95.93138300839195,
+   "score": "",
+   "order": "0000533",
+   "link": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/533",
+   "findings": []
+  },
+  {
+   "id": "864",
+   "place_id": "55373",
+   "name": "Florence Mexican Market",
+   "address": "8607 N 30th St",
+   "date": "2026-03-05",
+   "result": "-",
+   "kind": "",
+   "city": "Omaha",
+   "zip": "68112",
+   "lat": 41.338538180598675,
+   "lng": -95.96080349371152,
+   "score": "",
+   "order": "0000864",
+   "link": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/864",
+   "findings": []
+  },
+  {
+   "id": "3",
+   "place_id": "25926",
+   "name": "Arby's Roast Beef Restaurant",
+   "address": "8429 West Center Rd",
+   "date": "2025-12-23",
+   "result": "No rating given",
+   "kind": "",
+   "city": "Omaha",
+   "zip": "68124",
+   "lat": 41.23385012502811,
+   "lng": -96.04509283201372,
+   "score": "",
+   "order": "0000003",
+   "link": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/3",
+   "findings": []
+  },
+  {
+   "id": "717",
+   "place_id": "FS-75261-25",
+   "name": "Theater Concessions (Zoo)",
+   "address": "3701 S 10th ST",
+   "date": "2026-02-26",
+   "result": "A",
+   "kind": "",
+   "city": "Omaha",
+   "zip": "68107",
+   "lat": 41.2287416690672,
+   "lng": -95.92891138866625,
+   "score": "",
+   "order": "0000717",
+   "link": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/717",
+   "findings": []
+  }
+ ],
+ "pima-county": [
+  {
+   "id": "51deab8b-2e26-42e6-84ac-9108f63710f7",
+   "place_id": "0494112c-04aa-4d65-adaf-92add8cc5109",
+   "name": "7-Eleven #13048A",
+   "address": "5457 E Pima Street",
+   "date": "2026-03-17",
+   "result": "Good",
+   "kind": "Standard Frequency Inspection",
+   "city": "Tucson",
+   "zip": "85712",
+   "lat": 32.2438608,
+   "lng": -110.8758453,
+   "score": "",
+   "order": "2026-03-17T14:25:51.4132488-07:00",
+   "link": "https://healthinspect.pima.gov/Portal/#/c1df4447-c948-4d39-a649-b8855a33b857/disclosure/facility/0494112c-04aa-4d65-adaf-92add8cc5109/inspection/51deab8b-2e26-42e6-84ac-9108f63710f7",
+   "findings": [
+    {
+     "text": "Management and food employee knowledge, and conditional employee; Knowledge, responsibility and reporting",
+     "code": "2-201.11(A)",
+     "note": "Observed no signed documentation of employee illness- health policy. Corrected During Inspection",
+     "serious": true
+    },
+    {
+     "text": "Clean-up of Vomiting and Diarrheal Events",
+     "code": "2-501.11",
+     "note": "Observed no written procedures for cleanup of fecal/ vomit events. Observed no apron and no face shield onsite. Corrected During Inspection",
+     "serious": false
+    },
+    {
+     "text": "Adequate handwashing sinks, properly supplied and accessible",
+     "code": "6-301.14",
+     "note": "rear handwashing sink. Observed no handwashing sign posted. Corrected During Inspection",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "4c3d2ba4-6f91-4890-950a-cb58ce58fb02",
+   "place_id": "106963c1-9a4c-4b45-9d1b-c0440468b1b3",
+   "name": "7 PLUS AGUA",
+   "address": "6445 S 12th Ave #151",
+   "date": "2026-01-30",
+   "result": "Emergency Response",
+   "kind": "Standard Frequency Inspection",
+   "city": "Tucson",
+   "zip": "85706",
+   "lat": 32.1346704,
+   "lng": -110.977418,
+   "score": "",
+   "order": "2026-01-30T16:40:57.8681949-07:00",
+   "link": "https://healthinspect.pima.gov/Portal/#/c1df4447-c948-4d39-a649-b8855a33b857/disclosure/facility/106963c1-9a4c-4b45-9d1b-c0440468b1b3/inspection/4c3d2ba4-6f91-4890-950a-cb58ce58fb02",
+   "findings": []
+  }
+ ],
+ "rhode-island": [
+  {
+   "id": "5622328",
+   "place_id": "MjQ5ODkx",
+   "name": "ST PETER'S CHURCH",
+   "address": "350 FAIR STREET WARWICK",
+   "date": "2026-12-21",
+   "result": "No overall result given",
+   "kind": "Environmental Complaint",
+   "city": "",
+   "zip": "02888",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "5622328",
+   "link": "https://ri.healthinspections.us/_templates/62/Restaurant/_report_full.cfm?inspID=5622328&domainID=62&rtype=Restaurant&dsn=DHD_62&public=1",
+   "findings": [
+    {
+     "text": "Physical facilities installed, maintained, & clean",
+     "code": "55",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "5595689",
+   "place_id": "MjQ5ODkx",
+   "name": "ST PETER'S CHURCH",
+   "address": "350 FAIR STREET WARWICK",
+   "date": "2025-05-01",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "",
+   "zip": "02888",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "5595689",
+   "link": "https://ri.healthinspections.us/_templates/62/Restaurant/_report_full.cfm?inspID=5595689&domainID=62&rtype=Restaurant&dsn=DHD_62&public=1",
+   "findings": []
+  },
+  {
+   "id": "5622307",
+   "place_id": "MjUwNzg1",
+   "name": "KENTUCKY FRIED CHICKEN",
+   "address": "139 OLD TOWER HILL ROAD SOUTH KINGSTOWN",
+   "date": "2026-12-21",
+   "result": "No overall result given",
+   "kind": "Re-Inspection",
+   "city": "",
+   "zip": "02879",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "5622307",
+   "link": "https://ri.healthinspections.us/_templates/62/Restaurant/_report_full.cfm?inspID=5622307&domainID=62&rtype=Restaurant&dsn=DHD_62&public=1",
+   "findings": [
+    {
+     "text": "Physical facilities installed, maintained, & clean",
+     "code": "55",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "5620995",
+   "place_id": "MjUwNzg1",
+   "name": "KENTUCKY FRIED CHICKEN",
+   "address": "139 OLD TOWER HILL ROAD SOUTH KINGSTOWN",
+   "date": "2026-12-08",
+   "result": "No overall result given",
+   "kind": "Environmental Complaint",
+   "city": "",
+   "zip": "02879",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "5620995",
+   "link": "https://ri.healthinspections.us/_templates/62/Restaurant/_report_full.cfm?inspID=5620995&domainID=62&rtype=Restaurant&dsn=DHD_62&public=1",
+   "findings": [
+    {
+     "text": "Proper cold holding temperatures",
+     "code": "22",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food & non-food contact surfaces cleanable, properly designed, constructed, & used",
+     "code": "47",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "5620182",
+   "place_id": "MjUwNzg1",
+   "name": "KENTUCKY FRIED CHICKEN",
+   "address": "139 OLD TOWER HILL ROAD SOUTH KINGSTOWN",
+   "date": "2026-10-27",
+   "result": "No overall result given",
+   "kind": "Environmental Complaint",
+   "city": "",
+   "zip": "02879",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "5620182",
+   "link": "https://ri.healthinspections.us/_templates/62/Restaurant/_report_full.cfm?inspID=5620182&domainID=62&rtype=Restaurant&dsn=DHD_62&public=1",
+   "findings": [
+    {
+     "text": "Food-contact surfaces; cleaned & sanitized",
+     "code": "16",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food & non-food contact surfaces cleanable, properly designed, constructed, & used",
+     "code": "47",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Non-food contact surfaces clean",
+     "code": "49",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Physical facilities installed, maintained, & clean",
+     "code": "55",
      "note": "",
      "serious": false
     }
@@ -3688,6 +4176,49 @@
      "serious": false
     }
    ]
+  }
+ ],
+ "southwest-idaho": [
+  {
+   "id": "c37afef9-2709-4761-8085-8e75c9768298",
+   "place_id": "06c15920-cdeb-4f87-abea-215788941b75",
+   "name": "Andy Shaved Ice & Ice Cream",
+   "address": "204 Boise St",
+   "date": "2026-07-04",
+   "result": "No overall result given",
+   "kind": "Standard Frequency Inspection",
+   "city": "Middleton",
+   "zip": "83644",
+   "lat": 43.7025193,
+   "lng": -116.6210446,
+   "score": "",
+   "order": "2026-07-04T09:46:38.3174729-06:00",
+   "link": "https://swdh3.hedgerowsoftware.com/#/740ffdbb-3436-43c6-ace5-eb107c5061e7/disclosure/facility/06c15920-cdeb-4f87-abea-215788941b75/inspection/c37afef9-2709-4761-8085-8e75c9768298",
+   "findings": [
+    {
+     "text": "Toxic substances properly identified, stored, and used; held for retail sale, properly Stored: Working containers used for storing POISONOUS OR TOXIC MATERIALS such as cleaners and SANITIZERS taken from bulk supplies shall be clearly and individually identified with the common name of the material.",
+     "code": "7-102.11",
+     "note": "Corrected During Inspection",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "e8f97351-8b53-4cae-b1e6-dae0f4d06335",
+   "place_id": "09401ed1-f87c-42e4-8bdc-5fd8836a828b",
+   "name": "America's Rafting Company",
+   "address": "85 Superior",
+   "date": "2026-09-18",
+   "result": "No overall result given",
+   "kind": "Standard Frequency Inspection",
+   "city": "Cambrige",
+   "zip": "83610",
+   "lat": 44.570688,
+   "lng": -116.67808,
+   "score": "",
+   "order": "2026-09-18T11:02:59.7988873-06:00",
+   "link": "https://swdh3.hedgerowsoftware.com/#/740ffdbb-3436-43c6-ace5-eb107c5061e7/disclosure/facility/09401ed1-f87c-42e4-8bdc-5fd8836a828b/inspection/e8f97351-8b53-4cae-b1e6-dae0f4d06335",
+   "findings": []
   }
  ],
  "st-louis": [

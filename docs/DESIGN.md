@@ -142,6 +142,13 @@ computer. Nothing in it touches the live site or its daily job.
   each result word means. Everything agency-specific stays there; the database and pages know only `Visit`.
 - **Save first, then read.** `fetch` writes the download as it came, and replaces the last one only when complete.
   `load` reads the saved copy, so a reader can be fixed and rerun without asking the agency again.
+- **Sources that answer a little at a time are asked once per record.** Rhode Island, the Hedgehog portals and Sword
+  Solutions need thousands of small requests. Each answer is saved under a name that changes when the record can have
+  changed (a place's last inspection date, or an inspection's own number), and a later fetch copies it instead of
+  asking again. A stopped fetch continues the same way. The cost: an inspection the agency corrects afterwards keeps
+  its first text here until its folder in `data/agencies/` is deleted.
+- **Shared software, separate agencies.** Two portals share the Hedgehog reader and four counties the Sword Solutions
+  one, but each has its own id, caution and row, because each decides what its words mean.
 - **An agency loads completely or not at all.** Its rows are replaced in one transaction and no other agency's change.
 - **Left out and counted, never guessed:** a result word its table lacks, and a visit dated after the download (a typing
   slip). A row with too many cells stops the load, except in Las Vegas's file, which breaks on semicolons inside names.

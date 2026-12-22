@@ -1,0 +1,112 @@
+{
+ "inspections": [
+  {
+   "ObjectID": 2928,
+   "inspection_id": 122,
+   "inspection_date": "2026-01-13",
+   "permit_number": "FS-55561-26",
+   "firm_number": 60424,
+   "est_name": "Babeker Halal Supply",
+   "est_address": "2201 N 90th St",
+   "address_2": "Unit 123",
+   "est_city": "Omaha",
+   "est_zip": 68134,
+   "rating": "A",
+   "downloadDetailsUrl": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/122",
+   "geometry": {
+    "x": -96.05213471143121,
+    "y": 41.27888089169895
+   }
+  },
+  {
+   "ObjectID": 2818,
+   "inspection_id": 7,
+   "inspection_date": "2025-12-29",
+   "permit_number": "FS-27931-25",
+   "firm_number": 53158,
+   "est_name": "Jinya",
+   "est_address": "7010 Dodge St",
+   "address_2": null,
+   "est_city": "Omaha",
+   "est_zip": 68132,
+   "rating": "C",
+   "downloadDetailsUrl": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/7",
+   "geometry": {
+    "x": -96.02090816684772,
+    "y": 41.26001412423731
+   }
+  },
+  {
+   "ObjectID": 3299,
+   "inspection_id": 533,
+   "inspection_date": "2026-02-11",
+   "permit_number": "FS-89691-25",
+   "firm_number": 54091,
+   "est_name": "Ika San",
+   "est_address": "1114 Jones St",
+   "address_2": null,
+   "est_city": "Omaha",
+   "est_zip": 68102,
+   "rating": "F",
+   "downloadDetailsUrl": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/533",
+   "geometry": {
+    "x": -95.93138300839195,
+    "y": 41.25349424440455
+   }
+  },
+  {
+   "ObjectID": 3611,
+   "inspection_id": 864,
+   "inspection_date": "2026-03-05",
+   "permit_number": "FS-57681-25",
+   "firm_number": 55373,
+   "est_name": "Florence Mexican Market",
+   "est_address": "8607 N 30th St",
+   "address_2": null,
+   "est_city": "Omaha",
+   "est_zip": 68112,
+   "rating": "-",
+   "downloadDetailsUrl": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/864",
+   "geometry": {
+    "x": -95.96080349371152,
+    "y": 41.338538180598675
+   }
+  },
+  {
+   "ObjectID": 2816,
+   "inspection_id": 3,
+   "inspection_date": "2025-12-23",
+   "permit_number": "FS-50251-25",
+   "firm_number": 25926,
+   "est_name": "Arby's Roast Beef Restaurant",
+   "est_address": "8429 West Center Rd",
+   "address_2": null,
+   "est_city": "Omaha",
+   "est_zip": 68124,
+   "rating": null,
+   "downloadDetailsUrl": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/3",
+   "geometry": {
+    "x": -96.04509283201372,
+    "y": 41.23385012502811
+   }
+  },
+  {
+   "ObjectID": 3471,
+   "inspection_id": 717,
+   "inspection_date": "2026-02-26",
+   "permit_number": "FS-75261-25",
+   "firm_number": null,
+   "est_name": "Theater Concessions (Zoo)",
+   "est_address": "3701 S 10th ST",
+   "address_2": null,
+   "est_city": "Omaha",
+   "est_zip": 68107,
+   "rating": "A",
+   "downloadDetailsUrl": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/717",
+   "geometry": {
+    "x": -95.92891138866625,
+    "y": 41.2287416690672
+   }
+  }
+ ]
+}

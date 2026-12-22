@@ -127,7 +127,7 @@ vendor once could open more places than building any single reader.
 | **Montana** | [Missoula](https://www.inspectionsonline.us/mt/missoulamissoula/inspect.nsf/Search?OpenForm) | Build | G. Its grade is hidden in the page; confirm that people see it before showing it. |
 |  | [Bozeman (Gallatin County) and Kalispell (Flathead County)](https://www.inspectionsonline.us/mt/gallatinbozeman/inspect.nsf/Search?OpenForm) | Build | G |
 |  | [Billings](https://myhealthdepartment.com/montana/dashboard) | Ask | MyHealthDepartment |
-| **Nebraska** | [Omaha (Douglas County)](https://www.douglascountyfoodinspections.com/) | Build | A. Use the letter, not the number: one place has 100 and a D. |
+| **Nebraska** | [Omaha (Douglas County)](https://www.douglascountyfoodinspections.com/) | Build | A. Use the letter. The "Score" column is how well the address matched the map, not an inspection score. |
 |  | [Rest of the state except Lincoln](https://nda.nebraska.gov/records) | Build | H. Search by day, then read a picture of each report. Recent days fill in late. |
 |  | [Lincoln](https://lincoln.ne.gov/City/Departments/Health-Department/Environmental/Food-Safety/) | Ask | Blocks scripts |
 | **Nevada** | Las Vegas | Loaded | A |

@@ -32,10 +32,12 @@ RETRY_SECONDS = 5
 SERVER_ERROR = 500  # HTTP statuses from here up are the server's trouble and worth another try
 MANIFEST = "manifest.json"  # written last: a folder without one is an unfinished fetch
 PARTIAL_SUFFIX = ".partial"
+UNFINISHED_SUFFIX = ".unfinished"  # what a stopped fetch had saved, for the next one to reuse
 SOCRATA_PAGE = 25_000
 ARCGIS_PAGE = 2_000
 MS_PER_SECOND = 1000
 NAME_CHARS = 8
+WRITING_SUFFIX = ".writing"
 DISTINCT = "distinct "
 NOT_SLUG = re.compile(r"[^a-z0-9]+")
 # macOS's own list lacks the root most Socrata sites use (GlobalSign R46).
@@ -56,31 +58,44 @@ class Saver:
     timeout_seconds: int
     pause_seconds: float
     files: list[dict[str, str]] = field(default_factory=list)
+    earlier: tuple[Path, ...] = ()  # folders of earlier fetches
 
-    def get(self, url: str, name: str) -> bytes:
-        """Fetch url, save it gzipped as `name`.gz, and return it."""
-        body = self._download(url)
+    def once(self, url: str, name: str) -> bytes:
+        """`get`, unless an earlier fetch saved `name`. Only for an answer that never changes under its name."""
+        for folder in self.earlier:
+            saved = folder / f"{name}.gz"
+            if saved.exists():
+                body = gzip.decompress(saved.read_bytes())
+                self.keep(body, name, url)
+                return body
+        return self.get(url, name)
+
+    def get(self, url: str, name: str, question: Row | None = None) -> bytes:
+        """Fetch url (posting the question, if any), save it gzipped as `name`.gz, and return it."""
+        body = self._download(url, None if question is None else json.dumps(question).encode())
         self.keep(body, name, url)
         time.sleep(self.pause_seconds)
         return body
 
     def keep(self, body: bytes, name: str, source: str) -> None:
         """Save body gzipped as `name`.gz and note where it came from."""
-        (self.folder / f"{name}.gz").write_bytes(gzip.compress(body, mtime=0))
+        writing = self.folder / f"{name}{WRITING_SUFFIX}"  # so a stopped fetch never leaves half a file to reuse
+        writing.write_bytes(gzip.compress(body, mtime=0))
+        writing.replace(self.folder / f"{name}.gz")
         self.files.append({"file": f"{name}.gz", "url": source, "sha256": hashlib.sha256(body).hexdigest()})
 
-    def _download(self, url: str) -> bytes:
+    def _download(self, url: str, question: bytes | None) -> bytes:
         for _ in range(TRIES - 1):
-            body = self._try(url)
+            body = self._try(url, question)
             if body is not None:
                 return body
             time.sleep(RETRY_SECONDS)
-        return download(url, self.user_agent, self.timeout_seconds, TRUST)
+        return download(url, self.user_agent, self.timeout_seconds, TRUST, question)
 
-    def _try(self, url: str) -> bytes | None:
+    def _try(self, url: str, question: bytes | None) -> bytes | None:
         """The answer, or None when the trouble may pass; a refusal is raised."""
         try:
-            return download(url, self.user_agent, self.timeout_seconds, TRUST)
+            return download(url, self.user_agent, self.timeout_seconds, TRUST, question)
         except HTTPError as error:
             if error.code < SERVER_ERROR:
                 raise
@@ -92,9 +107,12 @@ class Saver:
 def start(folder: Path, user_agent: str, timeout_seconds: int, pause_seconds: float) -> Saver:
     """A saver writing beside `folder`; `finish` puts it in place, so a failed fetch leaves the last good one."""
     partial = folder.with_name(folder.name + PARTIAL_SUFFIX)
-    shutil.rmtree(partial, ignore_errors=True)
-    partial.mkdir(parents=True)
-    return Saver(partial, user_agent, timeout_seconds, pause_seconds)
+    unfinished = folder.with_name(folder.name + UNFINISHED_SUFFIX)
+    partial.mkdir(parents=True, exist_ok=True)
+    unfinished.mkdir(exist_ok=True)
+    for saved in partial.iterdir():
+        saved.replace(unfinished / saved.name)
+    return Saver(partial, user_agent, timeout_seconds, pause_seconds, earlier=(unfinished, folder))
 
 
 def finish(saver: Saver, folder: Path) -> None:
@@ -103,6 +121,7 @@ def finish(saver: Saver, folder: Path) -> None:
     (saver.folder / MANIFEST).write_text(json.dumps(body, indent=1), encoding="utf-8")
     shutil.rmtree(folder, ignore_errors=True)
     saver.folder.rename(folder)
+    shutil.rmtree(folder.with_name(folder.name + UNFINISHED_SUFFIX), ignore_errors=True)
 
 
 def fetched_at(folder: Path) -> str:
