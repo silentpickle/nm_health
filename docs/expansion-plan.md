@@ -1,7 +1,8 @@
 # Expansion plan: from one city to the top 200 metros
 
-Written 2026-12-21. A recommendation, not yet approved. Nothing here is built except the protections in
-[DESIGN.md](DESIGN.md#only-code-that-passed-goes-live) and Albuquerque's status table.
+Written 2026-12-21, hosting revised 2026-12-22. A recommendation, not yet approved. Built so far: the protections in
+[DESIGN.md](DESIGN.md#only-code-that-passed-goes-live), and a local database of 32 agencies
+([what it showed](#what-the-local-build-showed)). Nothing from it is published.
 
 Two lists go with it: [every top-200 metro](coverage-200-metros.csv) with its status and planned order, and
 [every source found](inspection-sources.csv) with what was checked.
@@ -15,8 +16,8 @@ Two lists go with it: [every top-200 metro](coverage-200-metros.csv) with its st
 - **About 60 readable sources reach 118 million people, 44%** of everyone in the top 200 metros (267 million).
 - **The next big step is permission, not code.** One vendor, MyHealthDepartment, holds sources for about 34 million more
   people and tells all bots to stay out.
-- **Hosting: one Postgres database (Supabase) and one small web app.** Albuquerque stays where it is until the new
-  version matches it page for page.
+- **Hosting: one Postgres database and one small web app, both on Render, with report files on Cloudflare R2.**
+  Albuquerque stays where it is until the new version matches it page for page.
 
 ## The order
 
@@ -77,19 +78,21 @@ The static site can't grow into this. It writes one file per place, and GitHub P
 **Recommended**
 
 1. **Collect** daily in GitHub Actions, one job per agency, as now. Save the original first, then read it.
-2. **Store** in one Postgres database on Supabase: agencies, places, inspections, violations, and which original each
+2. **Store** in one Postgres database on Render: agencies, places, inspections, violations, and which original each
    came from. Every row carries its agency. An agency's day loads completely or not at all, so a bad day leaves
    yesterday's data up and touches no other agency.
 3. **Serve** with one small Python app that draws a page when someone opens it, reusing today's page code, behind a
    cache.
-4. **Keep** original documents in file storage beside the database.
+4. **Keep** original documents on Cloudflare R2, which charges for storage but not for people opening the files.
 
-**Cost.** Supabase starts at $25 a month with 8 GB of database and 100 GB of files; more database is $0.125 per GB a
-month. Waves 1 to 6 should add roughly 2 to 3 GB a year (estimate from Chicago's and South Carolina's real sizes). The
-small app server is extra and not priced yet.
+**Cost** (prices read 2026-12-21). Database from $6 a month plus $0.30 per GB; web app about $7 a month. R2 is $0.015 per
+GB a month, so 1 TB is about $15 (rising to $0.0185 in 2027). Database rows for waves 1 to 6 should add roughly 2 to 3 GB
+a year. Reports are far bigger: South Carolina's PDFs carry photos and the few opened ran from 59 KB to 1.6 MB each.
 
 **Not chosen**
 
+- *Supabase.* The first pick here until report files were sized. It bundles sign-in and other features this site doesn't
+  need, and terabytes of files cost less on R2.
 - *SQLite.* The closest second: cheaper, and one file per agency isolates failures well. But the daily jobs would have
   to ship files to a server we run. Fine to switch to if the bill ever matters.
 - *Firebase.* Built for app documents, weak at the counting, sorting and joining these pages do.
@@ -98,6 +101,20 @@ small app server is extra and not priced yet.
 
 **Albuquerque's risk:** none until we choose. Its site, address and daily job stay as they are. It is also loaded into
 the database, and the new app must produce the same pages before anything moves.
+
+## What the local build showed
+
+On 2026-12-22, 32 agencies were loaded into one SQLite file on David's computer ([agencies.md](agencies.md)): 380,760
+inspections of 249,957 places in 12 months, from agencies covering about 75 million people in the top 200 metros.
+
+- **The size is easy.** The database is 0.4 GB. Pages took 3 to 330 ms, Florida included.
+- **Most open data was as easy as hoped:** about 60 to 110 lines per agency, most of it naming columns.
+- **The slow part is meaning, not code.** Many agencies don't say what a result word means or whether a place may stay
+  open.
+- **Data goes stale quietly.** Five of the 32 stop between July and September 2026.
+- **Alameda County, California has open data after all.** The first survey had it as records requests only.
+- **Georgia and Louisiana are harder than planned.** Their portal gives five places at a time, about 45,000 requests for
+  Georgia. Ask the states for a file before building wave 3.
 
 ## Rules for every agency
 
@@ -120,7 +137,7 @@ the database, and the new app must produce the same pages before anything moves.
 
 ## Decisions for David
 
-1. **Hosting:** Supabase and a small app, as above?
+1. **Hosting:** Render and R2, as above?
 2. **Source rule, needed before wave 4:** open datasets have no document per inspection. Recommended: accept data the
    agency itself publishes, link to its lookup or the exact record, and keep our saved copy. Today's rule wants a
    source meant for people.

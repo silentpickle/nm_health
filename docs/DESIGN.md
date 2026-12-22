@@ -117,7 +117,8 @@ Sources: [site workflow](../.github/workflows/site.yml), [checks](../.github/wor
 `nm_health/statuses.py` holds one table per agency: each status word it prints, the shared state that means (good
 standing, fixes owed, failing, closed, no grade) and whether the doors are open, closed or unknown. The states come from
 [Status flows](status-flows.md). Everything that asks "is this closed?" goes through the table, and pages still print
-the agency's own word. Albuquerque is the only table so far.
+the agency's own word. Albuquerque's table is in that file; every other agency's is in its own module
+([Many agencies, one database](#many-agencies-one-database)).
 
 - **State and doors are separate.** Unsatisfactory is failing but open, and some agencies' words don't say whether a
   place may operate.
@@ -131,6 +132,33 @@ and in code the type checker covers it.
 
 Sources: [status tables](../nm_health/statuses.py), [signals](../nm_health/signals.py),
 [report gate](../nm_health/rebuild.py).
+
+## Many agencies, one database
+
+`nm_health/agencies/` loads other agencies' published data into one SQLite file and serves pages from it on this
+computer. Nothing in it touches the live site or its daily job.
+
+- **One module per agency, one shared record.** A module says what to fetch, how to read it into a `Visit`, and what
+  each result word means. Everything agency-specific stays there; the database and pages know only `Visit`.
+- **Save first, then read.** `fetch` writes the download as it came, and replaces the last one only when complete.
+  `load` reads the saved copy, so a reader can be fixed and rerun without asking the agency again.
+- **An agency loads completely or not at all.** Its rows are replaced in one transaction and no other agency's change.
+- **Left out and counted, never guessed:** a result word its table lacks, and a visit dated after the download (a typing
+  slip). A row with too many cells stops the load, except in Las Vegas's file, which breaks on semicolons inside names.
+- **Doors stay "unknown" unless the agency says.** Where a rule closes a place at some score (McKinney, Mobile County)
+  but the data doesn't say it shut, it shows as failing and the page states the rule.
+- **A closure is shown with the next result on file,** never as "closed now".
+- **Private columns are never fetched** where the source lets us choose columns: owners, inspectors, phone numbers.
+  Phone numbers and email addresses inside comments are removed on load.
+- **SQLite now, Postgres later.** The queries are plain SQL that both run. The pages are a standard Python web app
+  (WSGI), so any host can run them.
+- **Certificates come from the `certifi` package** for these downloads. macOS's own list lacks the root that most
+  open-data sites use. Checking is never switched off.
+
+Albuquerque's rows come from the same function that builds the live site (`site_html.site_data`), so its places, web
+addresses and results are the same in both.
+
+Sources: [agencies](../nm_health/agencies/), [how to add one](agencies.md).
 
 ## Preserve sources before interpreting them
 

@@ -1,0 +1,54 @@
+# Other agencies, on this computer
+
+Loads other agencies' inspections into one SQLite database and serves pages from it. Local only: nothing here is
+published, and the live Albuquerque site doesn't use it. Why it works this way:
+[DESIGN.md](DESIGN.md#many-agencies-one-database).
+
+```bash
+uv run nm-health agencies fetch            # download every agency (name some to do only those: fetch austin chicago)
+uv run nm-health agencies load             # read the downloads into data/inspections.db
+uv run nm-health agencies serve            # pages at http://localhost:8795
+```
+
+Settings are in `[agencies]` in `config.toml`. The list of agencies is `nm_health/agencies/registry.py`; the home page
+shows how many places and inspections each has and its newest date.
+
+## What to know about each source
+
+Every agency's page shows its own caution. These matter most:
+
+| Agencies | What's missing |
+|---|---|
+| Alameda, Allegheny (Pittsburgh), Anne Arundel, Boulder, Los Angeles County | Data stops between July and September 2026. Check whether it moves again before publishing |
+| New York State, Delaware, Cambridge, Anne Arundel | No overall result, so every inspection shows without a grade |
+| Chicago, McKinney, Mobile County, St. Louis, Louisville, Austin, Sioux Falls | Closures aren't marked |
+| Baltimore County | Closures and reopenings only |
+| Sioux Falls | Each place's two newest scores only |
+| St. Louis, Los Angeles County, Clark County | No link to the single inspection, only to the dataset or lookup |
+
+Result words mapped without the agency's own definition: Cincinnati, Fairfax County, Beaumont, Detroit, St. Louis. Ask
+them before publishing.
+
+## Tried and passed over, 2026-12-22
+
+| Source | Why |
+|---|---|
+| Georgia, Louisiana | The portal answers scripts but gives five places at a time: roughly 45,000 requests for Georgia. Ask the state for a file, or agree a slow schedule |
+| Prince George's County, Maryland | 21 inspections in 12 months; the dataset is no longer kept up |
+| Columbus, Ohio; Kitsap County, Washington | Current status or score only, with no inspection date |
+| Pitt County, North Carolina | Nothing in the last 12 months |
+| Berkeley, California | Counts of violations only |
+| Harris County, Texas | Undocumented service that includes owners' phone numbers |
+| Wake County, North Carolina; Boston | Their servers tell bots to stay out |
+
+## Add an agency
+
+1. Check its `robots.txt` and terms, and note the source in [inspection-sources.csv](inspection-sources.csv).
+2. Write `nm_health/agencies/<name>.py` like its neighbours: `STATUSES`, `fetch`, `read`, `AGENCY`. Name the columns to
+   fetch, leaving out owners, phone numbers and inspectors. Give every visit a link to its source.
+3. Look up what each result word means and link the agency's own page. If it doesn't say whether a place may open, use
+   `Doors.UNKNOWN`.
+4. List it in `registry.py`, then `fetch` and `load`. Read what `load` says it left out.
+5. Compare the count and a few inspections with the source.
+6. Add a few real rows to `tests/agency_samples/<id>.json`, run `uv run python -m tests.test_agency_readers`, and read
+   the new part of `tests/golden/agency_visits.json`.

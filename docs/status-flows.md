@@ -98,7 +98,7 @@ Only the words already recorded in [other-cities.md](other-cities.md); nothing n
 | Place | 1 Good | 2 Fixes owed | 3 Failing | 4 Closed | Doesn't fit |
 |---|---|---|---|---|---|
 | San Francisco | Pass | Conditional Pass | none | Closure | |
-| Chicago | Pass | Pass w/ Conditions | Fail (doors unknown) | not separate | Out of Business is state 5; No Entry and Not Ready are not results |
+| Chicago | Pass, Pass w/ Conditions (serious violations fixed during the visit) | none | Fail (doors unknown) | not separate | Out of Business is state 5; No Entry and Not Ready are not results |
 | King County | by grade | by grade | by grade | its own yes/no field, `inspection_closed_business` | Grades don't say what is owed |
 | New York City | grade A | grade B or C (doors unknown) | | in `action` (unverified) | Z and P mean "pending" |
 | Austin | 90+ | 70-89 (doors unknown) | under 70 (doors unknown) | not recorded | Score only |

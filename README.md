@@ -61,6 +61,7 @@ uv run nm-health news list            # news links, and which entries no county 
 uv run nm-health news archived        # look up Internet Archive copies of the articles (never makes one)
 uv run nm-health search "pho"         # CLI lookups against the database
 uv run nm-health lookup "Little Bear Coffee"
+uv run nm-health agencies fetch austin   # other agencies, local only (docs/agencies.md); then load, then serve
 ```
 
 `uv run nm-health serve` still starts the prototype's local dashboard on the database.
@@ -80,6 +81,7 @@ uv run nm-health lookup "Little Bear Coffee"
 | `nm_health/news.py`, `news_capture.py`, `tools/news-capture/` | News links: the record, reading a browser capture, and the Chrome extension that saves one. |
 | `nm_health/news_fold.py`, `site_news.py` | News summaries on the site: entries as inspections for weeks with no PDF, and each article's saved-record page. |
 | `nm_health/audit.py`, `spotcheck.py` | Check the site's assumptions against the city's records, and build an LLM spot-check packet ([docs/assumptions.md](docs/assumptions.md)). |
+| `nm_health/agencies/` | Other agencies' data in one local database, with pages ([docs/agencies.md](docs/agencies.md)). Not part of the live site. |
 | `scripts/checks.sh` | The gate: ruff (all rules), mypy, complexity, shellcheck, ESLint/tsc/Prettier, pytest. Pre-commit and CI run it. |
 | `scripts/compare_pages.sh` | Lists the site pages this code changes, compared with `origin/main` or the commit you name. |
 
