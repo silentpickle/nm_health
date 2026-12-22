@@ -1,6 +1,9 @@
 # Secrets never committed
 secrets.env
 
+# Other agencies' downloads (nm-health agencies fetch)
+data/agencies/
+
 # Rebuilt from data/archive on every run
 data/*.db
 data/*.db-*

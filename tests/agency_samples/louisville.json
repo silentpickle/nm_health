@@ -1,0 +1,60 @@
+{
+ "inspections": [
+  {
+   "ObjectId": 3712,
+   "EstablishmentID": 98855,
+   "InspectionID": 1993975,
+   "Ins_TypeDesc": "FOLLOWUP",
+   "EstablishmentName": "EL REY",
+   "Address": "7600 NATIONAL TURNPIKE",
+   "City": "LOUISVILLE",
+   "Zip": 40214,
+   "InspectionDate": "2025-12-22 00:00:00",
+   "score": 100,
+   "Grade": "B",
+   "geometry": null
+  },
+  {
+   "ObjectId": 4690,
+   "EstablishmentID": 106232,
+   "InspectionID": 1993736,
+   "Ins_TypeDesc": "REGULAR",
+   "EstablishmentName": "KRISPY KREME",
+   "Address": "13319 SHELBYVILLE RD",
+   "City": "LOUISVILLE",
+   "Zip": 40223,
+   "InspectionDate": "2025-12-22 00:00:00",
+   "score": 99,
+   "Grade": "A",
+   "geometry": null
+  },
+  {
+   "ObjectId": 6708,
+   "EstablishmentID": 114812,
+   "InspectionID": 1994025,
+   "Ins_TypeDesc": "REGULAR",
+   "EstablishmentName": "CHOCOLATE AND NUT KINGDOM",
+   "Address": "3731 BARDSTOWN RD",
+   "City": "LOUISVILLE",
+   "Zip": 40218,
+   "InspectionDate": "2025-12-22 00:00:00",
+   "score": 98,
+   "Grade": null,
+   "geometry": null
+  },
+  {
+   "ObjectId": 10364,
+   "EstablishmentID": 127078,
+   "InspectionID": 1993968,
+   "Ins_TypeDesc": "REGULAR",
+   "EstablishmentName": "FAJITA STATION",
+   "Address": null,
+   "City": "LOUISVILLE",
+   "Zip": 40202,
+   "InspectionDate": "2025-12-22 00:00:00",
+   "score": 85,
+   "Grade": "C",
+   "geometry": null
+  }
+ ]
+}

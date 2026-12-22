@@ -1,0 +1,43 @@
+{
+ "inspections": [
+  {
+   "inspectionid": "1516975",
+   "facility_id": "10192867",
+   "restaurant_name": "La Fruta Feliz",
+   "address": "3124 Manor Rd Austin, TX 78723-5719",
+   "zip_code": "78723-5719",
+   "inspection_date": "2025-12-22T00:00:00.000",
+   "process_description": "Routine Inspection",
+   "score": "64.000000",
+   "inspectionscorecategory": " Under 70 (Red)",
+   "lat": "30.286800",
+   "lng": "-97.704480"
+  },
+  {
+   "inspectionid": "1516958",
+   "facility_id": "12399667",
+   "restaurant_name": "LW - Hat Creek Burger Company",
+   "address": "1602 S FM 620 Rd Lakeway, TX 78734-6244",
+   "zip_code": "78734-6244",
+   "inspection_date": "2025-12-22T00:00:00.000",
+   "process_description": "Routine Inspection",
+   "score": "82.000000",
+   "inspectionscorecategory": "70-89 (Yellow)",
+   "lat": "30.346300",
+   "lng": "-97.965420"
+  },
+  {
+   "inspectionid": "1516941",
+   "facility_id": "10564903",
+   "restaurant_name": "J.D's Market #4",
+   "address": "11720 FM 1826 Austin, TX 78737-3807",
+   "zip_code": "78737-3807",
+   "inspection_date": "2025-12-22T00:00:00.000",
+   "process_description": "Routine Inspection",
+   "score": "93.000000",
+   "inspectionscorecategory": "90+ (Green)",
+   "lat": "30.192670",
+   "lng": "-97.925060"
+  }
+ ]
+}

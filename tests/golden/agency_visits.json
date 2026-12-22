@@ -1,0 +1,3669 @@
+{
+ "alameda-county": [
+  {
+   "id": "FA0309253/2026-02-18/111/Y",
+   "place_id": "FA0309253",
+   "name": "YORK ALTERNATIVE LEARNING CENTER",
+   "address": "6901 YORK DR",
+   "date": "2026-02-18",
+   "result": "Yellow (conditional pass)",
+   "kind": "",
+   "city": "Dublin",
+   "zip": "94568",
+   "lat": 37.70952300009379,
+   "lng": -121.9218075000402,
+   "score": "",
+   "order": "",
+   "link": "https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/arcgis/rest/services/Restaurant_Inspections/FeatureServer/0/query?where=Facility_ID=%27FA0309253%27&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "Hot and cold water available",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "FA0329251/2026-05-04/111/G",
+   "place_id": "FA0329251",
+   "name": "RIDE BAR",
+   "address": "4448 PIEDMONT AVE",
+   "date": "2026-05-04",
+   "result": "Green (pass)",
+   "kind": "",
+   "city": "Oakland",
+   "zip": "94611",
+   "lat": 37.83108459030764,
+   "lng": -122.24613433034386,
+   "score": "",
+   "order": "",
+   "link": "https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/arcgis/rest/services/Restaurant_Inspections/FeatureServer/0/query?where=Facility_ID=%27FA0329251%27&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "Plan Review",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "FA0004222/2026-03-25/131/R",
+   "place_id": "FA0004222",
+   "name": "SUNSHINE'S LOUNGE",
+   "address": "25144 MISSION BLVD",
+   "date": "2026-03-25",
+   "result": "Red (closed)",
+   "kind": "",
+   "city": "Hayward",
+   "zip": "94542",
+   "lat": 37.6580160001806,
+   "lng": -122.07185550044852,
+   "score": "",
+   "order": "",
+   "link": "https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/arcgis/rest/services/Restaurant_Inspections/FeatureServer/0/query?where=Facility_ID=%27FA0004222%27&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "Permit Suspension",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "albuquerque": [
+  {
+   "id": "PT0087612-2025-12-29",
+   "place_id": "twin-peaks-restaurant-4441-the-25-way-ne",
+   "name": "TWIN PEAKS RESTAURANT",
+   "address": "4441 THE 25 WAY NE",
+   "date": "2025-12-29",
+   "result": "Closure Re-Inspection Required",
+   "kind": "Routine Food Establishment Inspection",
+   "city": "Albuquerque",
+   "zip": "",
+   "lat": 35.14638,
+   "lng": -106.5911,
+   "score": "",
+   "order": "",
+   "link": "https://github.com/silentpickle/nm_health/blob/main/data/archive/2025-12-28_2026-01-03_0e6eeb05fe07.pdf#page=35",
+   "findings": [
+    {
+     "text": "System Maintained in Good Repair, Repaired According to Law",
+     "code": "Plumbing",
+     "note": "Observed water heater found in disrepair by not being in working condition to serve its intended purpose.",
+     "serious": false
+    },
+    {
+     "text": "Backflow Prevention, Air Gap",
+     "code": "Plumbing",
+     "note": "Observed an inadequate air gap at bar floor drains.",
+     "serious": false
+    },
+    {
+     "text": "Using a Handwashing Sink-Operation and Maintenance",
+     "code": "Operation and Maintenance",
+     "note": "Observed handwashing sink used for purposes other than handwashing. Location: Hand washing station in bar Manner: Observed mugs being stored inside hand washing sink that prevent the ability to properly wash hands. Using a Handwashing Sink-Operation and Maintenance",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "CAC-Food-090323-2026-2026-09-22",
+   "place_id": "sergios-bakery-and-cafe-2740-wyoming-ste-8-blvd-ne",
+   "name": "SERGIOS BAKERY AND CAFE",
+   "address": "2740 WYOMING STE #8 BLVD NE",
+   "date": "2026-09-22",
+   "result": "Approved",
+   "kind": "Corrective Action Compliance",
+   "city": "Albuquerque",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://github.com/silentpickle/nm_health/blob/main/data/archive/2026-09-20_2026-09-26_4526d9bed974.pdf#page=38",
+   "findings": [
+    {
+     "text": "Complaint",
+     "code": "Result of a Complaint",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "CAC-Food-090209-2026-2026-09-22",
+   "place_id": "sonic-drive-in-8-3110-juan-tabo-blvd-ne",
+   "name": "SONIC DRIVE IN 8",
+   "address": "3110 JUAN TABO BLVD NE",
+   "date": "2026-09-22",
+   "result": "Unsatisfactory Re-Inspection required",
+   "kind": "Corrective Action Compliance",
+   "city": "Albuquerque",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://github.com/silentpickle/nm_health/blob/main/data/archive/2026-09-20_2026-09-26_4526d9bed974.pdf#page=41",
+   "findings": [
+    {
+     "text": "Complaint",
+     "code": "Result of a Complaint",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "RT-FOODEST-108702-2026-2026-11-18",
+   "place_id": "sbarro-inc-unit-160-6600-menaul-ne",
+   "name": "SBARRO INC. UNIT # 160",
+   "address": "6600 MENAUL NE",
+   "date": "2026-11-18",
+   "result": "Conditional Approved",
+   "kind": "Routine Food Establishment Inspection",
+   "city": "Albuquerque",
+   "zip": "",
+   "lat": 35.10722,
+   "lng": -106.57476,
+   "score": "",
+   "order": "",
+   "link": "https://github.com/silentpickle/nm_health/blob/main/data/archive/2026-11-15_2026-11-21_4ae8b7bd6b1a.pdf#page=24",
+   "findings": [
+    {
+     "text": "Outer Openings, Protected",
+     "code": "Physical Facilities",
+     "note": "Observed doors to the outside that are not tight fitting, light can be seen at the edges of the receiving doors also chemical storage area 12inch by 1 inch hole ceiling corner.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "allegheny-county": [
+  {
+   "id": "1181296",
+   "place_id": "eggheads-saloon-1162-brookline-bo-15226",
+   "name": "Eggheads Saloon",
+   "address": "1162 BROOKLINE BO",
+   "date": "2026-03-03",
+   "result": "Imminent Hazzard - Closure",
+   "kind": "Comprehensive",
+   "city": "Pittsburgh",
+   "zip": "15226",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1181296",
+   "link": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=1c9cf8d8-f3db-4364-b925-d7078c2fb02f&filters=%7B%22inspection_id%22%3A%221181296%22%7D",
+   "findings": []
+  },
+  {
+   "id": "1003586",
+   "place_id": "hunan-cafe",
+   "name": "Hunan Cafe",
+   "address": "",
+   "date": "2026-01-06",
+   "result": "Inspected & Permitted",
+   "kind": "Comprehensive",
+   "city": "",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1003586",
+   "link": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=1c9cf8d8-f3db-4364-b925-d7078c2fb02f&filters=%7B%22inspection_id%22%3A%221003586%22%7D",
+   "findings": []
+  },
+  {
+   "id": "1134855",
+   "place_id": "sly-fox-brewery-at-the-highline-46-4th-st-15219",
+   "name": "Sly Fox Brewery at The Highline",
+   "address": "46 4TH ST",
+   "date": "2026-01-08",
+   "result": "Consumer Alert",
+   "kind": "Comprehensive",
+   "city": "Pittsburgh",
+   "zip": "15219",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1134855",
+   "link": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=1c9cf8d8-f3db-4364-b925-d7078c2fb02f&filters=%7B%22inspection_id%22%3A%221134855%22%7D",
+   "findings": []
+  },
+  {
+   "id": "1121899",
+   "place_id": "super-one-convenience-store-2601-braddock-av-15218",
+   "name": "Super One Convenience Store",
+   "address": "2601 BRADDOCK AV",
+   "date": "2025-12-22",
+   "result": "Follow Up Required",
+   "kind": "Comprehensive",
+   "city": "Pittsburgh",
+   "zip": "15218",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1121899",
+   "link": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=1c9cf8d8-f3db-4364-b925-d7078c2fb02f&filters=%7B%22inspection_id%22%3A%221121899%22%7D",
+   "findings": []
+  },
+  {
+   "id": "1134817",
+   "place_id": "la-cantina-by-madero-370-atwood-st-15213",
+   "name": "La Cantina by Madero",
+   "address": "370 ATWOOD ST",
+   "date": "2026-01-08",
+   "result": "Ordered to Close",
+   "kind": "Service Request",
+   "city": "Pittsburgh",
+   "zip": "15213",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1134817",
+   "link": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=1c9cf8d8-f3db-4364-b925-d7078c2fb02f&filters=%7B%22inspection_id%22%3A%221134817%22%7D",
+   "findings": []
+  },
+  {
+   "id": "1164818",
+   "place_id": "the-runaway-bar-lounge-426-lebanon-rd-15122",
+   "name": "The Runaway Bar & Lounge",
+   "address": "426 LEBANON RD",
+   "date": "2026-02-12",
+   "result": "No Entry - Closure",
+   "kind": "Change of Ownership",
+   "city": "West Mifflin",
+   "zip": "15122",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1164818",
+   "link": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=1c9cf8d8-f3db-4364-b925-d7078c2fb02f&filters=%7B%22inspection_id%22%3A%221164818%22%7D",
+   "findings": []
+  },
+  {
+   "id": "1124256",
+   "place_id": "papa-johns-mckeesport-408-lysle-blvd-15132",
+   "name": "Papa Johns -McKeesport",
+   "address": "408 LYSLE BLVD",
+   "date": "2025-12-24",
+   "result": "Inspected / Permit Denied",
+   "kind": "Consultation",
+   "city": "Mckeesport",
+   "zip": "15132",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1124256",
+   "link": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=1c9cf8d8-f3db-4364-b925-d7078c2fb02f&filters=%7B%22inspection_id%22%3A%221124256%22%7D",
+   "findings": []
+  }
+ ],
+ "anne-arundel-county": [
+  {
+   "id": "& Pizza #45/3353 Corridor Marketplace/2026-05-27/Reinspection/RE OPENED",
+   "place_id": "pizza-45-3353-corridor-marketplace",
+   "name": "& Pizza #45",
+   "address": "3353 Corridor Marketplace",
+   "date": "2026-05-27",
+   "result": "RE OPENED",
+   "kind": "Reinspection",
+   "city": "",
+   "zip": "20724",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://services2.arcgis.com/nUoGCkM6W8Wqdvvh/arcgis/rest/services/DOH_Restaurant_Inspection_Dataset_/FeatureServer/0/query?where=FID=6809&outFields=*&f=html",
+   "findings": []
+  },
+  {
+   "id": "& Pizza #45/3353 Corridor Marketplace/2026-05-27/Other Type/CLOSURE",
+   "place_id": "pizza-45-3353-corridor-marketplace",
+   "name": "& Pizza #45",
+   "address": "3353 Corridor Marketplace",
+   "date": "2026-05-27",
+   "result": "CLOSURE",
+   "kind": "Other Type",
+   "city": "",
+   "zip": "20724",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://services2.arcgis.com/nUoGCkM6W8Wqdvvh/arcgis/rest/services/DOH_Restaurant_Inspection_Dataset_/FeatureServer/0/query?where=FID=6811&outFields=*&f=html",
+   "findings": []
+  },
+  {
+   "id": "7-Eleven Store #23428F/5617 Ritchie Highway/2026-06-03/Complaint/",
+   "place_id": "7-eleven-store-23428f-5617-ritchie-highway",
+   "name": "7-Eleven Store #23428F",
+   "address": "5617 Ritchie Highway",
+   "date": "2026-06-03",
+   "result": "No overall result given",
+   "kind": "Complaint",
+   "city": "",
+   "zip": "21225",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://services2.arcgis.com/nUoGCkM6W8Wqdvvh/arcgis/rest/services/DOH_Restaurant_Inspection_Dataset_/FeatureServer/0/query?where=FID=7049&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "Critical item 2",
+     "code": "",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "7-Eleven Store #23428F/5617 Ritchie Highway/2026-06-03/2nd Reinspection/",
+   "place_id": "7-eleven-store-23428f-5617-ritchie-highway",
+   "name": "7-Eleven Store #23428F",
+   "address": "5617 Ritchie Highway",
+   "date": "2026-06-03",
+   "result": "No overall result given",
+   "kind": "2nd Reinspection",
+   "city": "",
+   "zip": "21225",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://services2.arcgis.com/nUoGCkM6W8Wqdvvh/arcgis/rest/services/DOH_Restaurant_Inspection_Dataset_/FeatureServer/0/query?where=FID=7050&outFields=*&f=html",
+   "findings": []
+  },
+  {
+   "id": "Dunkin Donuts/Baskin Robbins/3503 Laurel Fort Meade Rd./2026-07-21/Comprehensive/",
+   "place_id": "dunkin-donuts-baskin-robbins-3503-laurel-fort-meade-rd",
+   "name": "Dunkin Donuts/Baskin Robbins",
+   "address": "3503 Laurel Fort Meade Rd.",
+   "date": "2026-07-21",
+   "result": "No overall result given",
+   "kind": "Comprehensive",
+   "city": "",
+   "zip": "20724",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://services2.arcgis.com/nUoGCkM6W8Wqdvvh/arcgis/rest/services/DOH_Restaurant_Inspection_Dataset_/FeatureServer/0/query?where=FID=7895&outFields=*&f=html",
+   "findings": []
+  },
+  {
+   "id": "Dunkin Donuts/Baskin Robbins/2733 Annapolis Rd., Suite A/2026-07-21/Complaint/CLOSURE",
+   "place_id": "dunkin-donuts-baskin-robbins-2733-annapolis-rd-suite-a",
+   "name": "Dunkin Donuts/Baskin Robbins",
+   "address": "2733 Annapolis Rd., Suite A",
+   "date": "2026-07-21",
+   "result": "CLOSURE",
+   "kind": "Complaint",
+   "city": "",
+   "zip": "21076",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://services2.arcgis.com/nUoGCkM6W8Wqdvvh/arcgis/rest/services/DOH_Restaurant_Inspection_Dataset_/FeatureServer/0/query?where=FID=7899&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "Critical item 8",
+     "code": "",
+     "note": "",
+     "serious": true
+    }
+   ]
+  }
+ ],
+ "austin": [
+  {
+   "id": "1516975",
+   "place_id": "10192867",
+   "name": "La Fruta Feliz",
+   "address": "3124 Manor Rd",
+   "date": "2025-12-22",
+   "result": "Under 70 (Red)",
+   "kind": "Routine Inspection",
+   "city": "Austin",
+   "zip": "78723-5719",
+   "lat": 30.2868,
+   "lng": -97.70448,
+   "score": "64",
+   "order": "1516975",
+   "link": "https://data.austintexas.gov/resource/ecmv-9xxi.json?inspectionid=1516975",
+   "findings": []
+  },
+  {
+   "id": "1516958",
+   "place_id": "12399667",
+   "name": "LW - Hat Creek Burger Company",
+   "address": "1602 S FM 620 Rd Lakeway, TX 78734-6244",
+   "date": "2025-12-22",
+   "result": "70-89 (Yellow)",
+   "kind": "Routine Inspection",
+   "city": "Austin",
+   "zip": "78734-6244",
+   "lat": 30.3463,
+   "lng": -97.96542,
+   "score": "82",
+   "order": "1516958",
+   "link": "https://data.austintexas.gov/resource/ecmv-9xxi.json?inspectionid=1516958",
+   "findings": []
+  },
+  {
+   "id": "1516941",
+   "place_id": "10564903",
+   "name": "J.D's Market #4",
+   "address": "11720 FM 1826",
+   "date": "2025-12-22",
+   "result": "90+ (Green)",
+   "kind": "Routine Inspection",
+   "city": "Austin",
+   "zip": "78737-3807",
+   "lat": 30.19267,
+   "lng": -97.92506,
+   "score": "93",
+   "order": "1516941",
+   "link": "https://data.austintexas.gov/resource/ecmv-9xxi.json?inspectionid=1516941",
+   "findings": []
+  }
+ ],
+ "baltimore-county": [
+  {
+   "id": "FA0000054/1793201640000/Closed",
+   "place_id": "FA0000054",
+   "name": "AMF DUNDALK LANES #341",
+   "address": "1101 MERRITT BOULEVARD",
+   "date": "2026-10-28",
+   "result": "Closed",
+   "kind": "",
+   "city": "Dundalk",
+   "zip": "21222",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1793201640000",
+   "link": "https://bcgisapps.baltimorecountymd.gov/arcgis/rest/services/RestaurantClosure/MapServer/1/query?where=FACILITY_ID=%27FA0000054%27&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "Sewage backup or overflow",
+     "code": "",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "FA0000054/1793283480000/Reopened",
+   "place_id": "FA0000054",
+   "name": "AMF DUNDALK LANES #341",
+   "address": "1101 MERRITT BOULEVARD",
+   "date": "2026-10-29",
+   "result": "Reopened",
+   "kind": "",
+   "city": "Dundalk",
+   "zip": "21222",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1793283480000",
+   "link": "https://bcgisapps.baltimorecountymd.gov/arcgis/rest/services/RestaurantClosure/MapServer/1/query?where=FACILITY_ID=%27FA0000054%27&outFields=*&f=html",
+   "findings": []
+  },
+  {
+   "id": "FA0008680/1777134600000/Closed",
+   "place_id": "FA0008680",
+   "name": "BREAKING THE BORDERS-2390354",
+   "address": "307 MARY LOU AVENUE",
+   "date": "2026-04-25",
+   "result": "Closed",
+   "kind": "",
+   "city": "Glen Burnie",
+   "zip": "21260",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1777134600000",
+   "link": "https://bcgisapps.baltimorecountymd.gov/arcgis/rest/services/RestaurantClosure/MapServer/1/query?where=FACILITY_ID=%27FA0008680%27&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "",
+     "code": "",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "FA0008680/1777383660000/Reopened",
+   "place_id": "FA0008680",
+   "name": "BREAKING THE BORDERS-2390354",
+   "address": "307 MARY LOU AVENUE",
+   "date": "2026-04-28",
+   "result": "Reopened",
+   "kind": "",
+   "city": "Glen Burnie",
+   "zip": "21260",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1777383660000",
+   "link": "https://bcgisapps.baltimorecountymd.gov/arcgis/rest/services/RestaurantClosure/MapServer/1/query?where=FACILITY_ID=%27FA0008680%27&outFields=*&f=html",
+   "findings": []
+  },
+  {
+   "id": "FA0000054/1773413880000/Closed",
+   "place_id": "FA0000054",
+   "name": "AMF DUNDALK LANES #341",
+   "address": "1101 MERRITT BOULEVARD",
+   "date": "2026-03-13",
+   "result": "Closed",
+   "kind": "",
+   "city": "Dundalk",
+   "zip": "21222",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1773413880000",
+   "link": "https://bcgisapps.baltimorecountymd.gov/arcgis/rest/services/RestaurantClosure/MapServer/1/query?where=FACILITY_ID=%27FA0000054%27&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "Insufficient hot and cold running water",
+     "code": "",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "FA0000054/1776988800000/Reopened",
+   "place_id": "FA0000054",
+   "name": "AMF DUNDALK LANES #341",
+   "address": "1101 MERRITT BOULEVARD",
+   "date": "2026-04-23",
+   "result": "Reopened",
+   "kind": "",
+   "city": "Dundalk",
+   "zip": "21222",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1776988800000",
+   "link": "https://bcgisapps.baltimorecountymd.gov/arcgis/rest/services/RestaurantClosure/MapServer/1/query?where=FACILITY_ID=%27FA0000054%27&outFields=*&f=html",
+   "findings": []
+  }
+ ],
+ "beaumont": [
+  {
+   "id": "EHI2025-11401/1774970258000",
+   "place_id": "team-gilliam-snack-and-food-shack-30-066-94-129",
+   "name": "Team Gilliam Snack and Food Shack",
+   "address": "",
+   "date": "2026-03-31",
+   "result": "Grade B",
+   "kind": "",
+   "city": "Beaumont",
+   "zip": "",
+   "lat": 30.06611231142252,
+   "lng": -94.12895470653739,
+   "score": "86",
+   "order": "1774970258000",
+   "link": "https://cityworks.beaumonttexas.gov/attachments/576891/FoodInspectionRpt.pdf",
+   "findings": []
+  },
+  {
+   "id": "EHI2025-13020/1780500181000",
+   "place_id": "rock-n-crab-30-120-94-159",
+   "name": "Rock’n Crab",
+   "address": "",
+   "date": "2026-06-03",
+   "result": "Grade C",
+   "kind": "",
+   "city": "Beaumont",
+   "zip": "",
+   "lat": 30.120479373912605,
+   "lng": -94.15876353044119,
+   "score": "77",
+   "order": "1780500181000",
+   "link": "https://cityworks.beaumonttexas.gov/attachments/588014/FoodInspectionRpt.pdf",
+   "findings": []
+  },
+  {
+   "id": "EHI2023-6652/1772622471000",
+   "place_id": "jackson-s-meat-house-food-30-057-94-101",
+   "name": "Jackson's Meat House-Food",
+   "address": "",
+   "date": "2026-03-04",
+   "result": "Grade A",
+   "kind": "",
+   "city": "Beaumont",
+   "zip": "",
+   "lat": 30.056543889937196,
+   "lng": -94.10141418389583,
+   "score": "98",
+   "order": "1772622471000",
+   "link": "https://cityworks.beaumonttexas.gov/attachments/540982/FoodInspectionRpt.pdf",
+   "findings": []
+  }
+ ],
+ "boulder-county": [
+  {
+   "id": "FA0000481/2026-04-20T16:43:00.000/Re-Inspection/Pass",
+   "place_id": "FA0000481",
+   "name": "BOULDER SOCIAL",
+   "address": "1600 38TH STREET",
+   "date": "2026-04-20",
+   "result": "Pass",
+   "kind": "Re-Inspection",
+   "city": "Boulder",
+   "zip": "80301",
+   "lat": 40.01503,
+   "lng": -105.24597,
+   "score": "0",
+   "order": "2026-04-20T16:43:00.000",
+   "link": "https://data.colorado.gov/resource/6ytb-f2cq.json?business_id=FA0000481",
+   "findings": [
+    {
+     "text": "Person in charge discarded un-used curing salt.",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "FA0000534/2026-03-06T14:19:00.000/Routine/Closure",
+   "place_id": "FA0000534",
+   "name": "BUTTON ROCK BAKERY & DELI",
+   "address": "400 W SOUTH BOULDER ROAD",
+   "date": "2026-03-06",
+   "result": "Closure",
+   "kind": "Routine",
+   "city": "Lafayette",
+   "zip": "80026",
+   "lat": 39.98599,
+   "lng": -105.09496,
+   "score": "20",
+   "order": "2026-03-06T14:19:00.000",
+   "link": "https://data.colorado.gov/resource/6ytb-f2cq.json?business_id=FA0000534",
+   "findings": [
+    {
+     "text": "8-404.11 Ceasing Operations and Reporting. The facility's drainage by the dishwashing machine has sewage overflow. Permit holder shall immediately discontinue operations and notify the regulatory authority if an imminent health hazard may exist because of an emergency such as a fire, flood, extended interruption of electrical or water service, SEWAGE backup, misuse of poisonous or toxic materials, onset of an apparent foodborne illness outbreak, gross insanitary occurrence or condition, or other circumstance that may endanger public health. After discussing with supervisor, it was decided to close the facility until the sewage overflow is completely fixed. Talked to staff and owners and the facility was immediately closed to the public. The owner will reach out to BCPH for a reopening inspection.",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "FA0001656/2026-03-17T12:32:00.000/Routine/Reinspection Required",
+   "place_id": "FA0001656",
+   "name": "SAPPORO SUSHI AND GRILL",
+   "address": "2930 ARAPAHOE ROAD",
+   "date": "2026-03-17",
+   "result": "Reinspection Required",
+   "kind": "Routine",
+   "city": "Erie",
+   "zip": "80516",
+   "lat": 40.01527,
+   "lng": -105.10052,
+   "score": "57",
+   "order": "2026-03-17T12:32:00.000",
+   "link": "https://data.colorado.gov/resource/6ytb-f2cq.json?business_id=FA0001656",
+   "findings": [
+    {
+     "text": "2-401.11 Eating - observed the cook eating at the cooking line. Employees shall not eat while operating and they must eat in assigned areas only.",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "3-301.11 Preventing contamination from hands. Observed the cook touching cooked chicken then immediately placed food in the customer's plate. Employees shall never touch ready to eat foods. They must use gloves, tongs or othwe utensils to prevent contamination.",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "5-205.11 Hand sink accessible. The hand sink by the cooking line was being used to store containers making it not easily accessible for hand washing. Always have all of your hand sinks easily accessible to allow employees to wash their hands.",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "3-501.13 - Thawing. Observed frozen fish being thawed inside a container with standing water and not completely submerged. Thawing must be done under running cold water and completely submerged. Otherwise place in refrigerator a couple of days before using.",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "3-602.12 Allergens - The facility does not have a written notification for the major food allergens to protect customers. Provided a handout with proper written notification of allergens.",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "cambridge": [
+  {
+   "id": "1424278",
+   "place_id": "blue-bottle-coffee-88-ames-st",
+   "name": "Blue Bottle Coffee",
+   "address": "88 Ames St",
+   "date": "2026-01-03",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "Cambridge",
+   "zip": "02142",
+   "lat": 42.363262,
+   "lng": -71.08779,
+   "score": "",
+   "order": "1424278",
+   "link": "https://data.cambridgema.gov/resource/ryb9-qzmw.json?id=1424278",
+   "findings": [
+    {
+     "text": "",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "chicago": [
+  {
+   "id": "2629935",
+   "place_id": "3056751",
+   "name": "SAZON ZULIANO PA' QUE EL OSO",
+   "address": "2300 S THROOP ST",
+   "date": "2026-01-20",
+   "result": "Fail",
+   "kind": "License",
+   "city": "Chicago",
+   "zip": "60608",
+   "lat": 41.85045102427,
+   "lng": -87.65879785567869,
+   "score": "",
+   "order": "2629935",
+   "link": "https://data.cityofchicago.org/resource/4ijn-s7e5.json?inspection_id=2629935",
+   "findings": [
+    {
+     "text": "HOT & COLD WATER AVAILABLE; ADEQUATE PRESSURE",
+     "code": "50",
+     "note": "NOHOT WATER ON SITE AT TIME OF INSPECTION INSTRUCTED TO CORRECT AND MAINTAIN WATER HOT",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "2629810",
+   "place_id": "26871",
+   "name": "PERSHING MAGNET SCHOOL",
+   "address": "3200 S Calumet (334E)",
+   "date": "2026-01-15",
+   "result": "Pass",
+   "kind": "Canvass",
+   "city": "Chicago",
+   "zip": "60616",
+   "lat": 41.83649004697288,
+   "lng": -87.61837372400701,
+   "score": "",
+   "order": "2629810",
+   "link": "https://data.cityofchicago.org/resource/4ijn-s7e5.json?inspection_id=2629810",
+   "findings": [
+    {
+     "text": "PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN",
+     "code": "55",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "2636313",
+   "place_id": "3025674",
+   "name": "THAT'S A BURGER",
+   "address": "135 N KEDZIE AVE",
+   "date": "2026-05-06",
+   "result": "Business Not Located",
+   "kind": "Non-Inspection",
+   "city": "Chicago",
+   "zip": "60612",
+   "lat": 41.88390509704504,
+   "lng": -87.70605925083947,
+   "score": "",
+   "order": "2636313",
+   "link": "https://data.cityofchicago.org/resource/4ijn-s7e5.json?inspection_id=2636313",
+   "findings": []
+  },
+  {
+   "id": "2640055",
+   "place_id": "2840813",
+   "name": "JERK MAN",
+   "address": "7723 S STATE ST",
+   "date": "2026-07-23",
+   "result": "Out of Business",
+   "kind": "Short Form Complaint",
+   "city": "Chicago",
+   "zip": "60619",
+   "lat": 41.753882490600866,
+   "lng": -87.62448276022418,
+   "score": "",
+   "order": "2640055",
+   "link": "https://data.cityofchicago.org/resource/4ijn-s7e5.json?inspection_id=2640055",
+   "findings": [
+    {
+     "text": "PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN",
+     "code": "55",
+     "note": "NOTED HOLE IN FLOOR COVERED BY BROKEN TILES, INSTRUCTED TO PROPERLY REPAIR OR USE PROPER COVERING FOR ACCESSIBILITY BUT TO PREVENT PEST ENTRY/ HARBORAGE. ALSO NOTED CLUTTER IN KITCHEN OFFICES AND OUTDOOR STORAGE WITH UNUSED EQUIPMENT AND SCRAP MATERIALS. INSTRUCTED MANAGER TO REMOVE ALL UNNECESSARY ARTICLES TO PREVENT PEST HARBORAGE.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "2642931",
+   "place_id": "29111",
+   "name": "Randolph Magnet",
+   "address": "7316 S Hoyne (2100W)",
+   "date": "2026-09-18",
+   "result": "Pass w/ Conditions",
+   "kind": "Canvass",
+   "city": "Chicago",
+   "zip": "60636",
+   "lat": 41.76059741181121,
+   "lng": -87.67600175472701,
+   "score": "",
+   "order": "2642931",
+   "link": "https://data.cityofchicago.org/resource/4ijn-s7e5.json?inspection_id=2642931",
+   "findings": [
+    {
+     "text": "PERSONAL CLEANLINESS",
+     "code": "40",
+     "note": "Food handler with long fingernails, instructed to trim. Priority foundation violation 7-38-010.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "2646211",
+   "place_id": "2786776",
+   "name": "TWEETY DEES DAYCARE CENTER",
+   "address": "7322 S DAMEN AVE",
+   "date": "2026-11-02",
+   "result": "No Entry",
+   "kind": "Canvass Re-Inspection",
+   "city": "Chicago",
+   "zip": "60636",
+   "lat": 41.76044180103881,
+   "lng": -87.67356524355161,
+   "score": "",
+   "order": "2646211",
+   "link": "https://data.cityofchicago.org/resource/4ijn-s7e5.json?inspection_id=2646211",
+   "findings": [
+    {
+     "text": "ADEQUATE HANDWASHING SINKS PROPERLY SUPPLIED AND ACCESSIBLE",
+     "code": "10",
+     "note": ": No hot running water provided at kitchen hand wash sink.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "2646874",
+   "place_id": "17186",
+   "name": "TOON'S BAR & GRILL",
+   "address": "3857 N SOUTHPORT AVE",
+   "date": "2026-11-17",
+   "result": "Not Ready",
+   "kind": "Short Form Complaint",
+   "city": "Chicago",
+   "zip": "60613",
+   "lat": 41.95240164062764,
+   "lng": -87.66401827319031,
+   "score": "",
+   "order": "2646874",
+   "link": "https://data.cityofchicago.org/resource/4ijn-s7e5.json?inspection_id=2646874",
+   "findings": [
+    {
+     "text": "NON-FOOD/FOOD CONTACT SURFACES CLEAN",
+     "code": "49",
+     "note": "4-602.13 CLEAN THE GREASE BUILDUP INSIDE OF THE DEEP FRYERS. CLEAN THE DUST BUILDUP ON THE WIRE STORAGE SHELVES IN THE FOOD PREP AREA",
+     "serious": false
+    },
+    {
+     "text": "PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN",
+     "code": "55",
+     "note": "6-501.12 CLEAN THE GREASE ON THE FLOOR BENEATH THE COOKING EQUIPMENT.",
+     "serious": false
+    },
+    {
+     "text": "ALL FOOD EMPLOYEES HAVE FOOD HANDLER TRAINING",
+     "code": "57",
+     "note": "2-102.13 OBSERVED A FOOD HANDLING EMPLOYEE WITHOUT A FOOD HANDLER TRAINING CERTIFICATE. MANAGEMENT INSTRUCTED THAT ALL FOOD HANDLING EMPLOYEES MUST SHOW VALID PROOF OF FOOD HANDLER TRAINING.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "cincinnati": [
+  {
+   "id": "CIN-HEFD-000846-26IN2/488751",
+   "place_id": "CIN-HEFD-000846",
+   "name": "WALNUT HILLS HIGH SCHOOL",
+   "address": "3250 VICTORY PKWY",
+   "date": "2026-09-25",
+   "result": "Cancelled",
+   "kind": "Routine",
+   "city": "Cincinnati",
+   "zip": "45207",
+   "lat": 39.14088378005975,
+   "lng": -84.48023061,
+   "score": "",
+   "order": "000488751",
+   "link": "https://data.cincinnati-oh.gov/resource/rg6p-b3h3.json?recordnum_insp=CIN-HEFD-000846-26IN2",
+   "findings": [
+    {
+     "text": "Food-Contact Surfaces of Cooking Equipment and Pans and Nonfood-Contact Surfaces Equipment",
+     "code": "4.5(A)(2)(3)",
+     "note": "The food contact surfaces of cooking equipment and pans and Nonfood contact surfaces of equipment are to be kept free of an accumulation of dust, dirt, food residue, and other debris. Observed dust and dirt build up on ceiling and on fan in walk in fridge",
+     "serious": false
+    },
+    {
+     "text": "Thawing TCS",
+     "code": "3.4(C)",
+     "note": "TCS food was improperly thawed. Observed rolling rack of pizza, tater tots, and chicken strips sitting infront the ovens",
+     "serious": false
+    },
+    {
+     "text": "I. Employee Health - Management and Personnel - Employee Health",
+     "code": "2.1(A)",
+     "note": "License holder did not ensure food employee(s) report certain diseases, symptoms or high risk situations as obligated by law including providing necessary additional information. Missing employee health form for one worker -PIC printed and had employee sign form",
+     "serious": false
+    },
+    {
+     "text": "VI. Time/Temperature Controlled Safety Food - Ready-to-eat, TCS - date marking",
+     "code": "3.4(G)(4)",
+     "note": "Date marking was not done in a consistent manner according to the code. Observed shredded cheese dated for 8 days instead of 7 days. -PIC correctly dated the shredded cheese",
+     "serious": false
+    },
+    {
+     "text": "V. Food from Approved Source - Package Integrity - Specifications for Receiving",
+     "code": "3.1(L)",
+     "note": "Food packaging does not protect food from contamination. Observed diced tomatoes dented can -PIC removed the can",
+     "serious": false
+    },
+    {
+     "text": "Repairing",
+     "code": "6.4(A)",
+     "note": "The physical facilities were not maintained in good repair. Observed the ceiling peeling and ceiling debris on ground in staff locker room Observed water damage on ceiling, ceiling bowing down, and bubbling on wall in staff restroom Observed water damage and dust build up on the ceiling in staff lounge Observed water damage on ceiling in hallway of walk in freezers",
+     "serious": false
+    },
+    {
+     "text": "Equipment - Good Repair and Proper Adjustment",
+     "code": "4.4(A)(2)",
+     "note": "Equipment components were not intact, tight or properly adjusted. Observed ice build up inside milk cooler #1 of little kids kitchen Observed the light not working in hood #2 Observed the fan not working in hood #2",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "CIN-HEFD-001060-26IN1/390745",
+   "place_id": "CIN-HEFD-001060",
+   "name": "TQL STADIUM - CONCESSION 128",
+   "address": "1501 CENTRAL PKWY",
+   "date": "2026-04-25",
+   "result": "Approved - Minor Violations",
+   "kind": "Routine",
+   "city": "Cincinnati",
+   "zip": "45214",
+   "lat": 39.11114412005978,
+   "lng": -84.52110102,
+   "score": "",
+   "order": "000390745",
+   "link": "https://data.cincinnati-oh.gov/resource/rg6p-b3h3.json?recordnum_insp=CIN-HEFD-001060-26IN1",
+   "findings": [
+    {
+     "text": "Display of License",
+     "code": "3701-21-02(I)",
+     "note": "FSO license not displayed onsite.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "CIN-HEFD-000541-26IN2/495812",
+   "place_id": "CIN-HEFD-000541",
+   "name": "UNITED DAIRY FARMERS #168",
+   "address": "5800 GLENWAY AV",
+   "date": "2026-10-15",
+   "result": "Approved - Violations Abated",
+   "kind": "Routine",
+   "city": "Cincinnati",
+   "zip": "45238",
+   "lat": 39.13724809005975,
+   "lng": -84.61434296,
+   "score": "",
+   "order": "000495812",
+   "link": "https://data.cincinnati-oh.gov/resource/rg6p-b3h3.json?recordnum_insp=CIN-HEFD-000541-26IN2",
+   "findings": [
+    {
+     "text": "Toilet room receptacle - covered",
+     "code": "5.4(H)",
+     "note": "There is no covered receptacle in women's/unisex bathroom.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "CIN-HEFD-002343-25IN2/369400",
+   "place_id": "CIN-HEFD-002343",
+   "name": "FIFTH THIRD BANK - MOB",
+   "address": "5001 KINGSLEY DR",
+   "date": "2026-01-05",
+   "result": "Approved - No Violations",
+   "kind": "Routine",
+   "city": "Cincinnati",
+   "zip": "45227",
+   "lat": 39.16764805005972,
+   "lng": -84.41089194,
+   "score": "",
+   "order": "000369400",
+   "link": "https://data.cincinnati-oh.gov/resource/rg6p-b3h3.json?recordnum_insp=CIN-HEFD-002343-25IN2",
+   "findings": [
+    {
+     "text": "Food Storage Containers - Identified with Common Name of Food",
+     "code": "3.2(D)",
+     "note": "Working containers of food are not properly labeled.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "CIN-HEFD-002192-25IN2/373675",
+   "place_id": "CIN-HEFD-002192",
+   "name": "KROGER #465 - SNOWFOX SUSHI",
+   "address": "4613 MARBURG AV",
+   "date": "2026-02-18",
+   "result": "Not In Compliance",
+   "kind": "Routine",
+   "city": "Cincinnati",
+   "zip": "45209",
+   "lat": 39.160098100059734,
+   "lng": -84.42722287,
+   "score": "",
+   "order": "000373675",
+   "link": "https://data.cincinnati-oh.gov/resource/rg6p-b3h3.json?recordnum_insp=CIN-HEFD-002192-25IN2",
+   "findings": [
+    {
+     "text": "Temperature Measuring Device - Functionality",
+     "code": "4.1(Z)",
+     "note": "Temperature measuring device for a prop coolerimproper design.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "delaware": [
+  {
+   "id": "3 Countries Pizzeria 2/3 South Orange Street/2026-10-05/Routine",
+   "place_id": "3-countries-pizzeria-2-3-south-orange-street",
+   "name": "3 Countries Pizzeria 2",
+   "address": "3 South Orange Street",
+   "date": "2026-10-05",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Wilmington",
+   "zip": "19801",
+   "lat": 39.73742,
+   "lng": -75.55492,
+   "score": "",
+   "order": "",
+   "link": "https://data.delaware.gov/resource/384s-wygj.json?restname=3+Countries+Pizzeria+2&insp_date=2026-10-05T00%3A00%3A00.000",
+   "findings": [
+    {
+     "text": "",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "detroit": [
+  {
+   "id": "73670",
+   "place_id": "3858",
+   "name": "Pollos Los Gallos",
+   "address": "7135 DIX AVE",
+   "date": "2026-02-06",
+   "result": "No inspection made",
+   "kind": "Attempt inspection",
+   "city": "Detroit",
+   "zip": "48209",
+   "lat": 42.316334999999995,
+   "lng": -83.12220899999998,
+   "score": "",
+   "order": "73670",
+   "link": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/food_service_establishment_inspections/FeatureServer/1/query?where=inspection_id=73670&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "(A) READY-TO-EAT, POTENTIALLY HAZARDOUS FOOD (TIME/TEMPERATURE CONTROL FOR SAFETY FOOD) prepared and held refrigerated for more than 24 hours in a FOOD ESTABLISHMENT shall be clearly marked at the time of preparation to indicate the date or day by which the FOOD shall be consumed. (Pf) (B) A container of refrigerated, commercially prepared READY-TO-EAT POTENTIALLY HAZARDOUS FOOD (TIME/TEMPERATURE CONTROL FOR SAFETY FOOD) shall be clearly marked, at the time the original container is opened in a FOOD ESTABLISHMENT, to indicate the date or day by which the FOOD shall be consumed. (Pf) A date marking system that does not exceed 7 days, including date of preparation, or opening is to be used. (Pf)",
+     "code": "3-501.17",
+     "note": "Improperly date marked",
+     "serious": false
+    },
+    {
+     "text": "PLUMBING FIXTURES such as HANDWASHING SINKS, toilets, and urinals shall be cleaned as often as necessary to keep them clean.",
+     "code": "6-501.18",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Each HANDWASHING SINK or group of 2 adjacent HANDWASHING SINKS shall be provided with a supply of hand cleaning liquid, powder, or bar soap. (Pf)",
+     "code": "6-301.11",
+     "note": "Not provided",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "74247",
+   "place_id": "2319",
+   "name": "Golightly EEC Elementary",
+   "address": "630 E Palmer Ave",
+   "date": "2026-03-19",
+   "result": "Not in compliance",
+   "kind": "Routine Inspection",
+   "city": "Detroit",
+   "zip": "48202",
+   "lat": 42.36540178499999,
+   "lng": -83.059281013,
+   "score": "",
+   "order": "74247",
+   "link": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/food_service_establishment_inspections/FeatureServer/1/query?where=inspection_id=74247&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "A PLUMBING SYSTEM shall be: (A) Repaired according to LAW; (P) and (B) Maintained in good repair.",
+     "code": "5-205.15",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "74677",
+   "place_id": "1222",
+   "name": "Edison Elementary School",
+   "address": "17045 GRAND RIVER AVE",
+   "date": "2026-04-14",
+   "result": "In compliance",
+   "kind": "Routine Inspection",
+   "city": "Detroit",
+   "zip": "48227",
+   "lat": 42.39783865199999,
+   "lng": -83.21331690099998,
+   "score": "",
+   "order": "74677",
+   "link": "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/food_service_establishment_inspections/FeatureServer/1/query?where=inspection_id=74677&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "PHYSICAL FACILITIES shall be maintained in good repair.",
+     "code": "6-501.11",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "fairfax-county": [
+  {
+   "id": "3769376",
+   "place_id": "HFOOD-000010976",
+   "name": "NORTHERN VIRGINIA ACADEMY",
+   "address": "6396 LINCOLNIA RD",
+   "date": "2026-01-06",
+   "result": "Partial Pass",
+   "kind": "",
+   "city": "Alexandria",
+   "zip": "22312",
+   "lat": 38.83187854792862,
+   "lng": -77.15157383010943,
+   "score": "",
+   "order": "1767702577000",
+   "link": "https://www.fairfaxcounty.gov/gispub2/rest/services/Health/PermittedFoodEstablishments/FeatureServer/1/query?where=INSPECTIONID=%273769376%27&outFields=*&f=pjson",
+   "findings": []
+  },
+  {
+   "id": "3954516",
+   "place_id": "HFOOD-000023291",
+   "name": "LIVE CRAWFISH & SEAFOOD",
+   "address": "6168 ARLINGTON BLVD",
+   "date": "2026-01-08",
+   "result": "Failed - Self Closed",
+   "kind": "",
+   "city": "Falls Church",
+   "zip": "22044",
+   "lat": 38.869864748531775,
+   "lng": -77.14661095406048,
+   "score": "",
+   "order": "1767902688000",
+   "link": "https://www.fairfaxcounty.gov/gispub2/rest/services/Health/PermittedFoodEstablishments/FeatureServer/1/query?where=INSPECTIONID=%273954516%27&outFields=*&f=pjson",
+   "findings": []
+  },
+  {
+   "id": "3627655",
+   "place_id": "HFOOD-000022859",
+   "name": "COSTCO WHOLESALE #1115",
+   "address": "7940 RICHMOND HWY",
+   "date": "2026-01-23",
+   "result": "Passed",
+   "kind": "",
+   "city": "Alexandria",
+   "zip": "22306",
+   "lat": 38.74162232273567,
+   "lng": -77.08719306742954,
+   "score": "",
+   "order": "1769186925000",
+   "link": "https://www.fairfaxcounty.gov/gispub2/rest/services/Health/PermittedFoodEstablishments/FeatureServer/1/query?where=INSPECTIONID=%273627655%27&outFields=*&f=pjson",
+   "findings": []
+  },
+  {
+   "id": "4076401",
+   "place_id": "HFOOD-000041626",
+   "name": "EAST WIND RESTAURANT",
+   "address": "10414 MAIN ST",
+   "date": "2026-05-12",
+   "result": "Failed",
+   "kind": "",
+   "city": "Fairfax",
+   "zip": "22030",
+   "lat": 38.846293679267916,
+   "lng": -77.3058934755572,
+   "score": "",
+   "order": "1778622142000",
+   "link": "https://www.fairfaxcounty.gov/gispub2/rest/services/Health/PermittedFoodEstablishments/FeatureServer/1/query?where=INSPECTIONID=%274076401%27&outFields=*&f=pjson",
+   "findings": []
+  }
+ ],
+ "florida": [
+  {
+   "id": "13725747",
+   "place_id": "2510213",
+   "name": "MR LEE'S CHINESE RESTAURANT",
+   "address": "6560 NW 186 ST",
+   "date": "2026-07-01",
+   "result": "Emergency Order Callback Complied",
+   "kind": "Complaint Full",
+   "city": "Miami Lakes",
+   "zip": "33015",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3701438-002",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=13725747&id=2510213",
+   "findings": [
+    {
+     "text": "Basic violations: 1",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "13765244",
+   "place_id": "9791727",
+   "name": "LAUREL",
+   "address": "350 OCEAN DR",
+   "date": "2026-07-13",
+   "result": "Insp. Completed - Warning Given, Pending",
+   "kind": "Routine - Food",
+   "city": "Miami Beach",
+   "zip": "33139",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3726751-001",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=13765244&id=9791727",
+   "findings": [
+    {
+     "text": "High Priority violations: 3",
+     "code": "",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Basic violations: 4",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "10842300",
+   "place_id": "8120725",
+   "name": "THE SAVOY HOTEL",
+   "address": "425-455 OCEAN DR",
+   "date": "2026-07-07",
+   "result": "Call Back - Complied",
+   "kind": "Routine - Food",
+   "city": "Miami Beach",
+   "zip": "33139",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3578661-002",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=10842300&id=8120725",
+   "findings": [
+    {
+     "text": "Basic violations: 4",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "13642761",
+   "place_id": "9895155",
+   "name": "LITTLE CAESARS PIZZA",
+   "address": "3493 S. CONGRESS AVE",
+   "date": "2026-07-14",
+   "result": "Administrative determination recommended",
+   "kind": "Food-Licensing Inspection",
+   "city": "Palm Springs",
+   "zip": "33461",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3692876-001",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=13642761&id=9895155",
+   "findings": [
+    {
+     "text": "High Priority violations: 5",
+     "code": "",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "13845158",
+   "place_id": "10006351",
+   "name": "APPLEBEE'S NEIGHBORHOOD GRILL & BAR",
+   "address": "4006 W HILLSBOROUGH AVE",
+   "date": "2026-07-14",
+   "result": "Emergency Order Callback Not Complied",
+   "kind": "Food-Licensing Inspection",
+   "city": "Tampa",
+   "zip": "33614",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3700908-002",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=13845158&id=10006351",
+   "findings": [
+    {
+     "text": "Basic violations: 9",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "13727822",
+   "place_id": "6207303",
+   "name": "BUTTMAN BBQ LLC",
+   "address": "9849 US HIGHWAY 41 SOUTH",
+   "date": "2026-10-22",
+   "result": "Administrative complaint recommended",
+   "kind": "Routine - Food",
+   "city": "Gibsonton",
+   "zip": "33534",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1336280-001",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=13727822&id=6207303",
+   "findings": [
+    {
+     "text": "Basic violations: 2",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "13694658",
+   "place_id": "8399603",
+   "name": "CAMP MARGARITAVILLE AUBURNDALE",
+   "address": "361 DENTON AVE",
+   "date": "2026-07-14",
+   "result": "Call Back - Admin. complaint recommended",
+   "kind": "Routine - Food",
+   "city": "Auburndale",
+   "zip": "33823",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1318404-002",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=13694658&id=8399603",
+   "findings": [
+    {
+     "text": "Basic violations: 1",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "13878702",
+   "place_id": "7907912",
+   "name": "KAZU SUSHI BURRITO",
+   "address": "117 W ADAMS ST",
+   "date": "2026-08-13",
+   "result": "Emergency Order Callback Time Extension",
+   "kind": "Complaint Full",
+   "city": "Jacksonville",
+   "zip": "32202",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3763731-003",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=13878702&id=7907912",
+   "findings": [
+    {
+     "text": "Basic violations: 2",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "13643808",
+   "place_id": "9874866",
+   "name": "SOUL OUT KITCHEN",
+   "address": "2056 EMERSON ST",
+   "date": "2026-09-17",
+   "result": "Warning Issued",
+   "kind": "Food-Licensing Inspection",
+   "city": "Jacksonville",
+   "zip": "32207",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1333012-001",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=13643808&id=9874866",
+   "findings": [
+    {
+     "text": "Basic violations: 3",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "13821248",
+   "place_id": "9598251",
+   "name": "PIZZA PER-BELLINI",
+   "address": "3100 SW COLLEGE RD SPACE 202-2",
+   "date": "2026-07-07",
+   "result": "Emergency order recommended",
+   "kind": "Complaint Full",
+   "city": "Ocala",
+   "zip": "34474",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3755801-001",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=13821248&id=9598251",
+   "findings": [
+    {
+     "text": "Basic violations: 1",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "13659661",
+   "place_id": "5578169",
+   "name": "ROUX 30A",
+   "address": "114 LOGAN LN STE 1",
+   "date": "2026-07-08",
+   "result": "Call Back - Extension given, pending",
+   "kind": "Routine - Food",
+   "city": "Santa Rosa Beach",
+   "zip": "32459",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1131941-002",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=13659661&id=5578169",
+   "findings": [
+    {
+     "text": "Basic violations: 1",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "10729300",
+   "place_id": "9423021",
+   "name": "CHIPOTLE MEXICAN GRILL",
+   "address": "5320 33RD ST E",
+   "date": "2026-07-10",
+   "result": "Inspection Completed - No Further Action",
+   "kind": "Food-Licensing Inspection",
+   "city": "Bradenton",
+   "zip": "34203",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3571972-001",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=10729300&id=9423021",
+   "findings": [
+    {
+     "text": "Basic violations: 1",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "king-county": [
+  {
+   "id": "PFE-RT-0458082-2026",
+   "place_id": "PFE-PR-3127530",
+   "name": "Burritos California",
+   "address": "1001 E PINE ST",
+   "date": "2026-05-08",
+   "result": "Unsatisfactory",
+   "kind": "Routine Inspection/Field Review",
+   "city": "Seattle",
+   "zip": "98122",
+   "lat": null,
+   "lng": null,
+   "score": "25",
+   "order": "",
+   "link": "https://data.kingcounty.gov/resource/r878-4sxa.json?inspection_serial_num=PFE-RT-0458082-2026",
+   "findings": [
+    {
+     "text": "Proper cooling procedure",
+     "code": "1600",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "PFE-RT-163414-2026",
+   "place_id": "PFE-PR-3150542",
+   "name": "Delta Airlines",
+   "address": "17801 INTERNATIONAL BLVD, A",
+   "date": "2026-10-02",
+   "result": "Satisfactory",
+   "kind": "Return Inspection",
+   "city": "Seatac",
+   "zip": "98158",
+   "lat": null,
+   "lng": null,
+   "score": "25",
+   "order": "",
+   "link": "https://data.kingcounty.gov/resource/r878-4sxa.json?inspection_serial_num=PFE-RT-163414-2026",
+   "findings": [
+    {
+     "text": "Proper cooling procedure",
+     "code": "1600",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "SFE-RT-0461096-2025",
+   "place_id": "SFE-PR-3134070",
+   "name": "T-MOBILE PARK",
+   "address": "1250 1ST AVE S",
+   "date": "2026-04-10",
+   "result": "Closed by the inspection",
+   "kind": "Routine Inspection/Field Review",
+   "city": "Seattle",
+   "zip": "98134",
+   "lat": null,
+   "lng": null,
+   "score": "35",
+   "order": "",
+   "link": "https://data.kingcounty.gov/resource/r878-4sxa.json?inspection_serial_num=SFE-RT-0461096-2025",
+   "findings": [
+    {
+     "text": "Adequate handwashing facilities",
+     "code": "0600",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Hands washed as required",
+     "code": "0400",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "PFE-RT-0457827-2025",
+   "place_id": "PFE-PR-3127164",
+   "name": "UNIV. CHRIST. UNION WOMEN",
+   "address": "4554 16TH AVE NE",
+   "date": "2026-03-05",
+   "result": "Complete",
+   "kind": "Routine Inspection/Field Review",
+   "city": "Seattle",
+   "zip": "98105",
+   "lat": null,
+   "lng": null,
+   "score": "5",
+   "order": "",
+   "link": "https://data.kingcounty.gov/resource/r878-4sxa.json?inspection_serial_num=PFE-RT-0457827-2025",
+   "findings": [
+    {
+     "text": "PIC present, demonstrates knowledge and performs duties to maintain AMC; certified manager on staff unless exempt",
+     "code": "0100",
+     "note": "",
+     "serious": true
+    }
+   ]
+  }
+ ],
+ "los-angeles-county": [
+  {
+   "id": "DA5703623",
+   "place_id": "PR0040755",
+   "name": "CVS/PHARMACY #9658",
+   "address": "101 E ALAMEDA AVE",
+   "date": "2026-01-15",
+   "result": "B",
+   "kind": "Routine inspection",
+   "city": "Burbank",
+   "zip": "91502",
+   "lat": null,
+   "lng": null,
+   "score": "89",
+   "order": "DA5703623",
+   "link": "http://publichealth.lacounty.gov/eh/i-want-to/view-inspection-results.htm",
+   "findings": [
+    {
+     "text": "NO INSECTS, RODENTS, BIRDS OR ANIMALS PRESENT",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "DA5808411",
+   "place_id": "PR0248138",
+   "name": "7-ELEVEN STORE 19133F",
+   "address": "1611 W OLIVE AVE",
+   "date": "2026-02-25",
+   "result": "Score below 70",
+   "kind": "Routine inspection",
+   "city": "Burbank",
+   "zip": "91506",
+   "lat": null,
+   "lng": null,
+   "score": "68",
+   "order": "DA5808411",
+   "link": "http://publichealth.lacounty.gov/eh/i-want-to/view-inspection-results.htm",
+   "findings": [
+    {
+     "text": "FLOORS, WALLS AND CEILINGS PROPERLY BUILT, MAINTAINED AND CLEAN",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "NO INSECTS, RODENTS, BIRDS OR ANIMALS PRESENT",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "TOILET FACILITIES: PROPERLY CONSTRUCTED, SUPPLIED, CLEANED",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PERMIT SUSPENDED, REVOKED, OR MODIFIED",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "FOOD CONTACT SURFACES: CLEAN AND SANITIZED",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "IMPOUNDMENT/VOLUNTARY CONDEMN AND DISPOSE (VC&D)/SAMPLING",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "FOOD SAFETY CERTIFICATION",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "COMPLIANCE WITH VARIANCE, SPECIALIZED PROCESSES & HACCP",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PROPER HOT AND COLD HOLDING TEMPERATURES",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "DEMONSTRATION OF KNOWLEDGE",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "ADEQUATE HANDWASHING FACILITIES; SUPPLIED & ACCESSIBLE",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "NON-FOOD CONTACT SURFACES CLEAN",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "DA6130332",
+   "place_id": "PR0015461",
+   "name": "CARL'S JR",
+   "address": "18756 SHERMAN WAY",
+   "date": "2026-07-07",
+   "result": "C",
+   "kind": "Routine inspection",
+   "city": "Reseda",
+   "zip": "91335",
+   "lat": null,
+   "lng": null,
+   "score": "79",
+   "order": "DA6130332",
+   "link": "http://publichealth.lacounty.gov/eh/i-want-to/view-inspection-results.htm",
+   "findings": [
+    {
+     "text": "FOOD SAFETY CERTIFICATION",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "NOTIFICATION OF INTENT TO SUSPEND",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "FOOD CONTACT SURFACES: CLEAN AND SANITIZED",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "EQUIPMENT/UTENSILS APPROVED: INSTALLED; GOOD REPAIR; CAPACITY",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PLUMBING: FIXTURES, BACKFLOW DEVICE, DRAINAGE",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "ADEQUATE HANDWASHING FACILITIES; SUPPLIED & ACCESSIBLE",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "SEWAGE AND WASTEWATER PROPERLY DISPOSED",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "DA6146565",
+   "place_id": "PR0271822",
+   "name": "THE PAINTED TURTLE KITCHEN",
+   "address": "17000 ELIZABETH LAKE RD",
+   "date": "2026-07-14",
+   "result": "A",
+   "kind": "Routine inspection",
+   "city": "Lake Hughes",
+   "zip": "93532",
+   "lat": null,
+   "lng": null,
+   "score": "99",
+   "order": "DA6146565",
+   "link": "http://publichealth.lacounty.gov/eh/i-want-to/view-inspection-results.htm",
+   "findings": [
+    {
+     "text": "PLAN REVIEW",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "louisville": [
+  {
+   "id": "1993975",
+   "place_id": "98855",
+   "name": "EL REY",
+   "address": "7600 NATIONAL TURNPIKE",
+   "date": "2025-12-22",
+   "result": "B",
+   "kind": "Followup",
+   "city": "Louisville",
+   "zip": "40214",
+   "lat": null,
+   "lng": null,
+   "score": "100",
+   "order": "1993975",
+   "link": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/FoodServiceData/FeatureServer/0/query?where=InspectionID=1993975&outFields=*&f=html",
+   "findings": []
+  },
+  {
+   "id": "1993736",
+   "place_id": "106232",
+   "name": "KRISPY KREME",
+   "address": "13319 SHELBYVILLE RD",
+   "date": "2025-12-22",
+   "result": "A",
+   "kind": "Regular",
+   "city": "Louisville",
+   "zip": "40223",
+   "lat": null,
+   "lng": null,
+   "score": "99",
+   "order": "1993736",
+   "link": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/FoodServiceData/FeatureServer/0/query?where=InspectionID=1993736&outFields=*&f=html",
+   "findings": []
+  },
+  {
+   "id": "1994025",
+   "place_id": "114812",
+   "name": "CHOCOLATE AND NUT KINGDOM",
+   "address": "3731 BARDSTOWN RD",
+   "date": "2025-12-22",
+   "result": "Not graded",
+   "kind": "Regular",
+   "city": "Louisville",
+   "zip": "40218",
+   "lat": null,
+   "lng": null,
+   "score": "98",
+   "order": "1994025",
+   "link": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/FoodServiceData/FeatureServer/0/query?where=InspectionID=1994025&outFields=*&f=html",
+   "findings": []
+  },
+  {
+   "id": "1993968",
+   "place_id": "127078",
+   "name": "FAJITA STATION",
+   "address": "",
+   "date": "2025-12-22",
+   "result": "C",
+   "kind": "Regular",
+   "city": "Louisville",
+   "zip": "40202",
+   "lat": null,
+   "lng": null,
+   "score": "85",
+   "order": "1993968",
+   "link": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/FoodServiceData/FeatureServer/0/query?where=InspectionID=1993968&outFields=*&f=html",
+   "findings": []
+  }
+ ],
+ "marin-county": [
+  {
+   "id": "71176",
+   "place_id": "5856",
+   "name": "BOCA PIZZERIA",
+   "address": "1544 REDWOOD HWY",
+   "date": "2026-01-06",
+   "result": "Yellow (conditional pass)",
+   "kind": "Routine",
+   "city": "Corte Madera",
+   "zip": "94925",
+   "lat": 37.92942,
+   "lng": -122.51381,
+   "score": "",
+   "order": "2026-01-06T13:15:00.000",
+   "link": "https://data.marincounty.gov/resource/73zb-z5me.json?inspection_id=71176",
+   "findings": [
+    {
+     "text": "Violation(s) Found",
+     "code": "CHSC 113996",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "71089",
+   "place_id": "4641",
+   "name": "MOLLIE STONE'S MARKET",
+   "address": "100 HARBOR DR",
+   "date": "2026-02-04",
+   "result": "Green (pass)",
+   "kind": "Routine",
+   "city": "Sausalito",
+   "zip": "94965",
+   "lat": 37.86725,
+   "lng": -122.50037,
+   "score": "",
+   "order": "2026-02-04T09:25:00.000",
+   "link": "https://data.marincounty.gov/resource/73zb-z5me.json?inspection_id=71089",
+   "findings": [
+    {
+     "text": "Violation(s) Found",
+     "code": "CHSC 113996",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "72765",
+   "place_id": "4928",
+   "name": "CVS PHARMACY #9947",
+   "address": "2035 NOVATO BLVD",
+   "date": "2026-02-12",
+   "result": "No placard",
+   "kind": "Routine",
+   "city": "Novato",
+   "zip": "94947",
+   "lat": 38.11126,
+   "lng": -122.59283,
+   "score": "",
+   "order": "2026-02-12T12:10:00.000",
+   "link": "https://data.marincounty.gov/resource/73zb-z5me.json?inspection_id=72765",
+   "findings": [
+    {
+     "text": "Only Minor Violation(s) Found",
+     "code": "CHSC 114271",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "71885",
+   "place_id": "4685",
+   "name": "INTERNATIONAL HOUSE OF PANCAKES",
+   "address": "1825 4TH ST",
+   "date": "2026-01-21",
+   "result": "Red (closed)",
+   "kind": "Routine",
+   "city": "San Rafael",
+   "zip": "94901",
+   "lat": 37.97394,
+   "lng": -122.54004,
+   "score": "",
+   "order": "2026-01-21T14:15:00.000",
+   "link": "https://data.marincounty.gov/resource/73zb-z5me.json?inspection_id=71885",
+   "findings": [
+    {
+     "text": "Violation(s) Found",
+     "code": "CHSC 114197",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "mckinney": [
+  {
+   "id": "FOOD-124977-2025",
+   "place_id": "HEALTH2024-00642",
+   "name": "Kyoto Hibachi Sushi & Bar",
+   "address": "1620 N HARDIN BLVD 1200",
+   "date": "2026-07-01",
+   "result": "31 or more demerits",
+   "kind": "Routine",
+   "city": "McKinney",
+   "zip": "75071",
+   "lat": 33.21417060333149,
+   "lng": -96.6612846398485,
+   "score": "31",
+   "order": "1782918323000",
+   "link": "https://maps.mckinneytexas.org/mckinney/rest/services/MapServices/FoodPermitsAndInspections/MapServer/4/query?where=inspection_number=%27FOOD-124977-2025%27&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "Food separated protected (3 points)",
+     "code": "",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Food surfaces returnables (3 points)",
+     "code": "",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Hands clean washed (3 points)",
+     "code": "",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "No bare hands (3 points)",
+     "code": "",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Toxic substances (3 points)",
+     "code": "",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Certified food manager (2 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Proper date marking (2 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Handwashing facilities (2 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Cleanable surfaces (2 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Wiping cloths (1 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Environmental contamination (1 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Approved thawing (1 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Utensils and linens (1 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Single service use (1 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Original container labeling (1 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Nonfood surfaces clean (1 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Adequate ventilation lighting (1 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "FOOD-067962-2025",
+   "place_id": "HEALTH2025-00080",
+   "name": "WAL-MART #5311 GROCERY",
+   "address": "1721 N CUSTER RD",
+   "date": "2026-01-13",
+   "result": "0 to 20 demerits",
+   "kind": "Routine",
+   "city": "McKinney",
+   "zip": "75071",
+   "lat": 33.21669142182437,
+   "lng": -96.73562850643468,
+   "score": "3",
+   "order": "1768317536000",
+   "link": "https://maps.mckinneytexas.org/mckinney/rest/services/MapServices/FoodPermitsAndInspections/MapServer/4/query?where=inspection_number=%27FOOD-067962-2025%27&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "Condition of (3 points)",
+     "code": "",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "FOOD-085113-2025",
+   "place_id": "HEALTH2025-00088",
+   "name": "Best Western Plus McKinney Inn & Suites",
+   "address": "480 S WILSON CREEK BLVD",
+   "date": "2026-02-04",
+   "result": "21 to 30 demerits",
+   "kind": "Routine",
+   "city": "McKinney",
+   "zip": "75069",
+   "lat": 33.195378509621456,
+   "lng": -96.6371638223152,
+   "score": "22",
+   "order": "1770196748000",
+   "link": "https://maps.mckinneytexas.org/mckinney/rest/services/MapServices/FoodPermitsAndInspections/MapServer/4/query?where=inspection_number=%27FOOD-085113-2025%27&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "Temp hot holding (3 points)",
+     "code": "",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Food separated protected (3 points)",
+     "code": "",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Toxic substances (3 points)",
+     "code": "",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Certified food manager (2 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food handler cards (2 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Proper date marking (2 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Handwashing facilities (2 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Cleanable surfaces (2 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Environmental contamination (1 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Utensils and linens (1 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Other violations (1 points)",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "minneapolis": [
+  {
+   "id": "4072723",
+   "place_id": "LIC46845",
+   "name": "H148 - SOUTH EAST HOMES INC",
+   "address": "2732 BLOOMINGTON AVE",
+   "date": "2026-09-11",
+   "result": "Complete",
+   "kind": "Routine",
+   "city": "Minneapolis",
+   "zip": "55407",
+   "lat": 44.95257,
+   "lng": -93.25286,
+   "score": "98",
+   "order": "4072723",
+   "link": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Food_Inspections/FeatureServer/0/query?where=InspectionIDNumber=4072723&outFields=*&f=html",
+   "findings": [
+    {
+     "text": "Have enough handwashing sinks for convenient use by employees.",
+     "code": "MN Rule 4626.1070A",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "mobile-county": [
+  {
+   "id": "25won-flavor-house-1006-dauphin-island-parkway/11/17/2026/95",
+   "place_id": "25won-flavor-house-1006-dauphin-island-parkway",
+   "name": "25WON Flavor House",
+   "address": "1006 Dauphin Island Parkway",
+   "date": "2026-11-17",
+   "result": "85 to 100",
+   "kind": "",
+   "city": "Mobile County",
+   "zip": "36605",
+   "lat": 30.658955709000054,
+   "lng": -88.08962944299998,
+   "score": "95",
+   "order": "",
+   "link": "https://services5.arcgis.com/iTkvnIp1V0G8Aliu/arcgis/rest/services/Inspections_Geocoded/FeatureServer/0/query?where=ObjectID=6&outFields=*&f=html",
+   "findings": []
+  },
+  {
+   "id": "a1-stop-928-telegraph-road/7/27/2026/79",
+   "place_id": "a1-stop-928-telegraph-road",
+   "name": "A1-Stop",
+   "address": "928 Telegraph Road",
+   "date": "2026-07-27",
+   "result": "70 to 84",
+   "kind": "",
+   "city": "Mobile County",
+   "zip": "36610",
+   "lat": 30.74387038200007,
+   "lng": -88.06862590299994,
+   "score": "79",
+   "order": "",
+   "link": "https://services5.arcgis.com/iTkvnIp1V0G8Aliu/arcgis/rest/services/Inspections_Geocoded/FeatureServer/0/query?where=ObjectID=25&outFields=*&f=html",
+   "findings": []
+  },
+  {
+   "id": "checkers-6296-312-schillinger-road-north/6/26/2026/65",
+   "place_id": "checkers-6296-312-schillinger-road-north",
+   "name": "Checkers #6296",
+   "address": "312 Schillinger Road North",
+   "date": "2026-06-26",
+   "result": "60 to 69",
+   "kind": "",
+   "city": "Mobile County",
+   "zip": "36608",
+   "lat": 30.697248055000045,
+   "lng": -88.22542737099997,
+   "score": "65",
+   "order": "",
+   "link": "https://services5.arcgis.com/iTkvnIp1V0G8Aliu/arcgis/rest/services/Inspections_Geocoded/FeatureServer/0/query?where=ObjectID=654&outFields=*&f=html",
+   "findings": []
+  }
+ ],
+ "montgomery-county": [
+  {
+   "id": "25-10977/43061",
+   "place_id": "43061",
+   "name": "PANERA BREAD #3772",
+   "address": "19965 CENTURY BLVD",
+   "date": "2025-12-22",
+   "result": "Pass",
+   "kind": "Comprehensive",
+   "city": "Germantown",
+   "zip": "20874",
+   "lat": 39.18341,
+   "lng": -77.26248,
+   "score": "",
+   "order": "25-10977",
+   "link": "https://data.montgomerycountymd.gov/resource/dkrp-gr48.json?inspection_number=25-10977&$limit=1",
+   "findings": [
+    {
+     "text": "Proper hand washing: corrected onsite",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "25-10978/45050",
+   "place_id": "45050",
+   "name": "7-ELEVEN #23691",
+   "address": "15585 OLD COLUMBIA PK.",
+   "date": "2025-12-22",
+   "result": "Closed",
+   "kind": "Visit/No Action",
+   "city": "Burtonsville",
+   "zip": "20866",
+   "lat": 39.11057,
+   "lng": -76.93297,
+   "score": "",
+   "order": "25-10978",
+   "link": "https://data.montgomerycountymd.gov/resource/dkrp-gr48.json?inspection_number=25-10978&$limit=1",
+   "findings": []
+  },
+  {
+   "id": "26-0937/56045",
+   "place_id": "56045",
+   "name": "LONG BRANCH BEER & WINE",
+   "address": "649 UNIVERSITY BLVD E",
+   "date": "2026-02-09",
+   "result": "Incomplete",
+   "kind": "Comprehensive",
+   "city": "Silver Spring",
+   "zip": "20901",
+   "lat": 38.99977,
+   "lng": -76.9958,
+   "score": "",
+   "order": "26-0937",
+   "link": "https://data.montgomerycountymd.gov/resource/dkrp-gr48.json?inspection_number=26-0937&$limit=1",
+   "findings": []
+  },
+  {
+   "id": "26-11290/68022",
+   "place_id": "68022",
+   "name": "TORTACOS",
+   "address": "13024 MIDDLEBROOK RD",
+   "date": "2026-11-30",
+   "result": "Fail",
+   "kind": "Monitoring",
+   "city": "Germantown",
+   "zip": "20874",
+   "lat": 39.18099,
+   "lng": -77.27166,
+   "score": "",
+   "order": "26-11290",
+   "link": "https://data.montgomerycountymd.gov/resource/dkrp-gr48.json?inspection_number=26-11290&$limit=1",
+   "findings": [
+    {
+     "text": "Proper hand washing: corrected onsite",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "26-3445/58012",
+   "place_id": "58012",
+   "name": "Steezeburger Darnestown",
+   "address": "12141 Darnestown road",
+   "date": "2026-05-08",
+   "result": "Cancelled",
+   "kind": "Annual",
+   "city": "Gaithersburg",
+   "zip": "20878",
+   "lat": 39.11842,
+   "lng": -77.25118,
+   "score": "",
+   "order": "26-3445",
+   "link": "https://data.montgomerycountymd.gov/resource/dkrp-gr48.json?inspection_number=26-3445&$limit=1",
+   "findings": []
+  }
+ ],
+ "new-york-city": [
+  {
+   "id": "50091220/2026-01-20/Administrative Miscellaneous / Initial Inspection/No violations were recorded at the time of this inspection.",
+   "place_id": "50091220",
+   "name": "CAKEBURGERS",
+   "address": "400 EAST 120 STREET",
+   "date": "2026-01-20",
+   "result": "No violations were recorded at the time of this inspection.",
+   "kind": "Administrative Miscellaneous / Initial Inspection",
+   "city": "Manhattan",
+   "zip": "10035",
+   "lat": 40.798490568104,
+   "lng": -73.933336715939,
+   "score": "",
+   "order": "",
+   "link": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50091220",
+   "findings": [
+    {
+     "text": "Equipment used for ROP not approved by the Department",
+     "code": "28-04",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "41317968/2026-08-25/Cycle Inspection / Re-inspection/Grade A",
+   "place_id": "41317968",
+   "name": "MAYNILA ORIENTAL FOOD MARKET",
+   "address": "3555 VICTORY BOULEVARD",
+   "date": "2026-08-25",
+   "result": "Grade A",
+   "kind": "Cycle Inspection / Re-inspection",
+   "city": "Staten Island",
+   "zip": "10314",
+   "lat": 40.601115596831,
+   "lng": -74.176410664865,
+   "score": "2",
+   "order": "",
+   "link": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=41317968",
+   "findings": [
+    {
+     "text": "Thawing procedure improper.",
+     "code": "09B",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "50044864/2026-04-16/Cycle Inspection / Initial Inspection/Establishment Closed by DOHMH.",
+   "place_id": "50044864",
+   "name": "NAKAMURA",
+   "address": "172 DELANCEY STREET",
+   "date": "2026-04-16",
+   "result": "Establishment Closed by DOHMH.",
+   "kind": "Cycle Inspection / Initial Inspection",
+   "city": "Manhattan",
+   "zip": "10002",
+   "lat": 40.717590751359,
+   "lng": -73.985353897086,
+   "score": "96",
+   "order": "",
+   "link": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50044864",
+   "findings": [
+    {
+     "text": "No hand washing facility in or adjacent to toilet room or within 25 feet of a food preparation, food service or ware washing area. Hand washing facility not accessible, obstructed or used for non-hand washing purposes. No hot and cold running water or water at inadequate pressure. No soap or acceptable hand-drying device.",
+     "code": "05D",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Food Protection Certificate (FPC) not held by manager or supervisor of food operations.",
+     "code": "04A",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Contract with a pest management professional not in place. Record of extermination activities not kept on premises.",
+     "code": "28-06",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "HACCP plan not approved or approved HACCP plan not maintained on premises.",
+     "code": "06G",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Food contact surface not properly washed, rinsed and sanitized after each use and following any activity when contamination may have occurred.",
+     "code": "06D",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Food, prohibited, from unapproved or unknown source, home canned or home prepared. Animal slaughtered, butchered or dressed (eviscerated, skinned) in establishment. Reduced Oxygen Packaged (ROP) fish not frozen before processing. ROP food prepared on premises transported to another site.",
+     "code": "03A",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Live roaches in facility's food or non-food area.",
+     "code": "04M",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Establishment is not free of harborage or conditions conducive to rodents, insects or other pests.",
+     "code": "08A",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "50044864/2026-04-16/Administrative Miscellaneous / Initial Inspection/Establishment Closed by DOHMH.",
+   "place_id": "50044864",
+   "name": "NAKAMURA",
+   "address": "172 DELANCEY STREET",
+   "date": "2026-04-16",
+   "result": "Establishment Closed by DOHMH.",
+   "kind": "Administrative Miscellaneous / Initial Inspection",
+   "city": "Manhattan",
+   "zip": "10002",
+   "lat": 40.717590751359,
+   "lng": -73.985353897086,
+   "score": "",
+   "order": "",
+   "link": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50044864",
+   "findings": [
+    {
+     "text": "Equipment used for ROP not approved by the Department",
+     "code": "28-04",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "50070506/2026-04-14/Cycle Inspection / Re-inspection/Grade B",
+   "place_id": "50070506",
+   "name": "LEMON GRASS",
+   "address": "843 FRANKLIN AVENUE",
+   "date": "2026-04-14",
+   "result": "Grade B",
+   "kind": "Cycle Inspection / Re-inspection",
+   "city": "Brooklyn",
+   "zip": "11225",
+   "lat": 40.669531388309,
+   "lng": -73.958368103691,
+   "score": "19",
+   "order": "",
+   "link": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50070506",
+   "findings": [
+    {
+     "text": "Hot TCS food item not held at or above 140 °F.",
+     "code": "02B",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Food Protection Certificate (FPC) not held by manager or supervisor of food operations.",
+     "code": "04A",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "50083625/2026-10-22/Cycle Inspection / Reopening Inspection/Establishment re-closed by DOHMH.",
+   "place_id": "50083625",
+   "name": "DUNKIN'",
+   "address": "418 CONEY ISLAND AVENUE",
+   "date": "2026-10-22",
+   "result": "Establishment re-closed by DOHMH.",
+   "kind": "Cycle Inspection / Reopening Inspection",
+   "city": "Brooklyn",
+   "zip": "11218",
+   "lat": 40.647774740538,
+   "lng": -73.971268296235,
+   "score": "28",
+   "order": "",
+   "link": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50083625",
+   "findings": [
+    {
+     "text": "No approved written standard operating procedure for avoiding contamination by refillable returnable containers.",
+     "code": "05H",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "50179126/2026-08-11/Administrative Miscellaneous / Initial Inspection/Not yet graded",
+   "place_id": "50179126",
+   "name": "PLATAN",
+   "address": "171 AVENUE U",
+   "date": "2026-08-11",
+   "result": "Not yet graded",
+   "kind": "Administrative Miscellaneous / Initial Inspection",
+   "city": "Brooklyn",
+   "zip": "11223",
+   "lat": 40.59646247482,
+   "lng": -73.977912415412,
+   "score": "",
+   "order": "",
+   "link": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50179126",
+   "findings": [
+    {
+     "text": "Equipment used for ROP not approved by the Department",
+     "code": "28-04",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "50091220/2026-01-20/Cycle Inspection / Initial Inspection/Grade A",
+   "place_id": "50091220",
+   "name": "CAKEBURGERS",
+   "address": "400 EAST 120 STREET",
+   "date": "2026-01-20",
+   "result": "Grade A",
+   "kind": "Cycle Inspection / Initial Inspection",
+   "city": "Manhattan",
+   "zip": "10035",
+   "lat": 40.798490568104,
+   "lng": -73.933336715939,
+   "score": "10",
+   "order": "",
+   "link": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50091220",
+   "findings": [
+    {
+     "text": "HACCP plan not approved or approved HACCP plan not maintained on premises.",
+     "code": "06G",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "50007228/2026-10-27/Cycle Inspection / Compliance Inspection/Violations were cited in the following area(s).",
+   "place_id": "50007228",
+   "name": "COLONIA VERDE",
+   "address": "219 DEKALB AVENUE",
+   "date": "2026-10-27",
+   "result": "Violations were cited in the following area(s).",
+   "kind": "Cycle Inspection / Compliance Inspection",
+   "city": "Brooklyn",
+   "zip": "11205",
+   "lat": 40.689525388706,
+   "lng": -73.970637235134,
+   "score": "2",
+   "order": "",
+   "link": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50007228",
+   "findings": [
+    {
+     "text": "Thawing procedure improper.",
+     "code": "09B",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "50065189/2026-07-13/Cycle Inspection / Reopening Inspection/Establishment re-opened by DOHMH.",
+   "place_id": "50065189",
+   "name": "NORTH COAST SHARK AND BAKE",
+   "address": "873 SCHENECTADY AVENUE",
+   "date": "2026-07-13",
+   "result": "Establishment re-opened by DOHMH.",
+   "kind": "Cycle Inspection / Reopening Inspection",
+   "city": "Brooklyn",
+   "zip": "11203",
+   "lat": 40.651936496153,
+   "lng": -73.93332154598,
+   "score": "2",
+   "order": "",
+   "link": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50065189",
+   "findings": [
+    {
+     "text": "Wash hands sign not posted near or above hand washing sink.",
+     "code": "09E",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "50164734/2026-05-05/Pre-permit (Operational) / Re-inspection/Grade C",
+   "place_id": "50164734",
+   "name": "XI'AN FAMOUS FOODS",
+   "address": "750 8 AVENUE",
+   "date": "2026-05-05",
+   "result": "Grade C",
+   "kind": "Pre-permit (Operational) / Re-inspection",
+   "city": "Manhattan",
+   "zip": "10036",
+   "lat": 40.759871379059,
+   "lng": -73.987849705278,
+   "score": "5",
+   "order": "",
+   "link": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50164734",
+   "findings": [
+    {
+     "text": "Evidence of mice or live mice in establishment's food or non-food areas.",
+     "code": "04L",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "50158232/2026-09-10/Cycle Inspection / Re-inspection/Grade pending",
+   "place_id": "50158232",
+   "name": "CAFFE BELLA",
+   "address": "7716 18 AVENUE",
+   "date": "2026-09-10",
+   "result": "Grade pending",
+   "kind": "Cycle Inspection / Re-inspection",
+   "city": "Brooklyn",
+   "zip": "11214",
+   "lat": 40.612063195055,
+   "lng": -73.99733114776,
+   "score": "28",
+   "order": "",
+   "link": "https://data.cityofnewyork.us/resource/43nn-pn8j.json?camis=50158232",
+   "findings": [
+    {
+     "text": "No approved written standard operating procedure for avoiding contamination by refillable returnable containers.",
+     "code": "05H",
+     "note": "",
+     "serious": true
+    }
+   ]
+  }
+ ],
+ "new-york-state": [
+  {
+   "id": "1001128/2026-11-19/Inspection",
+   "place_id": "1001128",
+   "name": "Fei Tian College & Northern Auxiliary Catering",
+   "address": "49 SEWARD AVENUE",
+   "date": "2026-11-19",
+   "result": "No overall result given",
+   "kind": "Inspection",
+   "city": "Middletown",
+   "zip": "10940",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://health.data.ny.gov/resource/2hcc-shji.json?nys_health_operation_id=1001128",
+   "findings": [
+    {
+     "text": "Insects, rodents present",
+     "code": "14A",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "sacramento-county": [
+  {
+   "id": "001F64FF-ACBE-4636-9F64-A2FBBBA0EA1A",
+   "place_id": "FA0003259",
+   "name": "INDIA VILLAGE FOOD INC",
+   "address": "8865 Folsom Blvd",
+   "date": "2026-12-14",
+   "result": "IN COMPLIANCE",
+   "kind": "Routine inspection",
+   "city": "Sacramento",
+   "zip": "95826-3224",
+   "lat": 38.55300508650377,
+   "lng": -121.37555314909262,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=001F64FF-ACBE-4636-9F64-A2FBBBA0EA1A",
+   "findings": []
+  },
+  {
+   "id": "16DBCCB2-08E7-4C64-9DC2-895319F673AB",
+   "place_id": "FA0005629",
+   "name": "DOUBLETREE BY HILTON HOTEL SACRAMENTO",
+   "address": "2001 Point West Way",
+   "date": "2026-07-02",
+   "result": "REINSTATEMENT OF PERMIT FOLLOWING SUSPENSION",
+   "kind": "Follow-up reinspection",
+   "city": "Sacramento",
+   "zip": "95815-4702",
+   "lat": 38.6004550863045,
+   "lng": -121.43171316307048,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=16DBCCB2-08E7-4C64-9DC2-895319F673AB",
+   "findings": []
+  },
+  {
+   "id": "16DBCCB2-08E7-4C64-9DC2-895319F673AB",
+   "place_id": "FA0005629",
+   "name": "DOUBLETREE BY HILTON HOTEL SACRAMENTO",
+   "address": "2001 Point West Way",
+   "date": "2026-07-02",
+   "result": "REINSTATEMENT OF PERMIT FOLLOWING SUSPENSION",
+   "kind": "Follow-up reinspection",
+   "city": "Sacramento",
+   "zip": "95815-4702",
+   "lat": 38.6004550863045,
+   "lng": -121.43171316307048,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=16DBCCB2-08E7-4C64-9DC2-895319F673AB",
+   "findings": []
+  },
+  {
+   "id": "02AF2D7E-6897-4999-A6EB-3F05988E3574",
+   "place_id": "FA0018373",
+   "name": "SAWASDEE THAI CUISINE",
+   "address": "1830 J St",
+   "date": "2026-08-20",
+   "result": "PASS",
+   "kind": "Routine inspection",
+   "city": "Sacramento",
+   "zip": "95811-3010",
+   "lat": 38.57714508083123,
+   "lng": -121.48193316819122,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=02AF2D7E-6897-4999-A6EB-3F05988E3574",
+   "findings": [
+    {
+     "text": "Cooling methods",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "2EB39EEC-A8B7-49EF-B261-05FB1E79A9F2",
+   "place_id": "FA0031000",
+   "name": "COURTYARD SACRAMENTO CAL EXPO",
+   "address": "1782 Tribute Rd",
+   "date": "2026-07-14",
+   "result": "SUSPENSION OF PERMIT TO OPERATE",
+   "kind": "Routine inspection",
+   "city": "Sacramento",
+   "zip": "95815-4402",
+   "lat": 38.5966650846358,
+   "lng": -121.4472931655362,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=2EB39EEC-A8B7-49EF-B261-05FB1E79A9F2",
+   "findings": []
+  },
+  {
+   "id": "6B1C4E1D-A16B-43E6-B51A-3DD8FEC8BB49",
+   "place_id": "FA0047799",
+   "name": "99 PLUS MART",
+   "address": "6665 Stockton Blvd Ste 2",
+   "date": "2026-01-06",
+   "result": "CLOSED",
+   "kind": "Routine inspection",
+   "city": "Sacramento",
+   "zip": "95823-1634",
+   "lat": 38.50630507796594,
+   "lng": -121.43331315188318,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=6B1C4E1D-A16B-43E6-B51A-3DD8FEC8BB49",
+   "findings": [
+    {
+     "text": "Permit requirements",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "4D909757-59C9-4E67-8FE9-A53E9B1A3985",
+   "place_id": "FA0051474",
+   "name": "HIDDEN DUMPLING HOUSE",
+   "address": "9635 E Stockton Blvd",
+   "date": "2026-06-12",
+   "result": "CONDITIONAL PASS",
+   "kind": "Follow-up reinspection",
+   "city": "Elk Grove",
+   "zip": "95624-2564",
+   "lat": 38.407815073858764,
+   "lng": -121.38474313248418,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=4D909757-59C9-4E67-8FE9-A53E9B1A3985",
+   "findings": [
+    {
+     "text": "Cooling methods",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "0D7489E0-2EFB-4EDC-A2D9-8687432E4B6C",
+   "place_id": "FA0053756",
+   "name": "REBOUNDERZ SACRAMENTO",
+   "address": "2401 Butano Dr",
+   "date": "2026-11-13",
+   "result": "NOT APPLICABLE",
+   "kind": "Routine inspection",
+   "city": "Sacramento",
+   "zip": "95825-0605",
+   "lat": 38.609825091431226,
+   "lng": -121.38020315671238,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=0D7489E0-2EFB-4EDC-A2D9-8687432E4B6C",
+   "findings": [
+    {
+     "text": "Handwashing facilities",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "CC9E66B5-8528-4F4E-9FA5-B0A10E5A1BC1",
+   "place_id": "FA0056330",
+   "name": "EL SAZON DE LA MICHOACANA",
+   "address": "620 S Sacramento St",
+   "date": "2026-01-28",
+   "result": "CRITICAL VIOLATIONS",
+   "kind": "Initial/permit (eh) inspection",
+   "city": "Lodi",
+   "zip": "95240",
+   "lat": 38.12595805787634,
+   "lng": -121.2724550814577,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=CC9E66B5-8528-4F4E-9FA5-B0A10E5A1BC1",
+   "findings": [
+    {
+     "text": "Cooling methods",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "BC11057C-221C-4A97-9A4A-AD299302F790",
+   "place_id": "FA60429",
+   "name": "PINATA COMIDA CALLEJERA",
+   "address": "8525 Madison Ave #127",
+   "date": "2026-05-05",
+   "result": "Mobile Food Facility Permit not approved",
+   "kind": "Initial/permit (eh) inspection",
+   "city": "Fair Oaks",
+   "zip": "95628",
+   "lat": 38.65754511035792,
+   "lng": -121.18288313152915,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=BC11057C-221C-4A97-9A4A-AD299302F790",
+   "findings": [
+    {
+     "text": "Hot and cold water supply",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "21DB0A79-6012-442C-8FD0-93C7FA8C96B3",
+   "place_id": "FA63037",
+   "name": "PHAT JERRY'S PHILLIES",
+   "address": "7800 Sunrise Blvd",
+   "date": "2026-04-24",
+   "result": "MINOR VIOLATIONS",
+   "kind": "Initial/permit (eh) inspection",
+   "city": "Citrus Heights",
+   "zip": "95610-1500",
+   "lat": 38.707585107389235,
+   "lng": -121.27167315215044,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=21DB0A79-6012-442C-8FD0-93C7FA8C96B3",
+   "findings": [
+    {
+     "text": "Handwashing facilities",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "san-francisco": [
+  {
+   "id": "106612/2026-08-14/0",
+   "place_id": "106612",
+   "name": "NORIEGA CAFE INC",
+   "address": "1245 NORIEGA ST",
+   "date": "2026-08-14",
+   "result": "Closure",
+   "kind": "",
+   "city": "San Francisco",
+   "zip": "",
+   "lat": 37.753965000001,
+   "lng": -122.477292000002,
+   "score": "",
+   "order": "",
+   "link": "https://data.sf.gov/resource/tvy3-wexg.json?permit_number=106612",
+   "findings": [
+    {
+     "text": "114057, 114057.1, 114417.6, 114419 - Provide an approved HACCP plan from the California Department of Public Health Food and Drug Branch for all potentially hazardous food (PHF) products that are packaged for using reduced-oxygen packaging (ROP) for 48 hours or more when the smoking of food is used as a method of preservation or when PHF's are cured.",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "06746151/2026-11-18/1",
+   "place_id": "06746151",
+   "name": "BLUE DANUBE COFFEE HOUSE",
+   "address": "2942 LYON ST",
+   "date": "2026-11-18",
+   "result": "Pass",
+   "kind": "",
+   "city": "San Francisco",
+   "zip": "",
+   "lat": 37.798200000001,
+   "lng": -122.447016000002,
+   "score": "",
+   "order": "",
+   "link": "https://data.sf.gov/resource/tvy3-wexg.json?permit_number=06746151",
+   "findings": [
+    {
+     "text": "- Submit additional documents as instructed.",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "75412/2026-12-02/2",
+   "place_id": "75412",
+   "name": "JIN YANG MARKET",
+   "address": "49 WALTER U LUM PL",
+   "date": "2026-12-02",
+   "result": "Conditional Pass",
+   "kind": "",
+   "city": "San Francisco",
+   "zip": "",
+   "lat": 37.794969000001,
+   "lng": -122.405904000002,
+   "score": "",
+   "order": "",
+   "link": "https://data.sf.gov/resource/tvy3-wexg.json?permit_number=75412",
+   "findings": [
+    {
+     "text": "114067(h), 114123, 114143(a, b), 114256-114256.2, 114256.4, 114257-114257.1, 114259, 114259.2-114259.3, 114279, 114281, 114282 - Keep clean and free of litter or rubbish the premises of each food facility; non-food items shall be stored and displayed separate from food and food-contact surfaces; the facility shall be kept vermin proof; open-air barbecues shall be operated in an approved manner.",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "santa-clara-county": [
+  {
+   "id": "DABLV5VN0",
+   "place_id": "PR0303795",
+   "name": "RESTAURANT CRAZY JALAPEÑO",
+   "address": "354 N WHITE RD",
+   "date": "2026-08-06",
+   "result": "Green (pass)",
+   "kind": "Follow-up inspection",
+   "city": "San Jose",
+   "zip": "95127",
+   "lat": 37.3758532,
+   "lng": -121.8362197,
+   "score": "",
+   "order": "",
+   "link": "https://data.sccgov.org/resource/2u2d-8jej.json?inpsection_id=DABLV5VN0",
+   "findings": [
+    {
+     "text": "Permits available",
+     "code": "K49",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "DACTYSHRC",
+   "place_id": "PR0360482",
+   "name": "TEA LEAF",
+   "address": "1275 1ST ST",
+   "date": "2026-09-21",
+   "result": "Red (closed)",
+   "kind": "Follow-up inspection",
+   "city": "Gilroy",
+   "zip": "95020",
+   "lat": 37.013663,
+   "lng": -121.595012,
+   "score": "",
+   "order": "",
+   "link": "https://data.sccgov.org/resource/2u2d-8jej.json?inpsection_id=DACTYSHRC",
+   "findings": [
+    {
+     "text": "Permits available",
+     "code": "K49",
+     "note": "PERMIT WAS PAID 9/18/26",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "DAPNNXTML",
+   "place_id": "PR0307372",
+   "name": "CHAAT HOUSE",
+   "address": "939 W EL CAMINO REAL 111",
+   "date": "2026-07-21",
+   "result": "Yellow (conditional pass)",
+   "kind": "Follow-up inspection",
+   "city": "Sunnyvale",
+   "zip": "94087",
+   "lat": 37.371723,
+   "lng": -122.045702,
+   "score": "",
+   "order": "",
+   "link": "https://data.sccgov.org/resource/2u2d-8jej.json?inpsection_id=DAPNNXTML",
+   "findings": [
+    {
+     "text": "No rodents, insects, birds, or animals",
+     "code": "K23",
+     "note": "1 live cockroach found inside stored cardboard box at back storage room. [CA] Maintain facility to prevent entry/harborage of vermin. [COS] Operator removed lived cockroach from the facility. no evidence of contamination of food/ food contact surfaces. Professional pest control invoices provided.",
+     "serious": true
+    }
+   ]
+  }
+ ],
+ "sioux-falls": [
+  {
+   "id": "26000903",
+   "place_id": "5166-1",
+   "name": "COCO'S MEXICAN FOOD (MOBILE)",
+   "address": "731 N MONTGOMERY CRT",
+   "date": "2026-08-08",
+   "result": "80 or more",
+   "kind": "",
+   "city": "Sioux Falls",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "91",
+   "order": "26000903",
+   "link": "https://gis.siouxfalls.gov/arcgis/rest/services/Data/Safety/MapServer/17/query?where=SITE_INV=%275166-1%27&outFields=*&f=pjson",
+   "findings": []
+  },
+  {
+   "id": "26000792",
+   "place_id": "5166-1",
+   "name": "COCO'S MEXICAN FOOD (MOBILE)",
+   "address": "731 N MONTGOMERY CRT",
+   "date": "2026-06-13",
+   "result": "Below 80",
+   "kind": "",
+   "city": "Sioux Falls",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "76",
+   "order": "26000792",
+   "link": "https://gis.siouxfalls.gov/arcgis/rest/services/Data/Safety/MapServer/17/query?where=SITE_INV=%275166-1%27&outFields=*&f=pjson",
+   "findings": [
+    {
+     "text": "EMPLOYEE HYGIENE",
+     "code": "3",
+     "note": "Handwashing was not acomplished prior to begining food prep after being outside of the truck.",
+     "serious": true
+    },
+    {
+     "text": "CROSS CONTAMINATION",
+     "code": "8",
+     "note": "Raw meat noted being stored above food not to be further cooked. Raw pork being stored in the cooler amongst ready to eat food items such as lettuce.",
+     "serious": true
+    },
+    {
+     "text": "COLD AND HOT STORAGE EQUIPMENT",
+     "code": "12",
+     "note": "Coolers in the facility being used for cold holding temp of 41 degrees F was not functioning adequately. Due to the non-powered nature of the cooler and it's use of ice for cooling it is not able to maintain or recover back to 41 degrees or lower.",
+     "serious": true
+    },
+    {
+     "text": "COOLING OF POTENTIALLY HAZARDOUS FOOD",
+     "code": "16",
+     "note": "Pork fresh dairy and cut vegetables noted not being adequately cooled to prevent the growth of harmful bacteria. Observed temperatures ranging from 40F - 63F due to the non-powered nature of the cooler being used. Pork was cooked immediately due to being out of proper cold holding temperatures.",
+     "serious": true
+    },
+    {
+     "text": "TEMPERATURE MEASURING DEVICES",
+     "code": "26",
+     "note": "Coolers noted with no thermometer.",
+     "serious": false
+    },
+    {
+     "text": "PLUMBING SYSTEM",
+     "code": "35",
+     "note": "Faucet noted to be connected to hot and cold water lines incorrectly. Hot water on the cold handle and cold water on the hot handle. WIth the faucet handle incorrectly connected and the hot water temperature above 120F the risk for scalding is very high.",
+     "serious": false
+    },
+    {
+     "text": "HANDWASHING LAVATORIES AND SUPPLIES",
+     "code": "37",
+     "note": "Hand washing lavatory in kitchen noted blocked with a shelf and equipment.",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "10007033",
+   "place_id": "5178-1",
+   "name": "ROSCOE'S KITCHEN (MOBILE-TRAILER)",
+   "address": "2633 S RICHIE DR",
+   "date": "2026-08-13",
+   "result": "80 or more",
+   "kind": "",
+   "city": "Sioux Falls",
+   "zip": "",
+   "lat": 43.5199108299419,
+   "lng": -96.84749862688386,
+   "score": "100",
+   "order": "10007033",
+   "link": "https://gis.siouxfalls.gov/arcgis/rest/services/Data/Safety/MapServer/17/query?where=SITE_INV=%275178-1%27&outFields=*&f=pjson",
+   "findings": []
+  },
+  {
+   "id": "10006854",
+   "place_id": "5178-1",
+   "name": "ROSCOE'S KITCHEN (MOBILE-TRAILER)",
+   "address": "2633 S RICHIE DR",
+   "date": "2026-04-09",
+   "result": "80 or more",
+   "kind": "",
+   "city": "Sioux Falls",
+   "zip": "",
+   "lat": 43.5199108299419,
+   "lng": -96.84749862688386,
+   "score": "98",
+   "order": "10006854",
+   "link": "https://gis.siouxfalls.gov/arcgis/rest/services/Data/Safety/MapServer/17/query?where=SITE_INV=%275178-1%27&outFields=*&f=pjson",
+   "findings": [
+    {
+     "text": "DISHWASHING FACILITIES",
+     "code": "27",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "south-carolina": [
+  {
+   "id": "000011d9-29aa-487f-8aa1-972560385a33",
+   "place_id": "50-204-03009",
+   "name": "jon n jesses snac shac",
+   "address": "2715 Pond Branch Rd",
+   "date": "2026-01-16",
+   "result": "A",
+   "kind": "COMPL",
+   "city": "Leesville",
+   "zip": "29070",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://pubdoc.dhec.sc.gov/inspection/000011d9-29aa-487f-8aa1-972560385a33.pdf",
+   "findings": []
+  },
+  {
+   "id": "00c76214-99c0-42b6-99e3-58bc78d06f5e",
+   "place_id": "10-206-12276",
+   "name": "EL MOLINO DELI",
+   "address": "1610 SAM RITTENBERG BLVD. #301",
+   "date": "2026-01-22",
+   "result": "C",
+   "kind": "Routine",
+   "city": "Charleston",
+   "zip": "29407",
+   "lat": 32.80855409837041,
+   "lng": -80.01036295172828,
+   "score": "",
+   "order": "",
+   "link": "https://pubdoc.dhec.sc.gov/inspection/00c76214-99c0-42b6-99e3-58bc78d06f5e.pdf",
+   "findings": []
+  },
+  {
+   "id": "26a5a74d-4ce4-4335-93e8-e940562f9c5f",
+   "place_id": "36-206-01428",
+   "name": "MI CASA GRANDE",
+   "address": "2041 WILSON RD",
+   "date": "2026-04-17",
+   "result": "S",
+   "kind": "COMPL",
+   "city": "Newberry",
+   "zip": "29108",
+   "lat": 34.29505750385527,
+   "lng": -81.60770832419544,
+   "score": "",
+   "order": "",
+   "link": "https://pubdoc.dhec.sc.gov/inspection/26a5a74d-4ce4-4335-93e8-e940562f9c5f.pdf",
+   "findings": []
+  },
+  {
+   "id": "000b8ad4-73dc-48d1-8672-ddef3e2b3cae",
+   "place_id": "10-206-14520",
+   "name": "VIVI/TEA SEVEN INC",
+   "address": "357 KING ST",
+   "date": "2026-10-08",
+   "result": "B",
+   "kind": "Follow Up",
+   "city": "Charleston",
+   "zip": "29401",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://pubdoc.dhec.sc.gov/inspection/000b8ad4-73dc-48d1-8672-ddef3e2b3cae.pdf",
+   "findings": []
+  }
+ ],
+ "southern-nevada": [
+  {
+   "id": "1048536",
+   "place_id": "PR0138220",
+   "name": "TEXAS ROADHOUSE - PREP LINE",
+   "address": "3531 SAINT ROSE PKWY",
+   "date": "2026-03-20",
+   "result": "\"A\" Grade",
+   "kind": "Routine Inspection",
+   "city": "Henderson",
+   "zip": "89052",
+   "lat": 35.9874047,
+   "lng": -115.1423838,
+   "score": "5",
+   "order": "2026-03-20 15:00:00",
+   "link": "https://www.southernnevadahealthdistrict.org/permits-and-regulations/restaurant-inspections/",
+   "findings": [
+    {
+     "text": "TCS food properly cooled.",
+     "code": "8078406",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "1058748",
+   "place_id": "PR0124547",
+   "name": "PARK MGM EATALY - GRAN CAFFE MILANO BAR",
+   "address": "3770 S Las Vegas BLVD",
+   "date": "2026-03-13",
+   "result": "No Further Action",
+   "kind": "Routine Inspection",
+   "city": "Las Vegas",
+   "zip": "89109-4337",
+   "lat": 36.1046092,
+   "lng": -115.1760289,
+   "score": "3",
+   "order": "2026-03-13 16:30:00",
+   "link": "https://www.southernnevadahealthdistrict.org/permits-and-regulations/restaurant-inspections/",
+   "findings": [
+    {
+     "text": "Effective pest control measures. Animals restricted as required.",
+     "code": "8078374",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "1462426",
+   "place_id": "PR0002079",
+   "name": "Jacobson Elementary School Kitchen",
+   "address": "8400 Boseck DR",
+   "date": "2026-08-28",
+   "result": "\"B\" Downgrade",
+   "kind": "Routine Inspection",
+   "city": "Las Vegas",
+   "zip": "89145-4529",
+   "lat": 36.1635134,
+   "lng": -115.2747334,
+   "score": "5",
+   "order": "2026-08-28 11:34:00",
+   "link": "https://www.southernnevadahealthdistrict.org/permits-and-regulations/restaurant-inspections/",
+   "findings": [
+    {
+     "text": "TCS food at proper temperatures.",
+     "code": "92122",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "232126",
+   "place_id": "PR0139295",
+   "name": "UNLV PERFORMING ARTS BAR #1",
+   "address": "4505 S MARYLAND PKWY",
+   "date": "2026-02-28",
+   "result": "Closed with Fees",
+   "kind": "Routine Inspection",
+   "city": "Las Vegas",
+   "zip": "89154-9900",
+   "lat": 36.10951,
+   "lng": -115.14194,
+   "score": "5",
+   "order": "2026-02-28 13:30:00",
+   "link": "https://www.southernnevadahealthdistrict.org/permits-and-regulations/restaurant-inspections/",
+   "findings": [
+    {
+     "text": "Hot and cold running water from approved source as required.",
+     "code": "8078384",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "No potable water or hot water",
+     "code": "8078389",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "34461073",
+   "place_id": "PR0148997",
+   "name": "BUFFET @ ASIA COOKLINE",
+   "address": "1518 E FLAMINGO RD",
+   "date": "2026-05-27",
+   "result": "\"C\" Downgrade",
+   "kind": "Re-inspection",
+   "city": "Las Vegas",
+   "zip": "89119",
+   "lat": 36.11529,
+   "lng": -115.13277,
+   "score": "5",
+   "order": "2026-05-27 12:37:00",
+   "link": "https://www.southernnevadahealthdistrict.org/permits-and-regulations/restaurant-inspections/",
+   "findings": [
+    {
+     "text": "TCS food at proper temperatures.",
+     "code": "92122",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Nonfood contact surfaces and equipment properly constructed, installed, maintained, and clean.",
+     "code": "92131",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "902299",
+   "place_id": "PR0145165",
+   "name": "BOULDER CITY SUPPER CLUB BAR",
+   "address": "1129 ARIZONA ST",
+   "date": "2026-01-22",
+   "result": "Closed without Fees",
+   "kind": "Routine Inspection",
+   "city": "Boulder City",
+   "zip": "89005",
+   "lat": 35.97796,
+   "lng": -114.83546,
+   "score": "5",
+   "order": "2026-01-22 17:15:00",
+   "link": "https://www.southernnevadahealthdistrict.org/permits-and-regulations/restaurant-inspections/",
+   "findings": [
+    {
+     "text": "Hot and cold running water from approved source as required.",
+     "code": "8078384",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "No potable water or hot water",
+     "code": "8078389",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Physical facility in sound condition and maintained.",
+     "code": "8078395",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Signs and certifications as required.",
+     "code": "8078399",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "st-louis": [
+  {
+   "id": "28AE87BD-9A61-4BDA-97AF-7C6AFEFC7FBC",
+   "place_id": "AA27221B-33F1-4C1A-A060-6B473A122068",
+   "name": "CHICAGO MARKET FISH & CHICKEN",
+   "address": "3338 N UNION Blvd",
+   "date": "2026-04-28",
+   "result": "Grade C",
+   "kind": "Complaint",
+   "city": "St. Louis",
+   "zip": "63115",
+   "lat": null,
+   "lng": null,
+   "score": "65",
+   "order": "",
+   "link": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=71",
+   "findings": [
+    {
+     "text": "Thawing.",
+     "code": "",
+     "note": "Tub of fish thawing on table top. Placed under cold running water at time of inspection.",
+     "serious": false
+    },
+    {
+     "text": "Safe, Unadulterated, and Honestly Presented.",
+     "code": "",
+     "note": "Pan of rice sitting on counter from day before. Discarded.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "448FE29A-EC73-4E6D-8162-A05EB7048010",
+   "place_id": "3AE0402C-0983-47C8-B6CC-A3E27676A10E",
+   "name": "Executive Dining/Bank of America",
+   "address": "800 Market",
+   "date": "2026-07-08",
+   "result": "Grade A",
+   "kind": "Routine",
+   "city": "St. Louis",
+   "zip": "63101",
+   "lat": null,
+   "lng": null,
+   "score": "97",
+   "order": "",
+   "link": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=71",
+   "findings": [
+    {
+     "text": "Hand Drying Provision.",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "4828B164-4ED5-4189-9A55-CA5263F3C3DE",
+   "place_id": "51AC4CCE-9DF2-4336-8736-37234D3DA627",
+   "name": "Chicago Market Fish & Chicken",
+   "address": "3607-09 Cass Ave",
+   "date": "2026-05-12",
+   "result": "Grade B",
+   "kind": "Complaint",
+   "city": "St. Louis",
+   "zip": "63113",
+   "lat": null,
+   "lng": null,
+   "score": "77",
+   "order": "",
+   "link": "https://www.stlouis-mo.gov/data/datasets/dataset.cfm?id=71",
+   "findings": [
+    {
+     "text": "Thawing.",
+     "code": "",
+     "note": "Bag of frozen fruit thawing on counter. Placed in freezer.",
+     "serious": false
+    }
+   ]
+  }
+ ]
+}

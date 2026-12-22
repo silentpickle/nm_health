@@ -82,6 +82,19 @@ command = "agy"
 timeout_seconds = 240
 cache = "data/judgements.json"
 
+[agencies]
+# Other agencies' inspections, for local development (docs/agencies.md): `nm-health agencies fetch`, then `load`.
+# Each agency's last download, as it came. Large, never committed.
+raw_dir = "data/agencies"
+# One SQLite database for every agency; rebuilt from raw_dir, never committed.
+db = "data/inspections.db"
+# Open-data servers take a plain script agent; the city's (above) does not.
+user_agent = "inspection-archiver/1.0"
+# Wait between requests to one agency.
+pause_seconds = 0.5
+# Where `nm-health agencies serve` puts the pages on this computer (http://localhost:<port>).
+port = 8795
+
 [news]
 # News write-ups of the city's weekly reports, saved one article at a time from your own browser with the extension in
 # tools/news-capture, then `uv run nm-health news add` (docs/news-links.md). Only for history the county archive lacks:

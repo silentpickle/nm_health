@@ -1,0 +1,79 @@
+{
+ "violations": [
+  {
+   "business_id": "PFE-PR-3127530",
+   "name": "Burritos California",
+   "address": "1001 E PINE ST",
+   "city": "Seattle",
+   "zip_code": "98122",
+   "inspection_date": "2026-05-08T00:00:00.000",
+   "inspection_serial_num": "PFE-RT-0458082-2026",
+   "inspection_type": "Routine Inspection/Field Review",
+   "inspection_result": "Unsatisfactory",
+   "inspection_closed_business": "No",
+   "inspection_score": "25.00",
+   "violation_type": "RED",
+   "violation_description": "1600 - Proper cooling procedure"
+  },
+  {
+   "business_id": "PFE-PR-3150542",
+   "name": "Delta Airlines",
+   "address": "17801 INTERNATIONAL BLVD, A",
+   "city": "SEATAC",
+   "zip_code": "98158",
+   "inspection_date": "2026-10-02T00:00:00.000",
+   "inspection_serial_num": "PFE-RT-163414-2026",
+   "inspection_type": "Return Inspection",
+   "inspection_result": "Satisfactory",
+   "inspection_closed_business": "No",
+   "inspection_score": "25.00",
+   "violation_type": "RED",
+   "violation_description": "1600 - Proper cooling procedure"
+  },
+  {
+   "business_id": "SFE-PR-3134070",
+   "name": "T-MOBILE PARK",
+   "address": "1250 1ST AVE S",
+   "city": "SEATTLE",
+   "zip_code": "98134",
+   "inspection_date": "2026-04-10T00:00:00.000",
+   "inspection_serial_num": "SFE-RT-0461096-2025",
+   "inspection_type": "Routine Inspection/Field Review",
+   "inspection_result": "Unsatisfactory",
+   "inspection_closed_business": "Yes",
+   "inspection_score": "35.00",
+   "violation_type": "RED",
+   "violation_description": "0600 - Adequate handwashing facilities"
+  },
+  {
+   "business_id": "SFE-PR-3134070",
+   "name": "T-MOBILE PARK",
+   "address": "1250 1ST AVE S",
+   "city": "SEATTLE",
+   "zip_code": "98134",
+   "inspection_date": "2026-04-10T00:00:00.000",
+   "inspection_serial_num": "SFE-RT-0461096-2025",
+   "inspection_type": "Routine Inspection/Field Review",
+   "inspection_result": "Unsatisfactory",
+   "inspection_closed_business": "Yes",
+   "inspection_score": "35.00",
+   "violation_type": "RED",
+   "violation_description": "0400 - Hands washed as required"
+  },
+  {
+   "business_id": "PFE-PR-3127164",
+   "name": "UNIV. CHRIST. UNION WOMEN",
+   "address": "4554 16TH AVE NE",
+   "city": "Seattle",
+   "zip_code": "98105",
+   "inspection_date": "2026-03-05T00:00:00.000",
+   "inspection_serial_num": "PFE-RT-0457827-2025",
+   "inspection_type": "Routine Inspection/Field Review",
+   "inspection_result": "Complete",
+   "inspection_closed_business": "No",
+   "inspection_score": "5.00",
+   "violation_type": "RED",
+   "violation_description": "0100 - PIC present, demonstrates knowledge and performs duties to maintain AMC; certified manager on staff unless exempt"
+  }
+ ]
+}

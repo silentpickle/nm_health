@@ -1,0 +1,99 @@
+# Copyright (c) 2026 nm_health contributors
+"""``nm-health agencies fetch|load|serve``: collect each agency and load it into the shared database."""
+
+import argparse
+import sys
+import time
+from collections.abc import Iterable
+from datetime import date
+
+from nm_health import settings as settings_module
+from nm_health.agencies import collect, store, web
+from nm_health.agencies.record import Agency, Visit
+from nm_health.agencies.registry import AGENCIES
+from nm_health.commands import window_start
+from nm_health.settings import Settings
+
+
+def _say(line: str) -> None:
+    sys.stdout.write(line + "\n")
+    sys.stdout.flush()
+
+
+def chosen(names: list[str]) -> list[Agency]:
+    """The agencies named, or all of them."""
+    unknown = [name for name in names if name not in AGENCIES]
+    if unknown:
+        msg = f"no agency {', '.join(unknown)}; known: {', '.join(AGENCIES)}"
+        raise store.LoadError(msg)
+    return [AGENCIES[name] for name in names or AGENCIES]
+
+
+def fetch(agency: Agency, settings: Settings, since: date) -> int:
+    """Save the agency's data under its folder; returns how many files."""
+    folder = settings.agencies_raw_dir / agency.id
+    saver = collect.start(folder, settings.agencies_user_agent, settings.timeout_seconds, settings.agencies_pause)
+    agency.fetch(saver, since)
+    collect.finish(saver, folder)
+    return len(saver.files)
+
+
+def in_window(visits: Iterable[Visit], since: str, until: str) -> tuple[list[Visit], int]:
+    """Visits from the first day kept to the day of the fetch, and how many are dated after it (a typing slip)."""
+    recent = [visit for visit in visits if visit.date >= since]
+    kept = [visit for visit in recent if visit.date <= until]
+    return kept, len(recent) - len(kept)
+
+
+def load(agency: Agency, settings: Settings, since: date) -> list[str]:
+    """Read the agency's saved data into the database; returns what to say about it."""
+    folder = settings.agencies_raw_dir / agency.id
+    fetched = collect.fetched_at(folder)
+    if not fetched:
+        msg = f"{agency.id}: nothing saved yet; run: nm-health agencies fetch {agency.id}"
+        raise store.LoadError(msg)
+    visits, future = in_window(agency.read(folder), since.isoformat(), fetched[: len("2026-12-17")])
+    conn = store.connect(settings.agencies_db)
+    loaded = store.load(conn, agency, visits, fetched)
+    conn.close()
+    said = [f"{agency.id}: {loaded.inspections:,} inspections of {loaded.places:,} places, to {loaded.last_day}"]
+    if future:
+        said.append(f"  left out {future:,} dated after the download")
+    unlisted = loaded.unlisted.items()
+    return said + [f"  left out {n:,}: result {word!r} is not in its status table" for word, n in unlisted]
+
+
+def cmd_fetch(args: argparse.Namespace) -> None:
+    """Download each agency's data."""
+    settings = settings_module.load()
+    for agency in chosen(args.agency):
+        began = time.monotonic()
+        files = fetch(agency, settings, window_start(settings))
+        _say(f"{agency.id}: saved {files} files in {time.monotonic() - began:.0f}s")
+
+
+def cmd_load(args: argparse.Namespace) -> None:
+    """Load each agency's saved data into the database."""
+    settings = settings_module.load()
+    for agency in chosen(args.agency):
+        for line in load(agency, settings, window_start(settings)):
+            _say(line)
+
+
+def cmd_serve(_args: argparse.Namespace) -> None:
+    """Serve the pages on this computer."""
+    settings = settings_module.load()
+    _say(f"http://localhost:{settings.agencies_port}")
+    web.serve(settings)
+
+
+def add_commands(subparsers: "argparse._SubParsersAction[argparse.ArgumentParser]") -> None:
+    """Register the ``agencies`` commands on the main CLI."""
+    parser = subparsers.add_parser("agencies", help="Other agencies' inspections, in one local database")
+    commands = parser.add_subparsers(dest="agencies_command", required=True)
+    for name, run, words in (("fetch", cmd_fetch, "Download"), ("load", cmd_load, "Load into the database")):
+        command = commands.add_parser(name, help=f"{words}: all agencies, or those named")
+        command.add_argument("agency", nargs="*", help="agency ids; none means all")
+        command.set_defaults(func=run)
+    p_serve = commands.add_parser("serve", help="Serve the pages on this computer")
+    p_serve.set_defaults(func=cmd_serve)

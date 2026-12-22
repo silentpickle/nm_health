@@ -1,0 +1,137 @@
+{
+ "comments": [
+  {
+   "business_id": "FA0000481",
+   "name": "BOULDER SOCIAL",
+   "address": "1600 38TH STREET",
+   "b1_situs_city": "BOULDER",
+   "b1_situs_zip": "80301",
+   "rec_date": "2026-04-20T16:43:00.000",
+   "score": "0",
+   "result": "Pass",
+   "g6_act_typ": "Re-Inspection",
+   "comment": "Person in charge discarded un-used curing salt.",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -105.24597,
+     40.01503
+    ]
+   }
+  },
+  {
+   "business_id": "FA0000534",
+   "name": "BUTTON ROCK BAKERY & DELI",
+   "address": "400 W SOUTH BOULDER ROAD",
+   "b1_situs_city": "LAFAYETTE",
+   "b1_situs_zip": "80026",
+   "rec_date": "2026-03-06T14:19:00.000",
+   "score": "20",
+   "result": "Closure",
+   "g6_act_typ": "Routine",
+   "comment": "8-404.11 Ceasing Operations and Reporting. The facility's drainage by the dishwashing machine has sewage overflow.   Permit holder shall immediately discontinue operations and notify the regulatory authority if an imminent health hazard may exist because of an emergency such as a fire, flood, extended interruption of electrical or water service, SEWAGE backup, misuse of poisonous or toxic materials, onset of an apparent foodborne illness outbreak, gross insanitary occurrence or condition, or other circumstance that may endanger public health.  After discussing with supervisor, it was decided to close the facility until the sewage overflow is completely fixed. Talked to staff and owners and the facility was immediately closed to the public. The owner will reach out to BCPH for a reopening inspection.",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -105.09496,
+     39.98599
+    ]
+   }
+  },
+  {
+   "business_id": "FA0001656",
+   "name": "SAPPORO SUSHI AND GRILL",
+   "address": "2930 ARAPAHOE ROAD",
+   "b1_situs_city": "Erie",
+   "b1_situs_zip": "80516",
+   "rec_date": "2026-03-17T12:32:00.000",
+   "score": "57",
+   "result": "Reinspection Required",
+   "g6_act_typ": "Routine",
+   "comment": "2-401.11 Eating - observed the cook eating at the cooking line.  Employees shall not eat while operating and they must eat in assigned areas only.",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -105.10052,
+     40.01527
+    ]
+   }
+  },
+  {
+   "business_id": "FA0001656",
+   "name": "SAPPORO SUSHI AND GRILL",
+   "address": "2930 ARAPAHOE ROAD",
+   "b1_situs_city": "Erie",
+   "b1_situs_zip": "80516",
+   "rec_date": "2026-03-17T12:32:00.000",
+   "score": "57",
+   "result": "Reinspection Required",
+   "g6_act_typ": "Routine",
+   "comment": "3-301.11 Preventing contamination from hands. Observed the cook touching cooked chicken  then immediately placed food in the customer's plate.  Employees shall never touch ready to eat foods. They must use gloves, tongs or othwe utensils to prevent contamination.",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -105.10052,
+     40.01527
+    ]
+   }
+  },
+  {
+   "business_id": "FA0001656",
+   "name": "SAPPORO SUSHI AND GRILL",
+   "address": "2930 ARAPAHOE ROAD",
+   "b1_situs_city": "Erie",
+   "b1_situs_zip": "80516",
+   "rec_date": "2026-03-17T12:32:00.000",
+   "score": "57",
+   "result": "Reinspection Required",
+   "g6_act_typ": "Routine",
+   "comment": "5-205.11 Hand sink accessible. The hand sink by the cooking line was being used to store containers making it not easily accessible for hand washing.  Always have all of your hand sinks easily accessible to allow employees to wash their hands.",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -105.10052,
+     40.01527
+    ]
+   }
+  },
+  {
+   "business_id": "FA0001656",
+   "name": "SAPPORO SUSHI AND GRILL",
+   "address": "2930 ARAPAHOE ROAD",
+   "b1_situs_city": "Erie",
+   "b1_situs_zip": "80516",
+   "rec_date": "2026-03-17T12:32:00.000",
+   "score": "57",
+   "result": "Reinspection Required",
+   "g6_act_typ": "Routine",
+   "comment": "3-501.13 - Thawing. Observed frozen fish being thawed inside a container with standing water and not completely submerged.  Thawing must be done under running cold water and completely submerged. Otherwise place in refrigerator a couple of days before using.",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -105.10052,
+     40.01527
+    ]
+   }
+  },
+  {
+   "business_id": "FA0001656",
+   "name": "SAPPORO SUSHI AND GRILL",
+   "address": "2930 ARAPAHOE ROAD",
+   "b1_situs_city": "Erie",
+   "b1_situs_zip": "80516",
+   "rec_date": "2026-03-17T12:32:00.000",
+   "score": "57",
+   "result": "Reinspection Required",
+   "g6_act_typ": "Routine",
+   "comment": "3-602.12 Allergens - The facility does not have a written notification for the major food allergens to protect customers.  Provided a handout with proper written  notification of allergens.",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -105.10052,
+     40.01527
+    ]
+   }
+  }
+ ]
+}

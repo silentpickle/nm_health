@@ -1,0 +1,76 @@
+{
+ "inspections": [
+  {
+   "business_id": "PR0303795",
+   "inpsection_id": "DABLV5VN0",
+   "date": "20260806",
+   "result": "G",
+   "type": "FOLLOW-UP INSPECTION"
+  },
+  {
+   "business_id": "PR0360482",
+   "inpsection_id": "DACTYSHRC",
+   "date": "20260921",
+   "result": "R",
+   "type": "FOLLOW-UP INSPECTION"
+  },
+  {
+   "business_id": "PR0307372",
+   "inpsection_id": "DAPNNXTML",
+   "date": "20260721",
+   "result": "Y",
+   "type": "FOLLOW-UP INSPECTION"
+  }
+ ],
+ "violations": [
+  {
+   "inspection_id": "DAPNNXTML",
+   "description": "No rodents, insects, birds, or animals",
+   "code": "K23",
+   "critical": true,
+   "violation_comment": "1 live cockroach found inside stored cardboard box at back storage room. [CA] Maintain facility to prevent entry/harborage of vermin.  [COS] Operator removed lived cockroach from the facility. no evidence of contamination of food/ food contact surfaces. Professional pest control invoices provided."
+  },
+  {
+   "inspection_id": "DACTYSHRC",
+   "description": "Permits available",
+   "code": "K49",
+   "critical": false,
+   "violation_comment": "PERMIT WAS PAID 9/18/26"
+  },
+  {
+   "inspection_id": "DABLV5VN0",
+   "description": "Permits available",
+   "code": "K49",
+   "critical": false
+  }
+ ],
+ "places": [
+  {
+   "business_id": "PR0303795",
+   "name": "RESTAURANT CRAZY JALAPEÑO",
+   "address": "354 N WHITE RD",
+   "city": "SAN JOSE",
+   "postal_code": "95127",
+   "latitude": "37.3758532000",
+   "longitude": "-121.8362197000"
+  },
+  {
+   "business_id": "PR0307372",
+   "name": "CHAAT HOUSE",
+   "address": "939 W EL CAMINO REAL 111",
+   "city": "SUNNYVALE",
+   "postal_code": "94087",
+   "latitude": "37.3717230000",
+   "longitude": "-122.0457020000"
+  },
+  {
+   "business_id": "PR0360482",
+   "name": "TEA LEAF",
+   "address": "1275 1ST ST",
+   "city": "GILROY",
+   "postal_code": "95020",
+   "latitude": "37.0136630000",
+   "longitude": "-121.5950120000"
+  }
+ ]
+}

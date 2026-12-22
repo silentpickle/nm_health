@@ -16,6 +16,9 @@ DEFAULT_FEED_LOOKBACK_DAYS = 2200
 DEFAULT_SPOTCHECK_PLACES = 6
 DEFAULT_LONG_CLOSURE_DAYS = 14
 DEFAULT_JUDGE_TIMEOUT_SECONDS = 240
+DEFAULT_AGENCIES_USER_AGENT = "inspection-archiver/1.0"
+DEFAULT_AGENCIES_PAUSE = 0.5
+DEFAULT_AGENCIES_PORT = 8795
 
 
 class SettingsError(ValueError):
@@ -57,6 +60,12 @@ class Settings:
     judge_command: str = "agy"
     judge_timeout_seconds: int = DEFAULT_JUDGE_TIMEOUT_SECONDS
     judge_cache: Path = ROOT / "data" / "judgements.json"
+    # Other agencies' inspections (nm-health agencies): their saved originals, and the database every agency shares.
+    agencies_raw_dir: Path = ROOT / "data" / "agencies"
+    agencies_db: Path = ROOT / "data" / "inspections.db"
+    agencies_user_agent: str = DEFAULT_AGENCIES_USER_AGENT
+    agencies_pause: float = DEFAULT_AGENCIES_PAUSE
+    agencies_port: int = DEFAULT_AGENCIES_PORT
     # News write-ups of the weekly reports (docs/news-links.md): one JSON line per article, and the sites allowed.
     news_links: Path = ROOT / "data" / "news" / "links.jsonl"
     news_hosts: tuple[str, ...] = ()
@@ -112,6 +121,11 @@ def load(path: Path = CONFIG_PATH) -> Settings:
         judge_command=str(data.get("judge", {}).get("command", "agy")),
         judge_timeout_seconds=int(data.get("judge", {}).get("timeout_seconds", DEFAULT_JUDGE_TIMEOUT_SECONDS)),
         judge_cache=base / str(data.get("judge", {}).get("cache", "data/judgements.json")),
+        agencies_raw_dir=base / str(data.get("agencies", {}).get("raw_dir", "data/agencies")),
+        agencies_db=base / str(data.get("agencies", {}).get("db", "data/inspections.db")),
+        agencies_user_agent=str(data.get("agencies", {}).get("user_agent", DEFAULT_AGENCIES_USER_AGENT)),
+        agencies_pause=float(data.get("agencies", {}).get("pause_seconds", DEFAULT_AGENCIES_PAUSE)),
+        agencies_port=int(data.get("agencies", {}).get("port", DEFAULT_AGENCIES_PORT)),
         news_links=base / str(data.get("news", {}).get("links", "data/news/links.jsonl")),
         news_hosts=tuple(str(host).lower() for host in data.get("news", {}).get("hosts", [])),
         news_outlets=tuple((str(k), str(v)) for k, v in data.get("news", {}).get("outlets", {}).items()),

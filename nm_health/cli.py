@@ -4,6 +4,7 @@ import json  # noqa: F401
 from datetime import datetime  # noqa: F401
 
 from nm_health.config import DB_PATH, CABQ_INSPECTION_PDF_URL  # noqa: F401
+from nm_health.agencies.commands import add_commands as add_agency_commands
 from nm_health.commands import add_commands
 from nm_health.db.local_store import LocalStore
 
@@ -226,6 +227,7 @@ def main():  # noqa: ANN201, D103
     p_serve.set_defaults(func=cmd_serve)
 
     add_commands(subparsers)
+    add_agency_commands(subparsers)
 
     args = parser.parse_args()
     if not args.command:

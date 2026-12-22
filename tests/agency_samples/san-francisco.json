@@ -1,0 +1,34 @@
+{
+ "inspections": [
+  {
+   "permit_number": "106612",
+   "dba": "NORIEGA CAFE INC",
+   "street_address": "1245   NORIEGA ST",
+   "inspection_date": "2026-08-14T00:00:00.000",
+   "facility_rating_status": "Closure",
+   "violation_codes": "114057, 114057.1, 114417.6, 114419 - Provide an approved HACCP plan from the California Department of Public Health Food and Drug Branch for all potentially hazardous food (PHF) products that are packaged for using reduced-oxygen packaging (ROP) for 48 hours or more when the smoking of food is used as a method of preservation or when PHF's are cured.",
+   "latitude": "37.75396500000100",
+   "longitude": "-122.4772920000020"
+  },
+  {
+   "permit_number": "06746151",
+   "dba": "BLUE DANUBE COFFEE HOUSE",
+   "street_address": "2942 LYON ST",
+   "inspection_date": "2026-11-18T00:00:00.000",
+   "facility_rating_status": "Pass",
+   "violation_codes": "- Submit additional documents as instructed.",
+   "latitude": "37.79820000000100",
+   "longitude": "-122.4470160000020"
+  },
+  {
+   "permit_number": "75412",
+   "dba": "JIN YANG MARKET",
+   "street_address": "49   WALTER U LUM PL",
+   "inspection_date": "2026-12-02T00:00:00.000",
+   "facility_rating_status": "Conditional Pass",
+   "violation_codes": "114067(h), 114123, 114143(a, b), 114256-114256.2, 114256.4, 114257-114257.1, 114259, 114259.2-114259.3, 114279, 114281, 114282 - Keep clean and free of litter or rubbish the premises of each food facility; non-food items shall be stored and displayed separate from food and food-contact surfaces; the facility shall be kept vermin proof; open-air barbecues shall be operated in an approved manner.",
+   "latitude": "37.79496900000100",
+   "longitude": "-122.4059040000020"
+  }
+ ]
+}

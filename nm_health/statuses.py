@@ -49,12 +49,13 @@ def _key(word: str) -> str:
     return " ".join(word.casefold().split())
 
 
-def _table(words: StatusTable) -> StatusTable:
+def status_table(words: StatusTable) -> StatusTable:
+    """An agency's words, ready for `meaning`."""
     return {_key(word): meaning for word, meaning in words.items()}
 
 
 # City of Albuquerque Environmental Health Department: every status in its weekly reports and status feed since 2020.
-ALBUQUERQUE = _table(
+ALBUQUERQUE = status_table(
     {
         "Approved": GOOD,
         "Approved - Upgrade": GOOD,

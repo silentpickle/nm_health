@@ -1,0 +1,56 @@
+{
+ "inspections": [
+  {
+   "OBJECTID": 557,
+   "CASE_NUMBER": "EHI2025-11401",
+   "CASE_NAME": "Team Gilliam Snack and Food Shack",
+   "INSPECTION_RESULT": "GRADEB",
+   "INSPECTION_DATE": 1774970258000,
+   "INSPECTION_SCORE": 86,
+   "InspectionReport": "https://cityworks.beaumonttexas.gov/attachments\\576891\\FoodInspectionRpt.pdf",
+   "geometry": {
+    "x": -94.12895470653739,
+    "y": 30.06611231142252
+   }
+  },
+  {
+   "OBJECTID": 734,
+   "CASE_NUMBER": "EHI2025-13020",
+   "CASE_NAME": "Rock’n Crab",
+   "INSPECTION_RESULT": "GRADEC",
+   "INSPECTION_DATE": 1780500181000,
+   "INSPECTION_SCORE": 77,
+   "InspectionReport": "https://cityworks.beaumonttexas.gov/attachments\\588014\\FoodInspectionRpt.pdf",
+   "geometry": {
+    "x": -94.15876353044119,
+    "y": 30.120479373912605
+   }
+  },
+  {
+   "OBJECTID": 734,
+   "CASE_NUMBER": "EHI2025-13020",
+   "CASE_NAME": "Rock’n Crab",
+   "INSPECTION_RESULT": "GRADEC",
+   "INSPECTION_DATE": 1780500181000,
+   "INSPECTION_SCORE": 77,
+   "InspectionReport": "https://cityworks.beaumonttexas.gov/attachments\\588014\\FoodInspectionRpt.pdf",
+   "geometry": {
+    "x": -94.15876353044119,
+    "y": 30.120479373912605
+   }
+  },
+  {
+   "OBJECTID": 41459,
+   "CASE_NUMBER": "EHI2023-6652",
+   "CASE_NAME": "Jackson's Meat House-Food",
+   "INSPECTION_RESULT": "GRADEA",
+   "INSPECTION_DATE": 1772622471000,
+   "INSPECTION_SCORE": 98,
+   "InspectionReport": "https://cityworks.beaumonttexas.gov/attachments\\540982\\FoodInspectionRpt.pdf",
+   "geometry": {
+    "x": -94.10141418389583,
+    "y": 30.056543889937196
+   }
+  }
+ ]
+}

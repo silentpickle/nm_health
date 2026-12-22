@@ -1,0 +1,75 @@
+{
+ "inspections.zip": {
+  "INSPECTIONS_2026.csv": "inspectionID,permitID,establishmentID,inspectionDate,score,dateAdd,dateLastModified,purpose,grade\n28AE87BD-9A61-4BDA-97AF-7C6AFEFC7FBC,653BF0F2-F4EB-45D3-B0E0-A6D6308D1B9C,AA27221B-33F1-4C1A-A060-6B473A122068,Mon Apr 27 2026 19:00:00 GMT-0500 (Central Daylight Time),65,Fri May 29 2026 04:16:00 GMT-0500 (Central Daylight Time),Fri May 29 2026 04:16:00 GMT-0500 (Central Daylight Time),Complaint,C\n448FE29A-EC73-4E6D-8162-A05EB7048010,8BFE6751-3549-4CCA-8977-09756A22C761,3AE0402C-0983-47C8-B6CC-A3E27676A10E,Tue Jul 07 2026 19:00:00 GMT-0500 (Central Daylight Time),97,Wed Jul 08 2026 11:59:59 GMT-0500 (Central Daylight Time),Wed Jul 08 2026 11:59:59 GMT-0500 (Central Daylight Time),Routine,A\n4828B164-4ED5-4189-9A55-CA5263F3C3DE,BCDC9085-C529-4743-9061-F599FF4C5D5E,51AC4CCE-9DF2-4336-8736-37234D3DA627,Mon May 11 2026 19:00:00 GMT-0500 (Central Daylight Time),77,Fri May 29 2026 04:16:00 GMT-0500 (Central Daylight Time),Fri May 29 2026 04:16:00 GMT-0500 (Central Daylight Time),Complaint,B\n",
+  "INSPECTION_VIOLATIONS_2026.csv": "violationID,inspectionID,violationType,description,comments,dateadd,datelastmodified\n0507D5CD-D69B-4F57-922C-24E894B0161C,28AE87BD-9A61-4BDA-97AF-7C6AFEFC7FBC,COS,Thawing.,Tub of fish thawing on table top. Placed under cold running water at time of inspection.,Fri May 29 2026 04:27:00 GMT-0500 (Central Daylight Time),Fri May 29 2026 04:27:00 GMT-0500 (Central Daylight Time)\n3490D430-AE24-4CA8-AAF4-61452A0F8C00,4828B164-4ED5-4189-9A55-CA5263F3C3DE,COS,Thawing.,Bag of frozen fruit thawing on counter. Placed in freezer.,Fri May 29 2026 04:28:00 GMT-0500 (Central Daylight Time),Fri May 29 2026 04:28:00 GMT-0500 (Central Daylight Time)\nB3E293C5-E2A5-4D80-865E-874552AE9D40,448FE29A-EC73-4E6D-8162-A05EB7048010,Violation,Hand Drying Provision.,,Wed Jul 08 2026 12:00:00 GMT-0500 (Central Daylight Time),Wed Jul 08 2026 12:00:00 GMT-0500 (Central Daylight Time)\n45D4783C-B71D-4016-8E54-4E1A1B7B8E84,28AE87BD-9A61-4BDA-97AF-7C6AFEFC7FBC,COS,\"Safe, Unadulterated, and Honestly Presented.\",Pan of rice sitting on counter from day before. Discarded.,Fri May 29 2026 04:27:00 GMT-0500 (Central Daylight Time),Fri May 29 2026 04:27:00 GMT-0500 (Central Daylight Time)\n"
+ },
+ "ESTABLISHMENTS_ACTIVE.csv": [
+  [
+   "establishmentID",
+   "name",
+   "status",
+   "dateAdd",
+   "dateLastModified",
+   "addressID",
+   "addressLine1",
+   "addressLine2",
+   "city",
+   "state",
+   "zip"
+  ],
+  [
+   "51AC4CCE-9DF2-4336-8736-37234D3DA627",
+   "Chicago Market Fish & Chicken",
+   "Active",
+   "Fri May 29 2026 03:59:00 GMT-0500 (Central Daylight Time)",
+   "Fri May 29 2026 03:59:00 GMT-0500 (Central Daylight Time)",
+   "1CCCC04E-353C-46EF-9646-3B377CFA44A7",
+   "3607-09 Cass Ave",
+   "",
+   "Saint Louis",
+   "MO",
+   "63113"
+  ],
+  [
+   "3AE0402C-0983-47C8-B6CC-A3E27676A10E",
+   "Executive Dining/Bank of America",
+   "Active",
+   "Fri May 29 2026 03:59:00 GMT-0500 (Central Daylight Time)",
+   "Fri May 29 2026 03:59:00 GMT-0500 (Central Daylight Time)",
+   "BB26FCB9-B616-4BB6-B904-9290BD83BC51",
+   "800 Market",
+   "",
+   "Saint Louis",
+   "MO",
+   "63101"
+  ],
+  [
+   "AA27221B-33F1-4C1A-A060-6B473A122068",
+   "CHICAGO MARKET FISH & CHICKEN",
+   "Active",
+   "Fri May 29 2026 03:59:00 GMT-0500 (Central Daylight Time)",
+   "Fri May 29 2026 03:59:00 GMT-0500 (Central Daylight Time)",
+   "C78C7553-513F-4C9C-A746-EF6F1926D89F",
+   "3338  N UNION Blvd",
+   "",
+   "Saint Louis",
+   "MO",
+   "63115"
+  ]
+ ],
+ "ESTABLISHMENTS_INACTIVE.csv": [
+  [
+   "establishmentID",
+   "name",
+   "status",
+   "dateAdd",
+   "dateLastModified",
+   "addressID",
+   "addressLine1",
+   "addressLine2",
+   "city",
+   "state",
+   "zip"
+  ]
+ ]
+}

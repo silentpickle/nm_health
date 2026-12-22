@@ -1,0 +1,190 @@
+{
+ "inspections": [
+  {
+   "inspection_number": "25-10977",
+   "registration_number": "43061",
+   "business_name": "PANERA BREAD #3772",
+   "address": "19965 CENTURY BLVD",
+   "city": "Germantown",
+   "zip": "20874",
+   "inspection_type": "Comprehensive",
+   "inspection_start_date": "2025-12-22T00:00:00.000",
+   "status": "Pass",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -77.26248,
+     39.18341
+    ]
+   },
+   "food_from_approved_source": "In Compliance",
+   "food_protected_from_contamination": "In Compliance",
+   "workers_restricted": "In Compliance",
+   "proper_hand_washing": "Corrected Onsite",
+   "cooling_time_and_temperature": "Not Observed",
+   "cold_holding_temperature": "In Compliance",
+   "hot_holding_temperature": "In Compliance",
+   "cooking_time_and_temperature": "Not Observed",
+   "reheating_time_and_temperature": "Not Observed",
+   "hot_and_cold_running_water_provided": "In Compliance",
+   "proper_sewage_disposal": "In Compliance",
+   "toxic_substances_and_pesticides": "In Compliance",
+   "rodents_and_insects": "In Compliance"
+  },
+  {
+   "inspection_number": "25-10978",
+   "registration_number": "45050",
+   "business_name": "7-ELEVEN #23691",
+   "address": "15585 OLD COLUMBIA PK.",
+   "city": "BURTONSVILLE",
+   "zip": "20866",
+   "inspection_type": "Visit/No Action",
+   "inspection_start_date": "2025-12-22T00:00:00.000",
+   "status": "Closed",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -76.93297,
+     39.11057
+    ]
+   },
+   "food_from_approved_source": "In Compliance",
+   "food_protected_from_contamination": "In Compliance",
+   "workers_restricted": "In Compliance",
+   "proper_hand_washing": "In Compliance",
+   "cooling_time_and_temperature": "In Compliance",
+   "cold_holding_temperature": "In Compliance",
+   "hot_holding_temperature": "In Compliance",
+   "cooking_time_and_temperature": "In Compliance",
+   "reheating_time_and_temperature": "In Compliance",
+   "hot_and_cold_running_water_provided": "In Compliance",
+   "proper_sewage_disposal": "In Compliance",
+   "toxic_substances_and_pesticides": "In Compliance",
+   "rodents_and_insects": "In Compliance"
+  },
+  {
+   "inspection_number": "26-0937",
+   "registration_number": "56045",
+   "business_name": "LONG BRANCH BEER & WINE",
+   "address": "649 UNIVERSITY BLVD E",
+   "city": "Silver Spring",
+   "zip": "20901",
+   "inspection_type": "Comprehensive",
+   "inspection_start_date": "2026-02-09T00:00:00.000",
+   "status": "Incomplete",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -76.9958,
+     38.99977
+    ]
+   },
+   "food_from_approved_source": "In Compliance",
+   "food_protected_from_contamination": "In Compliance",
+   "workers_restricted": "In Compliance",
+   "proper_hand_washing": "In Compliance",
+   "cooling_time_and_temperature": "In Compliance",
+   "cold_holding_temperature": "In Compliance",
+   "hot_holding_temperature": "In Compliance",
+   "cooking_time_and_temperature": "In Compliance",
+   "reheating_time_and_temperature": "In Compliance",
+   "hot_and_cold_running_water_provided": "In Compliance",
+   "proper_sewage_disposal": "In Compliance",
+   "toxic_substances_and_pesticides": "In Compliance",
+   "rodents_and_insects": "In Compliance"
+  },
+  {
+   "inspection_number": "26-0937",
+   "registration_number": "56045",
+   "business_name": "LONG BRANCH BEER & WINE",
+   "address": "649 UNIVERSITY BLVD E",
+   "city": "Silver Spring",
+   "zip": "20901",
+   "inspection_type": "Comprehensive",
+   "inspection_start_date": "2026-02-09T00:00:00.000",
+   "status": "Pass",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -76.9958,
+     38.99977
+    ]
+   },
+   "food_from_approved_source": "In Compliance",
+   "food_protected_from_contamination": "In Compliance",
+   "workers_restricted": "In Compliance",
+   "proper_hand_washing": "Not Observed",
+   "cooling_time_and_temperature": "Not Applicable",
+   "cold_holding_temperature": "Not Observed",
+   "hot_holding_temperature": "Not Applicable",
+   "cooking_time_and_temperature": "Not Applicable",
+   "reheating_time_and_temperature": "Not Applicable",
+   "hot_and_cold_running_water_provided": "In Compliance",
+   "proper_sewage_disposal": "Not Observed",
+   "toxic_substances_and_pesticides": "In Compliance",
+   "rodents_and_insects": "In Compliance"
+  },
+  {
+   "inspection_number": "26-11290",
+   "registration_number": "68022",
+   "business_name": "TORTACOS",
+   "address": "13024 MIDDLEBROOK RD",
+   "city": "Germantown",
+   "zip": "20874",
+   "inspection_type": "Monitoring",
+   "inspection_start_date": "2026-11-30T00:00:00.000",
+   "status": "Fail",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -77.27166,
+     39.18099
+    ]
+   },
+   "food_from_approved_source": "In Compliance",
+   "food_protected_from_contamination": "In Compliance",
+   "workers_restricted": "In Compliance",
+   "proper_hand_washing": "Corrected Onsite",
+   "cooling_time_and_temperature": "Not Observed",
+   "cold_holding_temperature": "In Compliance",
+   "hot_holding_temperature": "In Compliance",
+   "cooking_time_and_temperature": "Not Observed",
+   "reheating_time_and_temperature": "Not Observed",
+   "hot_and_cold_running_water_provided": "In Compliance",
+   "proper_sewage_disposal": "In Compliance",
+   "toxic_substances_and_pesticides": "Not In Compliance",
+   "rodents_and_insects": "In Compliance"
+  },
+  {
+   "inspection_number": "26-3445",
+   "registration_number": "58012",
+   "business_name": "Steezeburger Darnestown",
+   "address": "12141 Darnestown road",
+   "city": "gaithersburg",
+   "zip": "20878",
+   "inspection_type": "Annual",
+   "inspection_start_date": "2026-05-08T00:00:00.000",
+   "status": "Cancelled",
+   "location": {
+    "type": "Point",
+    "coordinates": [
+     -77.25118,
+     39.11842
+    ]
+   },
+   "food_from_approved_source": "In Compliance",
+   "food_protected_from_contamination": "In Compliance",
+   "workers_restricted": "In Compliance",
+   "proper_hand_washing": "In Compliance",
+   "cooling_time_and_temperature": "In Compliance",
+   "cold_holding_temperature": "In Compliance",
+   "hot_holding_temperature": "In Compliance",
+   "cooking_time_and_temperature": "In Compliance",
+   "reheating_time_and_temperature": "In Compliance",
+   "hot_and_cold_running_water_provided": "In Compliance",
+   "proper_sewage_disposal": "In Compliance",
+   "toxic_substances_and_pesticides": "In Compliance",
+   "rodents_and_insects": "In Compliance"
+  }
+ ]
+}
