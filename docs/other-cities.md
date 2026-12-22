@@ -6,7 +6,7 @@ section says what was checked against the source on 2026-11-14 and what was not.
 **(unverified)** as a lead, not a fact.
 
 **Newer:** [expansion-plan.md](expansion-plan.md) (2026-12-21) has the rollout order, and
-[inspection-sources.csv](inspection-sources.csv) lists 228 sources. Where they differ from this page, they are later.
+[inspection-sources.csv](inspection-sources.csv) lists 236 sources. Where they differ from this page, they are later.
 
 **In short**
 

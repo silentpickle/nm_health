@@ -4,6 +4,9 @@ Written 2026-12-21, hosting revised 2026-12-22. A recommendation, not yet approv
 [DESIGN.md](DESIGN.md#only-code-that-passed-goes-live), and a local database of 33 agencies
 ([what it showed](#what-the-local-build-showed)). Nothing from it is published.
 
+**[attack-plan.md](attack-plan.md) turns this into work:** every state, what to go after, and how. Its building order is
+newer than the waves below.
+
 Two lists go with it: [every top-200 metro](coverage-200-metros.csv) with its status and planned order, and
 [every source found](inspection-sources.csv) with what was checked.
 
