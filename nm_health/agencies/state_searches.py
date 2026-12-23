@@ -193,7 +193,8 @@ def _printed(page: Page, part: str) -> str:
 
 def _expect_shown(page: Page, row: Row) -> None:
     header, place = _printed(page, "lblHeader"), _printed(page, "lblFacilityInformation")
-    if row[ON] not in header or not place.startswith(text(row, "Name")):
+    day = "/".join(part.lstrip("0") for part in text(row, ON).split("/"))  # the list says 01/02, this page 1/2
+    if header.split()[-1:] != [day] or not place.startswith(text(row, "Name")):
         msg = f"asked for {row['Name']!r} on {row[ON]} and was shown {place!r}, {header!r}"
         raise WrongPageError(msg)
 

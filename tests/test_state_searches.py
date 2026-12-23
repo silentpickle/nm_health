@@ -47,7 +47,7 @@ def _page(content: str) -> Page:
     return Page(URL, f"<html><body><form><input name='seen' value='1'/>{content}</form></body></html>".encode())
 
 
-def _cited(name: str, day: str = "03/02/2026", codes: tuple[str, ...] = ("4-601.11",)) -> Page:
+def _cited(name: str, day: str = "3/2/2026", codes: tuple[str, ...] = ("4-601.11",)) -> Page:
     part = f"{CITED_PART}rptViolations_"
     rows = "".join(
         f"<tr><td><span id='{part}lblRegulatorCodeType_{n}'>{code}</span>"
@@ -146,8 +146,8 @@ def test_missing_rows_stop(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch
 
 @pytest.mark.parametrize(
     "shown",
-    [_cited("OTHER"), _cited("CITED", "03/03/2026"), _list(total=1)],
-    ids=["other_place", "other_day", "same_list"],
+    [_cited("OTHER"), _cited("CITED", "3/3/2026"), _cited("CITED", "13/2/2026"), _list(total=1)],
+    ids=["other_place", "other_day", "longer_day", "same_list"],
 )
 def test_wrong_violations_stop(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch, shown: Page) -> None:
     """Another place's or day's violations are never taken for this one's."""
