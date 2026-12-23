@@ -63,3 +63,20 @@ class Inspection:
     # Set when no city report on file prints this inspection and a newspaper's summary of that report does
     # (nm_health.news_fold): report_file is then "" and has_details False.
     news: NewsSource | None = None
+
+
+@dataclass(frozen=True)
+class SetAside:
+    """Part of a weekly report the reader couldn't be sure of: kept off the lists and shown as the city printed it.
+
+    Why: docs/DESIGN.md#one-odd-row-never-hides-the-week
+    """
+
+    printed: str  # the place as printed above the rows
+    rows: tuple[str, ...]  # each inspection row's cells, as printed
+    why: str
+
+    @property
+    def closures(self) -> int:
+        """Rows that print a closure: never to be left out without a word."""
+        return sum("closure" in row.casefold() for row in self.rows)

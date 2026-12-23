@@ -4459,6 +4459,7 @@
   "week_range_str": "",
   "week_start": null
  },
+ "set_aside": [],
  "total_establishments": 47,
  "total_inspections": 64
 }

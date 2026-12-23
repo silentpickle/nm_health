@@ -17,6 +17,8 @@ export default defineConfig(
       "packages/",
       // Baseline: the prototype's local dashboard (served by `nm-health serve`), not linted until it is next changed.
       "nm_health/web/static/",
+      // One helper of the PDF tool comparison; it needs pdfjs-dist, which is installed only where that is run, so its types can't be checked here.
+      "scripts/pdf_bakeoff/",
     ],
   },
   js.configs.recommended,

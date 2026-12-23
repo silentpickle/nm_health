@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 from nm_health.model import Inspection, NewsSource, Violation
 from nm_health.rebuild import Report
 from nm_health.signals import HEADLINE_PESTS, is_pass, is_red
+from nm_health.site_aside import place_note, set_aside_html
 from nm_health.site_html import (
     EN_DASH,
     LEFT_ARROW,
@@ -286,7 +287,8 @@ def _range_body(data: SiteData, time_range: TimeRange, period: Period) -> str:
         _range_head(time_range),
         latest_report_html(data),
         f'<p class="eyebrow">Inspections {date_span(period.start, period.end)}</p>',
-        "" if period.covered else f'<p class="banner">{esc(time_range.banner)}</p>',
+        ("" if period.covered else f'<p class="banner">{esc(time_range.banner)}</p>')
+        + set_aside_html(data, period.start, period.end),
         heading(CLOSED_GROUP, len(red)),
         _cards(red, NO_STILL_CLOSED),
         heading(UNSATISFACTORY_GROUP, len(unsatisfactory)),
@@ -774,7 +776,7 @@ def _place_head(data: SiteData, place: Place) -> str:
     return (
         f'<div class="place-head"><a href="../places.html">{LEFT_ARROW} All places</a>'
         f'<h1 class="view">{esc(place.name)}</h1><div class="addr">{esc(place.address + legal)}</div>'
-        f"{_also_printed(place)}{_journal_names(place)}{_maybe_same(place)}{_city_status(data, place)}</div>"
+        f"{_also_printed(place)}{_journal_names(place)}{_maybe_same(place)}{place_note(data, place, UP)}{_city_status(data, place)}</div>"
     )
 
 

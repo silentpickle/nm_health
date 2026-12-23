@@ -6,7 +6,7 @@ Why: docs/DESIGN.md#reading-the-pdfs
 
 import re
 from collections import defaultdict
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -20,6 +20,7 @@ from pdfplumber.utils.exceptions import PdfminerException
 ARTIFACT = "Artifact"  # the marked-content tag a PDF gives page decoration: running headers, footers, page numbers
 PARAGRAPH_GAP = 0.5  # a gap between two lines wider than this share of a line's height starts a new paragraph
 TABLE_ROW = "TR"
+HYPHEN = "-"
 STRUCTURE_ROOT = "StructTreeRoot"  # the catalog entry a tagged PDF has
 PAGE_FOOTER_RE = re.compile(r"Page\s*(\d+)\s*of\s*(\d+)")  # "Page 3 of 22": the page's position, the total
 # pdfplumber's tag reader fails on some spec-valid trees with these (a TypeError on a null entry, its own asserts).
@@ -156,15 +157,31 @@ def missing_pages(pdf_path: Path) -> str:
     return f"the footers count {counted} pages, the file has {len(footers)}: pages are missing or extra"
 
 
+def _wraps(previous: dict[str, Any], char: dict[str, Any]) -> bool:
+    """The character starts a new line, below all of the one before, and not in a word broken at its hyphen."""
+    return float(char["top"]) >= float(previous["bottom"]) and not str(previous["text"]).endswith(HYPHEN)
+
+
+def joined(chars: Iterable[dict[str, Any]]) -> Iterator[str]:
+    """The characters' text, with a blank where a line wraps: some programs print none there."""
+    previous: dict[str, Any] | None = None
+    for char in chars:
+        if previous is not None and _wraps(previous, char):
+            yield " "
+        yield str(char["text"])
+        previous = char
+
+
 def _marked_text(pdf: PDF, page_number: int, cache_by_page: dict[int, MarkedText]) -> MarkedText:
     """A page's text by marked-content id: the link from the structure tree's elements to the characters they hold."""
     if page_number in cache_by_page:
         return cache_by_page[page_number]
-    text: MarkedText = defaultdict(str)
+    chars: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for char in pdf.pages[page_number - 1].chars:
         mcid = char.get("mcid")
         if mcid is not None:
-            text[int(mcid)] += str(char["text"])
+            chars[int(mcid)].append(char)
+    text: MarkedText = defaultdict(str, {mcid: "".join(joined(found)) for mcid, found in chars.items()})
     cache_by_page[page_number] = text
     return text
 
