@@ -24,6 +24,7 @@ PAGER = "VW_PUBLIC_EST_INSPPagination"
 PAGE = 500
 FILE = "places"
 LATEST, FOLLOW_UP = "LAST INSPECTION", "FOLLOW-UP"
+KINDS = {LATEST: "Inspection", FOLLOW_UP: "Follow-up"}
 SPILLED = '">'  # a name with quotation marks ends the script early, and its rest lands before the score
 # 902 KAR 45:005: the score is 100 less the points for what was found. From 70 to 84 the lesser items are due in 30
 # days; below 70 the state gives notice that it means to suspend the permit.
@@ -113,7 +114,7 @@ def _visit(row: Row, place: str, which: str) -> Visit:
         city=text(row, "CITY").title(),
         date=on,
         order=str((LATEST, FOLLOW_UP).index(which)),
-        kind=which.capitalize(),
+        kind=KINDS[which],
         score="" if score is None else f"{score:g}",
         result=_result(score, letter),
         link=f"{SITE}/{LIST}?COUNTY={row['COUNTY']}",

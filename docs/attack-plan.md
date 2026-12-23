@@ -1,20 +1,21 @@
 # Attack plan: every state, what to go after and how
 
-Written 2026-12-22; step 1 is done. Goal: the whole state where one source covers it, otherwise two or three cities or counties.
+Written 2026-12-22; step 1 is done and step 2 is under way. Goal: the whole state where one source covers it, otherwise two or three cities or counties.
 It works out the building order inside [expansion-plan.md](expansion-plan.md); all sources found are in
 [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **27 states already have something loaded**, five of them whole: Delaware, Florida, Mississippi, Rhode Island and
-  South Carolina. New York is nearly whole.
-- **11 more, counting DC, can be built today** with nobody's permission: Arkansas, Connecticut, DC, Indiana, Montana,
-  New Jersey, North Carolina, North Dakota, Oklahoma, Utah and Wisconsin.
+- **28 states already have something loaded**, five of them whole: Delaware, Florida, Mississippi, Rhode Island and
+  South Carolina. New York, North Carolina and Kentucky are nearly whole.
+- **10 more, counting DC, can be built today** with nobody's permission: Arkansas, Connecticut, DC, Indiana, Montana,
+  New Jersey, North Dakota, Oklahoma, Utah and Wisconsin.
 - **3 look readable but need a check first:** Iowa, Vermont and Wyoming.
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
-- **Seven kinds of reader do most of the work.** Steps 2 to 9 add about 35 million people to the 83 million loaded.
-- **Next is step 2:** North Carolina, Kentucky, Salt Lake County and Illinois, the most people for one reader.
+- **Seven kinds of reader do most of the work.** The rest of steps 2 to 9 adds about 26 million people to the 92 million loaded.
+- **Next is the rest of step 2:** Salt Lake County, six Illinois counties and Delaware County, Pennsylvania. Their readers
+  are written and their downloads take most of a day.
 
 ## Words used here
 
@@ -36,7 +37,7 @@ One reader often serves many places. Build by method, not by state.
 | **B. Hedgehog** | Tucson; southwest Idaho | One call lists every place with its last inspection date. Fetch details only where that date changed | Easy | Loaded: Tucson, southwest Idaho. Reader: `hedgehog.py` |
 | **C. Sword Solutions** | Detroit's suburbs, Ann Arbor, Muskegon | Ask one county and one day at a time, 20 rows a page; then details per inspection. A longer range drops some inspections | Easy, slow | Loaded: four counties. Reader: `michigan_counties.py` |
 | **D. State search form** | Pennsylvania, Arkansas, North Dakota; South Dakota, Vermont and Wyoming when their server answers | Search one day at a time. A plain request got an error page, so start in a real browser and find which form fields it needs. There is an Export button, not tried | Medium | One day: Pennsylvania 146 records, Arkansas 188 |
-| **E. CDP** | North Carolina, Kentucky, Salt Lake County, Illinois outside Chicago | Open a county's list, set 100 rows a page, walk back until the dates are old enough | Medium | Charlotte: 129,511 rows, newest first |
+| **E. CDP** | North Carolina, Kentucky, Salt Lake County, Illinois outside Chicago | Open a county's list and press its buttons as a visitor would. North Carolina gives a file per county; the rest are read page by page | Medium | North Carolina took 13 minutes, Kentucky 55 |
 | **F. Tyler** | Tulsa, Philadelphia, DC, Camden, Montgomery County PA, Fargo | Search a few days at a time, up to 200 rows a page, then one page per place | Medium | Tulsa: 124 inspections in four days |
 | **G. inspectionsonline.us** | Kansas City and Clay County MO; Missoula, Bozeman, Kalispell MT; Idaho Falls, Pocatello ID; Ogden UT | One search address lists places, most recently changed first. A search stops at 1,000, so split big cities by name | Medium | Kansas City, Missoula and Ogden all answered |
 | **H. One of a kind** | Rhode Island, Alabama, Phoenix, Iowa, Nebraska and others | One reader each; see the state's row | Varies | See the row |
@@ -52,7 +53,7 @@ vendor once could open more places than building any single reader.
 | Step | What | People | Why here |
 |---|---|---|---|
 | 1 | **Done 2026-12-22.** Rhode Island (H), Omaha (A), Tucson and southwest Idaho (B), Detroit's suburbs (C) | 6.1M | All easy, and it added four states |
-| 2 | North Carolina, Kentucky, Salt Lake County, Illinois counties (E) | 10.9M | Most people for one reader |
+| 2 | **North Carolina and Kentucky done 2026-12-23.** Salt Lake County; Springfield, Peoria, Madison, St. Clair, McLean and Lee counties in Illinois; Delaware County, Pennsylvania (E) | 11.5M | Most people for one reader |
 | 3 | Pennsylvania, Arkansas, North Dakota (D) | 6.7M | Three state agencies for one reader. Add South Dakota, Vermont and Wyoming when their server answers |
 | 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Bucks County PA, Fargo (F) | 5.2M | Four big cities for one reader |
 | 5 | Alabama (H) | 2.1M | One search per city returns everything on one page |
@@ -104,7 +105,7 @@ vendor once could open more places than building any single reader.
 | **Iowa** | [Whole state](https://safher-portal.dial.iowa.gov/safher-portal/group/public-search/page/inspections) | Test | H. List needs a browser; reports are PDFs with real text. Settle its terms first. |
 | **Kansas** | [Whole state](https://portal.kda.ks.gov/Food/FoodInspectionSearch) | Ask | CAPTCHA on the search. It updates nightly, so a nightly file is a fair ask. |
 | **Kentucky** | Louisville | Loaded | A |
-|  | [Lexington and the other counties](https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=34) | Build | E. Lists the last inspection of each place; Lexington has 2,791. |
+|  | [Lexington and the other counties](https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=34) | Loaded | E. Only each place's last inspection and its follow-up. Pools and hotels are mixed in. |
 | **Louisiana** | [Whole state](https://la.healthinspections.us/) | Ask | Same system and same ask as Georgia. |
 | **Maine** | [Whole state](https://apps.web.maine.gov/online/hip_search/health-inspection-search.html) | Ask | CAPTCHA on the search. Ask for a file. |
 |  | [Portland](https://portlandmaine.gov/1228/Public-Records-Requests-FOAA) | Request | Backup if the state says no. The city acknowledges in 5 working days. |
@@ -145,7 +146,7 @@ vendor once could open more places than building any single reader.
 | **New York** | New York City, and the state data set for most other counties | Loaded | A |
 |  | [Buffalo (Erie County)](https://www.healthspace.com/Clients/NewYork/Erie/Erie_Live_Web.nsf) | Ask | HealthSpace |
 |  | [Suffolk County](https://www.suffolkcountyny.gov) | Ask | Blocks scripts |
-| **North Carolina** | [Whole state, county by county](https://public.cdpehs.com/NCENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=60) | Build | E. Start with Charlotte, Raleigh and Greensboro. Has scores and letter grades. |
+| **North Carolina** | [Whole state, county by county](https://public.cdpehs.com/NCENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=60) | Loaded | E. 77,940 food inspections in 12 months, with scores and letter grades. Buncombe (Asheville), Union, Halifax, Swain and Alexander counties have nothing there. |
 | **North Dakota** | [Whole state except cities with their own program](https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx) | Test | D. Shows the two newest reports per place. The page opens; no search was run. |
 |  | [Fargo](https://fargo-nd.healthinspections.us/fargo/) | Build | F |
 | **Ohio** | Cincinnati | Loaded | A |

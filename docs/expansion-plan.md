@@ -1,7 +1,7 @@
 # Expansion plan: from one city to the top 200 metros
 
 Written 2026-12-21, hosting revised 2026-12-22. A recommendation, not yet approved. Built so far: the protections in
-[DESIGN.md](DESIGN.md#only-code-that-passed-goes-live), and a local database of 41 agencies
+[DESIGN.md](DESIGN.md#only-code-that-passed-goes-live), and a local database of 43 agencies
 ([what it showed](#what-the-local-build-showed)). Nothing from it is published.
 
 **[attack-plan.md](attack-plan.md) turns this into work:** every state, what to go after, and how. Its building order is
@@ -107,8 +107,8 @@ the database, and the new app must produce the same pages before anything moves.
 
 ## What the local build showed
 
-On 2026-12-22, 41 agencies were loaded into one SQLite file on David's computer ([agencies.md](agencies.md)): 434,476
-inspections of 284,974 places in 12 months, from agencies covering about 83 million people in the top 200 metros.
+On 2026-12-23, 43 agencies were loaded into one SQLite file on David's computer ([agencies.md](agencies.md)): 540,076
+inspections of 347,135 places in 12 months, from agencies covering about 92 million people in the top 200 metros.
 
 - **The size is easy.** The database is 0.4 GB. Pages took 3 to 330 ms, Florida included.
 - **Most open data was as easy as hoped:** about 60 to 110 lines per agency, most of it naming columns.
