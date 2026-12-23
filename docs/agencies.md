@@ -24,19 +24,24 @@ Every agency's page shows its own caution. These matter most:
 | Agencies | What's missing |
 |---|---|
 | Alameda, Allegheny (Pittsburgh), Anne Arundel, Boulder, Los Angeles County | Data stops between July and September 2026. Check whether it moves again before publishing |
-| New York State, Delaware, Cambridge, Anne Arundel, Rhode Island, southwest Idaho; Oakland, Wayne and Washtenaw counties | No overall result, so every inspection shows without a grade |
-| Chicago, McKinney, Mobile County, St. Louis, Louisville, Austin, Sioux Falls, Pima County (Tucson), Livingston County | Closures aren't marked |
+| New York State, Delaware, Cambridge, Anne Arundel, Rhode Island, southwest Idaho; Oakland, Wayne and Washtenaw counties; Salt Lake County; the Illinois counties; Delaware County, Pennsylvania | No overall result, so every inspection shows without a grade |
+| Chicago, McKinney, Mobile County, St. Louis, Louisville, Austin, Sioux Falls, Pima County (Tucson), Livingston County, North Carolina, Kentucky | Closures aren't marked |
 | Rhode Island | The state's server fails on two pages of its list, so up to 10 places are missing. Some places' newest inspection is on the list but not served |
 | Omaha | Letters only; an F is a closure, but reopenings aren't given. The violations are in each linked report. Its "Score" column is how well the address matched the map, not an inspection score |
 | Southwest Idaho | The rating is withheld on purpose. The site opens with a notice headed "Disclaimer" (how to search without signing in) that asks for Accept; the data answers without it |
 | Oakland, Wayne, Washtenaw and Livingston counties | Can be posted weeks late, and long rule names arrive cut short |
 | Oakland County | One inspection from March 1 to April 19, 2026: the county's list is empty for those weeks |
 | Baltimore County | Closures and reopenings only |
+| North Carolina | Scores and grades only. Violations are on a page per inspection, which the state's file doesn't link to. Buncombe County (Asheville) isn't on the site |
+| Kentucky | Each place's latest inspection and follow-up only. Pools, hotels and tattoo shops are mixed in and can't be told apart |
+| Salt Lake County | The score counts violation points, so lower is better. Closures drop off the list after six months, or two weeks after reopening |
+| North Carolina, Kentucky, Salt Lake County, the Illinois counties; Delaware County, Pennsylvania | All on one server: fetch them one after another. A first fetch of the counties and Salt Lake takes hours; later ones ask only for what is new |
 | Mississippi | Letter grades only: no violations or closures |
 | Sioux Falls | Each place's two newest scores only |
 | St. Louis, Los Angeles County, Clark County | No link to the single inspection, only to the dataset or lookup |
 
-Result words mapped without the agency's own definition: Cincinnati, Fairfax County, Beaumont, Detroit, St. Louis. Ask
+Result words mapped without the agency's own definition: Cincinnati, Fairfax County, Beaumont, Detroit, St. Louis, and the letters
+some Kentucky counties add to a score. Ask
 them before publishing.
 
 ## Tried and passed over, 2026-12-22
@@ -46,7 +51,6 @@ them before publishing.
 | Georgia, Louisiana | The portal answers scripts but gives five places at a time: roughly 45,000 requests for Georgia. Ask the state for a file, or agree a slow schedule |
 | Prince George's County, Maryland | 21 inspections in 12 months; the dataset is no longer kept up |
 | Columbus, Ohio; Kitsap County, Washington | Current status or score only, with no inspection date |
-| Pitt County, North Carolina | Nothing in the last 12 months |
 | Berkeley, California | Counts of violations only |
 | El Paso, Texas | Its search asks the visitor to accept a disclaimer first, and its closing score is stated two ways |
 | Maine | A CAPTCHA on the search |
@@ -54,7 +58,7 @@ them before publishing.
 | Springfield, Missouri | The last seven days only, ten at a time |
 | Thurston County, Washington | One page of tables pasted from Word, with the newest inspection only |
 | Harris County, Texas | Undocumented service that includes owners' phone numbers |
-| Wake County, North Carolina; Boston | Their servers tell bots to stay out |
+| Boston; Wake County, North Carolina | Their servers tell bots to stay out. Wake County is loaded from the state's site instead |
 
 ## Add an agency
 

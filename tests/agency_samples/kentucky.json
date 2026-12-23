@@ -1,0 +1,180 @@
+{
+ "places": [
+  {
+   "NAME": "#1 CHINA BUFFET",
+   "ADDRESS": "125 E. REYNOLDS ROAD, STE. 120",
+   "CITY": "LEXINGTON",
+   "LAST INSPECTION DATE": "9/1/2026",
+   "LAST INSPECTION SCORE/GRADE": "92",
+   "FOLLOW-UP DATE": "",
+   "FOLLOW-UP SCORE/GRADE": "",
+   "LAST INSPECTION CITED": [
+    "FOOD-CONTACT SURFACES: CLEANED AND SANITIZED",
+    "PROPER COLD HOLDING TEMPERATURES",
+    "In-use utensils, properly stored",
+    "Physical facilities installed, maintained and clean"
+   ],
+   "FOLLOW-UP CITED": [],
+   "COUNTY": 34
+  },
+  {
+   "NAME": "7 BREW DRIVE THRU COFFEE",
+   "ADDRESS": "2895 RICHMOND ROAD",
+   "CITY": "LEXINGTON",
+   "LAST INSPECTION DATE": "10/19/2026",
+   "LAST INSPECTION SCORE/GRADE": "84",
+   "FOLLOW-UP DATE": "11/4/2026",
+   "FOLLOW-UP SCORE/GRADE": "98",
+   "LAST INSPECTION CITED": [
+    "PROPER EATING, TASTING, DRINKING, OR TOBACCO USE",
+    "Adequate hand washing facilities supplied and accessible",
+    "PERSON IN CHARGE PRESENT, DEMONSTRATES KNOWLEDGE, AND PERFORMS DUTIES",
+    "PROPER DATE MARKING AND DISPOSITION",
+    "In-use utensils, properly stored",
+    "Toilet facilities: properly constructed, supplied, cleaned",
+    "Garbage/refuse properly disposed; facilities maintained",
+    "Physical facilities installed, maintained and clean",
+    "MANAGEMENT, FOOD EMPLOYEE AND CONDITIONAL EMPLOYEE; KNOWLEDGE, RESPONSIBILIITES AND REPORTING",
+    "RESPONSE PROCEDURES FOR VOMITING AND DIARRHEAL EVENTS",
+    "Personal cleanliness; hair restraints"
+   ],
+   "FOLLOW-UP CITED": [
+    "Toilet facilities: properly constructed, supplied, cleaned",
+    "Physical facilities installed, maintained and clean"
+   ],
+   "COUNTY": 34
+  },
+  {
+   "NAME": "CALLE HIDALGO LLC DBA EL JEFE MEXICAN GRILL",
+   "ADDRESS": "2369 RICHMOND ROAD SUITE 110",
+   "CITY": "LEXINGTON",
+   "LAST INSPECTION DATE": "8/11/2026",
+   "LAST INSPECTION SCORE/GRADE": "68",
+   "FOLLOW-UP DATE": "8/25/2026",
+   "FOLLOW-UP SCORE/GRADE": "95",
+   "LAST INSPECTION CITED": [
+    "PERSON IN CHARGE PRESENT, DEMONSTRATES KNOWLEDGE, AND PERFORMS DUTIES",
+    "PROPER EATING, TASTING, DRINKING, OR TOBACCO USE",
+    "FOOD IN GOOD CONDITION, SAFE, AND UNADULTERATED",
+    "Food separated and protected",
+    "Food stored covered",
+    "FOOD-CONTACT SURFACES: CLEANED AND SANITIZED",
+    "PROPER DATE MARKING AND DISPOSITION",
+    "TOXIC SUBSTANCES PROPERLY IDENTIFIED, STORED, USED",
+    "Approved thawing methods used",
+    "Wiping cloths: properly used and stored",
+    "Personal cleanliness; hair restraints",
+    "In-use utensils, properly stored",
+    "Single use/single service articles: properly stored, used",
+    "GLOVES USED PROPERLY",
+    "Food and nonfood-contact surfaces cleanable, properly designed, constructed, and used",
+    "Nonfood-contact surfaces clean",
+    "Physical facilities installed, maintained and clean",
+    "INSECTS, RODENTS AND ANIMALS NOT PRESENT",
+    "PROPER COOLING TIME AND TEMPERATURE"
+   ],
+   "FOLLOW-UP CITED": [
+    "Wiping cloths: properly used and stored",
+    "In-use utensils, properly stored",
+    "Food and nonfood-contact surfaces cleanable, properly designed, constructed, and used",
+    "Physical facilities installed, maintained and clean"
+   ],
+   "COUNTY": 34
+  },
+  {
+   "NAME": "ALTER EGO TATTOO STUDIO",
+   "ADDRESS": "609 NORTH LIMESTONE",
+   "CITY": "LEXINGTON",
+   "LAST INSPECTION DATE": "",
+   "LAST INSPECTION SCORE/GRADE": "",
+   "FOLLOW-UP DATE": "",
+   "FOLLOW-UP SCORE/GRADE": "",
+   "LAST INSPECTION CITED": [],
+   "FOLLOW-UP CITED": [],
+   "COUNTY": 34
+  },
+  {
+   "NAME": "AVID HOTEL",
+   "ADDRESS": "1810 BRYANT RD",
+   "CITY": "LEXINGTON",
+   "LAST INSPECTION DATE": "9/1/2026",
+   "LAST INSPECTION SCORE/GRADE": "92",
+   "FOLLOW-UP DATE": "",
+   "FOLLOW-UP SCORE/GRADE": "",
+   "LAST INSPECTION CITED": [
+    "Bedding materials, mattress pads or covers, provided, clean, adequate, good repair",
+    "Drapes, furniture, shades, curtains, light fixtures -- clean, good repair",
+    "Adequate lighting and ventilation provided in rooms, hallways, stairways, etc."
+   ],
+   "FOLLOW-UP CITED": [],
+   "COUNTY": 34
+  },
+  {
+   "NAME": "AVID HOTEL",
+   "ADDRESS": "1810 BRYANT RD",
+   "CITY": "LEXINGTON",
+   "LAST INSPECTION DATE": "10/16/2026",
+   "LAST INSPECTION SCORE/GRADE": "99",
+   "FOLLOW-UP DATE": "",
+   "FOLLOW-UP SCORE/GRADE": "",
+   "LAST INSPECTION CITED": [
+    "Proper cooling methods used; adequate equipment for temperature control"
+   ],
+   "FOLLOW-UP CITED": [],
+   "COUNTY": 34
+  },
+  {
+   "NAME": "BUBBLE TEA TALK",
+   "ADDRESS": "3238 KIDRON VALLEY WAY",
+   "CITY": "OWENSBORO",
+   "LAST INSPECTION DATE": "8/26/2026",
+   "LAST INSPECTION SCORE/GRADE": "97/C",
+   "FOLLOW-UP DATE": "",
+   "FOLLOW-UP SCORE/GRADE": "",
+   "LAST INSPECTION CITED": [
+    "PROPER COLD HOLDING TEMPERATURES"
+   ],
+   "FOLLOW-UP CITED": [],
+   "COUNTY": 30
+  },
+  {
+   "NAME": "DAIRY QUEEN OF SCOTTSVILLE",
+   "ADDRESS": "1605 GALLATIN RD.",
+   "CITY": "SCOTTSVILLE",
+   "LAST INSPECTION DATE": "11/18/2026",
+   "LAST INSPECTION SCORE/GRADE": "88/B",
+   "FOLLOW-UP DATE": "12/1/2026",
+   "FOLLOW-UP SCORE/GRADE": "100/A",
+   "LAST INSPECTION CITED": [
+    "Adequate ventilation and lighting",
+    "Physical facilities installed, maintained and clean",
+    "Garbage/refuse properly disposed; facilities maintained",
+    "Food and nonfood-contact surfaces cleanable, properly designed, constructed, and used",
+    "Contamination prevented during food preparation, storage and display",
+    "Proper cooling methods used; adequate equipment for temperature control",
+    "PROPER DATE MARKING AND DISPOSITION",
+    "PROPER COLD HOLDING TEMPERATURES"
+   ],
+   "FOLLOW-UP CITED": [],
+   "COUNTY": 2
+  },
+  {
+   "NAME": "31 E QUICK STOP",
+   "ADDRESS": "8180 NEW GALLATIN RD",
+   "CITY": "ADOLPHUS",
+   "LAST INSPECTION DATE": "6/30/2026",
+   "LAST INSPECTION SCORE/GRADE": "92/A",
+   "FOLLOW-UP DATE": "7/15/2026",
+   "FOLLOW-UP SCORE/GRADE": "100/A",
+   "LAST INSPECTION CITED": [
+    "Toilet facilities: properly constructed, supplied, cleaned",
+    "Food separated and protected",
+    "Adequate hand washing facilities supplied and accessible",
+    "RESPONSE PROCEDURES FOR VOMITING AND DIARRHEAL EVENTS",
+    "PERSON IN CHARGE PRESENT, DEMONSTRATES KNOWLEDGE, AND PERFORMS DUTIES"
+   ],
+   "FOLLOW-UP CITED": [],
+   "COUNTY": 2
+  }
+ ]
+}

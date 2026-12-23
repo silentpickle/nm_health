@@ -15,9 +15,10 @@ import ssl
 import time
 import urllib.parse
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
+from http.client import HTTPException
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
@@ -64,13 +65,18 @@ class Saver:
 
     def once(self, url: str, name: str) -> bytes:
         """`get`, unless an earlier fetch saved `name`. Only for an answer that never changes under its name."""
+        body = self.reuse(url, name)
+        return self.get(url, name) if body is None else body
+
+    def reuse(self, source: str, name: str) -> bytes | None:
+        """What an earlier fetch saved as `name`, saved here too."""
         for folder in self.earlier:
             saved = folder / f"{name}.gz"
             if saved.exists():
                 body = gzip.decompress(saved.read_bytes())
-                self.keep(body, name, url)
+                self.keep(body, name, source)
                 return body
-        return self.get(url, name)
+        return None
 
     def get(self, url: str, name: str, question: Row | None = None) -> bytes:
         """Fetch url (posting the question, if any), save it gzipped as `name`.gz, and return it."""
@@ -97,23 +103,23 @@ class Saver:
         self.files.append({"file": f"{name}.gz", "url": source, "sha256": hashlib.sha256(body).hexdigest()})
 
     def _download(self, url: str, question: bytes | None) -> bytes:
-        for _ in range(TRIES - 1):
-            body = self._try(url, question)
-            if body is not None:
-                return body
-            time.sleep(RETRY_SECONDS)
-        return download(url, self.user_agent, self.timeout_seconds, TRUST, question)
+        return patiently(lambda: download(url, self.user_agent, self.timeout_seconds, TRUST, question))
 
-    def _try(self, url: str, question: bytes | None) -> bytes | None:
-        """The answer, or None when the trouble may pass; a refusal is raised."""
+
+def patiently[T](ask: Callable[[], T]) -> T:
+    """What ask() gives, trying again when the trouble may pass; a refusal is raised at once."""
+    for _ in range(TRIES - 1):
         try:
-            return download(url, self.user_agent, self.timeout_seconds, TRUST, question)
-        except HTTPError as error:
-            if error.code < SERVER_ERROR:
-                raise
-        except (URLError, TimeoutError):
-            return None
-        return None
+            return ask()
+        except (URLError, HTTPException, TimeoutError, ConnectionError) as error:
+            _raise_refusal(error)
+            time.sleep(RETRY_SECONDS)
+    return ask()
+
+
+def _raise_refusal(error: Exception) -> None:
+    if isinstance(error, HTTPError) and error.code < SERVER_ERROR:
+        raise error
 
 
 def start(folder: Path, user_agent: str, timeout_seconds: int, pause_seconds: float) -> Saver:

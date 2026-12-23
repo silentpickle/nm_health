@@ -153,6 +153,18 @@ computer. Nothing in it touches the live site or its daily job.
 - **Sword Solutions is asked one day at a time.** Over a longer range its list drops some inspections of places that had
   more than one, with no sign of it. It also shuffles its order between pages, repeating a row and dropping another, so
   a day is read again until as many inspections have turned up as it has rows.
+- **CDP's sites are walked like a visitor, and their rows are saved rather than their pages.** Every page is one form
+  that remembers what it showed, so a button only works from the page it is on. The reader (`cdp.py`) uses `lxml`, a
+  common HTML library, instead of patterns. A page is mostly form state, and holds inspectors' numbers and places'
+  phones, so what is saved is the table's rows without those. The fetch stops when it holds another number of rows than
+  the site counts, or when a button shows another place or day than its row. All these counties and states share one
+  server, so they are fetched one after another, never at once.
+- **The shared-site counties are asked a month at a time.** New inspections go on top of the list and push older ones
+  to the next page. A closed month doesn't move while it is read.
+- **Neither those counties nor Salt Lake County shows an inspection's number,** so an inspection is known by all its
+  row shows: place, day, type, score and counts. If the agency changes a count, its violations are asked for again.
+- **Kentucky lists some buildings twice** (a school and its kitchen, a hotel and its pool) without saying which is
+  which. They stay two places: merging them could show the pool's result as the kitchen's.
 - **A place is its agency's number, unless the number is a stand-in.** Four Michigan counties type "PENDING", "555555"
   or nothing before a license is issued. A license seen with places that differ in both name and address joins
   nothing; those places are known by name and address, so one may appear twice once its real license arrives.

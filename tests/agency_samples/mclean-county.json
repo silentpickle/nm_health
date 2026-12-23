@@ -1,0 +1,58 @@
+{
+ "inspections": [
+  {
+   "Establishment Number Name": [
+    "25110",
+    "CULVER'S"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "901 N. HERSHEY RD.",
+    "BLOOMINGTON IL 61704"
+   ],
+   "Inspection Type Establishment Type": [
+    "Re-Inspections",
+    "Class B1"
+   ],
+   "Inspection Date": "12/22/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "",
+   "# Non-Compliant Good Retail Practices2": "3"
+  },
+  {
+   "Establishment Number Name": [
+    "25920",
+    "CULVER'S"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "1807 W. MARKET ST.",
+    "BLOOMINGTON IL 61701"
+   ],
+   "Inspection Type Establishment Type": [
+    "Re-Inspections",
+    "Class B1"
+   ],
+   "Inspection Date": "12/22/2026",
+   "# Repeat Violations": "1",
+   "# Risk Factor Interventions2": "",
+   "# Non-Compliant Good Retail Practices2": "6"
+  },
+  {
+   "Establishment Number Name": [
+    "32045",
+    "DUNKIN DONUTS"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "1603 N. MAIN",
+    "NORMAL IL 61761"
+   ],
+   "Inspection Type Establishment Type": [
+    "Regular/Routine",
+    "Class B2"
+   ],
+   "Inspection Date": "12/22/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "2",
+   "# Non-Compliant Good Retail Practices2": "1"
+  }
+ ]
+}

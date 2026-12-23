@@ -1588,6 +1588,570 @@
    ]
   }
  ],
+ "kentucky": [
+  {
+   "id": "1-china-buffet-125-e-reynolds-road-ste-120-lexington/2026-09-01/LAST INSPECTION",
+   "place_id": "1-china-buffet-125-e-reynolds-road-ste-120-lexington",
+   "name": "#1 CHINA BUFFET",
+   "address": "125 E. REYNOLDS ROAD, STE. 120",
+   "date": "2026-09-01",
+   "result": "85 or more",
+   "kind": "Last inspection",
+   "city": "Lexington",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "92",
+   "order": "0",
+   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=34",
+   "findings": [
+    {
+     "text": "FOOD-CONTACT SURFACES: CLEANED AND SANITIZED",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PROPER COLD HOLDING TEMPERATURES",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "In-use utensils, properly stored",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Physical facilities installed, maintained and clean",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "7-brew-drive-thru-coffee-2895-richmond-road-lexington/2026-10-19/LAST INSPECTION",
+   "place_id": "7-brew-drive-thru-coffee-2895-richmond-road-lexington",
+   "name": "7 BREW DRIVE THRU COFFEE",
+   "address": "2895 RICHMOND ROAD",
+   "date": "2026-10-19",
+   "result": "70 to 84",
+   "kind": "Last inspection",
+   "city": "Lexington",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "84",
+   "order": "0",
+   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=34",
+   "findings": [
+    {
+     "text": "PROPER EATING, TASTING, DRINKING, OR TOBACCO USE",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Adequate hand washing facilities supplied and accessible",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PERSON IN CHARGE PRESENT, DEMONSTRATES KNOWLEDGE, AND PERFORMS DUTIES",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PROPER DATE MARKING AND DISPOSITION",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "In-use utensils, properly stored",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Toilet facilities: properly constructed, supplied, cleaned",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Garbage/refuse properly disposed; facilities maintained",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Physical facilities installed, maintained and clean",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "MANAGEMENT, FOOD EMPLOYEE AND CONDITIONAL EMPLOYEE; KNOWLEDGE, RESPONSIBILIITES AND REPORTING",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "RESPONSE PROCEDURES FOR VOMITING AND DIARRHEAL EVENTS",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Personal cleanliness; hair restraints",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "7-brew-drive-thru-coffee-2895-richmond-road-lexington/2026-11-04/FOLLOW-UP",
+   "place_id": "7-brew-drive-thru-coffee-2895-richmond-road-lexington",
+   "name": "7 BREW DRIVE THRU COFFEE",
+   "address": "2895 RICHMOND ROAD",
+   "date": "2026-11-04",
+   "result": "85 or more",
+   "kind": "Follow-up",
+   "city": "Lexington",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "98",
+   "order": "1",
+   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=34",
+   "findings": [
+    {
+     "text": "Toilet facilities: properly constructed, supplied, cleaned",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Physical facilities installed, maintained and clean",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "calle-hidalgo-llc-dba-el-jefe-mexican-grill-2369-richmond-road-suite-110-lexington/2026-08-11/LAST INSPECTION",
+   "place_id": "calle-hidalgo-llc-dba-el-jefe-mexican-grill-2369-richmond-road-suite-110-lexington",
+   "name": "CALLE HIDALGO LLC DBA EL JEFE MEXICAN GRILL",
+   "address": "2369 RICHMOND ROAD SUITE 110",
+   "date": "2026-08-11",
+   "result": "Below 70",
+   "kind": "Last inspection",
+   "city": "Lexington",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "68",
+   "order": "0",
+   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=34",
+   "findings": [
+    {
+     "text": "PERSON IN CHARGE PRESENT, DEMONSTRATES KNOWLEDGE, AND PERFORMS DUTIES",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PROPER EATING, TASTING, DRINKING, OR TOBACCO USE",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "FOOD IN GOOD CONDITION, SAFE, AND UNADULTERATED",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food separated and protected",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food stored covered",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "FOOD-CONTACT SURFACES: CLEANED AND SANITIZED",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PROPER DATE MARKING AND DISPOSITION",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "TOXIC SUBSTANCES PROPERLY IDENTIFIED, STORED, USED",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Approved thawing methods used",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Wiping cloths: properly used and stored",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Personal cleanliness; hair restraints",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "In-use utensils, properly stored",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Single use/single service articles: properly stored, used",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "GLOVES USED PROPERLY",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food and nonfood-contact surfaces cleanable, properly designed, constructed, and used",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Nonfood-contact surfaces clean",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Physical facilities installed, maintained and clean",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "INSECTS, RODENTS AND ANIMALS NOT PRESENT",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PROPER COOLING TIME AND TEMPERATURE",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "calle-hidalgo-llc-dba-el-jefe-mexican-grill-2369-richmond-road-suite-110-lexington/2026-08-25/FOLLOW-UP",
+   "place_id": "calle-hidalgo-llc-dba-el-jefe-mexican-grill-2369-richmond-road-suite-110-lexington",
+   "name": "CALLE HIDALGO LLC DBA EL JEFE MEXICAN GRILL",
+   "address": "2369 RICHMOND ROAD SUITE 110",
+   "date": "2026-08-25",
+   "result": "85 or more",
+   "kind": "Follow-up",
+   "city": "Lexington",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "95",
+   "order": "1",
+   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=34",
+   "findings": [
+    {
+     "text": "Wiping cloths: properly used and stored",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "In-use utensils, properly stored",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food and nonfood-contact surfaces cleanable, properly designed, constructed, and used",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Physical facilities installed, maintained and clean",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "avid-hotel-1810-bryant-rd-lexington/2026-09-01/LAST INSPECTION",
+   "place_id": "avid-hotel-1810-bryant-rd-lexington",
+   "name": "AVID HOTEL",
+   "address": "1810 BRYANT RD",
+   "date": "2026-09-01",
+   "result": "85 or more",
+   "kind": "Last inspection",
+   "city": "Lexington",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "92",
+   "order": "0",
+   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=34",
+   "findings": [
+    {
+     "text": "Bedding materials, mattress pads or covers, provided, clean, adequate, good repair",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Drapes, furniture, shades, curtains, light fixtures -- clean, good repair",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Adequate lighting and ventilation provided in rooms, hallways, stairways, etc.",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "avid-hotel-1810-bryant-rd-lexington-2/2026-10-16/LAST INSPECTION",
+   "place_id": "avid-hotel-1810-bryant-rd-lexington-2",
+   "name": "AVID HOTEL",
+   "address": "1810 BRYANT RD",
+   "date": "2026-10-16",
+   "result": "85 or more",
+   "kind": "Last inspection",
+   "city": "Lexington",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "99",
+   "order": "0",
+   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=34",
+   "findings": [
+    {
+     "text": "Proper cooling methods used; adequate equipment for temperature control",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "bubble-tea-talk-3238-kidron-valley-way-owensboro/2026-08-26/LAST INSPECTION",
+   "place_id": "bubble-tea-talk-3238-kidron-valley-way-owensboro",
+   "name": "BUBBLE TEA TALK",
+   "address": "3238 KIDRON VALLEY WAY",
+   "date": "2026-08-26",
+   "result": "Grade C",
+   "kind": "Last inspection",
+   "city": "Owensboro",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "97",
+   "order": "0",
+   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=30",
+   "findings": [
+    {
+     "text": "PROPER COLD HOLDING TEMPERATURES",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "dairy-queen-of-scottsville-1605-gallatin-rd-scottsville/2026-11-18/LAST INSPECTION",
+   "place_id": "dairy-queen-of-scottsville-1605-gallatin-rd-scottsville",
+   "name": "DAIRY QUEEN OF SCOTTSVILLE",
+   "address": "1605 GALLATIN RD.",
+   "date": "2026-11-18",
+   "result": "Grade B",
+   "kind": "Last inspection",
+   "city": "Scottsville",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "88",
+   "order": "0",
+   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=2",
+   "findings": [
+    {
+     "text": "Adequate ventilation and lighting",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Physical facilities installed, maintained and clean",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Garbage/refuse properly disposed; facilities maintained",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food and nonfood-contact surfaces cleanable, properly designed, constructed, and used",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Contamination prevented during food preparation, storage and display",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Proper cooling methods used; adequate equipment for temperature control",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PROPER DATE MARKING AND DISPOSITION",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PROPER COLD HOLDING TEMPERATURES",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "dairy-queen-of-scottsville-1605-gallatin-rd-scottsville/2026-12-01/FOLLOW-UP",
+   "place_id": "dairy-queen-of-scottsville-1605-gallatin-rd-scottsville",
+   "name": "DAIRY QUEEN OF SCOTTSVILLE",
+   "address": "1605 GALLATIN RD.",
+   "date": "2026-12-01",
+   "result": "85 or more",
+   "kind": "Follow-up",
+   "city": "Scottsville",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "100",
+   "order": "1",
+   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=2",
+   "findings": []
+  },
+  {
+   "id": "31-e-quick-stop-8180-new-gallatin-rd-adolphus/2026-06-30/LAST INSPECTION",
+   "place_id": "31-e-quick-stop-8180-new-gallatin-rd-adolphus",
+   "name": "31 E QUICK STOP",
+   "address": "8180 NEW GALLATIN RD",
+   "date": "2026-06-30",
+   "result": "85 or more",
+   "kind": "Last inspection",
+   "city": "Adolphus",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "92",
+   "order": "0",
+   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=2",
+   "findings": [
+    {
+     "text": "Toilet facilities: properly constructed, supplied, cleaned",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food separated and protected",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Adequate hand washing facilities supplied and accessible",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "RESPONSE PROCEDURES FOR VOMITING AND DIARRHEAL EVENTS",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PERSON IN CHARGE PRESENT, DEMONSTRATES KNOWLEDGE, AND PERFORMS DUTIES",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "31-e-quick-stop-8180-new-gallatin-rd-adolphus/2026-07-15/FOLLOW-UP",
+   "place_id": "31-e-quick-stop-8180-new-gallatin-rd-adolphus",
+   "name": "31 E QUICK STOP",
+   "address": "8180 NEW GALLATIN RD",
+   "date": "2026-07-15",
+   "result": "85 or more",
+   "kind": "Follow-up",
+   "city": "Adolphus",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "100",
+   "order": "1",
+   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=2",
+   "findings": []
+  }
+ ],
  "king-county": [
   {
    "id": "PFE-RT-0458082-2026",
@@ -2288,6 +2852,408 @@
      "serious": false
     }
    ]
+  }
+ ],
+ "delaware-county": [
+  {
+   "id": "2026-12-22-fs-02043-follow-up-0-0-0",
+   "place_id": "FS-02043",
+   "name": "333 Belrose Bar & Grill",
+   "address": "333 Belrose Ln",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Follow Up",
+   "city": "Wayne",
+   "zip": "19087",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=np3R3XE8q8w%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-12-22-fs-02800-follow-up-0-0-0",
+   "place_id": "FS-02800",
+   "name": "AFC Fitness - Cafe",
+   "address": "555 E Lancaster Ave Ste N 100",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Follow Up",
+   "city": "Radnor",
+   "zip": "19087",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=np3R3XE8q8w%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-12-22-fs-01095-follow-up-0-0-0",
+   "place_id": "FS-01095",
+   "name": "Bevan's Own Make Candy",
+   "address": "143 E Baltimore Pk",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Follow Up",
+   "city": "Media",
+   "zip": "19063",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=np3R3XE8q8w%3d",
+   "findings": []
+  }
+ ],
+ "madison-county": [
+  {
+   "id": "2026-12-22-119-0959-routine-0-0-0",
+   "place_id": "119-0959",
+   "name": "9TH STREET CAFE",
+   "address": "900 LAUREL ST",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Highland",
+   "zip": "62249",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=%2b%2fDlrHDHYEY%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-12-22-119-0732-routine-0-1-3",
+   "place_id": "119-0732",
+   "name": "ERNIE & ANNIES TAVERN",
+   "address": "935 NIEDRINGHAUS AVE",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Granite City",
+   "zip": "62040",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=%2b%2fDlrHDHYEY%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-12-22-119-0731-routine-0-2-1",
+   "place_id": "119-0731",
+   "name": "GRANITE CITY ELKS LODGE 1063",
+   "address": "4801 MARYVILLE RD",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Granite City",
+   "zip": "62040",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=%2b%2fDlrHDHYEY%3d",
+   "findings": []
+  }
+ ],
+ "mclean-county": [
+  {
+   "id": "2026-12-22-25110-re-inspections-0-0-3",
+   "place_id": "25110",
+   "name": "CULVER'S",
+   "address": "901 N. HERSHEY RD.",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Re-Inspections",
+   "city": "Bloomington",
+   "zip": "61704",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=a0ov9k8JLuw%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-12-22-25920-re-inspections-1-0-6",
+   "place_id": "25920",
+   "name": "CULVER'S",
+   "address": "1807 W. MARKET ST.",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Re-Inspections",
+   "city": "Bloomington",
+   "zip": "61701",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=a0ov9k8JLuw%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-12-22-32045-regular-routine-0-2-1",
+   "place_id": "32045",
+   "name": "DUNKIN DONUTS",
+   "address": "1603 N. MAIN",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Regular/Routine",
+   "city": "Normal",
+   "zip": "61761",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=a0ov9k8JLuw%3d",
+   "findings": []
+  }
+ ],
+ "st-clair-county": [
+  {
+   "id": "2026-12-22-1631286-routine-0-0-0",
+   "place_id": "1631286",
+   "name": "ALEXANDERS BAR & GRILL",
+   "address": "1201 E MAIN ST",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Belleville",
+   "zip": "62220",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=E%2bcnA1lR4lg%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-12-22-163-0298-routine-0-2-2",
+   "place_id": "163-0298",
+   "name": "FANATICS SPORTS BAR & GRILL",
+   "address": "9735 W MAIN ST",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Belleville",
+   "zip": "62223",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=E%2bcnA1lR4lg%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-12-22-163-2346-routine-0-0-0",
+   "place_id": "163-2346",
+   "name": "HANGOVER SOCIAL",
+   "address": "8201 W MAIN ST",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Belleville",
+   "zip": "62223",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=E%2bcnA1lR4lg%3d",
+   "findings": []
+  }
+ ],
+ "peoria-county": [
+  {
+   "id": "2026-12-01-143-4620-routine-0-1-0",
+   "place_id": "143-4620",
+   "name": "Beitin Market",
+   "address": "3524 W Willow Knolls Rd",
+   "date": "2026-12-01",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Peoria",
+   "zip": "61614",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=asgGk3ztR6c%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-12-01-143-2193-complaint-investigation-non-fbi-0-0-0",
+   "place_id": "143-2193",
+   "name": "Casey s General Store #2242 - Big Hollow",
+   "address": "6203 N. Big Hollow Rd.",
+   "date": "2026-12-01",
+   "result": "No overall result given",
+   "kind": "Complaint Investigation (non-FBI)",
+   "city": "Peoria",
+   "zip": "61615-2566",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=asgGk3ztR6c%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-12-01-143-4686-routine-0-0-0",
+   "place_id": "143-4686",
+   "name": "Christ Orchard",
+   "address": "4317 N Texas Rd",
+   "date": "2026-12-01",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Elmwood",
+   "zip": "61529",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=asgGk3ztR6c%3d",
+   "findings": []
+  }
+ ],
+ "sangamon-county": [
+  {
+   "id": "2026-12-22-167-28505-spot-check-0-0-0",
+   "place_id": "167-28505",
+   "name": "Antonio's Pizza North",
+   "address": "2114 North Grand Ave E",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Spot Check",
+   "city": "Springfield",
+   "zip": "62702",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=sJRNEgWYzzs%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-12-22-167-31809-spot-check-0-0-0",
+   "place_id": "167-31809",
+   "name": "Butch's",
+   "address": "1247 N 19th",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Spot Check",
+   "city": "Springfield",
+   "zip": "62702",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=sJRNEgWYzzs%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-12-22-167-35239-spot-check-0-0-0",
+   "place_id": "167-35239",
+   "name": "Coonrod's Tavern",
+   "address": "1035 N. Macarthur Blvd.",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Spot Check",
+   "city": "Springfield",
+   "zip": "62702",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=sJRNEgWYzzs%3d",
+   "findings": []
+  }
+ ],
+ "lee-county": [
+  {
+   "id": "2026-11-30-103-0413-0-1-0",
+   "place_id": "103-0413",
+   "name": "OSF St. Katharine Medical Center",
+   "address": "403 E First Street",
+   "date": "2026-11-30",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "Dixon",
+   "zip": "61021",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowViolationTablePage.aspx?ESTABLISHMENT=98137&ESTTST_CTY=773duOBtqQU%3d&VIOLATION_INSPECTION=830092&INSPECTION_NN=830092",
+   "findings": [
+    {
+     "text": "Food-contact surfaces; cleaned and sanitized.",
+     "code": "16",
+     "note": "4-602.11(E) Equipment Food-Contact Surfaces and Utensils. (E) Except when dry cleaning methods are used as specified under § 4-603.11, surfaces of utensils and equipment contacting food that is not time/temperature control for safety food shall be cleaned: (1) At any time when contamination may have occurred; (2) At least every 24 hours for iced tea dispensers and consumer self service utensils such as tongs, scoops, or ladles; (3) Before restocking consumer self-service equipment and utensils such as condiment dispensers and display containers; and (4) In equipment such as ice bins and beverage dispensing nozzles and enclosed components of equipment such as ice makers, cooking oil storage tanks and distribution lines, beverage and syrup dispensing lines or tubes, coffee bean grinders, and water vending equipment: (a) At a frequency specified by the manufacturer, or (b) Absent manufacturer specifications, at a frequency necessary to preclude accumulation of soil or mold. Residue buildup inside soda fountain Ice chute in dining area. PIC cleaned during inspection.",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-25-103-0407-0-1-0",
+   "place_id": "103-0407",
+   "name": "Mom's",
+   "address": "1101 N Galena Avenue",
+   "date": "2026-11-25",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "Dixon",
+   "zip": "61021",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowViolationTablePage.aspx?ESTABLISHMENT=97080&ESTTST_CTY=773duOBtqQU%3d&VIOLATION_INSPECTION=829860&INSPECTION_NN=829860",
+   "findings": [
+    {
+     "text": "Proper cold holding temperatures.",
+     "code": "22",
+     "note": "3-501.16(A)(2) Time/Temperature Control for Safety Food, Hot and Cold Holding. (A) Except during preparation, cooking, or cooling, or when time is used as the public health control as specified under §3-501.19, and except as specified under (B) and in (C) of this section, time/temperature control for safety food shall be maintained:(2) At 41°F or less. Cake Cooler 46 degrees at the time of inspection. Possibly due to door being left ajar for a short time. PIC removed all items during inspection and will closely monitor temperature through tomorrow to ensure it keeps temperature before storing any items inside.",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "2026-11-13-103-0444-0-1-0",
+   "place_id": "103-0444",
+   "name": "D & G Eats & Treats - MOBILE UNIT",
+   "address": "1741 Industrial Drive Commissary",
+   "date": "2026-11-13",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=773duOBtqQU%3d",
+   "findings": []
+  },
+  {
+   "id": "2026-11-30-103-0234-0-0-0",
+   "place_id": "103-0234",
+   "name": "Parties on Pope",
+   "address": "207 Pope Street",
+   "date": "2026-11-30",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "Nelson",
+   "zip": "61021",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=773duOBtqQU%3d",
+   "findings": []
   }
  ],
  "oakland-county": [
@@ -3128,6 +4094,93 @@
    ]
   }
  ],
+ "north-carolina": [
+  {
+   "id": "3001011376/2026-12-22/96.5",
+   "place_id": "3001011376",
+   "name": "WENDY'S #6955",
+   "address": "1044 JIMMIE KERR ROAD",
+   "date": "2026-12-22",
+   "result": "A",
+   "kind": "",
+   "city": "Haw River",
+   "zip": "27258",
+   "lat": null,
+   "lng": null,
+   "score": "96.5",
+   "order": "",
+   "link": "https://public.cdpehs.com/NCENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=1",
+   "findings": []
+  },
+  {
+   "id": "3001011581/2026-09-14/86.5",
+   "place_id": "3001011581",
+   "name": "JUNCTION ON 70",
+   "address": "107 E CENTER ST",
+   "date": "2026-09-14",
+   "result": "B",
+   "kind": "",
+   "city": "Mebane",
+   "zip": "27302",
+   "lat": null,
+   "lng": null,
+   "score": "86.5",
+   "order": "",
+   "link": "https://public.cdpehs.com/NCENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=1",
+   "findings": []
+  },
+  {
+   "id": "6007010472/2026-10-15/75.5",
+   "place_id": "6007010472",
+   "name": "KEYZER CATERING",
+   "address": "142 SWAMP ROAD",
+   "date": "2026-10-15",
+   "result": "C",
+   "kind": "",
+   "city": "Pantego",
+   "zip": "27860",
+   "lat": null,
+   "lng": null,
+   "score": "75.5",
+   "order": "",
+   "link": "https://public.cdpehs.com/NCENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=7",
+   "findings": []
+  },
+  {
+   "id": "1006030024/2026-05-01/95",
+   "place_id": "1006030024",
+   "name": "CUBS SNAK SHAK MFU",
+   "address": "258 MALTBA RD",
+   "date": "2026-05-01",
+   "result": "A",
+   "kind": "",
+   "city": "Newland",
+   "zip": "28657",
+   "lat": null,
+   "lng": null,
+   "score": "95",
+   "order": "",
+   "link": "https://public.cdpehs.com/NCENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=6",
+   "findings": []
+  },
+  {
+   "id": "3001011416/2026-12-07/96.5",
+   "place_id": "3001011416",
+   "name": "FRANCO PIZZERIA",
+   "address": "1939 NC HWY 119 S .",
+   "date": "2026-12-07",
+   "result": "A",
+   "kind": "",
+   "city": "Mebane",
+   "zip": "27302",
+   "lat": null,
+   "lng": null,
+   "score": "96.5",
+   "order": "",
+   "link": "https://public.cdpehs.com/NCENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=1",
+   "findings": []
+  }
+ ],
  "omaha": [
   {
    "id": "122",
@@ -3662,6 +4715,169 @@
      "serious": false
     }
    ]
+  }
+ ],
+ "salt-lake-county": [
+  {
+   "id": "2026-12-04-1800-contacts-261-w-data-dr-01-routine-13-2-4",
+   "place_id": "1800-contacts-261-w-data-dr",
+   "name": "1800 CONTACTS",
+   "address": "261 W DATA DR",
+   "date": "2026-12-04",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Draper",
+   "zip": "84020",
+   "lat": null,
+   "lng": null,
+   "score": "13",
+   "order": "",
+   "link": "https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx",
+   "findings": [
+    {
+     "text": "Eating, Drinking, or Using Tobacco",
+     "code": "4.2.18",
+     "note": "Employees’ personal beverages are not separated from food preparation areas.",
+     "serious": true
+    },
+    {
+     "text": "Food Storage.",
+     "code": "4.3.37",
+     "note": "Food is being stored on the floor. (Walk-in coolers)",
+     "serious": false
+    },
+    {
+     "text": "Thawing",
+     "code": "4.3.56",
+     "note": "Potentially hazardous food is thawing in standing water. (Chorizo)",
+     "serious": false
+    },
+    {
+     "text": "Equipment and Utensils-Air-Drying Required",
+     "code": "4.4.101",
+     "note": "Food equipment is not being air dried before being nested together.",
+     "serious": false
+    },
+    {
+     "text": "Equipment, Food-Contact Surfaces, Nonfood-Contact Surfaces, and Utensils-Cleaning",
+     "code": "4.4.82",
+     "note": "Surfaces are unclean around the juice dispenser nozzles.",
+     "serious": true
+    },
+    {
+     "text": "Nonfood-Contact Surfaces-Cleaning",
+     "code": "4.4.85",
+     "note": "Fan covers in both walk-in coolers are dirty.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "2026-07-23-1800-contacts-261-w-data-dr-01-routine-24-3-6",
+   "place_id": "1800-contacts-261-w-data-dr",
+   "name": "1800 CONTACTS",
+   "address": "261 W DATA DR",
+   "date": "2026-07-23",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Draper",
+   "zip": "84020",
+   "lat": null,
+   "lng": null,
+   "score": "24",
+   "order": "",
+   "link": "https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx",
+   "findings": [
+    {
+     "text": "Equipment and Utensils-Air-Drying Required",
+     "code": "4.4.101",
+     "note": "Food equipment is not being air dried before being nested together.",
+     "serious": false
+    },
+    {
+     "text": "Cutting Surfaces",
+     "code": "4.4.64",
+     "note": "A cutting board is scored.",
+     "serious": false
+    },
+    {
+     "text": "Manual and Mechanical Warewashing Equipment-Chemical Sanitization, Temperature, pH, Concentration and Hardness",
+     "code": "4.4.76",
+     "note": "Sanitizer concentration in wiping cloth container(s) is too low.",
+     "serious": true
+    },
+    {
+     "text": "Equipment, Food-Contact Surfaces, Nonfood-Contact Surfaces, and Utensils-Cleaning",
+     "code": "4.4.82",
+     "note": "The underside of the shelf above a preparation table is unclean. Surfaces are unclean around the soda dispenser nozzles.",
+     "serious": true
+    },
+    {
+     "text": "System Maintained in Good Repair Non-critical",
+     "code": "4.5.30",
+     "note": "The three-compartment sink faucet is leaking. An atmospheric vacuum breaker is broken.",
+     "serious": false
+    },
+    {
+     "text": "Cleaning of Plumbing Fixtures",
+     "code": "4.6.47",
+     "note": "The three-compartment sink faucet is dirty (hard water buildup).",
+     "serious": false
+    },
+    {
+     "text": "Other Personal Care Items-Storage",
+     "code": "4.7.19",
+     "note": "Employees’ cell phone is stored on food preparation areas.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-23-n-900-w-slc-23-n-900-w-01-routine-7-1-1",
+   "place_id": "23-n-900-w-slc-23-n-900-w",
+   "name": "23 N 900 W SLC",
+   "address": "23 N 900 W",
+   "date": "2026-12-11",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Salt Lake City",
+   "zip": "84116",
+   "lat": null,
+   "lng": null,
+   "score": "7",
+   "order": "",
+   "link": "https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx",
+   "findings": [
+    {
+     "text": "Food Safety Manager Certification",
+     "code": "4.1.4 (i)",
+     "note": "There is no certified food safety manager employed at the establishment.",
+     "serious": true
+    },
+    {
+     "text": "Drying Mops",
+     "code": "4.6.45",
+     "note": "The mop is not hung to air dry.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "2026-10-07-los-panchitos-us95ag-3232-s-400-e-Closed",
+   "place_id": "los-panchitos-us95ag-3232-s-400-e",
+   "name": "LOS PANCHITOS #US95AG",
+   "address": "3232 S 400 E",
+   "date": "2026-10-07",
+   "result": "Closed",
+   "kind": "",
+   "city": "South Salt Lake",
+   "zip": "84115",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "~",
+   "link": "https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx",
+   "findings": []
   }
  ],
  "san-francisco": [

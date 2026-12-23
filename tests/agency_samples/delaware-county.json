@@ -1,0 +1,59 @@
+{
+ "inspections": [
+  {
+   "Establishment Number Name": [
+    "FS-02043",
+    "333 Belrose Bar & Grill"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "333 Belrose Ln",
+    "Wayne PA 19087"
+   ],
+   "Inspection Type Establishment Type": [
+    "Follow Up",
+    "Food Facility with PA Liq License"
+   ],
+   "Inspection Date": "12/22/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "",
+   "# Non-Compliant Good Retail Practices2": ""
+  },
+  {
+   "Establishment Number Name": [
+    "FS-02800",
+    "AFC Fitness - Cafe"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "555 E Lancaster Ave",
+    "Ste N 100",
+    "Radnor PA 19087"
+   ],
+   "Inspection Type Establishment Type": [
+    "Follow Up",
+    "Food Facility < 50 Seats"
+   ],
+   "Inspection Date": "12/22/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "",
+   "# Non-Compliant Good Retail Practices2": ""
+  },
+  {
+   "Establishment Number Name": [
+    "FS-01095",
+    "Bevan's Own Make Candy"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "143 E Baltimore Pk",
+    "Media PA 19063"
+   ],
+   "Inspection Type Establishment Type": [
+    "Follow Up",
+    "Take Out only Facility"
+   ],
+   "Inspection Date": "12/22/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "",
+   "# Non-Compliant Good Retail Practices2": ""
+  }
+ ]
+}
