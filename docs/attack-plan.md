@@ -141,7 +141,7 @@ vendor once could open more places than building any single reader.
 | **Rhode Island** | [Whole state](https://ri.healthinspections.us/) | Loaded | H. An open feed, newest first, five places a call. Gives violations but no pass or fail, so none is shown. |
 | **South Carolina** | Whole state | Loaded | A |
 | **South Dakota** | Sioux Falls | Loaded | A |
-|  | [Rest of the state](https://sddoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Build | D. Reader written, downloading. Scores out of 100, with violations. |
+|  | [Rest of the state](https://sddoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 5,147 inspections in 12 months. Scores out of 100, with violations; the state gives no pass or fail. |
 | **Tennessee** | [Whole state, including Nashville, Memphis and Knoxville](https://inspections.myhealthdepartment.com/tennessee) | Ask | MyHealthDepartment |
 |  | [Nashville](https://nashville.gov/departments/health/services/submit-public-records-request-health) | Request | Backup if the state says no. Needs a Tennessee resident. |
 | **Texas** | Austin, McKinney and Beaumont | Loaded | A |
