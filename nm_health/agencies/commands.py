@@ -1,5 +1,5 @@
 # Copyright (c) 2026 nm_health contributors
-"""``nm-health agencies fetch|load|serve``: collect each agency and load it into the shared database."""
+"""``nm-health agencies fetch|load|serve|backup|restore``: collect each agency, load it, and keep a copy."""
 
 import argparse
 import sys
@@ -8,7 +8,7 @@ from collections.abc import Iterable
 from datetime import date
 
 from nm_health import settings as settings_module
-from nm_health.agencies import collect, store, web
+from nm_health.agencies import backup, collect, store, web
 from nm_health.agencies.record import Agency, Visit
 from nm_health.agencies.registry import AGENCIES
 from nm_health.commands import window_start
@@ -81,6 +81,24 @@ def cmd_load(args: argparse.Namespace) -> None:
             _say(line)
 
 
+def cmd_backup(args: argparse.Namespace) -> None:
+    """Copy each agency's last finished download to the bucket."""
+    settings = settings_module.load()
+    bucket = backup.connect(settings.agencies_bucket)
+    folders = [settings.agencies_raw_dir / agency.id for agency in chosen(args.agency)]
+    for folder in folders:
+        if args.agency or collect.fetched_at(folder):
+            _say(backup.backup(bucket, folder))
+
+
+def cmd_restore(args: argparse.Namespace) -> None:
+    """Bring each agency's newest backup back."""
+    settings = settings_module.load()
+    bucket = backup.connect(settings.agencies_bucket)
+    for agency in chosen(args.agency):
+        _say(backup.restore(bucket, settings.agencies_raw_dir / agency.id))
+
+
 def cmd_serve(_args: argparse.Namespace) -> None:
     """Serve the pages on this computer."""
     settings = settings_module.load()
@@ -92,7 +110,12 @@ def add_commands(subparsers: "argparse._SubParsersAction[argparse.ArgumentParser
     """Register the ``agencies`` commands on the main CLI."""
     parser = subparsers.add_parser("agencies", help="Other agencies' inspections, in one local database")
     commands = parser.add_subparsers(dest="agencies_command", required=True)
-    for name, run, words in (("fetch", cmd_fetch, "Download"), ("load", cmd_load, "Load into the database")):
+    for name, run, words in (
+        ("fetch", cmd_fetch, "Download"),
+        ("load", cmd_load, "Load into the database"),
+        ("backup", cmd_backup, "Copy the download to R2"),
+        ("restore", cmd_restore, "Bring the download back from R2"),
+    ):
         command = commands.add_parser(name, help=f"{words}: all agencies, or those named")
         command.add_argument("agency", nargs="*", help="agency ids; none means all")
         command.set_defaults(func=run)

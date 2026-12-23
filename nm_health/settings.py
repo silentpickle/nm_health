@@ -66,6 +66,8 @@ class Settings:
     agencies_user_agent: str = DEFAULT_AGENCIES_USER_AGENT
     agencies_pause: float = DEFAULT_AGENCIES_PAUSE
     agencies_port: int = DEFAULT_AGENCIES_PORT
+    # The R2 bucket that keeps a copy of every download (nm-health agencies backup).
+    agencies_bucket: str = ""
     # News write-ups of the weekly reports (docs/news-links.md): one JSON line per article, and the sites allowed.
     news_links: Path = ROOT / "data" / "news" / "links.jsonl"
     news_hosts: tuple[str, ...] = ()
@@ -126,6 +128,7 @@ def load(path: Path = CONFIG_PATH) -> Settings:
         agencies_user_agent=str(data.get("agencies", {}).get("user_agent", DEFAULT_AGENCIES_USER_AGENT)),
         agencies_pause=float(data.get("agencies", {}).get("pause_seconds", DEFAULT_AGENCIES_PAUSE)),
         agencies_port=int(data.get("agencies", {}).get("port", DEFAULT_AGENCIES_PORT)),
+        agencies_bucket=str(data.get("agencies", {}).get("bucket", "")),
         news_links=base / str(data.get("news", {}).get("links", "data/news/links.jsonl")),
         news_hosts=tuple(str(host).lower() for host in data.get("news", {}).get("hosts", [])),
         news_outlets=tuple((str(k), str(v)) for k, v in data.get("news", {}).get("outlets", {}).items()),

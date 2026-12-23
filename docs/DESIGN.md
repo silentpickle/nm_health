@@ -202,6 +202,26 @@ addresses and results are the same in both.
 
 Sources: [agencies](../nm_health/agencies/), [how to add one](agencies.md).
 
+## Downloads are backed up outside Git
+
+Other agencies' downloads are too big for GitHub ([expansion-plan.md](expansion-plan.md#hosting)), so
+`nm-health agencies backup` copies each finished one to Cloudflare R2.
+
+- **One bucket for this project and nobody else.** Other projects share the Cloudflare account, so the bucket is named
+  after the project and our key opens only this bucket. One shared bucket with a folder per project was turned down: one
+  wrong path there writes over another project's files.
+- **Nothing in it can be changed or deleted.** A lock covers the whole bucket, whichever project or key asks. Each
+  download is stored under its own time, so a later one never needs an old name, and an upload also asks R2 to refuse if
+  the name is taken.
+- **One file per agency per download,** a plain tar of files that are already compressed. Thousands of small files would
+  be slow to copy and to bring back.
+- **Checked both ways.** Each file must match the checksum taken when it was downloaded, before it goes in and after it
+  comes back. A locked copy of a damaged file would stay damaged.
+- **The lock means the bucket only grows:** about 0.25 GB each time every agency is downloaded and backed up. The first
+  10 GB are free.
+
+Sources: [backup](../nm_health/agencies/backup.py), [how to use it](backups.md).
+
 ## Preserve sources before interpreting them
 
 Archive every distinct PDF without parsing it: an unreadable report today may be readable with a later parser.

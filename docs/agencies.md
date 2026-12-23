@@ -8,6 +8,7 @@ published, and the live Albuquerque site doesn't use it. Why it works this way:
 uv run nm-health agencies fetch            # download every agency (name some to do only those: fetch austin chicago)
 uv run nm-health agencies load             # read the downloads into data/inspections.db
 uv run nm-health agencies serve            # pages at http://localhost:8795
+uv run --env-file secrets.env nm-health agencies backup    # copy finished downloads to R2 (backups.md)
 ```
 
 Four sources answer a few places at a time, so their first fetch takes hours: Rhode Island, Pima County, southwest

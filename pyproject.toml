@@ -5,6 +5,7 @@ description = "Permanent history of City of Albuquerque food inspection reports"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "boto3>=1.45.7",
     "certifi>=2026.11.20",
     "lxml>=6.2.1",
     "pdfplumber>=0.11.11",
@@ -31,6 +32,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.4",
     "shellcheck-py>=0.11.0.1",
+    "types-boto3[s3]>=1.44.23",
 ]
 
 # --- Static analysis (house rules, plus owner 2026-11-09: "crank ruff to be crazy strict on pretty much everything") ---

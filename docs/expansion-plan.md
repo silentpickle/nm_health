@@ -94,14 +94,14 @@ The static site can't grow into this. It writes one file per place, and GitHub P
 |---|---|---|
 | Code, docs, tests, a few sample rows per agency | GitHub | 4 MB |
 | Albuquerque's reports and status feed | GitHub, as now | 31 MB, growing about 145 MB a year |
-| Other agencies' downloads (`data/agencies/`) | This Mac only today; R2 once it is set up | 245 MB for 12 months of 44 agencies |
+| Other agencies' downloads (`data/agencies/`) | This Mac, copied to R2 with `nm-health agencies backup` ([backups.md](backups.md)) | 245 MB for 12 months of 44 agencies |
 | The database (`data/inspections.db`) | Never stored in Git: rebuilt from the downloads. Postgres when hosted | 508 MB |
 
 - GitHub blocks any file over 100 MB and asks for repositories under 1 GB. The database alone breaks the first limit, and
   a daily copy of every agency's download would break the second within a week. `.gitignore` keeps both out.
 - A GitHub Actions job stops after 6 hours. A first fetch of a slow source (Pennsylvania, the Illinois counties) takes
   longer, so it runs on this Mac and its download is uploaded to R2. The daily job then asks only for what is new.
-- Each fetch is stored as one compressed file per agency per day, not thousands of small ones.
+- Each download is stored as one file per agency, not thousands of small ones.
 
 Sources: [GitHub file and repository limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github),
 [Actions limits](https://docs.github.com/en/actions/reference/limits), [R2 prices](https://developers.cloudflare.com/r2/pricing/).
