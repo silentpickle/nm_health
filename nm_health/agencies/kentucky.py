@@ -11,8 +11,9 @@ import lxml.html
 from lxml.html import HtmlElement
 
 from nm_health.agencies import cdp
-from nm_health.agencies.cdp import SITE, Cells, Page, Session, words
+from nm_health.agencies.cdp import SITE, Cells, Page, Session
 from nm_health.agencies.collect import Row, Saver, number, saved_rows, slugged, text, us_day
+from nm_health.agencies.forms import words
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
 from nm_health.statuses import FIXES_OWED, GOOD, NO_GRADE, Doors, Meaning, State, status_table

@@ -8,8 +8,9 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from nm_health.agencies import cdp
-from nm_health.agencies.cdp import SITE, US_DATE, Cells, Page, Session, button, lines, words
+from nm_health.agencies.cdp import SITE, US_DATE, Cells, Page, Session, button
 from nm_health.agencies.collect import Row, Saver, SourceError, groups, saved_rows, slugged, text, us_day
+from nm_health.agencies.forms import lines, words
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
 from nm_health.statuses import NO_GRADE, status_table

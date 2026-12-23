@@ -6,40 +6,22 @@ Why: docs/DESIGN.md#many-agencies-one-database
 
 import json
 import re
-import time
-import urllib.request
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass
-from functools import cached_property
-from http.cookiejar import CookieJar
-from urllib.parse import urlencode
 
-import lxml.html
 from lxml.html import HtmlElement
 
-from nm_health.agencies.collect import TRUST, Row, Saver, SourceError, patiently
+from nm_health.agencies import forms
+from nm_health.agencies.collect import Row, Saver, SourceError
+from nm_health.agencies.forms import Form, WrongPageError, words
 
 SITE = "https://public.cdpehs.com"
 CONTENT = "ctl00$PageContent$"  # the site puts this before the name of every field and button
 POSTBACK = "__doPostBack("
 US_DATE = "%m/%d/%Y"
 SESSION = re.compile(r"\(S\((\w+)\)\)")  # Salt Lake's part of the site names the session in its addresses
-LINE_BREAK = "\u2028"
 CELLS = ("td", "th")
 Cells = dict[str, HtmlElement]
-
-
-def lines(cell: HtmlElement) -> list[str]:
-    """The lines the cell prints, without the blank ones."""
-    for line_break in cell.iter("br"):
-        line_break.tail = LINE_BREAK + (line_break.tail or "")
-    printed = (" ".join(line.split()) for line in cell.text_content().split(LINE_BREAK))
-    return [line for line in printed if line]
-
-
-def words(cell: HtmlElement) -> str:
-    """All the cell prints, on one line."""
-    return " ".join(lines(cell))
 
 
 def button(cell: HtmlElement) -> str:
@@ -52,21 +34,9 @@ def _cells(row: HtmlElement) -> list[HtmlElement]:
     return [cell for cell in row if cell.tag in CELLS]
 
 
-class WrongPageError(ConnectionError):
-    """The site answered with another page than the button's. Like a lost connection, it is worth another try."""
-
-
 @dataclass(frozen=True)
-class Page:
+class Page(forms.Page):
     """One answer from the site."""
-
-    url: str
-    body: bytes
-
-    @cached_property
-    def tree(self) -> HtmlElement:
-        """The page as elements."""
-        return lxml.html.document_fromstring(self.body.decode())
 
     @property
     def total(self) -> int:
@@ -104,58 +74,43 @@ class Page:
         return {words(pair[0]): words(pair[1]) for pair in pairs if len(pair) == len(("label", "value"))}
 
 
-class Session:
+class Session(forms.Session[Page]):
     """One visitor: the site remembers what it showed, so each answer depends on the page the button is on."""
 
     def __init__(self, saver: Saver) -> None:
         """Start with no cookies."""
-        self.saver = saver
+        super().__init__(saver, saver.user_agent, Page)
         self.named = ""  # the session as the last answer's address names it
-        secure = urllib.request.HTTPSHandler(context=TRUST)
-        self.opener = urllib.request.build_opener(secure, urllib.request.HTTPCookieProcessor(CookieJar()))
 
     def open(self, path: str) -> Page:
         """The page at this path."""
-        return self._ask(f"{SITE}/{path}", None)
+        return self.ask(f"{SITE}/{path}")
 
     def press(self, page: Page, name: str, typed: Mapping[str, str] | None = None) -> Page:
         """What the page's button gives, after typing into its fields."""
-        return self._ask(page.url, _filled(page, typed or {}) | {"__EVENTTARGET": CONTENT + name})
+        return self.ask(page.url, _filled(page, typed or {}) | {"__EVENTTARGET": CONTENT + name})
 
     def press_for(self, page: Page, name: str, label: str, value: str) -> Page:
         """What the button gives, which must show this fact: the site sometimes answers with a page without it."""
-        return self._ask(page.url, _filled(page, {}) | {"__EVENTTARGET": CONTENT + name}, (label, value))
+        pressed = _filled(page, {}) | {"__EVENTTARGET": CONTENT + name}
+        return self.ask(page.url, pressed, lambda shown: _expect(shown, label, value))
 
     def press_picture(self, page: Page, name: str) -> Page:
         """What a button that is a picture gives; a browser sends where on it the click fell."""
-        return self._ask(page.url, _filled(page, {f"{name}.x": "1", f"{name}.y": "1"}))
+        return self.ask(page.url, _filled(page, {f"{name}.x": "1", f"{name}.y": "1"}))
 
-    def _ask(self, url: str, filled: Mapping[str, str] | None, fact: tuple[str, str] | None = None) -> Page:
-        page = patiently(lambda: self._answer(url, filled, fact))
-        time.sleep(self.saver.pause_seconds)
-        return page
-
-    def _answer(self, url: str, filled: Mapping[str, str] | None, fact: tuple[str, str] | None) -> Page:
+    def _answer(self, url: str, form: Form | None) -> Page:
         before = self.named
-        here = SESSION.sub(f"(S({before}))", url)
-        page = self._send(here, None if filled is None else urlencode(filled).encode())
+        page = super()._answer(SESSION.sub(f"(S({before}))", url), form)
         self.named = "".join(SESSION.findall(page.url))
-        if filled is not None and self.named != before:  # it began another session, where older pages still work
+        if form is not None and self.named != before:  # it began another session, where older pages still work
             msg = f"{url}: the site dropped our session"
             raise WrongPageError(msg)
-        if fact:
-            _expect(page, *fact)
         return page
-
-    def _send(self, url: str, form: bytes | None) -> Page:
-        request = urllib.request.Request(url, form, {"User-Agent": self.saver.user_agent})  # noqa: S310 - https above
-        with self.opener.open(request, timeout=self.saver.timeout_seconds) as answer:
-            return Page(answer.geturl(), answer.read())
 
 
 def _filled(page: Page, typed: Mapping[str, str]) -> dict[str, str]:
-    form = page.tree.forms[0]
-    return {**dict(form.form_values()), **{CONTENT + name: value for name, value in typed.items()}}
+    return {**page.filled(), **{CONTENT + name: value for name, value in typed.items()}}
 
 
 def once(saver: Saver, name: str, source: str, ask: Callable[[], list[Row]]) -> list[Row]:

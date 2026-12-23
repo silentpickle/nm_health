@@ -9,8 +9,9 @@ from datetime import date
 from pathlib import Path
 
 from nm_health.agencies import cdp
-from nm_health.agencies.cdp import SITE, Cells, Page, Session, button, words
+from nm_health.agencies.cdp import SITE, Cells, Page, Session, button
 from nm_health.agencies.collect import Row, Saver, groups, saved_rows, slugged, text, us_day
+from nm_health.agencies.forms import words
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.statuses import CLOSED, NO_GRADE, Doors, Meaning, State, status_table
 

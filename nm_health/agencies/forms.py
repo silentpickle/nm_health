@@ -1,0 +1,85 @@
+# Copyright (c) 2026 nm_health contributors
+"""Sites where every page is one big form, and every button sends the whole page back (ASP.NET Web Forms)."""
+
+import time
+import urllib.request
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from functools import cached_property
+from http.cookiejar import CookieJar
+from urllib.parse import urlencode
+
+import lxml.html
+from lxml.html import HtmlElement
+
+from nm_health.agencies.collect import TRUST, Saver, patiently
+
+LINE_BREAK = "\u2028"
+Form = Mapping[str, str]
+
+
+class WrongPageError(ConnectionError):
+    """The site answered with another page than the button's. Like a lost connection, it is worth another try."""
+
+
+def lines(cell: HtmlElement) -> list[str]:
+    """The lines the cell prints, without the blank ones."""
+    for line_break in cell.iter("br"):
+        line_break.tail = LINE_BREAK + (line_break.tail or "")
+    printed = (" ".join(line.split()) for line in cell.text_content().split(LINE_BREAK))
+    return [line for line in printed if line]
+
+
+def words(cell: HtmlElement) -> str:
+    """All the cell prints, on one line."""
+    return " ".join(lines(cell))
+
+
+@dataclass(frozen=True)
+class Page:
+    """One answer from a site."""
+
+    url: str
+    body: bytes
+
+    @cached_property
+    def tree(self) -> HtmlElement:
+        """The page as elements."""
+        return lxml.html.document_fromstring(self.body.decode())
+
+    def filled(self) -> dict[str, str]:
+        """What the page's form holds, which a button sends back."""
+        return dict(self.tree.forms[0].form_values())
+
+
+class Session[P: Page]:
+    """One visitor: some sites remember what they showed, so its answers share their cookies."""
+
+    def __init__(self, saver: Saver, user_agent: str, shown: type[P]) -> None:
+        """Start with no cookies."""
+        self.saver = saver
+        self.user_agent = user_agent
+        self.shown = shown
+        secure = urllib.request.HTTPSHandler(context=TRUST)
+        self.opener = urllib.request.build_opener(secure, urllib.request.HTTPCookieProcessor(CookieJar()))
+
+    def ask(self, url: str, form: Form | None = None, check: Callable[[P], None] | None = None) -> P:
+        """The page at this address, or what it answers to the form; asked for again when check finds it wrong."""
+
+        def checked() -> P:
+            page = self._answer(url, form)
+            if check:
+                check(page)
+            return page
+
+        page = patiently(checked)
+        time.sleep(self.saver.pause_seconds)
+        return page
+
+    def _answer(self, url: str, form: Form | None) -> P:
+        return self._send(url, None if form is None else urlencode(form).encode())
+
+    def _send(self, url: str, form: bytes | None) -> P:
+        request = urllib.request.Request(url, form, {"User-Agent": self.user_agent})  # noqa: S310 - callers give https
+        with self.opener.open(request, timeout=self.saver.timeout_seconds) as answer:
+            return self.shown(answer.geturl(), answer.read())

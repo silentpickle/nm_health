@@ -11,6 +11,7 @@ import pytest
 
 from nm_health.agencies import cdp, cdp_counties, collect, kentucky, north_carolina, salt_lake_county
 from nm_health.agencies.cdp import Page, Session
+from nm_health.agencies.forms import WrongPageError, lines
 
 SINCE, TODAY = date(2026, 1, 15), datetime(2026, 3, 2, tzinfo=UTC)
 TOTAL, PAGES = 1234, 13
@@ -68,7 +69,7 @@ def test_page_reads_table_under_wide_heading() -> None:
     head = '<tr><td colspan="2">View</td><td>Number<br/>Name</td></tr>'
     [row] = page(head + cells("", link("Go$_Button"), "12<br/> THE  DINER ")).table("View")
     assert cdp.button(row["View"]) == "Go$_Button"
-    assert cdp.lines(row["Number Name"]) == ["12", "THE DINER"]
+    assert lines(row["Number Name"]) == ["12", "THE DINER"]
 
 
 def test_page_without_table_has_no_rows() -> None:
@@ -282,7 +283,7 @@ def test_county_asks_only_for_cited(
 def test_county_wrong_inspection_stops(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """A button that shows another day's inspection ends the fetch."""
     _county_site(monkeypatch, "2/4/2026")
-    with pytest.raises(cdp.WrongPageError, match="was shown '2/4/2026'"):
+    with pytest.raises(WrongPageError, match="was shown '2/4/2026'"):
         COUNTY.fetch(saver, SINCE)
 
 
