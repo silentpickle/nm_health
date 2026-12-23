@@ -256,14 +256,15 @@ and quiet, but they share blind spots, and the detail-page check does the same j
 useless: Tesseract disagreed on 56 of 74 rows, Apple Vision on nearly all, RapidOCR on 14, and our reading was right
 each time.
 
-**Tables with no lines.** Corrected on December 23, 2026: this page first recommended OpenDataLoader for these. It finds no table at all without
-ruling lines, on three pages tried. (The Vanderburgh County table it read does have some.)
+**Tables with no lines.** Corrected on December 23, 2026: this page first recommended OpenDataLoader for these. It
+finds no table at all without ruling lines, on three pages tried. (The Vanderburgh County table it read does have some.)
 
-What worked is about 150 lines of our own: find the strips of page that nearly every row leaves empty, and call those
-the column edges. A value that runs over a strip stays whole. A line joins the row above only if it sits closer than
-usual and under filled cells. On our 15 tagged reports, with the tags ignored, it got 692 of 695 inspections letter for
-letter. It was tuned on those, so expect less elsewhere; on two tables it wasn't tuned on, the columns were right by eye.
-It can't read cells that wrap and are centred up and down.
+What worked is our own code, about 230 lines: find the strips of page that nearly every row leaves empty, and call
+those the column edges. A value that runs over a strip stays whole. A line joins the row above only if it sits closer
+than usual and under filled cells. A table over several pages gets one set of edges, from all its rows. On our 15 tagged
+reports, with the tags ignored, it got 692 of 695 inspections letter for letter. It was tuned on those, so expect less
+elsewhere. On an 18-page audit schedule, the 115 rows checked add up to the printed totals. It can't read cells that
+wrap and are centred up and down.
 
 **Failing smaller.** This mattered more than the library. One missing space hid 51 inspections and 2 closures. Now it
 would cost one place, named on the page. A whole report is still refused when more than a quarter is in doubt, because
