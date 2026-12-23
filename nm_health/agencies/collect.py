@@ -30,6 +30,7 @@ from nm_health.archive import download
 TRIES = 3
 RETRY_SECONDS = 5
 SERVER_ERROR = 500  # HTTP statuses from here up are the server's trouble and worth another try
+MOST_FAILED = 5  # addresses a source may fail on before the fetch stops
 MANIFEST = "manifest.json"  # written last: a folder without one is an unfinished fetch
 PARTIAL_SUFFIX = ".partial"
 UNFINISHED_SUFFIX = ".unfinished"  # what a stopped fetch had saved, for the next one to reuse
@@ -59,6 +60,7 @@ class Saver:
     pause_seconds: float
     files: list[dict[str, str]] = field(default_factory=list)
     earlier: tuple[Path, ...] = ()  # folders of earlier fetches
+    failed: list[str] = field(default_factory=list)  # addresses the source fails on every time
 
     def once(self, url: str, name: str) -> bytes:
         """`get`, unless an earlier fetch saved `name`. Only for an answer that never changes under its name."""
@@ -76,6 +78,16 @@ class Saver:
         self.keep(body, name, url)
         time.sleep(self.pause_seconds)
         return body
+
+    def attempt(self, url: str, name: str) -> bytes | None:
+        """`get`, or None when the source's server fails on this one address; the fetch reports those."""
+        try:
+            return self.get(url, name)
+        except HTTPError as error:
+            if error.code < SERVER_ERROR or len(self.failed) == MOST_FAILED:
+                raise
+        self.failed.append(url)
+        return None
 
     def keep(self, body: bytes, name: str, source: str) -> None:
         """Save body gzipped as `name`.gz and note where it came from."""
@@ -117,7 +129,11 @@ def start(folder: Path, user_agent: str, timeout_seconds: int, pause_seconds: fl
 
 def finish(saver: Saver, folder: Path) -> None:
     """Write the manifest and replace the agency's last fetch with this one."""
-    body = {"fetched_at": datetime.now(tz=UTC).isoformat(timespec="seconds"), "files": saver.files}
+    body = {
+        "fetched_at": datetime.now(tz=UTC).isoformat(timespec="seconds"),
+        "failed": saver.failed,
+        "files": saver.files,
+    }
     (saver.folder / MANIFEST).write_text(json.dumps(body, indent=1), encoding="utf-8")
     shutil.rmtree(folder, ignore_errors=True)
     saver.folder.rename(folder)

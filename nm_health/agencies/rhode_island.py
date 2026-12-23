@@ -6,7 +6,7 @@ from collections.abc import Iterator
 from datetime import date, datetime
 from itertools import count
 from pathlib import Path
-from urllib.parse import parse_qs, quote, urlencode
+from urllib.parse import parse_qs, quote, urlencode, urljoin, urlsplit
 
 from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, text
 from nm_health.agencies.record import Agency, Finding, Visit
@@ -17,9 +17,8 @@ API = f"{SITE}/ri/API/index.cfm"
 PLACES, INSPECTIONS = "places", "inspections"
 LAST_INSPECTED, INSPECTED, PURPOSE = "Last Inspection Date", "Inspection Date", "Inspection Purpose"
 US_DASHES = "%m-%d-%Y"
-STATE = " RI "
-REPORT = "/_templates/62/Restaurant/_report_full.cfm"
-REPORT_KEYS = ("inspID", "domainID", "rtype", "dsn", "public")  # what the report's address needs
+NUMBER_KEYS = ("inspID", "inspectionID", "mpirID")  # restaurants; shellfish and dairies; milk plants
+REPORT_KEYS = (*NUMBER_KEYS, "domainID", "rtype", "dsn", "public")  # what a report's address needs
 NO_RESULT = "No overall result given"
 STATUSES = status_table({NO_RESULT: NO_GRADE})
 
@@ -28,7 +27,10 @@ def fetch(saver: Saver, since: date) -> None:
     """Save the list back to the date, then each listed place's inspections, unless saved since its last one."""
     listed: dict[str, str] = {}
     for page in count():
-        places = _json_rows(saver.get(f"{API}/facilities/{page}/0", f"{PLACES}-{page:05d}.json"))
+        body = saver.attempt(f"{API}/facilities/{page}/0", f"{PLACES}-{page:05d}.json")
+        if body is None:  # one bad record breaks its page
+            continue
+        places = _json_rows(body)
         days = {str(place["id"]): _day(_labelled(place), LAST_INSPECTED) for place in places}
         recent = {place: day for place, day in days.items() if day >= since.isoformat()}
         listed = {**recent, **listed}
@@ -39,10 +41,11 @@ def fetch(saver: Saver, since: date) -> None:
 
 
 def read(folder: Path) -> Iterator[Visit]:
-    """One visit per inspection of each listed place."""
+    """One visit per inspection of each listed place; a place with none answers one row numbered 0."""
     places = {text(row, "id"): row for row in saved_rows(folder, PLACES)}
     for row in saved_rows(folder, INSPECTIONS):
-        yield _visit(row, places[text(row, "facilityId")])
+        if row["inspectionId"]:
+            yield _visit(row, places[text(row, "facilityId")])
 
 
 def _json_rows(body: bytes) -> list[Row]:
@@ -64,9 +67,21 @@ def _day(labelled: Row, label: str) -> str:
     return datetime.strptime(value, US_DASHES).date().isoformat() if value else ""  # noqa: DTZ007 - a day, no time
 
 
+def _split_address(whole: str) -> tuple[str, str]:
+    """'350 FAIR STREET WARWICK RI 02888' -> all but the state, and the zip; some food trucks are from other states."""
+    rest, _, zip_code = whole.rpartition(" ")
+    address, _, state = rest.rpartition(" ")
+    if not zip_code[:1].isdigit():
+        return whole, ""
+    return (address, zip_code) if state == "RI" else (rest, zip_code)
+
+
 def _link(printable: str) -> str:
-    asked = parse_qs(printable.partition("?")[2])
-    return f"{SITE}{REPORT}?{urlencode({key: asked[key][0] for key in REPORT_KEYS})}"
+    """The report's address, less the sign-in details the source puts in it."""
+    report = urlsplit(urljoin(f"{SITE}/ri/", printable))
+    asked = parse_qs(report.query)
+    kept = {key: asked[key][0] for key in REPORT_KEYS if key in asked}
+    return report._replace(query=urlencode(kept)).geturl()
 
 
 def _finding(cited: str) -> Finding:
@@ -76,7 +91,7 @@ def _finding(cited: str) -> Finding:
 
 def _visit(row: Row, place: Row) -> Visit:
     about = _labelled(row)
-    address, _, zip_code = text(place, "mapAddress").rpartition(STATE)
+    address, zip_code = _split_address(text(place, "mapAddress"))
     cited = (item for items in row["violations"].values() for item in items)
     return Visit(
         id=text(row, "inspectionId"),

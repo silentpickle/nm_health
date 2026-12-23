@@ -4,7 +4,9 @@
 import json
 from collections.abc import Callable
 from datetime import UTC, date, datetime
+from email.message import Message
 from pathlib import Path
+from urllib.error import HTTPError
 
 import pytest
 
@@ -53,6 +55,23 @@ def test_rhode_island_stops_at_first_old_place(saver: collect.Saver, monkeypatch
     rhode_island.fetch(saver, SINCE)
     assert [url.rpartition("/")[2] for url in asked if "inspectionsData" in url] == ["new", "edge"]
     assert len([url for url in asked if "/facilities/" in url]) == len(pages)
+
+
+def test_rhode_island_goes_past_broken_page(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A page the state's server fails on doesn't end the list."""
+    monkeypatch.setattr(collect, "RETRY_SECONDS", 0)
+    server_error = 500
+
+    def reply(url: str) -> object:
+        if url.endswith("/facilities/0/0"):
+            raise HTTPError(url, server_error, "broken", Message(), None)
+        listed = [{"id": "kept", "columns": {"1": "Last Inspection Date:01-02-2026"}}]
+        return listed if url.endswith("/facilities/1/0") else []
+
+    asked = answers(monkeypatch, reply)
+    rhode_island.fetch(saver, SINCE)
+    assert asked[-1].endswith("/inspectionsData/kept")
+    assert saver.failed == [f"{rhode_island.API}/facilities/0/0"]
 
 
 def test_hedgehog_asks_only_for_findings(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -131,3 +150,47 @@ def test_portal_address_split(tmp_path: Path, printed: str, street: str, city: s
     saver.keep(json.dumps(history).encode(), f"inspections-p-{AFTER}.json", "")
     [visit] = PORTAL.read(folder)
     assert (visit.address, visit.city, visit.zip, visit.result) == (street, city, zip_code, "No rating")
+
+
+@pytest.mark.parametrize(
+    ("printed", "street", "zip_code"),
+    [
+        ("350 FAIR STREET WARWICK RI 02888", "350 FAIR STREET WARWICK", "02888"),
+        ("805 FARMINGTON FALLS RD FARMINGTON ME 04938", "805 FARMINGTON FALLS RD FARMINGTON ME", "04938"),
+        ("MOBILE UNIT", "MOBILE UNIT", ""),
+        ("", "", ""),
+    ],
+)
+def test_rhode_island_address_split(tmp_path: Path, printed: str, street: str, zip_code: str) -> None:
+    """The zip comes off the end, and a state other than Rhode Island stays in the address."""
+    saver = collect.Saver(tmp_path, "test", 1, 0)
+    place = {"id": "p", "name": "A", "mapAddress": printed}
+    report = "x.cfm?inspID=1&domainID=62&rtype=Restaurant&dsn=DHD_62&public=1"
+    columns = {"0": "Inspection Date: 12-21-2026"}
+    row = {"inspectionId": 1, "facilityId": "p", "printablePath": report, "columns": columns, "violations": {}}
+    saver.keep(json.dumps([place]).encode(), "places-00000.json", "")
+    saver.keep(json.dumps([row]).encode(), "inspections-p.json", "")
+    [visit] = rhode_island.read(tmp_path)
+    assert (visit.address, visit.zip, visit.date) == (street, zip_code, "2026-12-21")
+
+
+@pytest.mark.parametrize(
+    ("form", "number"),
+    [("Restaurant", "inspID=7"), ("Shellfish", "inspectionID=7"), ("Milk%20Plant", "mpirID=7")],
+)
+def test_rhode_island_report_links(tmp_path: Path, form: str, number: str) -> None:
+    """Each kind of report keeps its own form and number, and loses the sign-in details."""
+    saver = collect.Saver(tmp_path, "test", 1, 0)
+    path = f"_templates/62/{form}/_report_full.cfm"
+    printable = f"../{path}?{number}&domainID=62&userID=0&rtype={form}&dsn=DHD_62&wgunm=sysuser&public=1"
+    dated = {"0": "Inspection Date: 12-21-2026"}
+    nothing = {"0": "No Inspections To Display"}
+    rows = [
+        {"inspectionId": 7, "facilityId": "p", "printablePath": printable, "columns": dated, "violations": {}},
+        {"inspectionId": 0, "facilityId": "p", "printablePath": "", "columns": nothing, "violations": {}},
+    ]
+    saver.keep(json.dumps([{"id": "p", "name": "A", "mapAddress": ""}]).encode(), "places-00000.json", "")
+    saver.keep(json.dumps(rows).encode(), "inspections-p.json", "")
+    [visit] = rhode_island.read(tmp_path)
+    asked = f"{number}&domainID=62&rtype={form.replace('%20', '+')}&dsn=DHD_62&public=1"
+    assert visit.link == f"{rhode_island.SITE}/{path}?{asked}"

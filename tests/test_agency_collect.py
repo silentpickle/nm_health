@@ -105,6 +105,24 @@ def test_refusal_not_tried_again(saver: collect.Saver, monkeypatch: pytest.Monke
     assert len(asked) == 1
 
 
+def test_broken_address_is_noted(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """One address the server always fails on is skipped and noted; past the limit the fetch stops."""
+    failing(monkeypatch, SERVER_DOWN, collect.TRIES * (collect.MOST_FAILED + 1))
+    urls = [f"https://example.test/{n}" for n in range(collect.MOST_FAILED)]
+    assert [saver.attempt(url, "a") for url in urls] == [None] * len(urls)
+    assert saver.failed == urls
+    with pytest.raises(HTTPError):
+        saver.attempt("https://example.test/one-more", "a")
+
+
+def test_refusal_is_never_skipped(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """'Forbidden' stops the fetch; it is not a broken page."""
+    failing(monkeypatch, NOT_FOUND, 1)
+    with pytest.raises(HTTPError):
+        saver.attempt("https://example.test/a", "a")
+    assert not saver.failed
+
+
 def test_unfinished_fetch_leaves_last_one(tmp_path: Path) -> None:
     """The last complete download stays until the next one is complete."""
     folder = tmp_path / "agency"

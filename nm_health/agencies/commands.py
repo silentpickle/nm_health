@@ -29,13 +29,15 @@ def chosen(names: list[str]) -> list[Agency]:
     return [AGENCIES[name] for name in names or AGENCIES]
 
 
-def fetch(agency: Agency, settings: Settings, since: date) -> int:
-    """Save the agency's data under its folder; returns how many files."""
+def fetch(agency: Agency, settings: Settings, since: date) -> list[str]:
+    """Save the agency's data under its folder; returns what to say about it."""
+    began = time.monotonic()
     folder = settings.agencies_raw_dir / agency.id
     saver = collect.start(folder, settings.agencies_user_agent, settings.timeout_seconds, settings.agencies_pause)
     agency.fetch(saver, since)
     collect.finish(saver, folder)
-    return len(saver.files)
+    said = f"{agency.id}: saved {len(saver.files):,} files in {time.monotonic() - began:.0f}s"
+    return [said, *(f"  the source's server fails on {url}" for url in saver.failed)]
 
 
 def in_window(visits: Iterable[Visit], since: str, until: str) -> tuple[list[Visit], int]:
@@ -67,9 +69,8 @@ def cmd_fetch(args: argparse.Namespace) -> None:
     """Download each agency's data."""
     settings = settings_module.load()
     for agency in chosen(args.agency):
-        began = time.monotonic()
-        files = fetch(agency, settings, window_start(settings))
-        _say(f"{agency.id}: saved {files} files in {time.monotonic() - began:.0f}s")
+        for line in fetch(agency, settings, window_start(settings)):
+            _say(line)
 
 
 def cmd_load(args: argparse.Namespace) -> None:

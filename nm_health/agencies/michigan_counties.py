@@ -121,10 +121,12 @@ def _finding(row: Row) -> Finding:
     return Finding(words, code, ". ".join(part.rstrip(".") for part in said if part), text(row, "PfcFlag") == PRIORITY)
 
 
-NO_CLOSURES = "The county gives no overall result and doesn't mark closures. It can post an inspection weeks late."
+LATE = "It can post an inspection weeks late."
+NO_RESULTS = f"The county gives no overall result and doesn't mark closures. {LATE}"
+NO_CLOSURES = f"The county says whether a place is in compliance, but doesn't mark closures. {LATE}"
 
 
-def _agency(slug: str, name: str, area: str, county: int, caution: str = NO_CLOSURES) -> Agency:
+def _agency(slug: str, name: str, area: str, county: int, caution: str = NO_RESULTS) -> Agency:
     return Agency(
         id=slug,
         name=name,
@@ -141,5 +143,5 @@ AGENCIES = (
     _agency("oakland-county", "Oakland County Health Division", "Oakland County, Michigan", 65),
     _agency("wayne-county", "Wayne County Public Health Division", "Wayne County outside Detroit, Michigan", 33),
     _agency("washtenaw-county", "Washtenaw County Health Department", "Ann Arbor and Washtenaw County, Michigan", 28),
-    _agency("livingston-county", "Livingston County Health Department", "Livingston County, Michigan", 31),
+    _agency("livingston-county", "Livingston County Health Department", "Livingston County, Michigan", 31, NO_CLOSURES),
 )
