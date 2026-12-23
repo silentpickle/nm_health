@@ -32,6 +32,7 @@ BUTTON = re.compile(r'"(ctl00[^"]+)"')
 STATE_AND_ZIP = re.compile(r", [A-Z]{2} ([\d-]*)$")
 NOTE_HEADING, NOTE_MARK = "Inspector Comments", "--"
 CODE, RULE, NOTE = "Code", "Rule", "Comments"
+TWIN = "Twin"
 ON, KIND, COMPLIANCE, SCORE = "Most Recent Inspection", "Inspection Type", "Compliance", "Score"
 COLUMNS = (ON, KIND, COMPLIANCE, SCORE, "Jurisdiction")  # a state that doesn't use one leaves it out
 NO_RESULT = "No overall result given"
@@ -67,20 +68,23 @@ class Search:
         dates = {f"dteInspection{end}Date$txtDate": day.strftime(US_DATE) for end in ("Begin", "End")}
         page = _press(session, blank, {**self.chosen, **dates, "btnSearch": "Search"})
         total = _found(page)
-        rows = self._rows(session, page)
+        rows = self._rows(session, page, [])
         number = 1
         while len(rows) < total:
             number += 1
             page = _turn(session, page, number)
-            rows += self._rows(session, page)
+            rows += self._rows(session, page, rows)
         forms.expect_all(f"{self.url} on {day}", len(rows), total)
         return rows
 
-    def _rows(self, session: Session, page: Page) -> list[Row]:
-        listed = [(_row(cells), cells) for cells in _listed(page)]
-        for row, cells in listed:
+    def _rows(self, session: Session, page: Page, earlier: list[Row]) -> list[Row]:
+        """The page's inspections; `earlier` are the same day's from the pages before."""
+        rows: list[Row] = []
+        for cells in _listed(page):
+            row = _told_apart(_row(cells), [*earlier, *rows])
             self._save_violations(session, page, row, cells)
-        return [row for row, _ in listed]
+            rows.append(row)
+        return rows
 
     def _save_violations(self, session: Session, page: Page, row: Row, cells: list[HtmlElement]) -> None:
         button = _violations_button(cells)
@@ -182,7 +186,7 @@ def _row(cells: list[HtmlElement]) -> Row:
 
 def _violations_button(cells: list[HtmlElement]) -> str:
     """The name of the button that shows what was cited; "" when nothing was."""
-    links = (link for cell in cells for link in cell.iterchildren("a") if "lnkViolations" in link.get("id"))
+    links = (link for cell in cells for link in cell.iterchildren("a") if "lnkViolations" in link.get("id", ""))
     named = (BUTTON.search(link.get("href")) for link in links if words(link))
     return next((found[1] for found in named if found), "")
 
@@ -221,10 +225,21 @@ def _place_id(row: Row) -> str:
     return text(row, "Place") or slugged(text(row, "Name"), text(row, "Address"))
 
 
+def _unnumbered_key(row: Row) -> str:
+    return slugged(_place_id(row), text(row, KIND), text(row, COMPLIANCE), text(row, SCORE))
+
+
+def _told_apart(row: Row, earlier: list[Row]) -> Row:
+    """Number the second and later of a day's inspections that look the same: two licenses at one address."""
+    if text(row, "Inspection"):
+        return row
+    same = sum(_unnumbered_key(other) == _unnumbered_key(row) for other in earlier)
+    return {**row, TWIN: same + 1} if same else row
+
+
 def _key(row: Row) -> str:
-    number = text(row, "Inspection") or slugged(
-        _place_id(row), text(row, KIND), text(row, COMPLIANCE), text(row, SCORE)
-    )
+    """The day, and the state's number for the inspection or, without one, everything the list says of it."""
+    number = text(row, "Inspection") or slugged(_unnumbered_key(row), text(row, TWIN))
     return f"{us_day(row, ON)}-{number}"
 
 

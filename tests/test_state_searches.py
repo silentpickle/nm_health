@@ -103,6 +103,27 @@ def test_every_page_and_only_cited_opened(saver: collect.Saver, monkeypatch: pyt
     assert "555-0100" not in str(list(collect.saved_rows(saver.folder, "inspections")))
 
 
+def test_twin_inspections_both_kept(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Two licenses at one address look the same in the list, across pages too; each keeps its own violations."""
+    twins = [_line("INN", row, "Violation(s) 1") for row in (2, 3)]
+    pages = {"Search": _list(*twins, total=3), "Page$2": _list(twins[0], total=3, number=2)}
+    codes = iter(("first", "second", "third"))
+    _site(monkeypatch, lambda form: pages.get(_pressed(form)) or _cited("INN", codes=(next(codes),)))
+    STATE.fetch(saver, DAY)
+    visits = list(STATE.read(saver.folder))
+    assert [finding.code for visit in visits for finding in visit.findings] == ["first", "second", "third"]
+    assert len({visit.id for visit in visits}) == len(visits)
+    assert len({visit.place_id for visit in visits}) == 1
+
+
+def test_numbered_inspection_listed_twice_is_one(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The state's own number says it is the same inspection."""
+    twice = [_line("INN", row, number="55") for row in (2, 3)]
+    _site(monkeypatch, lambda _form: _list(*twice, total=2))
+    STATE.fetch(saver, DAY)
+    assert [visit.id for visit in STATE.read(saver.folder)] == ["2026-03-02-55"]
+
+
 def test_search_asks_for_one_day_and_choice(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """The form goes back whole, with the day at both ends and the state's own choice."""
     sent = _site(monkeypatch, lambda _form: _page("There are no records to display"))

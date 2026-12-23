@@ -175,6 +175,9 @@ computer. Nothing in it touches the live site or its daily job.
 - **Those six sites need a visitor's name that starts with "Mozilla/5.0".** To any other they send a cut-down form whose
   search always fails. We send `Mozilla/5.0 (compatible; inspection-archiver/1.0)`, the form crawlers use, so the
   states still see who is asking.
+- **Two licenses at one address are kept apart by order.** A hotel and its breakfast bar can share a name, address and
+  day, and the list gives no number until a place's second inspection. The second is saved as number 2, with its own
+  violations. North Dakota had 19 such rows in 12 months; dropping them as repeats would have lost their violations.
 - **Their street and town stay one line,** because the page prints them with nothing in between. Search still finds the
   town. The page's own spacing is saved, should we ever learn to split it.
 - **Kentucky lists some buildings twice** (a school and its kitchen, a hotel and its pool) without saying which is
