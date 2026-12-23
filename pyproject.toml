@@ -68,6 +68,11 @@ max-nested-blocks = 3   # ruff counts the function body as a level; 3 here is ho
     "INP001",  # tests/ is not a package
     "PLR2004", # handled by named constants anyway; kept for parametrize tables
 ]
+"scripts/pdf_bakeoff/**" = [
+    "INP001",  # run by path, each tool in its own environment: not a package
+    "PLC0415", # a tool's library is imported only where that tool runs; no one environment has them all
+    "ANN401",  # objects of 20 libraries, some without types
+]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
@@ -79,7 +84,7 @@ check_untyped_defs = true
 
 # New modules meet --strict. Legacy modules from the prototype get the default mode until someone touches them.
 [[tool.mypy.overrides]]
-module = ["nm_health.archive", "nm_health.commands", "nm_health.identity", "nm_health.database", "nm_health.settings", "nm_health.wayback", "nm_health.model", "nm_health.legacy_parser", "nm_health.tags", "nm_health.details", "nm_health.site", "nm_health.site_html", "nm_health.site_pages", "nm_health.viewmodel", "nm_health.rebuild", "nm_health.feed", "nm_health.signals", "nm_health.news", "nm_health.news_capture", "nm_health.news_commands", "nm_health.news_fold", "nm_health.site_news", "nm_health.ingest.parser", "nm_health.ingest.summary"]
+module = ["nm_health.archive", "nm_health.commands", "nm_health.identity", "nm_health.database", "nm_health.settings", "nm_health.wayback", "nm_health.model", "nm_health.legacy_parser", "nm_health.tags", "nm_health.details", "nm_health.site", "nm_health.site_html", "nm_health.site_pages", "nm_health.viewmodel", "nm_health.rebuild", "nm_health.feed", "nm_health.signals", "nm_health.news", "nm_health.news_capture", "nm_health.news_commands", "nm_health.news_fold", "nm_health.site_aside", "nm_health.site_news", "nm_health.ingest.crosscheck", "nm_health.ingest.parser", "nm_health.ingest.summary"]
 strict = true
 
 # pypdfium2 ships no type information; the fault-injection tests use it to render and copy pages.

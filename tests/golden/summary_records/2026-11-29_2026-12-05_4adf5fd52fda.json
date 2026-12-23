@@ -1,0 +1,1141 @@
+[
+ {
+  "establishment": {
+   "name": "ABQ NUTRITION",
+   "address": "649 OLD COORS RD SW"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0156443",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "RT-FOODEST-019122-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 6,
+  "raw": "12/03/2026  RT-FOODEST-019122-2026  Routine Food Establishment Inspection  Approved  Pg. 6"
+ },
+ {
+  "establishment": {
+   "name": "ACE Leadership High School",
+   "address": "1240 BELLAMAH AVE NW"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0158895",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "RT-FOODEST-037568-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 6,
+  "raw": "12/02/2026  RT-FOODEST-037568-2026  Routine Food Establishment Inspection  Approved  Pg. 6"
+ },
+ {
+  "establishment": {
+   "name": "Albuquerque City Limits Restaurant",
+   "address": "3211 COORS BLVD SW, #F4"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0045678",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "CAC-Food-111948-2026",
+  "type": "Corrective Action Compliance",
+  "status": "Approved",
+  "page_num": 6,
+  "raw": "12/02/2026  CAC-Food-111948-2026  Corrective Action Compliance  Approved  Pg. 6"
+ },
+ {
+  "establishment": {
+   "name": "Albuquerque City Limits Restaurant",
+   "address": "3211 COORS BLVD SW, #F4"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0045678",
+   "operational_status": "Open"
+  },
+  "date": "12/01/2026",
+  "id_num": "PT0045678",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Conditional Approved",
+  "page_num": 6,
+  "raw": "12/01/2026  PT0045678  Routine Food Establishment Inspection  Conditional Approved  Pg. 6"
+ },
+ {
+  "establishment": {
+   "name": "ALL SEASON’S CHILD CARE 402",
+   "address": "7700 ZUNI RD SE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0054720",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "RT-FOODEST-113019-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 7,
+  "raw": "12/04/2026  RT-FOODEST-113019-2026  Routine Food Establishment Inspection  Approved  Pg. 7"
+ },
+ {
+  "establishment": {
+   "name": "Birria Estilo Zacatecas (DBA LOS TACOS DEL REY)",
+   "address": "600 LOUISIANA BLVD SE, A"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0157162",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "CAC-Food-112327-2026",
+  "type": "Corrective Action Compliance",
+  "status": "Approved",
+  "page_num": 8,
+  "raw": "12/02/2026  CAC-Food-112327-2026  Corrective Action Compliance  Approved  Pg. 8"
+ },
+ {
+  "establishment": {
+   "name": "Birria Estilo Zacatecas (DBA LOS TACOS DEL REY)",
+   "address": "600 LOUISIANA BLVD SE, A"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0157162",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "RT-FOODEST-112166-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Conditional Approved",
+  "page_num": 8,
+  "raw": "12/02/2026  RT-FOODEST-112166-2026  Routine Food Establishment Inspection  Conditional Approved  Pg. 8"
+ },
+ {
+  "establishment": {
+   "name": "BJS RESTAURANT AND BREWHOUSE",
+   "address": "10000 COORS BLVD, LI10"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0141246",
+   "operational_status": "Open"
+  },
+  "date": "11/30/2026",
+  "id_num": "REQ-FOODES-111241-2026",
+  "type": "Requested Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 9,
+  "raw": "11/30/2026  REQ-FOODES-111241-2026  Requested Food Establishment Inspection  Approved  Pg. 9"
+ },
+ {
+  "establishment": {
+   "name": "BJS RESTAURANT AND BREWHOUSE",
+   "address": "10000 COORS BLVD, LI10"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0141247",
+   "operational_status": "Open"
+  },
+  "date": "11/30/2026",
+  "id_num": "REQ-FOODES-111249-2026",
+  "type": "Requested Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 10,
+  "raw": "11/30/2026  REQ-FOODES-111249-2026  Requested Food Establishment Inspection  Approved  Pg. 10"
+ },
+ {
+  "establishment": {
+   "name": "Black Angus",
+   "address": "2290 WYOMING BLVD"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0101781",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "COM-FOODES-112036-2026",
+  "type": "Complaint Food Establishment Inspection",
+  "status": "Closure Re-Inspection Required",
+  "page_num": 10,
+  "raw": "12/04/2026  COM-FOODES-112036-2026  Complaint Food Establishment Inspection  Closure Re-Inspection Required  Pg. 10"
+ },
+ {
+  "establishment": {
+   "name": "Black Angus",
+   "address": "2290 WYOMING BLVD"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0101782",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "COM-FOODES-113305-2026",
+  "type": "Complaint Food Establishment Inspection",
+  "status": "Closure Re-Inspection Required",
+  "page_num": 11,
+  "raw": "12/04/2026  COM-FOODES-113305-2026  Complaint Food Establishment Inspection  Closure Re-Inspection Required  Pg. 11"
+ },
+ {
+  "establishment": {
+   "name": "BLAKES LOTABURGER 44",
+   "address": "3207 RICHMOND DR NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0052577",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "RT-FOODEST-113189-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 12,
+  "raw": "12/04/2026  RT-FOODEST-113189-2026  Routine Food Establishment Inspection  Approved  Pg. 12"
+ },
+ {
+  "establishment": {
+   "name": "BURGER KING #4411",
+   "address": "5101 GIBSON BLVD SE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0155817",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "RT-FOODEST-113239-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 12,
+  "raw": "12/04/2026  RT-FOODEST-113239-2026  Routine Food Establishment Inspection  Approved  Pg. 12"
+ },
+ {
+  "establishment": {
+   "name": "Canteen of Central NM Inc",
+   "address": "7215 Montgomery Blvd NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "FOODEST-2025-008388",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "RT-FOODEST-111187-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 12,
+  "raw": "12/02/2026  RT-FOODEST-111187-2026  Routine Food Establishment Inspection  Approved  Pg. 12"
+ },
+ {
+  "establishment": {
+   "name": "CASA DE SUNVIEW",
+   "address": "6519 SUNVIEW DR NW"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0140507",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "RT-FOODEST-111970-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 12,
+  "raw": "12/02/2026  RT-FOODEST-111970-2026  Routine Food Establishment Inspection  Approved  Pg. 12"
+ },
+ {
+  "establishment": {
+   "name": "CHI-CO INC",
+   "address": "3270 COORS BLVD NW"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0043450",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "RT-FOODEST-113017-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 13,
+  "raw": "12/04/2026  RT-FOODEST-113017-2026  Routine Food Establishment Inspection  Approved  Pg. 13"
+ },
+ {
+  "establishment": {
+   "name": "Chipotle Mexican Grill #5768",
+   "address": "241 98TH ST NW"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "FOODEST-2026-015921",
+   "operational_status": "Open"
+  },
+  "date": "12/01/2026",
+  "id_num": "COM-FOODES-111734-2026",
+  "type": "Complaint Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 14,
+  "raw": "12/01/2026  COM-FOODES-111734-2026  Complaint Food Establishment Inspection  Approved  Pg. 14"
+ },
+ {
+  "establishment": {
+   "name": "CHOWS 88 LLC",
+   "address": "3523 CENTRAL AVE NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0110512",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "COM-FOODES-112715-2026",
+  "type": "Complaint Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 14,
+  "raw": "12/03/2026  COM-FOODES-112715-2026  Complaint Food Establishment Inspection  Approved  Pg. 14"
+ },
+ {
+  "establishment": {
+   "name": "CINNAMON SUGAR & SPICE CAFE",
+   "address": "5809 JUAN TABO BLVD NE, A"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0158967",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "CAC-Food-112147-2026",
+  "type": "Corrective Action Compliance",
+  "status": "Approved",
+  "page_num": 15,
+  "raw": "12/02/2026  CAC-Food-112147-2026  Corrective Action Compliance  Approved  Pg. 15"
+ },
+ {
+  "establishment": {
+   "name": "CINNAMON SUGAR & SPICE CAFE",
+   "address": "5809 JUAN TABO BLVD NE, A"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0158967",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "RT-FOODEST-112097-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Conditional Approved",
+  "page_num": 15,
+  "raw": "12/02/2026  RT-FOODEST-112097-2026  Routine Food Establishment Inspection  Conditional Approved  Pg. 15"
+ },
+ {
+  "establishment": {
+   "name": "COUNTING BLESSINGS LEARNING CENTER",
+   "address": "6513 LOMAS NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0156591",
+   "operational_status": "Open"
+  },
+  "date": "12/01/2026",
+  "id_num": "RT-FOODEST-111704-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 16,
+  "raw": "12/01/2026  RT-FOODEST-111704-2026  Routine Food Establishment Inspection  Approved  Pg. 16"
+ },
+ {
+  "establishment": {
+   "name": "DAMACIOS BAR AND TAPAS",
+   "address": "722 CENTRAL AVE SW"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0157802",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "COM-FOODES-112908-2026",
+  "type": "Complaint Food Establishment Inspection",
+  "status": "Conditional Approved",
+  "page_num": 16,
+  "raw": "12/03/2026  COM-FOODES-112908-2026  Complaint Food Establishment Inspection  Conditional Approved  Pg. 16"
+ },
+ {
+  "establishment": {
+   "name": "DBA LOS POBLANOS TOWN AND RANCH SUPPLIES",
+   "address": "1318 4TH ST NW"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0158570",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "RT-FOODEST-073577-2025",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 17,
+  "raw": "12/03/2026  RT-FOODEST-073577-2025  Routine Food Establishment Inspection  Approved  Pg. 17"
+ },
+ {
+  "establishment": {
+   "name": "Dollar General Store #10730",
+   "address": "11816 CENTRAL AVE SE"
+  },
+  "permit": {
+   "permit_type": "Retail Food Establishment",
+   "permit_number": "PT0085525",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "RT-RET-113037-2026",
+  "type": "Routine Retail Food Inspection",
+  "status": "Approved",
+  "page_num": 18,
+  "raw": "12/04/2026  RT-RET-113037-2026  Routine Retail Food Inspection  Approved  Pg. 18"
+ },
+ {
+  "establishment": {
+   "name": "DUGGANS COFFEE LLC",
+   "address": "2227 LEAD AVE SE, F"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0157950",
+   "operational_status": "Closed"
+  },
+  "date": "12/03/2026",
+  "id_num": "CAC-Food-112601-2026",
+  "type": "Corrective Action Compliance",
+  "status": "Unsatisfactory Re-Inspection required",
+  "page_num": 18,
+  "raw": "12/03/2026  CAC-Food-112601-2026  Corrective Action Compliance  Unsatisfactory Re-Inspection required  Pg. 18"
+ },
+ {
+  "establishment": {
+   "name": "DUGGANS COFFEE LLC",
+   "address": "2227 LEAD AVE SE, F"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0157950",
+   "operational_status": "Closed"
+  },
+  "date": "12/03/2026",
+  "id_num": "RT-FOODEST-112511-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Closure Re-Inspection Required",
+  "page_num": 18,
+  "raw": "12/03/2026  RT-FOODEST-112511-2026  Routine Food Establishment Inspection  Closure Re-Inspection Required  Pg. 18"
+ },
+ {
+  "establishment": {
+   "name": "EDIBLE ARRANGEMENTS",
+   "address": "4770 MONTGOMERY BLVD NE, B-121"
+  },
+  "permit": {
+   "permit_type": "Retail Food Establishment",
+   "permit_number": "PT0158819",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "RT-RET-112284-2026",
+  "type": "Routine Retail Food Inspection",
+  "status": "Closure Re-Inspection Required",
+  "page_num": 20,
+  "raw": "12/04/2026  RT-RET-112284-2026  Routine Retail Food Inspection  Closure Re-Inspection Required  Pg. 20"
+ },
+ {
+  "establishment": {
+   "name": "EINSTEIN AND NOAH CORP",
+   "address": "5010 CUTLER AVE NE, B"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0045045",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "CAC-Food-112548-2026",
+  "type": "Corrective Action Compliance",
+  "status": "Conditional Approved",
+  "page_num": 21,
+  "raw": "12/03/2026  CAC-Food-112548-2026  Corrective Action Compliance  Conditional Approved  Pg. 21"
+ },
+ {
+  "establishment": {
+   "name": "EINSTEIN AND NOAH CORP",
+   "address": "5010 CUTLER AVE NE, B"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0045045",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "RT-FOODEST-112499-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Unsatisfactory Re-Inspection required",
+  "page_num": 21,
+  "raw": "12/03/2026  RT-FOODEST-112499-2026  Routine Food Establishment Inspection  Unsatisfactory Re-Inspection required  Pg. 21"
+ },
+ {
+  "establishment": {
+   "name": "El Dorado Bakery 2 LLC",
+   "address": "640 COORS BLVD NW, 18"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "FOODEST-2026-003849",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "RT-FOODEST-019828-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 23,
+  "raw": "12/04/2026  RT-FOODEST-019828-2026  Routine Food Establishment Inspection  Approved  Pg. 23"
+ },
+ {
+  "establishment": {
+   "name": "Frontier Restaurant",
+   "address": "2400 CENTRAL AVE SE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0043548",
+   "operational_status": "Open"
+  },
+  "date": "11/30/2026",
+  "id_num": "CAC-Food-111188-2026",
+  "type": "Corrective Action Compliance",
+  "status": "Approved",
+  "page_num": 24,
+  "raw": "11/30/2026  CAC-Food-111188-2026  Corrective Action Compliance  Approved  Pg. 24"
+ },
+ {
+  "establishment": {
+   "name": "Globix Group Inc",
+   "address": "918 OLD COORS DR SW"
+  },
+  "permit": {
+   "permit_type": "Retail Food Establishment",
+   "permit_number": "RETAIL-2026-005007",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "RT-RET-024294-2026",
+  "type": "Routine Retail Food Inspection",
+  "status": "Approved",
+  "page_num": 24,
+  "raw": "12/02/2026  RT-RET-024294-2026  Routine Retail Food Inspection  Approved  Pg. 24"
+ },
+ {
+  "establishment": {
+   "name": "I Grill Korean BBQ & Hotpot LLC",
+   "address": "3700 ELLISON DR NW"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "FOODEST-2025-01103",
+   "operational_status": "Open"
+  },
+  "date": "12/01/2026",
+  "id_num": "COM-FOODES-111709-2026",
+  "type": "Complaint Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 24,
+  "raw": "12/01/2026  COM-FOODES-111709-2026  Complaint Food Establishment Inspection  Approved  Pg. 24"
+ },
+ {
+  "establishment": {
+   "name": "JCL INC DBA LOUIES PUB & GRILL REST",
+   "address": "5603 MENAUL BLVD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0045193",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "RT-FOODEST-112754-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 25,
+  "raw": "12/03/2026  RT-FOODEST-112754-2026  Routine Food Establishment Inspection  Approved  Pg. 25"
+ },
+ {
+  "establishment": {
+   "name": "JCL INC DBA LOUIES PUB & GRILL REST",
+   "address": "5603 MENAUL BLVD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0045194",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "COM-FOODES-112703-2026",
+  "type": "Complaint Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 25,
+  "raw": "12/03/2026  COM-FOODES-112703-2026  Complaint Food Establishment Inspection  Approved  Pg. 25"
+ },
+ {
+  "establishment": {
+   "name": "JCL INC DBA LOUIES PUB & GRILL REST",
+   "address": "5603 MENAUL BLVD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0045194",
+   "operational_status": "Open"
+  },
+  "date": "11/30/2026",
+  "id_num": "CAC-Food-111515-2026",
+  "type": "Corrective Action Compliance",
+  "status": "Unsatisfactory Re-Inspection required",
+  "page_num": 26,
+  "raw": "11/30/2026  CAC-Food-111515-2026  Corrective Action Compliance  Unsatisfactory Re-Inspection required  Pg. 26"
+ },
+ {
+  "establishment": {
+   "name": "JCL INC DBA LOUIES PUB & GRILL REST",
+   "address": "5603 MENAUL BLVD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0045194",
+   "operational_status": "Open"
+  },
+  "date": "11/30/2026",
+  "id_num": "COM-FOODES-110224-2026",
+  "type": "Complaint Food Establishment Inspection",
+  "status": "Closure Re-Inspection Required",
+  "page_num": 26,
+  "raw": "11/30/2026  COM-FOODES-110224-2026  Complaint Food Establishment Inspection  Closure Re-Inspection Required  Pg. 26"
+ },
+ {
+  "establishment": {
+   "name": "LA ESTRELLA MICHOACANA",
+   "address": "7226 CENTRAL AVE SE, I"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0154250",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "RT-FOODEST-112752-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 29,
+  "raw": "12/03/2026  RT-FOODEST-112752-2026  Routine Food Establishment Inspection  Approved  Pg. 29"
+ },
+ {
+  "establishment": {
+   "name": "LA PETITE ACADEMY INC.",
+   "address": "5212 HOMESTEAD RD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0043238",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "CAC-Food-112605-2026",
+  "type": "Corrective Action Compliance",
+  "status": "Unsatisfactory Re-Inspection required",
+  "page_num": 29,
+  "raw": "12/03/2026  CAC-Food-112605-2026  Corrective Action Compliance  Unsatisfactory Re-Inspection required  Pg. 29"
+ },
+ {
+  "establishment": {
+   "name": "LA PETITE ACADEMY INC.",
+   "address": "5212 HOMESTEAD RD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0043238",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "RT-FOODEST-112506-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Closure Re-Inspection Required",
+  "page_num": 29,
+  "raw": "12/03/2026  RT-FOODEST-112506-2026  Routine Food Establishment Inspection  Closure Re-Inspection Required  Pg. 29"
+ },
+ {
+  "establishment": {
+   "name": "LOBO TACO",
+   "address": "4520 4th ST NW"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0157775",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "RT-FOODEST-112562-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Conditional Approved",
+  "page_num": 31,
+  "raw": "12/03/2026  RT-FOODEST-112562-2026  Routine Food Establishment Inspection  Conditional Approved  Pg. 31"
+ },
+ {
+  "establishment": {
+   "name": "LUCKY WOK",
+   "address": "4501 4TH ST NW, I"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0156506",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "RT-FOODEST-113169-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Conditional Approved",
+  "page_num": 32,
+  "raw": "12/04/2026  RT-FOODEST-113169-2026  Routine Food Establishment Inspection  Conditional Approved  Pg. 32"
+ },
+ {
+  "establishment": {
+   "name": "MCDONALDS #23895",
+   "address": "2801 CARLISLE BLVD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0152762",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "RT-FOODEST-112975-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 33,
+  "raw": "12/04/2026  RT-FOODEST-112975-2026  Routine Food Establishment Inspection  Approved  Pg. 33"
+ },
+ {
+  "establishment": {
+   "name": "mikenstaci LLC",
+   "address": "1220 EUBANK BLVD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "FOODEST-2025-00385",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "RT-FOODEST-112723-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 34,
+  "raw": "12/03/2026  RT-FOODEST-112723-2026  Routine Food Establishment Inspection  Approved  Pg. 34"
+ },
+ {
+  "establishment": {
+   "name": "MONTESSORI OF THE RIO GRANDE CHARTER SCHOOL",
+   "address": "1650 GABALDON DR NW"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0159707",
+   "operational_status": "Open"
+  },
+  "date": "12/01/2026",
+  "id_num": "PT0159707",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 34,
+  "raw": "12/01/2026  PT0159707  Routine Food Establishment Inspection  Approved  Pg. 34"
+ },
+ {
+  "establishment": {
+   "name": "M'TUCCI'S KITCHINA",
+   "address": "6001 WINTER HAVEN DR NW, M"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0128629",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "RT-FOODEST-112127-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 34,
+  "raw": "12/02/2026  RT-FOODEST-112127-2026  Routine Food Establishment Inspection  Approved  Pg. 34"
+ },
+ {
+  "establishment": {
+   "name": "NANAS TEA HOUSE",
+   "address": "6300 SAN MATEO BLVD NE, D4"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0156767",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "RT-FOODEST-113086-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 35,
+  "raw": "12/04/2026  RT-FOODEST-113086-2026  Routine Food Establishment Inspection  Approved  Pg. 35"
+ },
+ {
+  "establishment": {
+   "name": "Pasitos Traviesos Childcare Inc",
+   "address": "111 Coors Blvd NW, E10"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "FOODEST-2025-016964",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "RT-FOODEST-020651-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 36,
+  "raw": "12/02/2026  RT-FOODEST-020651-2026  Routine Food Establishment Inspection  Approved  Pg. 36"
+ },
+ {
+  "establishment": {
+   "name": "Peter Defries Corp DBA Dion's",
+   "address": "8010 ACADEMY RD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0043178",
+   "operational_status": "Open"
+  },
+  "date": "12/01/2026",
+  "id_num": "RT-FOODEST-111815-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 36,
+  "raw": "12/01/2026  RT-FOODEST-111815-2026  Routine Food Establishment Inspection  Approved  Pg. 36"
+ },
+ {
+  "establishment": {
+   "name": "SAINT PIUS X HIGH SCHOOL",
+   "address": "5301 ST JOSEPH DR NW"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0054782",
+   "operational_status": "Open"
+  },
+  "date": "12/01/2026",
+  "id_num": "RT-FOODEST-111813-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Conditional Approved",
+  "page_num": 37,
+  "raw": "12/01/2026  RT-FOODEST-111813-2026  Routine Food Establishment Inspection  Conditional Approved  Pg. 37"
+ },
+ {
+  "establishment": {
+   "name": "ST MARKS IN THE VALLEY",
+   "address": "2913 COMMERCIAL ST NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0051325",
+   "operational_status": "Open"
+  },
+  "date": "12/01/2026",
+  "id_num": "RT-FOODEST-111616-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 37,
+  "raw": "12/01/2026  RT-FOODEST-111616-2026  Routine Food Establishment Inspection  Approved  Pg. 37"
+ },
+ {
+  "establishment": {
+   "name": "STARBUCKS CORP",
+   "address": "2104 SAN MATEO BLVD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0097406",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "RT-FOODEST-112214-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 38,
+  "raw": "12/02/2026  RT-FOODEST-112214-2026  Routine Food Establishment Inspection  Approved  Pg. 38"
+ },
+ {
+  "establishment": {
+   "name": "SUSHI FREAK",
+   "address": "5901 WYOMING BLVD NE, H"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0156823",
+   "operational_status": "Open"
+  },
+  "date": "12/01/2026",
+  "id_num": "COM-FOODES-111565-2026",
+  "type": "Complaint Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 38,
+  "raw": "12/01/2026  COM-FOODES-111565-2026  Complaint Food Establishment Inspection  Approved  Pg. 38"
+ },
+ {
+  "establishment": {
+   "name": "TAKO TEN",
+   "address": "12501 CANDELARIA RD NE, B"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0156164",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "CAC-Food-112366-2026",
+  "type": "Corrective Action Compliance",
+  "status": "Approved",
+  "page_num": 38,
+  "raw": "12/02/2026  CAC-Food-112366-2026  Corrective Action Compliance  Approved  Pg. 38"
+ },
+ {
+  "establishment": {
+   "name": "TAKO TEN",
+   "address": "12501 CANDELARIA RD NE, B"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0156164",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "RT-FOODEST-112311-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Conditional Approved",
+  "page_num": 38,
+  "raw": "12/02/2026  RT-FOODEST-112311-2026  Routine Food Establishment Inspection  Conditional Approved  Pg. 38"
+ },
+ {
+  "establishment": {
+   "name": "Talin Enterprises Inc",
+   "address": "88 LOUISIANA BLVD SE"
+  },
+  "permit": {
+   "permit_type": "Retail Food Establishment",
+   "permit_number": "PT0061218",
+   "operational_status": "Open"
+  },
+  "date": "11/30/2026",
+  "id_num": "RT-RET-111472-2026",
+  "type": "Routine Retail Food Inspection",
+  "status": "Approved",
+  "page_num": 39,
+  "raw": "11/30/2026  RT-RET-111472-2026  Routine Retail Food Inspection  Approved  Pg. 39"
+ },
+ {
+  "establishment": {
+   "name": "Talin Enterprises Inc",
+   "address": "88 LOUISIANA BLVD SE"
+  },
+  "permit": {
+   "permit_type": "Retail Food Establishment",
+   "permit_number": "PT0061219",
+   "operational_status": "Open"
+  },
+  "date": "11/30/2026",
+  "id_num": "RT-RET-111411-2026",
+  "type": "Routine Retail Food Inspection",
+  "status": "Conditional Approved",
+  "page_num": 40,
+  "raw": "11/30/2026  RT-RET-111411-2026  Routine Retail Food Inspection  Conditional Approved  Pg. 40"
+ },
+ {
+  "establishment": {
+   "name": "Talin Enterprises Inc",
+   "address": "88 LOUISIANA BLVD SE"
+  },
+  "permit": {
+   "permit_type": "Retail Food Establishment",
+   "permit_number": "PT0061220",
+   "operational_status": "Open"
+  },
+  "date": "11/30/2026",
+  "id_num": "COM-RET-111438-2026",
+  "type": "Complaint Retail Inspection",
+  "status": "Conditional Approved",
+  "page_num": 41,
+  "raw": "11/30/2026  COM-RET-111438-2026  Complaint Retail Inspection  Conditional Approved  Pg. 41"
+ },
+ {
+  "establishment": {
+   "name": "TEDDY BEAR PRE SCHOOL",
+   "address": "5820 2ND ST NW"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0054666",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "RT-FOODEST-112800-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 42,
+  "raw": "12/03/2026  RT-FOODEST-112800-2026  Routine Food Establishment Inspection  Approved  Pg. 42"
+ },
+ {
+  "establishment": {
+   "name": "Teriyaki Chicken Bowl #5",
+   "address": "4700 MENAUL BLVD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0044379",
+   "operational_status": "Open"
+  },
+  "date": "12/01/2026",
+  "id_num": "RT-FOODEST-111789-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 43,
+  "raw": "12/01/2026  RT-FOODEST-111789-2026  Routine Food Establishment Inspection  Approved  Pg. 43"
+ },
+ {
+  "establishment": {
+   "name": "TERRYS MINI MARKET",
+   "address": "7226 CENTRAL AVE SE STE J"
+  },
+  "permit": {
+   "permit_type": "Retail Food Establishment",
+   "permit_number": "RETAIL-2025-00130",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "RT-RET-113112-2026",
+  "type": "Routine Retail Food Inspection",
+  "status": "Approved",
+  "page_num": 43,
+  "raw": "12/04/2026  RT-RET-113112-2026  Routine Retail Food Inspection  Approved  Pg. 43"
+ },
+ {
+  "establishment": {
+   "name": "Theobroma Chocolatier",
+   "address": "12611 MONTGOMERY BLVD NE, A5"
+  },
+  "permit": {
+   "permit_type": "Retail Food Establishment",
+   "permit_number": "PT0157517",
+   "operational_status": "Open"
+  },
+  "date": "12/04/2026",
+  "id_num": "RT-RET-113174-2026",
+  "type": "Routine Retail Food Inspection",
+  "status": "Approved",
+  "page_num": 43,
+  "raw": "12/04/2026  RT-RET-113174-2026  Routine Retail Food Inspection  Approved  Pg. 43"
+ },
+ {
+  "establishment": {
+   "name": "TWISTERS #3",
+   "address": "2103 MENAUL BLVD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0140633",
+   "operational_status": "Open"
+  },
+  "date": "11/30/2026",
+  "id_num": "RT-FOODEST-111162-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 44,
+  "raw": "11/30/2026  RT-FOODEST-111162-2026  Routine Food Establishment Inspection  Approved  Pg. 44"
+ },
+ {
+  "establishment": {
+   "name": "VEGOS LLC",
+   "address": "2904 INDIAN SCHOOL RD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0160837",
+   "operational_status": "Open"
+  },
+  "date": "12/02/2026",
+  "id_num": "RT-FOODEST-112107-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 45,
+  "raw": "12/02/2026  RT-FOODEST-112107-2026  Routine Food Establishment Inspection  Approved  Pg. 45"
+ },
+ {
+  "establishment": {
+   "name": "WHATABURGER RESTAURANTS LLC",
+   "address": "2060 GIBSON BLVD SE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "FOODEST-2026-012767",
+   "operational_status": "Open"
+  },
+  "date": "12/01/2026",
+  "id_num": "RT-FOODEST-111863-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 45,
+  "raw": "12/01/2026  RT-FOODEST-111863-2026  Routine Food Establishment Inspection  Approved  Pg. 45"
+ },
+ {
+  "establishment": {
+   "name": "Wiles' Wings, Inc.",
+   "address": "4100 Central AVE SW, 103"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "FOODEST-2025-011182",
+   "operational_status": "Open"
+  },
+  "date": "12/03/2026",
+  "id_num": "RT-FOODEST-112600-2026",
+  "type": "Routine Food Establishment Inspection",
+  "status": "Approved",
+  "page_num": 45,
+  "raw": "12/03/2026  RT-FOODEST-112600-2026  Routine Food Establishment Inspection  Approved  Pg. 45"
+ },
+ {
+  "establishment": {
+   "name": "YASMINES EXPRESS (SHAWARMA EXPRESS)",
+   "address": "6600 MENAUL BLVD NE"
+  },
+  "permit": {
+   "permit_type": "Food Establishment",
+   "permit_number": "PT0156837",
+   "operational_status": "Open"
+  },
+  "date": "11/30/2026",
+  "id_num": "CAC-Food-111265-2026",
+  "type": "Corrective Action Compliance",
+  "status": "Unsatisfactory Re-Inspection required",
+  "page_num": 46,
+  "raw": "11/30/2026  CAC-Food-111265-2026  Corrective Action Compliance  Unsatisfactory Re-Inspection required  Pg. 46"
+ }
+]
