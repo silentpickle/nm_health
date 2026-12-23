@@ -59,7 +59,7 @@ def test_rhode_island_stops_at_first_old_place(saver: collect.Saver, monkeypatch
 
 def test_rhode_island_goes_past_broken_page(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """A page the state's server fails on doesn't end the list."""
-    monkeypatch.setattr(collect, "RETRY_SECONDS", 0)
+    monkeypatch.setattr(collect, "RETRY_WAITS", (0, 0))
     server_error = 500
 
     def reply(url: str) -> object:

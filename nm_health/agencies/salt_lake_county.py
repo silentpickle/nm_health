@@ -58,7 +58,7 @@ def _place(session: Session, listed: Page, cells: Cells, since: date) -> Row:
     place = _words(cells)
     history = session.press(listed, button(cells["Click to See Inspections"]))
     facts = history.facts()
-    cdp.expect(facts["Name"], place["Establishment Name"])
+    cdp.expect(facts.get("Name", ""), place["Establishment Name"])
     recent = [row for row in history.table("Inspection Type") if us_day(_words(row), "Date") >= since.isoformat()]
     for row in recent:
         _save_violations(session, history, row, _key(place, _words(row)))

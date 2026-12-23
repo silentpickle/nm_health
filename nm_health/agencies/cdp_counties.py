@@ -9,7 +9,7 @@ from pathlib import Path
 
 from nm_health.agencies import cdp
 from nm_health.agencies.cdp import SITE, US_DATE, Cells, Page, Session, button, lines, words
-from nm_health.agencies.collect import Row, Saver, groups, saved_rows, slugged, text, us_day
+from nm_health.agencies.collect import Row, Saver, SourceError, groups, saved_rows, slugged, text, us_day
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
 from nm_health.statuses import NO_GRADE, status_table
@@ -29,6 +29,9 @@ REPEAT, RISKY, OTHER = (
     "# Non-Compliant Good Retail Practices2",
 )
 COUNTED = (REPEAT, RISKY, OTHER)
+CODE, ITEM = "Violation Code", "Description"
+SANGAMON_CODE, SANGAMON_ITEM = "Violation Code Number", "Inspection Item Description"  # its own headings for them
+SAME_AS = {SANGAMON_CODE: CODE, SANGAMON_ITEM: ITEM}
 LAST_RISK_ITEM = 29  # the FDA's form, which they all use: items 1 to 29 are risk factors, the rest good practice
 NO_RESULT = "No overall result given"
 STATUSES = status_table({NO_RESULT: NO_GRADE})
@@ -82,8 +85,8 @@ class County:
             shown = session.press(page, button(cells["View Inspections"]))
             cdp.expect(shown.facts()[ON], row[ON])
             return [
-                {**{heading: words(cell) for heading, cell in cited.items()}, "Key": _key(row), "Link": shown.url}
-                for cited in shown.table("Violation Code")
+                {**{SAME_AS.get(h, h): words(cell) for h, cell in cited.items()}, "Key": _key(row), "Link": shown.url}
+                for cited in _cited(shown)
             ]
 
         cdp.once(session.saver, f"{CITED}-{_key(row)}.json", f"{SITE}/{self.path}", ask)
@@ -102,6 +105,15 @@ def _months(since: date, today: date) -> Iterator[tuple[date, date]]:
         next_month = (first.replace(day=1) + timedelta(days=31)).replace(day=1)
         yield first, min(next_month - timedelta(days=1), today)
         first = next_month
+
+
+def _cited(page: Page) -> list[Cells]:
+    """The violations on an inspection's page; the county counted some, so finding none means we misread it."""
+    found = [cells for heading in (CODE, SANGAMON_CODE) for cells in page.table(heading)]
+    if not found:
+        msg = f"{page.url}: the county counts violations and none were found"
+        raise SourceError(msg)
+    return found
 
 
 def _row(cells: Cells) -> Row:
@@ -144,10 +156,8 @@ def _visit(row: Row, key: str, cited: list[Row], page_url: str) -> Visit:
 
 
 def _finding(row: Row) -> Finding:
-    code = text(row, "Violation Code")
-    return Finding(
-        text(row, "Description"), code, text(row, "Comments"), serious=code.isdigit() and int(code) <= LAST_RISK_ITEM
-    )
+    code = text(row, CODE)
+    return Finding(text(row, ITEM), code, text(row, "Comments"), serious=code.isdigit() and int(code) <= LAST_RISK_ITEM)
 
 
 def _agency(slug: str, name: str, area: str, key: str) -> Agency:

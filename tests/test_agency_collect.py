@@ -15,12 +15,14 @@ from nm_health.agencies import collect
 
 LAYER = "https://example.test/layer/1"
 SERVER_DOWN, NOT_FOUND = 503, 404
+NO_WAITS = (0, 0)
+TRIES = len(NO_WAITS) + 1
 
 
 @pytest.fixture
 def saver(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> collect.Saver:
     """A saver that never waits between tries."""
-    monkeypatch.setattr(collect, "RETRY_SECONDS", 0)
+    monkeypatch.setattr(collect, "RETRY_WAITS", NO_WAITS)
     return collect.start(tmp_path / "agency", "test", 1, 0)
 
 
@@ -85,14 +87,14 @@ def test_error_answer_is_not_rows(saver: collect.Saver, monkeypatch: pytest.Monk
 
 def test_server_trouble_tried_again(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """A server that recovers within the tries is no failure."""
-    asked = failing(monkeypatch, SERVER_DOWN, collect.TRIES - 1)
+    asked = failing(monkeypatch, SERVER_DOWN, TRIES - 1)
     assert saver.get("https://example.test/a", "a") == b"done"
-    assert len(asked) == collect.TRIES
+    assert len(asked) == TRIES
 
 
 def test_lasting_server_trouble_raises(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """A server that stays down raises its own error."""
-    failing(monkeypatch, SERVER_DOWN, collect.TRIES)
+    failing(monkeypatch, SERVER_DOWN, TRIES)
     with pytest.raises(HTTPError):
         saver.get("https://example.test/a", "a")
 
@@ -107,7 +109,7 @@ def test_refusal_not_tried_again(saver: collect.Saver, monkeypatch: pytest.Monke
 
 def test_broken_address_is_noted(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """One address the server always fails on is skipped and noted; past the limit the fetch stops."""
-    failing(monkeypatch, SERVER_DOWN, collect.TRIES * (collect.MOST_FAILED + 1))
+    failing(monkeypatch, SERVER_DOWN, TRIES * (collect.MOST_FAILED + 1))
     urls = [f"https://example.test/{n}" for n in range(collect.MOST_FAILED)]
     assert [saver.attempt(url, "a") for url in urls] == [None] * len(urls)
     assert saver.failed == urls

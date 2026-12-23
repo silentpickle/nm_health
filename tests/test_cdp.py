@@ -95,6 +95,24 @@ def test_press_sends_whole_form(saver: collect.Saver, monkeypatch: pytest.Monkey
     ]
 
 
+def test_dropped_session_pressed_again(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The site drops a session and shows the search page of a new one: the same button is pressed again there."""
+    asked: list[str] = []
+    alive = iter(["one", "two", "two", "two"])  # the first press finds session one gone
+
+    def send(_session: Session, url: str, _form: bytes | None) -> Page:
+        asked.append(url)
+        return page(url=f"https://example.test/(S({next(alive)}))/list")
+
+    monkeypatch.setattr(Session, "_send", send)
+    session = Session(saver)
+    old = session.open("list")
+    session.press(old, "Look$_Button")
+    session.press(old, "Look$_Button")
+    named = [url.partition("(S(")[2][: len("one")] for url in asked]
+    assert named == ["", "one", "two", "two"]
+
+
 CAROLINA_FILE = (
     "Inspection Date,Grade,Final Score,Inspector ID,Premises Name,Premise Address 1,Premise Address 2,Premise City,"
     "Premise State,Premise ZIP,State ID#,Establishment Type,\n"
@@ -215,15 +233,17 @@ def _county_row(button_name: str, number: str, counts: tuple[str, str, str]) -> 
     return cells(link(button_name), "2/3/2026", place, address, "Routine<br/>Bar", *counts)
 
 
-def _county_site(monkeypatch: pytest.MonkeyPatch, shown_day: str) -> list[Form]:
+COUNTY_HEADINGS = ("Violation Code", "Description", "Comments")
+SANGAMON_HEADINGS = ("Violation Code Number", "Inspection Item Description", "Comments")
+
+
+def _county_site(
+    monkeypatch: pytest.MonkeyPatch, shown_day: str, headings: tuple[str, ...] = COUNTY_HEADINGS
+) -> list[Form]:
     listed = page(
         COUNTY_HEAD + _county_row("Clean", "1", ("", "", "")) + _county_row("Cited", "2", ("", "1", "")), total=2
     )
-    cited = (
-        cells(cdp_counties.ON, shown_day)
-        + cells("Violation Code", "Description", "Comments")
-        + cells("2", "Manager", "None there")
-    )
+    cited = cells(cdp_counties.ON, shown_day) + cells(*headings) + cells("2", "Manager", "None there")
 
     def reply(pressed: str, form: Form) -> Page:
         if pressed in {"Clean", "Cited"}:
@@ -234,9 +254,12 @@ def _county_site(monkeypatch: pytest.MonkeyPatch, shown_day: str) -> list[Form]:
     return site(monkeypatch, reply)
 
 
-def test_county_asks_only_for_cited(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize("headings", [COUNTY_HEADINGS, SANGAMON_HEADINGS], ids=["most_counties", "sangamon_county"])
+def test_county_asks_only_for_cited(
+    saver: collect.Saver, monkeypatch: pytest.MonkeyPatch, headings: tuple[str, ...]
+) -> None:
     """An inspection with nothing counted isn't opened; the other's violations and address are kept."""
-    sent = _county_site(monkeypatch, "2/3/2026")
+    sent = _county_site(monkeypatch, "2/3/2026", headings)
     COUNTY.fetch(saver, SINCE)
     pressed = [form["__EVENTTARGET"][0].removeprefix(cdp.CONTENT) for form in sent if "__EVENTTARGET" in form]
     assert "Clean" not in pressed
@@ -250,6 +273,13 @@ def test_county_wrong_inspection_stops(saver: collect.Saver, monkeypatch: pytest
     """A button that shows another day's inspection ends the fetch."""
     _county_site(monkeypatch, "2/4/2026")
     with pytest.raises(collect.SourceError, match="was shown '2/4/2026'"):
+        COUNTY.fetch(saver, SINCE)
+
+
+def test_county_missing_violations_stop(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A page without the violations the county counted ends the fetch, so a changed page can't pass for a clean one."""
+    _county_site(monkeypatch, "2/3/2026", ("Item", "Text", "Note"))
+    with pytest.raises(collect.SourceError, match="none were found"):
         COUNTY.fetch(saver, SINCE)
 
 

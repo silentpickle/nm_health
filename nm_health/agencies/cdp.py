@@ -5,6 +5,7 @@ Why: docs/DESIGN.md#many-agencies-one-database
 """
 
 import json
+import re
 import time
 import urllib.request
 from collections.abc import Callable, Iterator, Mapping
@@ -22,6 +23,7 @@ SITE = "https://public.cdpehs.com"
 CONTENT = "ctl00$PageContent$"  # the site puts this before the name of every field and button
 POSTBACK = "__doPostBack("
 US_DATE = "%m/%d/%Y"
+SESSION = re.compile(r"\(S\((\w+)\)\)")  # Salt Lake's part of the site names the session in its addresses
 LINE_BREAK = "\u2028"
 CELLS = ("td", "th")
 Cells = dict[str, HtmlElement]
@@ -104,6 +106,7 @@ class Session:
     def __init__(self, saver: Saver) -> None:
         """Start with no cookies."""
         self.saver = saver
+        self.named = ""  # the session as the last answer's address names it
         secure = urllib.request.HTTPSHandler(context=TRUST)
         self.opener = urllib.request.build_opener(secure, urllib.request.HTTPCookieProcessor(CookieJar()))
 
@@ -113,15 +116,25 @@ class Session:
 
     def press(self, page: Page, name: str, typed: Mapping[str, str] | None = None) -> Page:
         """What the page's button gives, after typing into its fields."""
-        return self._ask(page.url, _filled(page, typed or {}) | {"__EVENTTARGET": CONTENT + name})
+        return self._press(page, _filled(page, typed or {}) | {"__EVENTTARGET": CONTENT + name})
 
     def press_picture(self, page: Page, name: str) -> Page:
         """What a button that is a picture gives; a browser sends where on it the click fell."""
-        return self._ask(page.url, _filled(page, {f"{name}.x": "1", f"{name}.y": "1"}))
+        return self._press(page, _filled(page, {f"{name}.x": "1", f"{name}.y": "1"}))
+
+    def _press(self, page: Page, form: Mapping[str, str]) -> Page:
+        """Press once more when the site had dropped our session: it starts another, where older pages still work."""
+        before = self.named
+        shown = self._ask(self._here(page.url), form)
+        return shown if self.named == before else self._ask(self._here(page.url), form)
+
+    def _here(self, url: str) -> str:
+        return SESSION.sub(f"(S({self.named}))", url)
 
     def _ask(self, url: str, filled: Mapping[str, str] | None) -> Page:
         page = patiently(lambda: self._send(url, None if filled is None else urlencode(filled).encode()))
         time.sleep(self.saver.pause_seconds)
+        self.named = "".join(SESSION.findall(page.url))
         return page
 
     def _send(self, url: str, form: bytes | None) -> Page:

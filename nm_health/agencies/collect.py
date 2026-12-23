@@ -28,8 +28,7 @@ import certifi
 
 from nm_health.archive import download
 
-TRIES = 3
-RETRY_SECONDS = 5
+RETRY_WAITS = (5, 60, 300)  # seconds before each new try; the last outlasts a short loss of connection
 SERVER_ERROR = 500  # HTTP statuses from here up are the server's trouble and worth another try
 MOST_FAILED = 5  # addresses a source may fail on before the fetch stops
 MANIFEST = "manifest.json"  # written last: a folder without one is an unfinished fetch
@@ -108,12 +107,12 @@ class Saver:
 
 def patiently[T](ask: Callable[[], T]) -> T:
     """What ask() gives, trying again when the trouble may pass; a refusal is raised at once."""
-    for _ in range(TRIES - 1):
+    for wait in RETRY_WAITS:
         try:
             return ask()
         except (URLError, HTTPException, TimeoutError, ConnectionError) as error:
             _raise_refusal(error)
-            time.sleep(RETRY_SECONDS)
+            time.sleep(wait)
     return ask()
 
 

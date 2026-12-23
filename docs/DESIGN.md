@@ -157,8 +157,13 @@ computer. Nothing in it touches the live site or its daily job.
   that remembers what it showed, so a button only works from the page it is on. The reader (`cdp.py`) uses `lxml`, a
   common HTML library, instead of patterns. A page is mostly form state, and holds inspectors' numbers and places'
   phones, so what is saved is the table's rows without those. The fetch stops when it holds another number of rows than
-  the site counts, or when a button shows another place or day than its row. All these counties and states share one
-  server, so they are fetched one after another, never at once.
+  the site counts, when a button shows another place or day than its row, or when an inspection counted with
+  violations shows none (Sangamon County names those columns its own way, and read as clean until this check). All
+  these counties and states share one server, so they are fetched one after another, never at once.
+- **A dropped session is picked up again.** Salt Lake's part of the site names the session in every address and may drop
+  it partway through an hours-long fetch. It then answers with an empty search page of a new session. Older pages still
+  work under the new session's name, so the button is pressed once more there.
+- **A lost connection is waited out for about six minutes** (`RETRY_WAITS`) before a fetch gives up.
 - **The shared-site counties are asked a month at a time.** New inspections go on top of the list and push older ones
   to the next page. A closed month doesn't move while it is read.
 - **Neither those counties nor Salt Lake County shows an inspection's number,** so an inspection is known by all its
