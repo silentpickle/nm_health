@@ -6,7 +6,7 @@ PYTHONPATH=. uv run python scripts/pdf_bakeoff/agreement.py RESULTS_DIR
 
 import json
 import sys
-from itertools import pairwise
+from itertools import pairwise, product
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -54,21 +54,21 @@ def _tally(first: Path, second: Path, truth: list[Row]) -> tuple[int, int, int, 
     return len(want), len(wrong & flagged), len(wrong - flagged), len(flagged - wrong)
 
 
+def _set_tally(results: Path, name: str, second: str) -> list[int]:
+    found = [0, 0, 0, 0]
+    for path in sorted((results / name / second).glob("*.json")):
+        cases = results.parent / "cases" / name / path.name
+        truth = weekly_truth(path.stem) if name == "weekly" else surprise_truth(cases)
+        one = _tally(results / name / FIRST / path.name, path, truth)
+        found = [a + b for a, b in zip(found, one, strict=True)]
+    return found
+
+
 def two_readers(results: Path) -> None:
     """The tags read first; each second reader checks it."""
     print("\n| second reader | set | inspections | caught | missed | false alarms |\n|---|---|---|---|---|---|")  # noqa: T201 - the output
-    for second in SECONDS:
-        for name in ("weekly", "surprises"):
-            found = [0, 0, 0, 0]
-            for path in sorted((results / name / second).glob("*.json")):
-                truth = (
-                    weekly_truth(path.stem)
-                    if name == "weekly"
-                    else surprise_truth(results.parent / "cases" / name / path.name)
-                )
-                one = _tally(results / name / FIRST / path.name, path, truth)
-                found = [a + b for a, b in zip(found, one, strict=True)]
-            print(f"| {second} | {name} | " + " | ".join(map(str, found)) + " |")  # noqa: T201 - the output
+    for second, name in product(SECONDS, ("weekly", "surprises")):
+        print(f"| {second} | {name} | " + " | ".join(map(str, _set_tally(results, name, second))) + " |")  # noqa: T201 - the output
 
 
 if __name__ == "__main__":

@@ -20,8 +20,9 @@ from typing import Any
 
 URL = "http://127.0.0.1:11434/api/chat"
 DPI = "150"
-CONTEXT = 16_384
+
 SEED = 7
+MOST_TOKENS = 6_000  # about 40 rows; a model that repeats itself is cut off here, and its page counts as unread
 TIMEOUT_SECONDS = 900
 KEYS = ("place", "permit", "date", "id", "type", "status", "page")
 TITLES = ("Inspection Date", "Inspection ID Number", "Inspection Type", "Inspection Status", "Page #")
@@ -59,7 +60,7 @@ def _text(pdf: Path, count: int) -> list[str]:
 
 
 def _ask(model: str, message: dict[str, Any]) -> list[dict[str, str]]:
-    options = {"temperature": 0, "seed": SEED, "num_ctx": CONTEXT}
+    options = {"temperature": 0, "seed": SEED, "num_predict": MOST_TOKENS}
     body = {
         "model": model,
         "messages": [message],
@@ -70,7 +71,10 @@ def _ask(model: str, message: dict[str, Any]) -> list[dict[str, str]]:
     }
     request = urllib.request.Request(URL, json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:  # noqa: S310 - Ollama on this machine
-        rows: list[dict[str, str]] = json.loads(json.load(response)["message"]["content"])["inspections"]
+        answer = json.load(response)
+    if answer.get("done_reason") == "length":
+        return []
+    rows: list[dict[str, str]] = json.loads(answer["message"]["content"])["inspections"]
     return rows
 
 

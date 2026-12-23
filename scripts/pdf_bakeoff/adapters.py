@@ -258,11 +258,11 @@ def tika_text(pdf: Path, _pages: int | None) -> Pages:
 
 
 def pdfplumber_tags(pdf: Path, pages: int | None) -> Pages:
-    """The project's own reader: tagged table rows, on the pages asked for."""
+    """The project's own reader: tagged table rows (all as one page: the tree is read once)."""
     from nm_health.ingest.pdf_pages import page_texts, table_rows
 
     count = pages or len(page_texts(pdf))
-    return [lines_from_rows(table_rows(pdf, [n])) for n in range(1, count + 1)]
+    return [lines_from_rows(table_rows(pdf, range(1, count + 1)))]
 
 
 def poppler_tags(pdf: Path, _pages: int | None) -> Pages:
@@ -505,10 +505,10 @@ def marker(pdf: Path, pages: int | None) -> Pages:
 
 
 def mineru(pdf: Path, pages: int | None) -> Pages:
-    """MinerU's pipeline backend, as Markdown."""
+    """MinerU's basic tier through its offline batch command, as Markdown (its server and --remote are not used)."""
     with tempfile.TemporaryDirectory() as folder:
-        span = ["-e", str(pages - 1)] if pages else []
-        _run(_beside("mineru"), "-p", pdf, "-o", folder, "-b", "pipeline", *span)
+        span = ["-p", f"1-{pages}"] if pages else []
+        _run(_beside("mineru-kit"), "parse", pdf, "-o", folder, "--tier", "basic", *span)
         text = next(Path(folder).rglob("*.md")).read_text(encoding="utf-8")
     return [lines_from_markdown(text)]
 
