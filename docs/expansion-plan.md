@@ -88,8 +88,26 @@ The static site can't grow into this. It writes one file per place, and GitHub P
    cache.
 4. **Keep** original documents on Cloudflare R2, which charges for storage but not for people opening the files.
 
-**Cost** (prices read 2026-12-21). Database from $6 a month plus $0.30 per GB; web app about $7 a month. R2 is $0.015 per
-GB a month, so 1 TB is about $15 (rising to $0.0185 in 2027). Database rows for waves 1 to 6 should add roughly 2 to 3 GB
+**What GitHub holds, and what it never will** (measured 2026-12-23)
+
+| What | Where | Size |
+|---|---|---|
+| Code, docs, tests, a few sample rows per agency | GitHub | 4 MB |
+| Albuquerque's reports and status feed | GitHub, as now | 31 MB, growing about 145 MB a year |
+| Other agencies' downloads (`data/agencies/`) | This Mac only today; R2 once it is set up | 245 MB for 12 months of 44 agencies |
+| The database (`data/inspections.db`) | Never stored in Git: rebuilt from the downloads. Postgres when hosted | 508 MB |
+
+- GitHub blocks any file over 100 MB and asks for repositories under 1 GB. The database alone breaks the first limit, and
+  a daily copy of every agency's download would break the second within a week. `.gitignore` keeps both out.
+- A GitHub Actions job stops after 6 hours. A first fetch of a slow source (Pennsylvania, the Illinois counties) takes
+  longer, so it runs on this Mac and its download is uploaded to R2. The daily job then asks only for what is new.
+- Each fetch is stored as one compressed file per agency per day, not thousands of small ones.
+
+Sources: [GitHub file and repository limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github),
+[Actions limits](https://docs.github.com/en/actions/reference/limits), [R2 prices](https://developers.cloudflare.com/r2/pricing/).
+
+**Cost** (prices read 2026-12-21). Database from $6 a month plus $0.30 per GB; web app about $7 a month. R2 is free for
+the first 10 GB, then $0.0185 per GB a month from January 1, 2027, so 1 TB is about $18. Database rows for waves 1 to 6 should add roughly 2 to 3 GB
 a year. Reports are far bigger: South Carolina's PDFs carry photos and the few opened ran from 59 KB to 1.6 MB each.
 
 **Not chosen**

@@ -34,13 +34,18 @@ Every agency's page shows its own caution. These matter most:
 | Baltimore County | Closures and reopenings only |
 | North Carolina | Scores and grades only. Violations are on a page per inspection, which the state's file doesn't link to. Buncombe County (Asheville) isn't on the site |
 | Kentucky | Each place's latest inspection and follow-up only. Pools, hotels and tattoo shops are mixed in and can't be told apart |
+| Pennsylvania | "In compliance" can include violations, if the serious ones were corrected on the spot. "Out of compliance" means another inspection follows, not a closure |
+| Wyoming | The state doesn't define its In and Out, and says it lists routine inspections only |
+| South Dakota, Vermont | A score out of 100. Vermont needs 70 and no uncorrected critical violation to pass; South Dakota sets no passing score. Vermont's violations are only in its PDF reports |
+| Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | Closures aren't marked, and the links go to the state's search page, not the single inspection. Vermont, South Dakota and Wyoming are one server: fetch them one after another |
+| Arkansas, North Dakota | No overall result. North Dakota mixes in hotels and campgrounds, and promises only each place's two newest inspections |
 | Salt Lake County | The score counts violation points, so lower is better. Closures drop off the list after six months, or two weeks after reopening |
 | North Carolina, Kentucky, Salt Lake County, the Illinois counties; Delaware County, Pennsylvania | All on one server: fetch them one after another. A first fetch of the counties and Salt Lake takes hours; later ones ask only for what is new |
 | Mississippi | Letter grades only: no violations or closures |
 | Sioux Falls | Each place's two newest scores only |
 | St. Louis, Los Angeles County, Clark County | No link to the single inspection, only to the dataset or lookup |
 
-Result words mapped without the agency's own definition: Cincinnati, Fairfax County, Beaumont, Detroit, St. Louis, and the letters
+Result words mapped without the agency's own definition: Cincinnati, Fairfax County, Beaumont, Detroit, St. Louis, Wyoming, and the letters
 some Kentucky counties add to a score. Ask
 them before publishing.
 

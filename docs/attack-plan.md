@@ -1,6 +1,6 @@
 # Attack plan: every state, what to go after and how
 
-Written 2026-12-22; step 1 is done and step 2 is under way. Goal: the whole state where one source covers it, otherwise two or three cities or counties.
+Written 2026-12-22; step 1 is done; steps 2 and 3 are downloading. Goal: the whole state where one source covers it, otherwise two or three cities or counties.
 It works out the building order inside [expansion-plan.md](expansion-plan.md); all sources found are in
 [inspection-sources.csv](inspection-sources.csv).
 
@@ -10,12 +10,12 @@ It works out the building order inside [expansion-plan.md](expansion-plan.md); a
   South Carolina. New York, North Carolina and Kentucky are nearly whole.
 - **10 more, counting DC, can be built today** with nobody's permission: Arkansas, Connecticut, DC, Indiana, Montana,
   New Jersey, North Dakota, Oklahoma, Utah and Wisconsin.
-- **3 look readable but need a check first:** Iowa, Vermont and Wyoming.
+- **Two more, Vermont and Wyoming, are downloading. Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
 - **Seven kinds of reader do most of the work.** The rest of steps 2 to 9 adds about 26 million people to the 92 million loaded.
-- **Next is the rest of step 2:** Salt Lake County, six Illinois counties and Delaware County, Pennsylvania. Their readers
-  are written and their downloads take most of a day.
+- **Downloading now:** the rest of step 2 (Salt Lake County, five Illinois counties and Delaware County, Pennsylvania) and
+  step 3 (Pennsylvania, Arkansas, the Dakotas, Vermont and Wyoming). Their readers are written.
 
 ## Words used here
 
@@ -36,7 +36,7 @@ One reader often serves many places. Build by method, not by state.
 | **A. Open data** | Omaha; most of what is loaded | Page through the data service | Easy | Loaded: 33 agencies |
 | **B. Hedgehog** | Tucson; southwest Idaho | One call lists every place with its last inspection date. Fetch details only where that date changed | Easy | Loaded: Tucson, southwest Idaho. Reader: `hedgehog.py` |
 | **C. Sword Solutions** | Detroit's suburbs, Ann Arbor, Muskegon | Ask one county and one day at a time, 20 rows a page; then details per inspection. A longer range drops some inspections | Easy, slow | Loaded: four counties. Reader: `michigan_counties.py` |
-| **D. State search form** | Pennsylvania, Arkansas, North Dakota; South Dakota, Vermont and Wyoming when their server answers | Search one day at a time. A plain request got an error page, so start in a real browser and find which form fields it needs. There is an Export button, not tried | Medium | One day: Pennsylvania 146 records, Arkansas 188 |
+| **D. State search form** | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | Search one day at a time, then open each inspection that has violations. The sites reject a visitor whose name doesn't start like a browser's. Reader: `state_searches.py` | Medium, slow | One day in Pennsylvania: all 154 agree with the state's own export file |
 | **E. CDP** | North Carolina, Kentucky, Salt Lake County, Illinois outside Chicago | Open a county's list and press its buttons as a visitor would. North Carolina gives a file per county; the rest are read page by page | Medium | North Carolina took 13 minutes, Kentucky 55 |
 | **F. Tyler** | Tulsa, Philadelphia, DC, Camden, Montgomery County PA, Fargo | Search a few days at a time, up to 200 rows a page, then one page per place | Medium | Tulsa: 124 inspections in four days |
 | **G. inspectionsonline.us** | Kansas City and Clay County MO; Missoula, Bozeman, Kalispell MT; Idaho Falls, Pocatello ID; Ogden UT | One search address lists places, most recently changed first. A search stops at 1,000, so split big cities by name | Medium | Kansas City, Missoula and Ogden all answered |
@@ -54,7 +54,7 @@ vendor once could open more places than building any single reader.
 |---|---|---|---|
 | 1 | **Done 2026-12-22.** Rhode Island (H), Omaha (A), Tucson and southwest Idaho (B), Detroit's suburbs (C) | 6.1M | All easy, and it added four states |
 | 2 | **North Carolina and Kentucky done 2026-12-23.** Salt Lake County; Springfield, Peoria, Madison, St. Clair, McLean and Lee counties in Illinois; Delaware County, Pennsylvania (E) | 11.5M | Most people for one reader |
-| 3 | Pennsylvania, Arkansas, North Dakota (D) | 6.7M | Three state agencies for one reader. Add South Dakota, Vermont and Wyoming when their server answers |
+| 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming (D) | 6.8M | Six state agencies for one reader |
 | 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Bucks County PA, Fargo (F) | 5.2M | Four big cities for one reader |
 | 5 | Alabama (H) | 2.1M | One search per city returns everything on one page |
 | 6 | Phoenix (H) | 4.7M | Biggest single county left. Slow: a page per permit |
@@ -77,7 +77,7 @@ vendor once could open more places than building any single reader.
 | **Arizona** | [Tucson (Pima County)](https://healthinspect.pima.gov/Portal/) | Loaded | B. Ratings from Excellent to Fail, with inspector comments. Closures aren't shown. |
 |  | [Phoenix (Maricopa County)](https://envapp.maricopa.gov/EnvironmentalHealth/FoodInspections) | Build | H. An open map layer lists 106,164 permits; each has a plain page. Read them in a slow rotation. Skip the weekly report: it has a CAPTCHA. |
 |  | [Pinal County](https://www.pinal.gov/885/Food-Safety-Program) | Ask | Blocks scripts |
-| **Arkansas** | [Whole state](https://foodserviceprod.adh.arkansas.gov/Web/inspection/publicinspectionsearch.aspx) | Build | D |
+| **Arkansas** | [Whole state](https://foodserviceprod.adh.arkansas.gov/Web/inspection/publicinspectionsearch.aspx) | Build | D. Reader written, downloading. What was found, with no overall result. |
 | **California** | Los Angeles, San Francisco, Santa Clara, Sacramento, Alameda and Marin counties | Loaded | A |
 |  | [San Diego, San Bernardino, Fresno](https://www.sdfoodinfo.org/restaurants/list_restaurants.html) | Test | H. All three open without a block. Check that dates and violations can be read. |
 |  | [Orange, Riverside, Contra Costa](https://inspections.myhealthdepartment.com/orange-county) | Ask | Orange is on MyHealthDepartment; the other two block scripts. |
@@ -147,7 +147,7 @@ vendor once could open more places than building any single reader.
 |  | [Buffalo (Erie County)](https://www.healthspace.com/Clients/NewYork/Erie/Erie_Live_Web.nsf) | Ask | HealthSpace |
 |  | [Suffolk County](https://www.suffolkcountyny.gov) | Ask | Blocks scripts |
 | **North Carolina** | [Whole state, county by county](https://public.cdpehs.com/NCENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=60) | Loaded | E. 77,940 food inspections in 12 months, with scores and letter grades. Buncombe (Asheville), Union, Halifax, Swain and Alexander counties have nothing there. |
-| **North Dakota** | [Whole state except cities with their own program](https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx) | Test | D. Shows the two newest reports per place. The page opens; no search was run. |
+| **North Dakota** | [Whole state except cities with their own program](https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx) | Build | D. Reader written, downloading. The state promises only the two newest reports per place, but a year-old day still listed 26. |
 |  | [Fargo](https://fargo-nd.healthinspections.us/fargo/) | Build | F |
 | **Ohio** | Cincinnati | Loaded | A |
 |  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Build | H. Two readers. Dayton asks for 10 seconds between requests. |
@@ -155,13 +155,13 @@ vendor once could open more places than building any single reader.
 | **Oklahoma** | [Tulsa](https://ok.healthinspections.us/tulsa/) | Build | F |
 |  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Test | H. The newest inspection seen was from March 2026. Check that it is still kept up. |
 | **Oregon** | [Whole state, including Portland](https://inspections.myhealthdepartment.com/oregon) | Ask | MyHealthDepartment |
-| **Pennsylvania** | [Whole state except places with their own program](https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx) | Build | D. Marks each inspection In or Out of compliance. |
+| **Pennsylvania** | [Whole state except places with their own program](https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx) | Build | D. Reader written, downloading. Marks each inspection In or Out of compliance. |
 |  | [Philadelphia; Montgomery and Bucks counties](https://philadelphia-pa.healthinspections.us/philadelphia/) | Build | F. Bucks gave an error on 12-22; try again. |
 |  | Pittsburgh | Loaded | A |
 | **Rhode Island** | [Whole state](https://ri.healthinspections.us/) | Loaded | H. An open feed, newest first, five places a call. Gives violations but no pass or fail, so none is shown. |
 | **South Carolina** | Whole state | Loaded | A |
 | **South Dakota** | Sioux Falls | Loaded | A |
-|  | [Rest of the state](https://sddoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Test | D. The server did not answer on 12-22. |
+|  | [Rest of the state](https://sddoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Build | D. Reader written, downloading. Scores out of 100, with violations. |
 | **Tennessee** | [Whole state, including Nashville, Memphis and Knoxville](https://inspections.myhealthdepartment.com/tennessee) | Ask | MyHealthDepartment |
 |  | [Nashville](https://nashville.gov/departments/health/services/submit-public-records-request-health) | Request | Backup if the state says no. Needs a Tennessee resident. |
 | **Texas** | Austin, McKinney and Beaumont | Loaded | A |
@@ -170,7 +170,7 @@ vendor once could open more places than building any single reader.
 | **Utah** | [Salt Lake County](https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx) | Build | E. Has a list of closures with closed and reopened dates. |
 |  | [Ogden (Weber-Morgan)](https://www.inspectionsonline.us/ut/weberogden/inspect.nsf/Search?OpenForm) | Build | G |
 |  | [Provo; Davis County](https://inspections.myhealthdepartment.com/utah-utahcounty) | Ask | MyHealthDepartment; Accela. |
-| **Vermont** | [Whole state](https://vtdoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Test | D. The server did not answer on 12-22. |
+| **Vermont** | [Whole state](https://vtdoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Build | D. Reader written, downloading. Scores out of 100; violations only in PDF reports. |
 | **Virginia** | Fairfax County | Loaded | A |
 |  | [Rest of the state](https://inspections.myhealthdepartment.com/virginia) | Ask | MyHealthDepartment. Ask the state for its file. |
 | **Washington** | Seattle (King County) | Loaded | A |
@@ -180,7 +180,7 @@ vendor once could open more places than building any single reader.
 | **Wisconsin** | [Madison (Dane County)](https://publichealthmdc.com/HealthInspections/) | Build | H. Search by part of a name, then open each place. Hard. |
 |  | [Milwaukee, Waukesha, Racine](https://www.healthspace.com/Clients/WI/Milwaukee/Web.nsf/home.xsp) | Ask | HealthSpace |
 |  | [Rest of the state](https://inspections.myhealthdepartment.com/wisconsin-datcp) | Ask | MyHealthDepartment |
-| **Wyoming** | [Whole state except Cheyenne and Casper](https://wda.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Test | D. The server did not answer on 12-22. |
+| **Wyoming** | [Whole state except Cheyenne and Casper](https://wda.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Build | D. Reader written, downloading. Marks each inspection In or Out of compliance. |
 |  | [Cheyenne](https://www.laramiecountywy.gov/Resident-Services/Community-Safety-Justice/Inspections-Restaurant-Pool-Daycare) | Ask | Its county page tells bots to stay out. |
 
 ## What only David can do

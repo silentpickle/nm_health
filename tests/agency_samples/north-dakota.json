@@ -1,0 +1,45 @@
+{
+ "inspections": [
+  {
+   "Name": "CENTRAL GROCERY",
+   "Address": "328 MAIN S ST  FORMAN, ND 58032",
+   "Place": "19143",
+   "Inspection": "45516",
+   "Most Recent Inspection": "12/16/2026",
+   "Inspection Type": "Follow-up",
+   "Jurisdiction": "ND Health & Human Services"
+  },
+  {
+   "Name": "CHI OAKES HOSPITAL",
+   "Address": "1200 7th N ST  Oakes, ND 58474",
+   "Place": "2844",
+   "Inspection": "45517",
+   "Most Recent Inspection": "12/16/2026",
+   "Inspection Type": "Routine",
+   "Jurisdiction": "Central Valley Health District"
+  },
+  {
+   "Name": "PANDA BUFFET",
+   "Address": "2451 S Columbia RD  Grand Forks, ND 58201",
+   "Place": "3248",
+   "Inspection": "45547",
+   "Most Recent Inspection": "12/16/2026",
+   "Inspection Type": "Routine",
+   "Jurisdiction": "Grand Forks Public Health Department"
+  }
+ ],
+ "violations": [
+  {
+   "Code": "2-301.14",
+   "Rule": "When to Wash",
+   "Comments": "Employee put on gloves without first washing hands. Make sure hands are washed before putting on gloves.",
+   "Key": "2026-12-16-45547"
+  },
+  {
+   "Code": "4-602.13",
+   "Rule": "Nonfood-Contact Surfaces",
+   "Comments": "Some residue accumulation on the sides of equipment, etc. Clean as necessary and maintain.",
+   "Key": "2026-12-16-45547"
+  }
+ ]
+}

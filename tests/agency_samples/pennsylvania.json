@@ -1,0 +1,66 @@
+{
+ "inspections": [
+  {
+   "Name": "ALDI #66",
+   "Address": "339 W FREEDOM AVE  BURNHAM, PA 17009",
+   "Place": "32945",
+   "Inspection": "818331",
+   "Most Recent Inspection": "12/15/2026",
+   "Inspection Type": "Regular/Complaint",
+   "Compliance": "In",
+   "Jurisdiction": "PENNSYLVANIA DEPARTMENT OF AGRICULTURE"
+  },
+  {
+   "Name": "ALDI #82",
+   "Address": "4703 PERKIOMEN AVE  Reading, PA 19606",
+   "Place": "84223",
+   "Inspection": "818149",
+   "Most Recent Inspection": "12/15/2026",
+   "Inspection Type": "Regular",
+   "Compliance": "In",
+   "Jurisdiction": "PENNSYLVANIA DEPARTMENT OF AGRICULTURE"
+  },
+  {
+   "Name": "AYA STEAKHOUSE",
+   "Address": "235 S Spring Garden ST  Carlisle, PA 17013",
+   "Place": "133715",
+   "Inspection": "818708",
+   "Most Recent Inspection": "12/15/2026",
+   "Inspection Type": "Regular",
+   "Compliance": "In",
+   "Jurisdiction": "PENNSYLVANIA DEPARTMENT OF AGRICULTURE"
+  },
+  {
+   "Name": "DEV'S FAST STOP",
+   "Address": "5775 Route 19  Cochranton, PA 16314",
+   "Place": "133830",
+   "Inspection": "818352",
+   "Most Recent Inspection": "12/15/2026",
+   "Inspection Type": "Emergency Response",
+   "Compliance": "Out",
+   "Jurisdiction": "PENNSYLVANIA DEPARTMENT OF AGRICULTURE"
+  },
+  {
+   "Name": "ARBY'S # 1149",
+   "Address": "820 Beaver Valley Mall  BLVD  Monaca, PA 15061",
+   "Most Recent Inspection": "12/15/2026",
+   "Inspection Type": "Change of Owner",
+   "Compliance": "In",
+   "Jurisdiction": "PENNSYLVANIA DEPARTMENT OF AGRICULTURE"
+  }
+ ],
+ "violations": [
+  {
+   "Code": "4 - 602.13",
+   "Rule": "Nonfood-Contact Surfaces",
+   "Comments": "Non-food contact surfaces not cleaned at a frequency to preclude accumulation of dirt and soil.",
+   "Key": "2026-12-15-818708"
+  },
+  {
+   "Code": "5 - 101.11",
+   "Rule": "Sources of Drinking Water",
+   "Comments": "Drinking water used in the food facility is not from an approved source, such as a public water system or an approved non-public water system. Facility cannot prep food of any kind. Facility needs to shut down soda fountain, ice machine, coffee machines, and their hot holding equipment. Once facility has an approved water supply, a reinspection will need to be done by Inspector Klink before starting up operation of food prep.",
+   "Key": "2026-12-15-818352"
+  }
+ ]
+}

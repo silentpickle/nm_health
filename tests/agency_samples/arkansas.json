@@ -1,0 +1,40 @@
+{
+ "inspections": [
+  {
+   "Name": "525 PLAZA LLC DBA TONALA MEXIC",
+   "Address": "525 N Plaza Ct    Van Buren, AR 72956",
+   "Most Recent Inspection": "12/18/2026",
+   "Inspection Type": "Routine"
+  },
+  {
+   "Name": "A&D FAMILY EATERY",
+   "Address": "208 Church St    Hughes, AR 72348",
+   "Place": "87774",
+   "Inspection": "377554",
+   "Most Recent Inspection": "12/18/2026",
+   "Inspection Type": "Routine"
+  },
+  {
+   "Name": "Social Project Brewing Company",
+   "Address": "600 SW 41st St Suite 4    Bentonville, AR 72712",
+   "Place": "77559",
+   "Inspection": "377592",
+   "Most Recent Inspection": "12/18/2026",
+   "Inspection Type": "Routine"
+  },
+  {
+   "Name": "F.A.M Food As Medicine",
+   "Address": "860 Pittman Rd    Hot Springs, AR 71913",
+   "Most Recent Inspection": "12/18/2026",
+   "Inspection Type": "Routine"
+  }
+ ],
+ "violations": [
+  {
+   "Code": "20 CAR 191-102 (b)",
+   "Rule": "Certified Food Protection Manager",
+   "Comments": "Observation: No certified food safety manager. Corrective Action: At least one manager/supervisor shall have completed an ANSI accredited food safety manager.",
+   "Key": "2026-12-18-377592"
+  }
+ ]
+}

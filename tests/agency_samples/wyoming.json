@@ -1,0 +1,42 @@
+{
+ "inspections": [
+  {
+   "Name": "'R' PLACE BAR & GRILL",
+   "Address": "1 HAYS BLVD  PINE HAVEN, WY 82721",
+   "Place": "870379",
+   "Inspection": "59458",
+   "Most Recent Inspection": "12/16/2026",
+   "Inspection Type": "Routine",
+   "Compliance": "In",
+   "Jurisdiction": "WYAG"
+  },
+  {
+   "Name": "C4 MEAT PROCESSING LLC DBA HOME ON THE RANGE PLANT #36",
+   "Address": "12108  Dieke Ct  Cheyenne, WY 82009",
+   "Place": "876644",
+   "Inspection": "59464",
+   "Most Recent Inspection": "12/16/2026",
+   "Inspection Type": "Routine",
+   "Compliance": "In",
+   "Jurisdiction": "WYAG"
+  },
+  {
+   "Name": "PIT STOP #10",
+   "Address": "167 HWY 20  Thermopolis, WY 82443",
+   "Place": "875224",
+   "Inspection": "59468",
+   "Most Recent Inspection": "12/16/2026",
+   "Inspection Type": "Routine",
+   "Compliance": "Out",
+   "Jurisdiction": "WYAG"
+  }
+ ],
+ "violations": [
+  {
+   "Code": "8-23(a)(ii)",
+   "Rule": "Plumbing system maintained in good repair",
+   "Comments": "Observation: The drain under the 3-compartment sink is leaking. This needs to be repaired by 1/20/26.",
+   "Key": "2026-12-16-59468"
+  }
+ ]
+}

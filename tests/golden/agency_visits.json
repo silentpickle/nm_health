@@ -5535,5 +5535,422 @@
     }
    ]
   }
+ ],
+ "arkansas": [
+  {
+   "id": "2026-12-18-525-plaza-llc-dba-tonala-mexic-525-n-plaza-ct-van-buren-ar-72956-routine",
+   "place_id": "525-plaza-llc-dba-tonala-mexic-525-n-plaza-ct-van-buren-ar-72956",
+   "name": "525 PLAZA LLC DBA TONALA MEXIC",
+   "address": "525 N Plaza Ct Van Buren, AR 72956",
+   "date": "2026-12-18",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "",
+   "zip": "72956",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://foodserviceprod.adh.arkansas.gov/Web/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  },
+  {
+   "id": "2026-12-18-377554",
+   "place_id": "87774",
+   "name": "A&D FAMILY EATERY",
+   "address": "208 Church St Hughes, AR 72348",
+   "date": "2026-12-18",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "",
+   "zip": "72348",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://foodserviceprod.adh.arkansas.gov/Web/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  },
+  {
+   "id": "2026-12-18-377592",
+   "place_id": "77559",
+   "name": "Social Project Brewing Company",
+   "address": "600 SW 41st St Suite 4 Bentonville, AR 72712",
+   "date": "2026-12-18",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "",
+   "zip": "72712",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://foodserviceprod.adh.arkansas.gov/Web/Inspection/PublicInspectionSearch.aspx",
+   "findings": [
+    {
+     "text": "Certified Food Protection Manager",
+     "code": "20 CAR 191-102 (b)",
+     "note": "Observation: No certified food safety manager. Corrective Action: At least one manager/supervisor shall have completed an ANSI accredited food safety manager.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-f-a-m-food-as-medicine-860-pittman-rd-hot-springs-ar-71913-routine",
+   "place_id": "f-a-m-food-as-medicine-860-pittman-rd-hot-springs-ar-71913",
+   "name": "F.A.M Food As Medicine",
+   "address": "860 Pittman Rd Hot Springs, AR 71913",
+   "date": "2026-12-18",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "",
+   "zip": "71913",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://foodserviceprod.adh.arkansas.gov/Web/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  }
+ ],
+ "north-dakota": [
+  {
+   "id": "2026-12-16-45516",
+   "place_id": "19143",
+   "name": "CENTRAL GROCERY",
+   "address": "328 MAIN S ST FORMAN, ND 58032",
+   "date": "2026-12-16",
+   "result": "No overall result given",
+   "kind": "Follow-up",
+   "city": "",
+   "zip": "58032",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  },
+  {
+   "id": "2026-12-16-45517",
+   "place_id": "2844",
+   "name": "CHI OAKES HOSPITAL",
+   "address": "1200 7th N ST Oakes, ND 58474",
+   "date": "2026-12-16",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "",
+   "zip": "58474",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  },
+  {
+   "id": "2026-12-16-45547",
+   "place_id": "3248",
+   "name": "PANDA BUFFET",
+   "address": "2451 S Columbia RD Grand Forks, ND 58201",
+   "date": "2026-12-16",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "",
+   "zip": "58201",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx",
+   "findings": [
+    {
+     "text": "When to Wash",
+     "code": "2-301.14",
+     "note": "Employee put on gloves without first washing hands. Make sure hands are washed before putting on gloves.",
+     "serious": false
+    },
+    {
+     "text": "Nonfood-Contact Surfaces",
+     "code": "4-602.13",
+     "note": "Some residue accumulation on the sides of equipment, etc. Clean as necessary and maintain.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "pennsylvania": [
+  {
+   "id": "2026-12-15-818331",
+   "place_id": "32945",
+   "name": "ALDI #66",
+   "address": "339 W FREEDOM AVE BURNHAM, PA 17009",
+   "date": "2026-12-15",
+   "result": "In Compliance",
+   "kind": "Regular/Complaint",
+   "city": "",
+   "zip": "17009",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  },
+  {
+   "id": "2026-12-15-818149",
+   "place_id": "84223",
+   "name": "ALDI #82",
+   "address": "4703 PERKIOMEN AVE Reading, PA 19606",
+   "date": "2026-12-15",
+   "result": "In Compliance",
+   "kind": "Regular",
+   "city": "",
+   "zip": "19606",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  },
+  {
+   "id": "2026-12-15-818708",
+   "place_id": "133715",
+   "name": "AYA STEAKHOUSE",
+   "address": "235 S Spring Garden ST Carlisle, PA 17013",
+   "date": "2026-12-15",
+   "result": "In Compliance",
+   "kind": "Regular",
+   "city": "",
+   "zip": "17013",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx",
+   "findings": [
+    {
+     "text": "Nonfood-Contact Surfaces",
+     "code": "4 - 602.13",
+     "note": "Non-food contact surfaces not cleaned at a frequency to preclude accumulation of dirt and soil.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-818352",
+   "place_id": "133830",
+   "name": "DEV'S FAST STOP",
+   "address": "5775 Route 19 Cochranton, PA 16314",
+   "date": "2026-12-15",
+   "result": "Out of Compliance",
+   "kind": "Emergency Response",
+   "city": "",
+   "zip": "16314",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx",
+   "findings": [
+    {
+     "text": "Sources of Drinking Water",
+     "code": "5 - 101.11",
+     "note": "Drinking water used in the food facility is not from an approved source, such as a public water system or an approved non-public water system. Facility cannot prep food of any kind. Facility needs to shut down soda fountain, ice machine, coffee machines, and their hot holding equipment. Once facility has an approved water supply, a reinspection will need to be done by Inspector Klink before starting up operation of food prep.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "2026-12-15-arby-s-1149-820-beaver-valley-mall-blvd-monaca-pa-15061-change-of-owner-in",
+   "place_id": "arby-s-1149-820-beaver-valley-mall-blvd-monaca-pa-15061",
+   "name": "ARBY'S # 1149",
+   "address": "820 Beaver Valley Mall BLVD Monaca, PA 15061",
+   "date": "2026-12-15",
+   "result": "In Compliance",
+   "kind": "Change of Owner",
+   "city": "",
+   "zip": "15061",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  }
+ ],
+ "south-dakota": [
+  {
+   "id": "2026-12-16-74223",
+   "place_id": "294363",
+   "name": "CALVARY LUTHERAN CHURCH",
+   "address": "5311 Sheridan Lake RD Rapid City, SD 57702",
+   "date": "2026-12-16",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "",
+   "zip": "57702",
+   "lat": null,
+   "lng": null,
+   "score": "100",
+   "order": "",
+   "link": "https://sddoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  },
+  {
+   "id": "2026-12-16-74222",
+   "place_id": "302398",
+   "name": "MUDSLINGERS DRIVE-THRU COFFEE",
+   "address": "4015 W 8th ST Yankton, SD 57078",
+   "date": "2026-12-16",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "",
+   "zip": "57078",
+   "lat": null,
+   "lng": null,
+   "score": "100",
+   "order": "",
+   "link": "https://sddoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  },
+  {
+   "id": "2026-12-16-74245",
+   "place_id": "303858",
+   "name": "TANDOOR BOCADO",
+   "address": "514 SAINT JOSEPH ST Rapid City, SD 57701",
+   "date": "2026-12-16",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "",
+   "zip": "57701",
+   "lat": null,
+   "lng": null,
+   "score": "99",
+   "order": "",
+   "link": "https://sddoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx",
+   "findings": [
+    {
+     "text": "Toilet facilities.",
+     "code": "44:02:07:72",
+     "note": "Both Toilet rooms were not provided with a self closing door.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "vermont": [
+  {
+   "id": "2026-12-16-bang-bang-bagels-14-eastern-ave-saint-johnsbury-vt-05819-opening-100",
+   "place_id": "bang-bang-bagels-14-eastern-ave-saint-johnsbury-vt-05819",
+   "name": "BANG BANG BAGELS",
+   "address": "14 Eastern AVE Saint Johnsbury, VT 05819",
+   "date": "2026-12-16",
+   "result": "No overall result given",
+   "kind": "Opening",
+   "city": "",
+   "zip": "05819",
+   "lat": null,
+   "lng": null,
+   "score": "100",
+   "order": "",
+   "link": "https://vtdoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  },
+  {
+   "id": "2026-12-16-34418",
+   "place_id": "180154",
+   "name": "CHINA MOON",
+   "address": "72 COMMONS DR Derby, VT 05829",
+   "date": "2026-12-16",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "",
+   "zip": "05829",
+   "lat": null,
+   "lng": null,
+   "score": "82",
+   "order": "",
+   "link": "https://vtdoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  },
+  {
+   "id": "2026-12-16-dave-s-hot-chicken-165-us-route-7-rutland-vt-05701-change-of-owner-100",
+   "place_id": "dave-s-hot-chicken-165-us-route-7-rutland-vt-05701",
+   "name": "DAVE'S HOT CHICKEN",
+   "address": "165 US ROUTE 7 Rutland, VT 05701",
+   "date": "2026-12-16",
+   "result": "No overall result given",
+   "kind": "Change of Owner",
+   "city": "",
+   "zip": "05701",
+   "lat": null,
+   "lng": null,
+   "score": "100",
+   "order": "",
+   "link": "https://vtdoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  }
+ ],
+ "wyoming": [
+  {
+   "id": "2026-12-16-59458",
+   "place_id": "870379",
+   "name": "'R' PLACE BAR & GRILL",
+   "address": "1 HAYS BLVD PINE HAVEN, WY 82721",
+   "date": "2026-12-16",
+   "result": "In Compliance",
+   "kind": "Routine",
+   "city": "",
+   "zip": "82721",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://wda.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  },
+  {
+   "id": "2026-12-16-59464",
+   "place_id": "876644",
+   "name": "C4 MEAT PROCESSING LLC DBA HOME ON THE RANGE PLANT #36",
+   "address": "12108 Dieke Ct Cheyenne, WY 82009",
+   "date": "2026-12-16",
+   "result": "In Compliance",
+   "kind": "Routine",
+   "city": "",
+   "zip": "82009",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://wda.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx",
+   "findings": []
+  },
+  {
+   "id": "2026-12-16-59468",
+   "place_id": "875224",
+   "name": "PIT STOP #10",
+   "address": "167 HWY 20 Thermopolis, WY 82443",
+   "date": "2026-12-16",
+   "result": "Out of Compliance",
+   "kind": "Routine",
+   "city": "",
+   "zip": "82443",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://wda.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx",
+   "findings": [
+    {
+     "text": "Plumbing system maintained in good repair",
+     "code": "8-23(a)(ii)",
+     "note": "Observation: The drain under the 3-compartment sink is leaking. This needs to be repaired by 1/20/26.",
+     "serious": false
+    }
+   ]
+  }
  ]
 }

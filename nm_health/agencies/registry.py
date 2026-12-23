@@ -44,6 +44,7 @@ from nm_health.agencies import (
     southern_nevada,
     southwest_idaho,
     st_louis,
+    state_searches,
 )
 from nm_health.agencies.record import Agency
 
@@ -92,5 +93,6 @@ AGENCIES: dict[str, Agency] = {
         southern_nevada.AGENCY,
         southwest_idaho.AGENCY,
         st_louis.AGENCY,
+        *state_searches.AGENCIES,
     )
 }

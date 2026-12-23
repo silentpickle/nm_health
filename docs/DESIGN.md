@@ -169,6 +169,14 @@ computer. Nothing in it touches the live site or its daily job.
   to the next page. A closed month doesn't move while it is read.
 - **Neither those counties nor Salt Lake County shows an inspection's number,** so an inspection is known by all its
   row shows: place, day, type, score and counts. If the agency changes a count, its violations are asked for again.
+- **Six states share one search, asked a day at a time** (`state_searches.py`). A search never finds more than 500 and
+  doesn't say when there were more; a day that reaches 500 stops the fetch. A day's list has every inspection made that
+  day, not only each place's newest.
+- **Those six sites need a visitor's name that starts with "Mozilla/5.0".** To any other they send a cut-down form whose
+  search always fails. We send `Mozilla/5.0 (compatible; inspection-archiver/1.0)`, the form crawlers use, so the
+  states still see who is asking.
+- **Their street and town stay one line,** because the page prints them with nothing in between. Search still finds the
+  town. The page's own spacing is saved, should we ever learn to split it.
 - **Kentucky lists some buildings twice** (a school and its kitchen, a hotel and its pool) without saying which is
   which. They stay two places: merging them could show the pool's result as the kitchen's.
 - **A place is its agency's number, unless the number is a stand-in.** Four Michigan counties type "PENDING", "555555"
