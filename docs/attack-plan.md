@@ -7,11 +7,11 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **30 states already have something loaded**, six of them whole: Delaware, Florida, Mississippi, Rhode Island,
+- **31 states already have something loaded**, six of them whole: Delaware, Florida, Mississippi, Rhode Island,
   South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
 - **9 more, counting DC, can be built today** with nobody's permission: Arkansas, Connecticut, DC, Indiana, Montana,
   New Jersey, Oklahoma, Utah and Wisconsin.
-- **One more, Wyoming, is downloading. Iowa looks readable but needs a check first.**
+- **Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
 - **Seven kinds of reader do most of the work.** The rest of [steps 2 to 9](plan.md#part-1-collect) adds about 26 million people to the 92 million loaded.
@@ -160,7 +160,7 @@ vendor once could open more places than building any single reader.
 | **Wisconsin** | [Madison (Dane County)](https://publichealthmdc.com/HealthInspections/) | Build | H. Search by part of a name, then open each place. Hard. |
 |  | [Milwaukee, Waukesha, Racine](https://www.healthspace.com/Clients/WI/Milwaukee/Web.nsf/home.xsp) | Ask | HealthSpace |
 |  | [Rest of the state](https://inspections.myhealthdepartment.com/wisconsin-datcp) | Ask | MyHealthDepartment |
-| **Wyoming** | [Whole state except Cheyenne and Casper](https://wda.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Build | D. Reader written, downloading. Marks each inspection In or Out of compliance. |
+| **Wyoming** | [Whole state except Cheyenne and Casper](https://wda.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 4,122 inspections in 12 months. Marks each inspection In or Out of compliance. |
 |  | [Cheyenne](https://www.laramiecountywy.gov/Resident-Services/Community-Safety-Justice/Inspections-Restaurant-Pool-Daycare) | Ask | Its county page tells bots to stay out. |
 
 ## What only David can do

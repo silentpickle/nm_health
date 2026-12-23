@@ -36,7 +36,7 @@ Every agency's page shows its own caution. These matter most:
 | North Carolina | Scores and grades only. Violations are on a page per inspection, which the state's file doesn't link to. Buncombe County (Asheville) isn't on the site |
 | Kentucky | Each place's latest inspection and follow-up only. Pools, hotels and tattoo shops are mixed in and can't be told apart |
 | Pennsylvania | "In compliance" can include violations, if the serious ones were corrected on the spot. "Out of compliance" means another inspection follows, not a closure |
-| Wyoming | The state doesn't define its In and Out, and says it lists routine inspections only |
+| Wyoming | The state doesn't define its In and Out. It says it lists routine inspections only, but complaints and reviews are there too; follow-up visits aren't |
 | South Dakota, Vermont | A score out of 100. Vermont needs 70 and no uncorrected critical violation to pass; South Dakota sets no passing score. Vermont's violations are only in its PDF reports |
 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | Closures aren't marked, and the links go to the state's search page, not the single inspection. Vermont, South Dakota and Wyoming are one server: fetch them one after another |
 | Arkansas, North Dakota | No overall result. North Dakota mixes in hotels and campgrounds, and promises only each place's two newest inspections |

@@ -308,7 +308,7 @@ AGENCIES = (
         "Wyoming, except places inspected by some cities and counties",
         "Wyoming Department of Agriculture",
         Search(f"https://wda.safefoodinspection.com/{SEARCH}", WYOMING),
-        "The state doesn't say what puts a place out of compliance, and lists routine inspections only, so a problem "
-        f"fixed since may still show. {NO_CLOSURES}",
+        "The state doesn't say what puts a place out of compliance, and lists no follow-up visits, so a problem fixed "
+        f"since may still show. {NO_CLOSURES}",
     ),
 )
