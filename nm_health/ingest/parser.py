@@ -1,9 +1,10 @@
 import re  # noqa: CPY001, D100, I001
 from typing import Dict, Any, List, Optional  # noqa: F401, UP035
 from pathlib import Path
+from nm_health.ingest.crosscheck import names_place
 from nm_health.ingest.normalizer import normalize_address, normalize_establishment_name, clean_text  # noqa: F401
 from nm_health.ingest.pdf_pages import page_texts, table_rows
-from nm_health.ingest.summary import SummaryRecord, read_summary
+from nm_health.ingest.summary import SummaryLayoutError, SummaryRecord, read_summary
 
 # Layout lines that are not part of any inspection's text.
 CLASS_LINE_RE = re.compile(r"^\s*\S.*\bClass\s+\w+\s*$")  # "Retail Food Establishment Class 5"
@@ -92,6 +93,25 @@ def _violation_from(category: str, lines: list[str], raw_text: str) -> dict[str,
     }
 
 
+HEADING_LINES = 3  # "NAME - ADDRESS", wrapped at most once, then the permit class: the lines above a block's "Date:"
+
+
+def _heading_above(text: str, date_pos: int) -> str:
+    """The lines just above a detail block's "Date:" line, which name its place."""
+    return " ".join([line for line in text[:date_pos].split("\n") if line.strip()][-HEADING_LINES:])
+
+
+def refuse_other_place(item: SummaryRecord, detail: dict[str, Any], source: str) -> None:
+    """An inspection whose own detail block names another place than the summary row was filed under is an error."""
+    place = item["establishment"]
+    if detail and not names_place(detail["heading"], place["name"], place["address"]):
+        msg = (
+            f"{source}: {item['id_num']} is filed under {place['name']!r}, {place['address']!r}, but its detail block "
+            f"is headed {detail['heading']!r}"
+        )
+        raise SummaryLayoutError(msg)
+
+
 class InspectionReportParser:
     """
     Parses City of Albuquerque Environmental Health Department
@@ -147,6 +167,7 @@ class InspectionReportParser:
             if not detail_info:
                 # Fallback match by ID alone
                 detail_info = detail_records.get(insp_id, {})
+            refuse_other_place(item, detail_info, self.pdf_path.name)
 
             violations = detail_info.get("violations", [])
             has_pest = any(v.get("is_pest") for v in violations)
@@ -290,6 +311,7 @@ class InspectionReportParser:
                 "inspection_date": insp_date,
                 "inspection_result": insp_result,
                 "page_num": block_page,
+                "heading": _heading_above(full_detail_text, m.start()),
                 "violations": violations,
             }
 

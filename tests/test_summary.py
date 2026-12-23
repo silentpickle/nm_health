@@ -73,6 +73,68 @@ def test_S6_empty_type_cell() -> None:  # noqa: N802 - test ID keeps its code
     assert (record["type"], record["status"], record["page_num"]) == ("", "Approved", 7)
 
 
+@pytest.mark.parametrize(
+    ("header", "name", "address"),
+    [
+        pytest.param(
+            "DBA Pop Pop\u2019s- 6600 MENAUL BLVD NE, 5500",
+            "DBA Pop Pop\u2019s",
+            "6600 MENAUL BLVD NE, 5500",
+            id="tight_left",
+        ),
+        pytest.param("GOOD CAFE -1 MAIN ST", "GOOD CAFE", "1 MAIN ST", id="tight_right"),
+        pytest.param("GOOD CAFE-1 MAIN ST", "GOOD CAFE", "1 MAIN ST", id="tight_both"),
+        pytest.param("GOOD CAFE \u2013 1 MAIN ST", "GOOD CAFE", "1 MAIN ST", id="en_dash"),
+        pytest.param(
+            "FASTINOS-PT0115516 - 3723 4TH ST NW", "FASTINOS-PT0115516", "3723 4TH ST NW", id="dash_before_letter"
+        ),
+        pytest.param("COCOA - 10000 COORS BLVD NW, B-5", "COCOA", "10000 COORS BLVD NW, B-5", id="dash_in_unit"),
+        pytest.param(
+            "158-159 TABASCO - 4401 ALAMEDA BLVD NE", "158-159 TABASCO", "4401 ALAMEDA BLVD NE", id="dash_in_number"
+        ),
+    ],
+)
+def test_S7_dash_forms(header: str, name: str, address: str) -> None:  # noqa: N802 - test ID keeps its code
+    """The name ends at the only dash with a street number after it, or the only spaced one, however it is typed."""
+    assert places(header) == [(name, address)]
+
+
+@pytest.mark.parametrize(
+    "header",
+    [
+        pytest.param("NMR - 4th ST, LLC - 5502 4TH ST NW", id="two_spaced"),
+        pytest.param("158-159 TABASCO-4401 ALAMEDA BLVD NE", id="two_tight"),
+    ],
+)
+def test_S8_ambiguous_dash(header: str) -> None:  # noqa: N802 - test ID keeps its code
+    """Two dashes that could each end the name: refused, never guessed."""
+    with pytest.raises(SummaryLayoutError, match="more than one place where the name could end"):
+        places(header)
+
+
+def test_S9_headerless_place() -> None:  # noqa: N802 - test ID keeps its code
+    """STRIPES BURRITO CO, Dec 2026: a place printed without its column header is not filed under the place above."""
+    text = f"BURRITO LLC - 5211 GIBSON BLVD SE\n{COLUMNS}\n{PERMIT}\n{ROW}\nBURRITO CO - 2505 WYOMING BLVD NE\n{PERMIT}\n{ROW}"
+    assert [r["establishment"]["address"] for r in read_summary(rows(text))] == [
+        "5211 GIBSON BLVD SE",
+        "2505 WYOMING BLVD NE",
+    ]
+
+
+def test_S10_text_above_row() -> None:  # noqa: N802 - test ID keeps its code
+    """Text just above an inspection row, with no permit or column header between, may be a place: refused."""
+    page = f"GOOD CAFE - 1 MAIN ST\n{COLUMNS}\n{PERMIT}\n{ROW}\nOTHER CAFE - 2 MAIN ST\n{ROW}"
+    with pytest.raises(SummaryLayoutError, match="OTHER CAFE"):
+        read_summary(rows(page))
+
+
+def test_S11_unknown_row() -> None:  # noqa: N802 - test ID keeps its code
+    """A row of no known kind (here a date in a new form) is refused: passed over, its inspection would vanish."""
+    page = f"GOOD CAFE - 1 MAIN ST\n{COLUMNS}\n{PERMIT}\n{ROW.replace('11/16/2026', 'Nov 16, 2026')}"
+    with pytest.raises(SummaryLayoutError, match="Row of a kind the reader doesn't know: 'Nov 16, 2026"):
+        read_summary(rows(page))
+
+
 # ---------- The city changes the table's layout: read it right, or refuse it ----------
 
 HEADER_CELLS = ["", "Inspection Date", "Inspection ID Number", "Inspection Type", "Inspection Status", "Page #"]
@@ -88,9 +150,9 @@ def read(header: list[str], row: list[str], permit: list[str] = PERMIT_CELLS) ->
 
 
 def test_R1_header_renamed() -> None:  # noqa: N802 - test ID keeps its code
-    """A renamed first column title: no place is ever opened, so the first row refuses rather than misfiles."""
+    """A renamed first column title: a row of no known kind refuses, quoting it, rather than being passed over."""
     header = ["", "Date of Inspection", *HEADER_CELLS[2:]]
-    with pytest.raises(SummaryLayoutError, match="before any place header"):
+    with pytest.raises(SummaryLayoutError, match="Row of a kind the reader doesn't know: 'Date of Inspection"):
         read(header, INSPECTION_CELLS)
 
 

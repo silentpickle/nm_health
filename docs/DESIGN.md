@@ -19,6 +19,16 @@ what the document declares instead of guessing from the look of text lines:
   rows: column header, place, permit, inspection. It reads an inspection's cells by the column header's titles, so
   an inserted or reordered column reads right. Spacing, line wrapping and page breaks don't matter. A footer can't
   come between a place and its column headers, because the footer isn't in the table.
+- **Every summary row is accounted for.** A row is text, a column header, a permit or an inspection; any other row
+  refuses the report, since passing it over could lose a closure. Text just above a column header *or a permit* names
+  the place: the Dec 13-19 2026 report printed STRIPES BURRITO CO without its column header, and its inspection would
+  have been filed under STRIPES BURRITO LLC, the place above.
+- **The name ends at the only dash that can end it**: one with a street number after it, however it is spaced or
+  typed; with several, the only spaced one. If that still leaves two, the report is refused, not guessed. On the
+  status feed's 3,950 places (name and address in separate fields) "the only dash" was never wrong.
+- **The report checks itself.** Each inspection's detail block repeats its place above the "Date: ... #: ID" line.
+  An inspection filed under a place its own block doesn't name (street number, street, first word of the name) is
+  refused (`nm_health/ingest/crosscheck.py`).
 - **Everything else: text by position, artifacts dropped.** `page_texts` gives each page's lines top to bottom, with a
   blank line where the vertical gap is wider than half a line (the detail parser splits paragraphs on blank lines),
   and leaves out every `Artifact`-tagged object.
