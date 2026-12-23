@@ -6,16 +6,16 @@ It works out the building order inside [expansion-plan.md](expansion-plan.md); a
 
 ## In short
 
-- **28 states already have something loaded**, five of them whole: Delaware, Florida, Mississippi, Rhode Island and
-  South Carolina. New York, North Carolina and Kentucky are nearly whole.
+- **29 states already have something loaded**, six of them whole: Delaware, Florida, Mississippi, Rhode Island,
+  South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
 - **10 more, counting DC, can be built today** with nobody's permission: Arkansas, Connecticut, DC, Indiana, Montana,
   New Jersey, North Dakota, Oklahoma, Utah and Wisconsin.
-- **Two more, Vermont and Wyoming, are downloading. Iowa looks readable but needs a check first.**
+- **One more, Wyoming, is downloading. Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
 - **Seven kinds of reader do most of the work.** The rest of steps 2 to 9 adds about 26 million people to the 92 million loaded.
 - **Downloading now:** the rest of step 2 (Salt Lake County, five Illinois counties and Delaware County, Pennsylvania) and
-  step 3 (Pennsylvania, Arkansas, the Dakotas, Vermont and Wyoming). Their readers are written.
+  step 3 (Pennsylvania, Arkansas, the Dakotas and Wyoming). Their readers are written.
 
 ## Words used here
 
@@ -170,7 +170,7 @@ vendor once could open more places than building any single reader.
 | **Utah** | [Salt Lake County](https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx) | Build | E. Has a list of closures with closed and reopened dates. |
 |  | [Ogden (Weber-Morgan)](https://www.inspectionsonline.us/ut/weberogden/inspect.nsf/Search?OpenForm) | Build | G |
 |  | [Provo; Davis County](https://inspections.myhealthdepartment.com/utah-utahcounty) | Ask | MyHealthDepartment; Accela. |
-| **Vermont** | [Whole state](https://vtdoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Build | D. Reader written, downloading. Scores out of 100; violations only in PDF reports. |
+| **Vermont** | [Whole state](https://vtdoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 3,563 inspections in 12 months. Scores out of 100; violations only in PDF reports. |
 | **Virginia** | Fairfax County | Loaded | A |
 |  | [Rest of the state](https://inspections.myhealthdepartment.com/virginia) | Ask | MyHealthDepartment. Ask the state for its file. |
 | **Washington** | Seattle (King County) | Loaded | A |
