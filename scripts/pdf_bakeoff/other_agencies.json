@@ -1,0 +1,40 @@
+{
+  "about": "What a person reads on pages of other agencies' public inspection PDFs. Each fact is cells that belong to one row or one label and its value, in order. PDFs are not committed; get them from url. Read by eye 2026-12-23.",
+  "files": {
+    "sc_form_drawn": {
+      "url": "https://pubdoc.dhec.sc.gov/inspection/00c76214-99c0-42b6-99e3-58bc78d06f5e.pdf",
+      "kind": "form, answers drawn as filled circles",
+      "facts": [["Insp Date", "1/22/2026"], ["Business", "EL MOLINO DELI"], ["Permit #", "10-206-12276"], ["Points", "73"], ["Results", "C"], ["Reason", "01. Routine"], ["Risk Level", "3 - Cook, Cool, Reheat"], ["2-102.11", "Priority Foundation; Demonstration"], ["6-301.11", "Priority Foundation; Handwashing Cleanser - Availability"]]
+    },
+    "omaha_form_grid": {
+      "url": "https://douglas.i2g20.com/inspections/food/view-or-download-inspection-details-for-api/533",
+      "kind": "form, answers typed in a ruled grid",
+      "facts": [["FIRM/ADDR", "Ika San"], ["TOTAL P", "6", "TOTAL PF", "6", "TOTAL C", "7"], ["Purpose", "Routine"], ["Rating", "F"], ["6", "OUT", "Proper eating, tasting, drinking or tobacco use"], ["16", "OUT", "Food-contact surfaces; cleaned & sanitized"], ["1", "IN", "Person in charge present"], ["28", "OUT", "Toxic substances properly identified"], ["38", "OUT", "Insect, rodents & animals not present"], ["55", "OUT", "Physical facilities installed"]]
+    },
+    "porter_print_table": {
+      "url": "https://www.in.gov/dA/1e7ed6625a/August-2026-Inspection-Report.pdf?language_id=1",
+      "kind": "ruled table, Print to PDF, wrapped cells",
+      "facts": [["219 Taproom", "109 S 3rd St", "Chesterton", "08/26/26", "Routine", "C", "Observed walk in cooler shelving with unsealed wood lining the shelves.", "234(a)"], ["2", "219 Taproom", "109 S 3rd St", "Chesterton", "08/26/26", "Routine", "Pf", "Observed ice machine with black residue on internal surfaces.", "306(a)"], ["AJ's Pizza Co", "3050 Matson Dr", "Chesterton", "08/06/26", "Routine", "Pf", "Observed little to no date marking or labeling on RTE foods within coolers.", "214(a),(b),or(c)"], ["AJ's Pizza Co", "3050 Matson Dr", "Chesterton", "08/06/26", "Routine", "P", "Observed dish machine with sanitizer levels to low with final rinse cycle.", "318(a)"], ["Cheers in Chesterton", "1050 Broadway Suite 36", "Chesterton", "08/07/26", "Routine", "C", "Observed repurposing of old spice containers for misc. sauces.", "304(a)or(b)"], ["Chomp LLC", "1453 Broadway", "Chesterton", "08/26/26", "Routine", "C", "Observed cleaned plastic bins stacked together before properly air drying.", "324(a)"], ["Chomp LLC", "1453 Broadway", "Chesterton", "08/26/26", "Routine", "C", "Observed bathroom door not self-closing.", "420(a)or(b)"]]
+    },
+    "vanderburgh_web_table": {
+      "url": "https://vanderburghhealth.org/wp-content/uploads/2026/08/Media-report-Aug.-2-8-2026-viol.pdf",
+      "kind": "table without vertical rules, printed from a web page",
+      "facts": [["Caribbean Cuisine", "1010 S Kentucky Unit C", "Pf", "Observed establishment does not provide written procedures for responding to bodily fluids events."], ["Caribbean Cuisine", "1010 S Kentucky Unit C", "P", "Observed large trash bag of unlabeled meat without evidence of approved source in chest freezer in kitchen."], ["Caribbean Cuisine", "1010 S Kentucky Unit C", "Pf", "Observe food not properly packaged."], ["Caribbean Cuisine", "1010 S Kentucky Unit C", "Pf", "Observed establishment not defrosting meat properly under running water or in coolers."], ["Caribbean Cuisine", "1010 S Kentucky Unit C", "Pf", "Observed establishment does not provide thermometers for measuring internal temperature of food products."]]
+    },
+    "bell_access_blocks": {
+      "url": "https://www.bellcountyhealth.org/Dec%206%20thru%20Dec%2012%2026.pdf",
+      "kind": "database report: blocks by position, no table",
+      "facts": [["B-TOWN BURGERS", "87", "3:10 PM"], ["12/9/2026", "Permit", "4:00 PM", "12/10/2026"], ["Permit Withheld pending followup"], ["9/46. Cook was using barehands to put burgers together on expo line. After explaining proper glove use this was COS."], ["Proper date marking and disposition", "2"], ["CASEY'S #04738", "99", "11:35 AM"], ["12/7/2026", "Routine", "12:15 PM", "12/8/2026"], ["49. General cleaning in kitchen area. Floors need to be swept and mopped."]]
+    },
+    "nvhd_scan_handwritten": {
+      "url": "https://www.nvhd.org/wp-content/uploads/2025/08/24-7-Express_03-17-26.pdf",
+      "kind": "scan, filled in by hand",
+      "facts": [["Establishment", "24/7 Express"], ["Address", "73 Center Street"], ["Town/City", "Shelton"], ["Date", "3/17/26"], ["Time In", "11:55"], ["Risk Category", "3"], ["Person/Alternate Person in charge present"], ["Toxic substances properly identified"]]
+    },
+    "nvhd_scan_handwritten_2": {
+      "url": "https://www.nvhd.org/wp-content/uploads/2025/08/Bagel-Bros-Co._10-15-26.pdf",
+      "kind": "scan, filled in by hand",
+      "facts": [["Establishment", "Bagel Bros & Co"], ["Address", "350 Howe Ave"], ["Town/City", "Shelton"], ["Date", "10/15/26"], ["Time In", "10:50"], ["Time Out", "11:24"], ["Risk Category", "2"], ["Insects, rodents, and animals not present"]]
+    }
+  }
+}
