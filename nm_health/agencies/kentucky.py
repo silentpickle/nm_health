@@ -10,7 +10,7 @@ from pathlib import Path
 import lxml.html
 from lxml.html import HtmlElement
 
-from nm_health.agencies import cdp
+from nm_health.agencies import forms
 from nm_health.agencies.cdp import SITE, Cells, Page, Session
 from nm_health.agencies.collect import Row, Saver, number, saved_rows, slugged, text, us_day
 from nm_health.agencies.forms import words
@@ -49,7 +49,7 @@ def fetch(saver: Saver, _since: date) -> None:
     for county in COUNTIES:
         path = f"{LIST}?COUNTY={county}"
         ask = partial(_county, saver, path)
-        cdp.once(saver, f"{FILE}-{county:03d}-{today}.json", f"{SITE}/{path}", ask)
+        forms.once(saver, f"{FILE}-{county:03d}-{today}.json", f"{SITE}/{path}", ask)
 
 
 def _county(saver: Saver, path: str) -> list[Row]:
@@ -59,7 +59,7 @@ def _county(saver: Saver, path: str) -> list[Row]:
     for _ in range(1, page.pages):
         page = session.press_picture(page, f"{PAGER}$_NextPage")
         rows += _rows(page)
-    cdp.expect_all(path, len(rows), page.total)
+    forms.expect_all(path, len(rows), page.total)
     return rows
 
 

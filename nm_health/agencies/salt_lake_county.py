@@ -8,7 +8,7 @@ from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
-from nm_health.agencies import cdp
+from nm_health.agencies import forms
 from nm_health.agencies.cdp import SITE, Cells, Page, Session, button
 from nm_health.agencies.collect import Row, Saver, groups, saved_rows, slugged, text, us_day
 from nm_health.agencies.forms import words
@@ -35,7 +35,7 @@ def fetch(saver: Saver, since: date) -> None:
     page = session.press(page, "VW_EST_PUBLICSearchButton$_Button", {"CODE_DESCRIPTIONFilter": page.choice(FOOD)})
     pages = _pages(session, page)
     listed = [(page, cells) for page in pages for cells in page.table("Establishment Name")]
-    cdp.expect_all(LIST, math.ceil(len(listed) / PAGE), len(pages))
+    forms.expect_all(LIST, math.ceil(len(listed) / PAGE), len(pages))
     _save(saver, PLACES, page.url, [_place(session, page, cells, since) for page, cells in listed])
 
 
@@ -75,7 +75,7 @@ def _save_violations(session: Session, history: Page, row: Cells, key: str) -> N
         page = session.press_for(history, button(row[""]), "Inspection Date", inspection["Date"])
         return [{**_words(cells), "Key": key} for cells in page.table("Observed Violations")]
 
-    cdp.once(session.saver, f"{CITED}-{key}.json", f"{SITE}/{LIST}", ask)
+    forms.once(session.saver, f"{CITED}-{key}.json", f"{SITE}/{LIST}", ask)
 
 
 def _place_id(place: Row) -> str:

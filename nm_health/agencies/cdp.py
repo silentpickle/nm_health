@@ -4,15 +4,14 @@
 Why: docs/DESIGN.md#many-agencies-one-database
 """
 
-import json
 import re
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 
 from lxml.html import HtmlElement
 
 from nm_health.agencies import forms
-from nm_health.agencies.collect import Row, Saver, SourceError
+from nm_health.agencies.collect import Saver
 from nm_health.agencies.forms import Form, WrongPageError, words
 
 SITE = "https://public.cdpehs.com"
@@ -111,22 +110,6 @@ class Session(forms.Session[Page]):
 
 def _filled(page: Page, typed: Mapping[str, str]) -> dict[str, str]:
     return {**page.filled(), **{CONTENT + name: value for name, value in typed.items()}}
-
-
-def once(saver: Saver, name: str, source: str, ask: Callable[[], list[Row]]) -> list[Row]:
-    """The rows ask() gives, saved as `name`, unless an earlier fetch saved them."""
-    body = saver.reuse(source, name)
-    if body is None:
-        body = json.dumps(ask()).encode()
-        saver.keep(body, name, source)
-    return list(json.loads(body))
-
-
-def expect_all(where: str, got: int, total: int) -> None:
-    """Stop when we hold another number of rows than the site says it has."""
-    if got != total:
-        msg = f"{where}: got {got} rows and the site says {total}"
-        raise SourceError(msg)
 
 
 def _expect(page: Page, label: str, value: str) -> None:

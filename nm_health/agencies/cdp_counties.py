@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
 
-from nm_health.agencies import cdp
+from nm_health.agencies import forms
 from nm_health.agencies.cdp import SITE, US_DATE, Cells, Page, Session, button
 from nm_health.agencies.collect import Row, Saver, SourceError, groups, saved_rows, slugged, text, us_day
 from nm_health.agencies.forms import lines, words
@@ -67,7 +67,7 @@ class County:
         for _ in range(1, page.pages):
             page = session.press_picture(page, "Pagination$_NextPage")
             rows += self._rows(session, page)
-        cdp.expect_all(self.path, len(rows), page.total)
+        forms.expect_all(self.path, len(rows), page.total)
         return rows
 
     def _rows(self, session: Session, page: Page) -> list[Row]:
@@ -89,7 +89,7 @@ class County:
                 for cited in _cited(shown)
             ]
 
-        cdp.once(session.saver, f"{CITED}-{_key(row)}.json", f"{SITE}/{self.path}", ask)
+        forms.once(session.saver, f"{CITED}-{_key(row)}.json", f"{SITE}/{self.path}", ask)
 
     def read(self, folder: Path) -> Iterator[Visit]:
         """One visit per inspection."""

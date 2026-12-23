@@ -1,6 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
 """Sites where every page is one big form, and every button sends the whole page back (ASP.NET Web Forms)."""
 
+import json
 import time
 import urllib.request
 from collections.abc import Callable, Mapping
@@ -12,7 +13,7 @@ from urllib.parse import urlencode
 import lxml.html
 from lxml.html import HtmlElement
 
-from nm_health.agencies.collect import TRUST, Saver, patiently
+from nm_health.agencies.collect import TRUST, Row, Saver, SourceError, patiently
 
 LINE_BREAK = "\u2028"
 Form = Mapping[str, str]
@@ -83,3 +84,19 @@ class Session[P: Page]:
         request = urllib.request.Request(url, form, {"User-Agent": self.user_agent})  # noqa: S310 - callers give https
         with self.opener.open(request, timeout=self.saver.timeout_seconds) as answer:
             return self.shown(answer.geturl(), answer.read())
+
+
+def once(saver: Saver, name: str, source: str, ask: Callable[[], list[Row]]) -> list[Row]:
+    """The rows ask() gives, saved as `name`, unless an earlier fetch saved them."""
+    body = saver.reuse(source, name)
+    if body is None:
+        body = json.dumps(ask()).encode()
+        saver.keep(body, name, source)
+    return list(json.loads(body))
+
+
+def expect_all(where: str, got: int, total: int) -> None:
+    """Stop when we hold another number of rows than the site says it has."""
+    if got != total:
+        msg = f"{where}: got {got} rows and the site says {total}"
+        raise SourceError(msg)

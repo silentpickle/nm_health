@@ -8,7 +8,7 @@ from datetime import date
 from functools import partial
 from pathlib import Path
 
-from nm_health.agencies import cdp
+from nm_health.agencies import forms
 from nm_health.agencies.cdp import SITE, US_DATE, Session
 from nm_health.agencies.collect import Row, Saver, number, saved_rows, text, us_day
 from nm_health.agencies.record import Agency, Visit
@@ -59,7 +59,7 @@ def fetch(saver: Saver, since: date) -> None:
     for county in COUNTIES:
         path = f"{LIST}?ESTTST_CTY={county}"
         ask = partial(_county, saver, path, dates)
-        cdp.once(saver, f"{FILE}-{county:03d}-{today}.json", f"{SITE}/{path}", ask)
+        forms.once(saver, f"{FILE}-{county:03d}-{today}.json", f"{SITE}/{path}", ask)
 
 
 def _county(saver: Saver, path: str, dates: dict[str, str]) -> list[Row]:
@@ -68,7 +68,7 @@ def _county(saver: Saver, path: str, dates: dict[str, str]) -> list[Row]:
     if not listed.total:
         return []
     rows = _rows(session.press_picture(listed, "CSVButton1").body)
-    cdp.expect_all(path, len(rows), listed.total)
+    forms.expect_all(path, len(rows), listed.total)
     return rows
 
 
