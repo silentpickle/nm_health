@@ -141,8 +141,8 @@ def _turn(session: Session, page: Page, number: int) -> Page:
 
 
 def _expect_page(page: Page, number: int) -> None:
-    pagers = page.tree.find_class("GridPager")
-    current = [words(span) for pager in pagers for span in pager.iter("span")]
+    pager = f"//table[@id='{GRID}']/tr[contains(@class, 'GridPager')]"  # not a place's own, inside its row
+    current = [words(span) for span in page.tree.xpath(f"{pager}//span")]
     if current != [str(number)]:
         msg = f"{page.url}: asked for page {number} and was shown {current}"
         raise WrongPageError(msg)

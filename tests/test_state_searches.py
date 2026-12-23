@@ -30,7 +30,8 @@ def _line(name: str, row: int, cited: str = "", compliance: str = "In", number: 
     violations = (
         f"""<a id="x_lnkViolations_{row}" href='javascript:Go(new Options("{_button(row)}", ""))'>{cited}</a>"""
     )
-    past = "<table><tr nonformattednameaddress='x'><td>1/1/2020</td></tr></table>"
+    pages = "<tr class='GridPager'><td><span>1</span></td></tr>"  # a long history has pages of its own
+    past = f"<table><tr nonformattednameaddress='x'><td>1/1/2020</td></tr>{pages}</table>"
     history = f'<a key="{number}" inspectionsequencekey="7">Past</a>' if number else ""
     cells = (place, "03/02/2026", "Regular", compliance, violations, history + past)
     return f"<tr nonformattednameaddress='{name}'>" + "".join(f"<td>{cell}</td>" for cell in cells) + "</tr>"
