@@ -162,7 +162,8 @@ computer. Nothing in it touches the live site or its daily job.
   these counties and states share one server, so they are fetched one after another, never at once.
 - **A dropped session is picked up again.** Salt Lake's part of the site names the session in every address and may drop
   it partway through an hours-long fetch. It then answers with an empty search page of a new session. Older pages still
-  work under the new session's name, so the button is pressed once more there.
+  work under the new session's name, so the button is pressed again there. Any page that doesn't show the place or day
+  asked for is treated like a lost connection: asked for again, and an error only if it stays wrong.
 - **A lost connection is waited out for about six minutes** (`RETRY_WAITS`) before a fetch gives up.
 - **The shared-site counties are asked a month at a time.** New inspections go on top of the list and push older ones
   to the next page. A closed month doesn't move while it is read.

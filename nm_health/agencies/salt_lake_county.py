@@ -56,13 +56,12 @@ def _words(cells: Cells) -> Row:
 
 def _place(session: Session, listed: Page, cells: Cells, since: date) -> Row:
     place = _words(cells)
-    history = session.press(listed, button(cells["Click to See Inspections"]))
-    facts = history.facts()
-    cdp.expect(facts.get("Name", ""), place["Establishment Name"])
+    name = place["Establishment Name"]
+    history = session.press_for(listed, button(cells["Click to See Inspections"]), "Name", name)
     recent = [row for row in history.table("Inspection Type") if us_day(_words(row), "Date") >= since.isoformat()]
     for row in recent:
         _save_violations(session, history, row, _key(place, _words(row)))
-    return {**place, "City/State/ZIP": facts["City/State/ZIP"], "Visits": [_words(row) for row in recent]}
+    return {**place, "City/State/ZIP": history.facts()["City/State/ZIP"], "Visits": [_words(row) for row in recent]}
 
 
 def _save_violations(session: Session, history: Page, row: Cells, key: str) -> None:
@@ -72,8 +71,7 @@ def _save_violations(session: Session, history: Page, row: Cells, key: str) -> N
         return
 
     def ask() -> list[Row]:
-        page = session.press(history, button(row[""]))
-        cdp.expect(page.facts()["Inspection Date"], inspection["Date"])
+        page = session.press_for(history, button(row[""]), "Inspection Date", inspection["Date"])
         return [{**_words(cells), "Key": key} for cells in page.table("Observed Violations")]
 
     cdp.once(session.saver, f"{CITED}-{key}.json", f"{SITE}/{LIST}", ask)

@@ -52,6 +52,10 @@ def _cells(row: HtmlElement) -> list[HtmlElement]:
     return [cell for cell in row if cell.tag in CELLS]
 
 
+class WrongPageError(ConnectionError):
+    """The site answered with another page than the button's. Like a lost connection, it is worth another try."""
+
+
 @dataclass(frozen=True)
 class Page:
     """One answer from the site."""
@@ -116,25 +120,31 @@ class Session:
 
     def press(self, page: Page, name: str, typed: Mapping[str, str] | None = None) -> Page:
         """What the page's button gives, after typing into its fields."""
-        return self._press(page, _filled(page, typed or {}) | {"__EVENTTARGET": CONTENT + name})
+        return self._ask(page.url, _filled(page, typed or {}) | {"__EVENTTARGET": CONTENT + name})
+
+    def press_for(self, page: Page, name: str, label: str, value: str) -> Page:
+        """What the button gives, which must show this fact: the site sometimes answers with a page without it."""
+        return self._ask(page.url, _filled(page, {}) | {"__EVENTTARGET": CONTENT + name}, (label, value))
 
     def press_picture(self, page: Page, name: str) -> Page:
         """What a button that is a picture gives; a browser sends where on it the click fell."""
-        return self._press(page, _filled(page, {f"{name}.x": "1", f"{name}.y": "1"}))
+        return self._ask(page.url, _filled(page, {f"{name}.x": "1", f"{name}.y": "1"}))
 
-    def _press(self, page: Page, form: Mapping[str, str]) -> Page:
-        """Press once more when the site had dropped our session: it starts another, where older pages still work."""
-        before = self.named
-        shown = self._ask(self._here(page.url), form)
-        return shown if self.named == before else self._ask(self._here(page.url), form)
-
-    def _here(self, url: str) -> str:
-        return SESSION.sub(f"(S({self.named}))", url)
-
-    def _ask(self, url: str, filled: Mapping[str, str] | None) -> Page:
-        page = patiently(lambda: self._send(url, None if filled is None else urlencode(filled).encode()))
+    def _ask(self, url: str, filled: Mapping[str, str] | None, fact: tuple[str, str] | None = None) -> Page:
+        page = patiently(lambda: self._answer(url, filled, fact))
         time.sleep(self.saver.pause_seconds)
+        return page
+
+    def _answer(self, url: str, filled: Mapping[str, str] | None, fact: tuple[str, str] | None) -> Page:
+        before = self.named
+        here = SESSION.sub(f"(S({before}))", url)
+        page = self._send(here, None if filled is None else urlencode(filled).encode())
         self.named = "".join(SESSION.findall(page.url))
+        if filled is not None and self.named != before:  # it began another session, where older pages still work
+            msg = f"{url}: the site dropped our session"
+            raise WrongPageError(msg)
+        if fact:
+            _expect(page, *fact)
         return page
 
     def _send(self, url: str, form: bytes | None) -> Page:
@@ -164,8 +174,8 @@ def expect_all(where: str, got: int, total: int) -> None:
         raise SourceError(msg)
 
 
-def expect(shown: str, expected: str) -> None:
-    """Stop when a button led to another record than its row's: the list moved while we read it."""
-    if shown != expected:
-        msg = f"pressed the button for {expected!r} and was shown {shown!r}"
-        raise SourceError(msg)
+def _expect(page: Page, label: str, value: str) -> None:
+    shown = page.facts().get(label, "")
+    if shown != value:
+        msg = f"pressed the button for {value!r} and was shown {shown!r}"
+        raise WrongPageError(msg)

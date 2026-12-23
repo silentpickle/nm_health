@@ -39,6 +39,7 @@ def saver(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> collect.Saver:
     """A saver into an empty folder, on a known day."""
     for module in (cdp_counties, kentucky, north_carolina):
         monkeypatch.setattr(module, "today_utc", lambda: TODAY)
+    monkeypatch.setattr(collect, "RETRY_WAITS", (0, 0))
     return collect.start(tmp_path / "agency", "test", 1, 0)
 
 
@@ -96,9 +97,9 @@ def test_press_sends_whole_form(saver: collect.Saver, monkeypatch: pytest.Monkey
 
 
 def test_dropped_session_pressed_again(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
-    """The site drops a session and shows the search page of a new one: the same button is pressed again there."""
+    """The site drops a session and shows the search page of a new one: the button is pressed again, twice if need be."""
     asked: list[str] = []
-    alive = iter(["one", "two", "two", "two"])  # the first press finds session one gone
+    alive = iter(["one", "two", "three", "three", "three"])  # the first press finds session one gone, the next two
 
     def send(_session: Session, url: str, _form: bytes | None) -> Page:
         asked.append(url)
@@ -110,7 +111,16 @@ def test_dropped_session_pressed_again(saver: collect.Saver, monkeypatch: pytest
     session.press(old, "Look$_Button")
     session.press(old, "Look$_Button")
     named = [url.partition("(S(")[2][: len("one")] for url in asked]
-    assert named == ["", "one", "two", "two"]
+    assert named == ["", "one", "two", "thr", "thr"]
+
+
+def test_wrong_page_asked_again(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A page without the place's name is asked for again, not taken as the place's."""
+    shown = iter([page(), page(cells("Name", "DINER"))])
+    sent = site(monkeypatch, lambda _pressed, _form: next(shown))
+    found = Session(saver).press_for(page(), "Look$_Button", "Name", "DINER")
+    assert found.facts() == {"Name": "DINER"}
+    assert len(sent) == len(["wrong", "right"])
 
 
 CAROLINA_FILE = (
@@ -272,7 +282,7 @@ def test_county_asks_only_for_cited(
 def test_county_wrong_inspection_stops(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """A button that shows another day's inspection ends the fetch."""
     _county_site(monkeypatch, "2/4/2026")
-    with pytest.raises(collect.SourceError, match="was shown '2/4/2026'"):
+    with pytest.raises(cdp.WrongPageError, match="was shown '2/4/2026'"):
         COUNTY.fetch(saver, SINCE)
 
 

@@ -3,8 +3,9 @@
 
 import gzip
 import json
+import ssl
 import urllib.parse
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from email.message import Message
 from pathlib import Path
 from urllib.error import HTTPError
@@ -90,6 +91,20 @@ def test_server_trouble_tried_again(saver: collect.Saver, monkeypatch: pytest.Mo
     asked = failing(monkeypatch, SERVER_DOWN, TRIES - 1)
     assert saver.get("https://example.test/a", "a") == b"done"
     assert len(asked) == TRIES
+
+
+@pytest.mark.usefixtures("saver")
+def test_garbled_connection_tried_again() -> None:
+    """A secure connection that breaks while the answer is read is made again."""
+    answers: Iterator[ssl.SSLError | bytes] = iter([ssl.SSLError("bad record mac"), b"done"])
+
+    def ask() -> bytes:
+        answer = next(answers)
+        if isinstance(answer, ssl.SSLError):
+            raise answer
+        return answer
+
+    assert collect.patiently(ask) == b"done"
 
 
 def test_lasting_server_trouble_raises(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:

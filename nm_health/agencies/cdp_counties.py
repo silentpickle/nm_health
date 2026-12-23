@@ -82,8 +82,7 @@ class County:
             return
 
         def ask() -> list[Row]:
-            shown = session.press(page, button(cells["View Inspections"]))
-            cdp.expect(shown.facts()[ON], row[ON])
+            shown = session.press_for(page, button(cells["View Inspections"]), ON, row[ON])
             return [
                 {**{SAME_AS.get(h, h): words(cell) for h, cell in cited.items()}, "Key": _key(row), "Link": shown.url}
                 for cited in _cited(shown)

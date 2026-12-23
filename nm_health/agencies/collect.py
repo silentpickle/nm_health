@@ -110,7 +110,7 @@ def patiently[T](ask: Callable[[], T]) -> T:
     for wait in RETRY_WAITS:
         try:
             return ask()
-        except (URLError, HTTPException, TimeoutError, ConnectionError) as error:
+        except (URLError, HTTPException, TimeoutError, ConnectionError, ssl.SSLError) as error:
             _raise_refusal(error)
             time.sleep(wait)
     return ask()
