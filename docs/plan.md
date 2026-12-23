@@ -3,7 +3,7 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-23.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 47 agencies in 29 states are loaded on David's Mac: 549,105 inspections of 352,914 places in the last
+**Where we are:** 48 agencies in 30 states are loaded on David's Mac: 554,092 inspections of 356,335 places in the last
 12 months. Only Albuquerque is on the public site.
 
 | Part | What it does | Steps | Now |
@@ -20,7 +20,7 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 |---|---|---|---|
 | 1 | Rhode Island, Omaha, Tucson, southwest Idaho, Detroit's suburbs | 6.1M | **Done** 2026-12-22 |
 | 2 | North Carolina, Kentucky, Salt Lake County, seven Illinois counties, Delaware County PA | 11.5M | **Downloading.** Loaded: North Carolina, Kentucky, Lee, Sangamon and St. Clair counties. Left: Peoria, McLean and Madison counties, Delaware County, Salt Lake County |
-| 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | 6.8M | **Downloading.** Loaded: Vermont. Left: the other five |
+| 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | 6.8M | **Downloading.** Loaded: Vermont, North Dakota. Left: Pennsylvania, Arkansas, South Dakota, Wyoming |
 | 4 | Philadelphia, DC, Tulsa, Camden, Montgomery and Bucks counties PA, Fargo | 5.2M | **Next.** Four big cities for one reader |
 | 5 | Alabama | 2.1M | Not started. One search per city returns everything |
 | 6 | Phoenix | 4.7M | Not started. Biggest single county left; slow, a page per permit |

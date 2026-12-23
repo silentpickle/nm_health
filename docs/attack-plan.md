@@ -7,10 +7,10 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **29 states already have something loaded**, six of them whole: Delaware, Florida, Mississippi, Rhode Island,
+- **30 states already have something loaded**, six of them whole: Delaware, Florida, Mississippi, Rhode Island,
   South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
-- **10 more, counting DC, can be built today** with nobody's permission: Arkansas, Connecticut, DC, Indiana, Montana,
-  New Jersey, North Dakota, Oklahoma, Utah and Wisconsin.
+- **9 more, counting DC, can be built today** with nobody's permission: Arkansas, Connecticut, DC, Indiana, Montana,
+  New Jersey, Oklahoma, Utah and Wisconsin.
 - **One more, Wyoming, is downloading. Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
@@ -127,7 +127,7 @@ vendor once could open more places than building any single reader.
 |  | [Buffalo (Erie County)](https://www.healthspace.com/Clients/NewYork/Erie/Erie_Live_Web.nsf) | Ask | HealthSpace |
 |  | [Suffolk County](https://www.suffolkcountyny.gov) | Ask | Blocks scripts |
 | **North Carolina** | [Whole state, county by county](https://public.cdpehs.com/NCENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=60) | Loaded | E. 77,940 food inspections in 12 months, with scores and letter grades. Buncombe (Asheville), Union, Halifax, Swain and Alexander counties have nothing there. |
-| **North Dakota** | [Whole state except cities with their own program](https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx) | Build | D. Reader written, downloading. The state promises only the two newest reports per place, but a year-old day still listed 26. |
+| **North Dakota** | [Whole state except cities with their own program](https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 4,987 inspections in 12 months. The state promises only the two newest reports per place, but a year-old day still listed 26. |
 |  | [Fargo](https://fargo-nd.healthinspections.us/fargo/) | Build | F |
 | **Ohio** | Cincinnati | Loaded | A |
 |  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Build | H. Two readers. Dayton asks for 10 seconds between requests. |
