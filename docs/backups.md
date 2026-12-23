@@ -10,6 +10,9 @@ uv run --env-file secrets.env nm-health agencies restore chicago    # bring one 
 
 Files are named `agencies/<agency>/<time of download>.tar`. A download still running is left out.
 
+First backup, 2026-12-23: 46 agencies, 182 MB. Vermont's was restored to another folder and came back the same, byte for
+byte. The key was refused when it tried to change a file, delete one, or open another project's bucket.
+
 ## The key (once)
 
 1. In Cloudflare, open **R2**, then **Manage** next to **API Tokens**, then **Create Account API token**.
