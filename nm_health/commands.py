@@ -85,9 +85,19 @@ def cmd_site(_args: argparse.Namespace) -> None:
     _list_unreadable(rebuilt.reports, settings.unreadable_list)
 
 
+def _left_off(report: Report) -> list[str]:
+    """What the site left out of one report, one line each: the whole report, or each part set aside."""
+    if report.problem:
+        return [f"{report.file}: {report.problem}"]
+    return [
+        f"{report.file}: set aside {doubt.printed!r}, {len(doubt.rows)} inspection(s), {doubt.closures} closure(s): {doubt.why}"
+        for doubt in report.set_aside
+    ]
+
+
 def _list_unreadable(reports: tuple[Report, ...], path: Path) -> None:
-    """Write (and say) which reports the site left out, one "file: why" per line; an empty file when none."""
-    lines = [f"{report.file}: {report.problem}" for report in reports if report.problem]
+    """Write (and say) what the site left out, one "file: why" per line; an empty file when nothing."""
+    lines = [line for report in reports for line in _left_off(report)]
     path.write_text("".join(f"{line}\n" for line in lines), encoding="utf-8")
     for line in lines:
         _say(f"Left off the site, unreadable: {line}")

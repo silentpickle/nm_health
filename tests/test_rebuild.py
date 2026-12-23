@@ -20,6 +20,7 @@ from nm_health.rebuild import (
     LAYOUT_CURRENT,
     LAYOUT_UNREADABLE,
     NO_KNOWN_LAYOUT,
+    Reading,
     merge_feed,
     parse_report,
     permit_line_pages,
@@ -89,7 +90,7 @@ def test_later_report_wins(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     monkeypatch.setattr(
         rebuild_module,
         "parse_report",
-        lambda pdf: (LAYOUT_CURRENT, [inspection(statuses[pdf.name], pdf.name)]),
+        lambda pdf: Reading(LAYOUT_CURRENT, [inspection(statuses[pdf.name], pdf.name)]),
     )
 
     rebuilt = rebuild(settings)
@@ -103,13 +104,13 @@ def test_later_report_wins(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
 def test_unknown_layout_skipped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A PDF that is neither layout yields no inspections and is reported as unreadable."""
     monkeypatch.setattr(rebuild_module, "report_text", lambda _pdf: "a menu, not an inspection report")
-    assert parse_report(tmp_path / "menu.pdf") == (LAYOUT_UNREADABLE, [])
+    assert parse_report(tmp_path / "menu.pdf") == Reading(LAYOUT_UNREADABLE, [], NO_KNOWN_LAYOUT)
 
 
 LAYOUT_PROBLEM = "week.pdf: Row above a column header is not 'NAME - ADDRESS': 'Page 1 of 22'"
 
 
-def refuse(pdf: Path) -> tuple[str, list[Inspection]]:
+def refuse(pdf: Path) -> Reading:
     """A parse that meets a layout it does not know."""
     raise SummaryLayoutError(LAYOUT_PROBLEM.replace("week.pdf", pdf.name))
 
@@ -118,14 +119,14 @@ def refuse(pdf: Path) -> tuple[str, list[Inspection]]:
 def test_unreadable_report_skipped_and_named(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A report the summary reader refuses yields no inspections and the reason, instead of stopping the run."""
     monkeypatch.setattr(rebuild_module, "parse_report", refuse)
-    assert read_report(tmp_path / "week.pdf") == (LAYOUT_UNREADABLE, [], LAYOUT_PROBLEM)
+    assert read_report(tmp_path / "week.pdf") == Reading(LAYOUT_UNREADABLE, [], LAYOUT_PROBLEM)
 
 
 @pytest.mark.usefixtures("files_on_hand")
 def test_unknown_layout_named(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A PDF that is neither layout is named as such."""
     monkeypatch.setattr(rebuild_module, "report_text", lambda _pdf: "a menu, not an inspection report")
-    assert read_report(tmp_path / "menu.pdf") == (LAYOUT_UNREADABLE, [], NO_KNOWN_LAYOUT)
+    assert read_report(tmp_path / "menu.pdf") == Reading(LAYOUT_UNREADABLE, [], NO_KNOWN_LAYOUT)
 
 
 @pytest.mark.usefixtures("files_on_hand")
@@ -143,7 +144,7 @@ def test_one_unreadable_report_leaves_the_rest(tmp_path: Path, monkeypatch: pyte
     monkeypatch.setattr(
         rebuild_module,
         "parse_report",
-        lambda pdf: refuse(pdf) if pdf.name == "week.pdf" else (LAYOUT_CURRENT, [good]),
+        lambda pdf: refuse(pdf) if pdf.name == "week.pdf" else Reading(LAYOUT_CURRENT, [good]),
     )
     rebuilt = rebuild(settings)
     assert [i.report_file for i in rebuilt.inspections] == ["good.pdf"]
@@ -164,7 +165,7 @@ def test_dated_report_reading_nothing_is_flagged(tmp_path: Path, monkeypatch: py
             {"file": "undated.pdf", "sha256": "b", "seen_at": "2025-03-10"},
         ],
     )
-    monkeypatch.setattr(rebuild_module, "parse_report", lambda _pdf: (LAYOUT_CURRENT, []))
+    monkeypatch.setattr(rebuild_module, "parse_report", lambda _pdf: Reading(LAYOUT_CURRENT, []))
     assert [(r.file, r.layout, r.problem) for r in rebuild(settings).reports] == [
         ("undated.pdf", LAYOUT_CURRENT, ""),
         ("dated.pdf", LAYOUT_UNREADABLE, EMPTY_SUMMARY),
@@ -274,9 +275,9 @@ def test_amended_status_and_dba_and_window(tmp_path: Path, monkeypatch: pytest.M
     old = replace(inspection("Approved", "first.pdf"), inspection_id="OLD", date="2025-01-02")
     statuses = {"first.pdf": "Approved", "amended.pdf": "Conditional Approved"}
 
-    def parsed(pdf: Path) -> tuple[str, list[Inspection]]:
+    def parsed(pdf: Path) -> Reading:
         current = replace(inspection(statuses[pdf.name], pdf.name), name="ACME LLC DBA TEST CAFE")
-        return LAYOUT_CURRENT, [current, old]
+        return Reading(LAYOUT_CURRENT, [current, old])
 
     monkeypatch.setattr(rebuild_module, "parse_report", parsed)
     (only,) = rebuild(settings, date(2025, 11, 9)).inspections

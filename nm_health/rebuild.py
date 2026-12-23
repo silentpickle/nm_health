@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from nm_health.feed import FeedRecord, load_records
 from nm_health.identity import normalized_address, split_dba
@@ -18,7 +18,7 @@ from nm_health.ingest.parser import InspectionReportParser
 from nm_health.ingest.pdf_pages import UnreadablePdfError, misnumbered_page, missing_pages, page_texts
 from nm_health.ingest.summary import SummaryLayoutError
 from nm_health.legacy_parser import is_legacy, parse_legacy
-from nm_health.model import Inspection, Violation
+from nm_health.model import Inspection, SetAside, Violation
 from nm_health.settings import Settings
 from nm_health.tags import tagged
 
@@ -50,6 +50,16 @@ class Report:
     amended_on: str | None = None  # the date the header says it was amended, as printed
     letterhead: bool = False  # page 1 carries the Environmental Health Department letterhead
     problem: str = ""  # why an unreadable report could not be read; it is skipped, and the site build flags it
+    set_aside: tuple[SetAside, ...] = ()  # parts of a readable report left off the lists, shown as printed
+
+
+class Reading(NamedTuple):
+    """What reading one report gave."""
+
+    layout: str
+    inspections: list[Inspection]
+    problem: str = ""  # why it can't be read; it then has no inspections
+    set_aside: tuple[SetAside, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -112,19 +122,20 @@ def permit_line_pages(text: str) -> dict[str, int]:
     return pages
 
 
-def parse_report(pdf: Path) -> tuple[str, list[Inspection]]:
-    """(layout, inspections) for one archived PDF, choosing the parser by its text."""
+def parse_report(pdf: Path) -> Reading:
+    """One archived PDF's reading, choosing the parser by its text."""
     text = report_text(pdf)
     if is_legacy(text):
-        return LAYOUT_LEGACY, parse_legacy(text, pdf.name)
+        return Reading(LAYOUT_LEGACY, parse_legacy(text, pdf.name))
     if CURRENT_MARKER not in text:
         LOG.warning("%s: %s, skipped", pdf.name, NO_KNOWN_LAYOUT)
-        return LAYOUT_UNREADABLE, []
+        return Reading(LAYOUT_UNREADABLE, [], NO_KNOWN_LAYOUT)
     if missing := missing_pages(pdf):
         msg = f"{pdf.name}: {missing}"
         raise UnreadablePdfError(msg)
     parsed = InspectionReportParser(pdf).parse()
-    return LAYOUT_CURRENT, [_from_current(raw, pdf.name) for raw in parsed["inspections"]]
+    inspections = [_from_current(raw, pdf.name) for raw in parsed["inspections"]]
+    return Reading(LAYOUT_CURRENT, inspections, set_aside=tuple(parsed["set_aside"]))
 
 
 def file_problem(pdf: Path) -> str:
@@ -134,35 +145,36 @@ def file_problem(pdf: Path) -> str:
     return misnumbered_page(pdf)
 
 
-def read_report(pdf: Path) -> tuple[str, list[Inspection], str]:
-    """(layout, inspections, problem): one report that can't be read is skipped and named, never fatal to the run.
+def _refused(pdf: Path, problem: str) -> Reading:
+    LOG.error("%s skipped: %s", pdf.name, problem)
+    return Reading(LAYOUT_UNREADABLE, [], problem)
+
+
+def read_report(pdf: Path) -> Reading:
+    """One report's reading; one that can't be read is skipped and named, never fatal to the run.
 
     Why: docs/DESIGN.md#one-bad-report-never-stops-the-site
     """
     try:
         problem = file_problem(pdf)
-        layout, inspections = (LAYOUT_UNREADABLE, []) if problem else parse_report(pdf)
+        return _refused(pdf, problem) if problem else parse_report(pdf)
     except (SummaryLayoutError, UnreadablePdfError) as error:
-        problem = str(error)
-    if problem:
-        LOG.error("%s skipped: %s", pdf.name, problem)
-        return LAYOUT_UNREADABLE, [], problem
-    return layout, inspections, NO_KNOWN_LAYOUT if layout == LAYOUT_UNREADABLE else ""
+        return _refused(pdf, str(error))
 
 
-def _read_entry(settings: Settings, entry: dict[str, Any]) -> tuple[str, list[Inspection], str]:
+def _read_entry(settings: Settings, entry: dict[str, Any]) -> Reading:
     """read_report, and a dated current-layout report that reads no inspections is unreadable, not a quiet week."""
-    layout, inspections, problem = read_report(settings.archive_dir / str(entry["file"]))
-    if layout == LAYOUT_CURRENT and not inspections and entry.get("week_end"):
-        return LAYOUT_UNREADABLE, [], EMPTY_SUMMARY
-    return layout, inspections, problem
+    reading = read_report(settings.archive_dir / str(entry["file"]))
+    if reading.layout == LAYOUT_CURRENT and not reading.inspections and entry.get("week_end"):
+        return Reading(LAYOUT_UNREADABLE, [], EMPTY_SUMMARY)
+    return reading
 
 
 def _order_key(entry: dict[str, Any]) -> tuple[str, str]:
     return (str(entry.get("week_end") or ""), str(entry.get("seen_at") or ""))
 
 
-def _report(entry: dict[str, Any], layout: str, count: int, problem: str) -> Report:
+def _report(entry: dict[str, Any], reading: Reading) -> Report:
     return Report(
         file=str(entry["file"]),
         sha256=str(entry["sha256"]),
@@ -170,11 +182,12 @@ def _report(entry: dict[str, Any], layout: str, count: int, problem: str) -> Rep
         week_end=entry.get("week_end"),
         source=str(entry.get("source", "")),
         seen_at=str(entry.get("seen_at", "")),
-        layout=layout,
-        inspections=count,
+        layout=reading.layout,
+        inspections=len(reading.inspections),
         amended_on=entry.get("amended_on"),
         letterhead=bool(entry.get("letterhead", False)),
-        problem=problem,
+        problem=reading.problem,
+        set_aside=reading.set_aside,
     )
 
 
@@ -250,9 +263,9 @@ def rebuild(settings: Settings, since: date | None = None, *, feed_details: bool
     latest: dict[tuple[str, str], Inspection] = {}
     reports: list[Report] = []
     for entry in entries:
-        layout, inspections, problem = _read_entry(settings, entry)
-        reports.append(_report(entry, layout, len(inspections), problem))
-        for inspection in map(_prepare, inspections):
+        reading = _read_entry(settings, entry)
+        reports.append(_report(entry, reading))
+        for inspection in map(_prepare, reading.inspections):
             key = (inspection.inspection_id, inspection.date)
             latest[key] = _supersede(latest.get(key), inspection)
     cutoff = (since or date.min).isoformat()

@@ -19,16 +19,18 @@ what the document declares instead of guessing from the look of text lines:
   rows: column header, place, permit, inspection. It reads an inspection's cells by the column header's titles, so
   an inserted or reordered column reads right. Spacing, line wrapping and page breaks don't matter. A footer can't
   come between a place and its column headers, because the footer isn't in the table.
-- **Every summary row is accounted for.** A row is text, a column header, a permit or an inspection; any other row
-  refuses the report, since passing it over could lose a closure. Text just above a column header *or a permit* names
-  the place: the Dec 13-19 2026 report printed STRIPES BURRITO CO without its column header, and its inspection would
-  have been filed under STRIPES BURRITO LLC, the place above.
-- **The name ends at the only dash that can end it**: one with a street number after it, however it is spaced or
-  typed; with several, the only spaced one. If that still leaves two, the report is refused, not guessed. On the
-  status feed's 3,950 places (name and address in separate fields) "the only dash" was never wrong.
-- **The report checks itself.** Each inspection's detail block repeats its place above the "Date: ... #: ID" line.
-  An inspection filed under a place its own block doesn't name (street number, street, first word of the name) is
-  refused (`nm_health/ingest/crosscheck.py`).
+- **Every summary row is accounted for.** A row is text, a column header, a permit or an inspection. Any other row is
+  set aside and named (next section), since passing it over could lose a closure. Text just above a column header *or a
+  permit* names the place: the Dec 13-19 2026 report printed STRIPES BURRITO CO without its column header, and its
+  inspection would have been filed under STRIPES BURRITO LLC, the place above. A row must have as many cells as its
+  header: some programs leave an empty cell out of the tags, and every later value then shifts into its neighbour.
+- **The name ends at a dash with a blank beside it and a street number after it**, whichever dash it is. None, or two,
+  and the place is set aside, not guessed. On the status feed's 3,950 places (name and address in separate fields)
+  that splits 3,946 right, none wrong and refuses 4. "The first dash before a digit" gets 21 wrong.
+- **The report checks itself.** Each inspection's detail block repeats its place and result by its ID. An inspection
+  filed under a place its own block doesn't name (street number, street, first word of the name), or a closure on only
+  one of the two pages, is set aside (`nm_health/ingest/crosscheck.py`). So is a detail block the table has no row for,
+  when there are more blocks than rows.
 - **Everything else: text by position, artifacts dropped.** `page_texts` gives each page's lines top to bottom, with a
   blank line where the vertical gap is wider than half a line (the detail parser splits paragraphs on blank lines),
   and leaves out every `Artifact`-tagged object.
@@ -40,16 +42,15 @@ what the document declares instead of guessing from the look of text lines:
   each say "of 33", so the total isn't checked there. In a tagged PDF, a page number printed as content (not marked
   as decoration) is refused too: it would end up inside observations. An untagged PDF makes no such promise.
 
-**Rejected:**
+**Rejected** (35 tools were run side by side in December 2026; scores and reasons in [PDF reading](pdf-reading.md)):
 
-- *pdftotext (poppler) + regexes on its layout text*, what we had. The row regex needed two or more spaces between
-  columns, and the place header had to be the line just above the column header. It broke three times in two
-  weeks: curly apostrophes, parentheses, then a page footer that landed between a place and its rows (Nov 22-28
-  2026). It also silently dropped a row whose Page # cell was blank (Whataburger, Dec 30 2025), and wrote "Page 8 of
-  22" into inspectors' observations.
-- *pdfplumber with the same regexes*: its layout text spaces columns differently, so 11 of 16 reports misread.
-  Swapping the extractor under spacing-sensitive regexes only moves the brittleness.
-- *pypdf*: its layout mode places the footer exactly as pdftotext does. Its plain mode loses the columns.
+- *A different library.* PDFium's tag interface is as right and 20 times faster, but takes about 80 lines of C calls to
+  use, and no past failure but one came from the library. The rest were our own reading of correct text.
+- *pdftotext (poppler) + regexes on its layout text*, what we had. It broke three times in two weeks: curly
+  apostrophes, parentheses, then a page footer between a place and its rows (Nov 22-28 2026). It also silently dropped a
+  row whose Page # cell was blank (Whataburger, Dec 30 2025).
+- *Table finders, layout models, OCR and local language models*: slower, heavier, and each gets some rows wrong here.
+- *An address parser (usaddress, libpostal) to split the name*: both guess, and are wrong more often than the dash.
 - *Tags for the detail pages too*: Word's auto-tagging there is out of order (observations before their bullet,
   headings repeated). The same goes for content-stream order (`use_text_flow`). Position order is right on those pages.
 - *Cropping a bottom margin*: an observation's last line can share the footer's baseline.
@@ -68,15 +69,36 @@ path, size and modification time. The site build takes about a minute; the test 
 rebuild. Truncated, empty, an HTML page, password-locked, tags stripped or emptied, footer not marked as decoration,
 first, last or detail pages dropped, pages reversed or duplicated, rotated, scanned to images, 20 KB zeroed, file
 missing. Each must be skipped with its reason; the two plain re-saves (pypdf, PDFium) must read exactly as the
-original. Layout changes at the row level (`tests/test_summary.py`, R1-R6) must read right or refuse.
+original. Layout changes at the row level (`tests/test_summary.py`, `tests/test_set_aside.py`) must read right, be set
+aside, or refuse.
 
 Sources: [PDF reader](../nm_health/ingest/pdf_pages.py), [summary reader](../nm_health/ingest/summary.py),
-[detail parser](../nm_health/ingest/parser.py).
+[cross-check](../nm_health/ingest/crosscheck.py), [detail parser](../nm_health/ingest/parser.py).
 
 If a future report is not tagged, `table_rows` returns no rows. A dated current-layout report that reads no
 inspections counts as unreadable (`rebuild.EMPTY_SUMMARY`), so the next section's alert names it rather than the site
 showing an empty week. The one undated Feb 2025 report has no summary table at all and has always read none. It stays
 as it is.
+
+## One odd row never hides the week
+
+A row or place that can't be read for sure is **set aside**: kept off every list and count, and shown on the page as
+the city printed it, with its results. The rest of the week shows as usual. Before this (Dec 2026), one missing space
+hid 51 inspections and two closures.
+
+- What is set aside is a `SetAside` (the place as printed, its rows as printed, and why). A bad place row takes all its
+  rows with it; a bad inspection row goes alone.
+- The time-range pages whose dates touch the report print it above the lists and count its closures. If it may be about
+  a place we know, that place's own page says so, since the status shown there may no longer be the latest.
+- It is listed in `unreadable_list`, so the site run still fails after deploying and the daily alert opens an issue.
+- The whole report is refused when the damage has no clear edge: a row before any place or column header, a column
+  header missing a title, or more than a quarter of the inspections in doubt (`parser.SET_ASIDE_SHARE`): that is a new
+  layout, not an odd row.
+
+Getting a place wrong is still worse than leaving it out. This changes only how much is left out.
+
+Sources: [summary reader](../nm_health/ingest/summary.py), [detail parser](../nm_health/ingest/parser.py),
+[notice](../nm_health/site_aside.py).
 
 ## One bad report never stops the site
 
@@ -91,8 +113,7 @@ which also covers a failure inside pdfplumber's tag reader) at the one call that
 - `site.yml` deploys anyway, then its `unreadable` job fails the run and lists the reports. `collect.yml`'s alert
   opens (or comments on) the "Daily collect is failing" issue.
 
-The summary reader still raises on a layout it does not know, rather than filing rows under the wrong place. Getting a
-place wrong is worse than leaving a week out. What changed is the scope of a failure: one week, flagged, instead of
+The summary reader still raises on a layout it does not know, rather than filing rows under the wrong place. What changed is the scope of a failure: one week, flagged, instead of
 the whole site going stale. Before this (Dec 3-5 2026), one unreadable week kept every page frozen for three days.
 
 Sources: [report rebuild](../nm_health/rebuild.py), [view model](../nm_health/viewmodel.py),

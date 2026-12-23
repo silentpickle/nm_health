@@ -4,8 +4,9 @@
 The rows come from the PDF's own table tags (nm_health.ingest.pdf_pages.table_rows), one string per cell, so nothing
 here depends on spacing, line wrapping or page footers. Every row must be of a known kind: text (one cell), column
 header, permit or inspection. Text just above a column header or a permit names the place. An inspection row's cells
-are read by the last column header's titles, not by position. Anything else is a SummaryLayoutError, never a row
-passed over or filed under the place above.
+are read by the last column header's titles, not by position. What can't be read for sure is set aside, as printed:
+the one row, or the one place with all its rows. SummaryLayoutError is for a table whose layout isn't known at all.
+Nothing is passed over, or filed under the place above.
 
 Why: docs/DESIGN.md#reading-the-pdfs
 """
@@ -13,10 +14,14 @@ Why: docs/DESIGN.md#reading-the-pdfs
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from typing import TypedDict
+from typing import NamedTuple, TypedDict
+
+from nm_health.model import SetAside
 
 COLUMN_HEADER = "Inspection Date"  # first cell of the column-header row above each place's inspections
-NAME_END_RE = re.compile(r"(?<=\S)\s*[-\u2013\u2014]\s*(?=\d)")  # a dash, however spaced, before a street number
+# A dash that could end a place's name: a street number after it, and a blank on one side at least. One inside a word
+# ("158-159 TABASCO", unit "B-5") never does.
+NAME_END_RE = re.compile(r"(?<=\S)(?:\s+[-\u2013\u2014]\s*|[-\u2013\u2014]\s+)(?=\d)")
 PERMIT_RE = re.compile(
     r"^(.*?)\(Permit\s*#\s*-\s*([A-Za-z0-9-]+)\)\s*-\s*Operational\s*Status\s*[-–]\s*([A-Za-z]+)",  # noqa: RUF001 - the PDF prints an en dash
     re.IGNORECASE,
@@ -68,29 +73,21 @@ class SummaryRecord(TypedDict):
     raw: str
 
 
+class SummaryReading(NamedTuple):
+    """The table's inspections, and what was set aside because it couldn't be read for sure."""
+
+    records: list[SummaryRecord]
+    set_aside: list[SetAside]
+
+
 def _filled(cells: list[str]) -> list[str]:
     return [cell for cell in cells if cell]
 
 
-def _name_ends(text: str) -> list[re.Match[str]]:
-    """The dashes that could end the name: every one before a digit, or only the spaced ones when there are several."""
-    ends = list(NAME_END_RE.finditer(text))
-    spaced = [end for end in ends if end[0][0].isspace() and end[0][-1].isspace()]
-    return spaced if len(ends) > 1 and spaced else ends
-
-
-def place_from(cells: list[str], source: str = "") -> SummaryPlace:
-    """The place named by the text above its rows; `source` names the report in the error."""
-    text = " | ".join(_filled(cells))
-    ends = _name_ends(text)
+def _place_problem(ends: list[re.Match[str]]) -> str:
     if not ends:
-        msg = f"{source}: Row above a column header is not 'NAME - ADDRESS': {text!r}"
-        raise SummaryLayoutError(msg)
-    if len(ends) > 1:
-        msg = f"{source}: Place row has more than one place where the name could end: {text!r}"
-        raise SummaryLayoutError(msg)
-    (end,) = ends
-    return {"name": text[: end.start()].strip(), "address": text[end.end() :].strip()}
+        return "the row naming the place is not 'NAME - ADDRESS'"
+    return "the row naming the place has more than one dash that could end the name" if len(ends) > 1 else ""
 
 
 def permit_from(cells: list[str]) -> SummaryPermit | None:
@@ -132,17 +129,20 @@ def _is_inspection(cells: list[str]) -> bool:
     return bool(filled) and DATE_RE.match(filled[0]) is not None
 
 
-def record_from(
-    cells: list[str], columns: Columns, place: SummaryPlace | None, permit: SummaryPermit | None, source: str = ""
-) -> SummaryRecord:
-    """One inspection row's record, its cells read by the column header's titles; no place above it is an error."""
-    raw = "  ".join(_filled(cells))
-    if place is None:
-        msg = f"{source}: Inspection row before any place header: {raw!r}"
-        raise SummaryLayoutError(msg)
-    if not columns:
-        msg = f"{source}: Inspection row before any column header: {raw!r}"
-        raise SummaryLayoutError(msg)
+def _printed(cells: list[str]) -> str:
+    return "  ".join(_filled(cells))
+
+
+def _row_problem(cells: list[str], columns: Columns, width: int) -> str:
+    """Why a row's cells can't be told apart, or "": a missing cell would shift every later one into its neighbour."""
+    if len(cells) != width:
+        return f"the row has {len(cells)} cells under a header of {width}"
+    blank = [REQUIRED_COLUMNS[field] for field in ("id_num", "status") if not _cell(cells, columns, field)]
+    return f"the row's {blank[0]} is blank" if blank else ""
+
+
+def record_from(cells: list[str], columns: Columns, place: SummaryPlace, permit: SummaryPermit | None) -> SummaryRecord:
+    """One inspection row's record, its cells read by the column header's titles."""
     number = PAGE_NUMBER_RE.search(_cell(cells, columns, "page"))
     return {
         "establishment": place,
@@ -152,15 +152,17 @@ def record_from(
         "type": _cell(cells, columns, "type"),
         "status": _cell(cells, columns, "status"),
         "page_num": int(number[0]) if number else None,
-        "raw": raw,
+        "raw": _printed(cells),
     }
 
 
-def _refuse_unread_permit(filled: list[str], source: str) -> None:
-    """A row that names a permit but doesn't read as one: its permit and operational status would be lost."""
-    if any(PERMIT_MENTION in cell.casefold() for cell in filled):
-        msg = f"{source}: Permit row in a form the reader doesn't know: {' | '.join(filled)!r}"
-        raise SummaryLayoutError(msg)
+@dataclass
+class _Doubt:
+    """A place that can't be read for sure: its rows gather here until the next place."""
+
+    printed: str
+    why: str
+    rows: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -168,58 +170,96 @@ class _Table:
     """What has been read so far, and what the next row belongs to."""
 
     source: str
+    printed: str = ""  # the open place as printed; "" before the first
     place: SummaryPlace | None = None
     permit: SummaryPermit | None = None
     columns: Columns = field(default_factory=dict)
-    heading: list[str] = field(default_factory=list)  # a text row not yet known to name a place
+    width: int = 0  # cells in the last column header
+    heading: str = ""  # a text row not yet known to name a place
     rowless: bool = False  # the place is open and has no inspection rows yet
     records: list[SummaryRecord] = field(default_factory=list)
+    doubts: list[_Doubt] = field(default_factory=list)
+    doubt: _Doubt | None = None  # the open place's, when it can't be read for sure
+
+
+def _refuse(table: _Table, what: str, printed: str) -> None:
+    msg = f"{table.source}: {what}: {printed!r}"
+    raise SummaryLayoutError(msg)
+
+
+def _doubt_place(table: _Table, printed: str, why: str) -> None:
+    table.printed, table.place, table.doubt = printed, None, _Doubt(printed, why)
+    table.doubts.append(table.doubt)
 
 
 def _open_place(table: _Table) -> None:
-    table.place, table.heading, table.rowless = place_from(table.heading, table.source), [], True
+    text, table.heading, table.rowless = table.heading, "", True
+    ends = list(NAME_END_RE.finditer(text))
+    if problem := _place_problem(ends):
+        _doubt_place(table, text, problem)
+        return
+    (end,) = ends
+    table.printed, table.doubt = text, None
+    table.place = {"name": text[: end.start()].strip(), "address": text[end.end() :].strip()}
 
 
 def _on_columns(table: _Table, cells: list[str]) -> None:
     if table.heading or not table.rowless:  # else its permit line, printed first, already opened the place
         _open_place(table)
-    table.columns = columns_from(cells, table.source)
+    table.columns, table.width = columns_from(cells, table.source), len(cells)
 
 
-def _on_permit(table: _Table, permit: SummaryPermit) -> None:
+def _on_permit(table: _Table, cells: list[str], permit: SummaryPermit | None) -> None:
     if table.heading:
         _open_place(table)
     table.permit = permit
+    if permit is None:  # its rows would lose their permit and operational status, or keep the last place's
+        _doubt_place(table, table.printed, f"its permit row is in a form the reader doesn't know: {_printed(cells)!r}")
 
 
 def _on_inspection(table: _Table, cells: list[str]) -> None:
-    if table.heading and table.place is not None:
-        msg = f"{table.source}: Text just above an inspection row may name its place: {' | '.join(table.heading)!r}"
-        raise SummaryLayoutError(msg)
-    table.records.append(record_from(cells, table.columns, table.place, table.permit, table.source))
+    printed = _printed(cells)
+    if not table.printed:
+        _refuse(table, "Inspection row before any place header", printed)
+    if not table.columns:
+        _refuse(table, "Inspection row before any column header", printed)
+    if table.heading:
+        _doubt_place(table, table.heading, "text just above an inspection row may name its place")
+        table.heading = ""
     table.rowless = False
+    if table.doubt is not None:
+        table.doubt.rows.append(printed)
+        return
+    if problem := _row_problem(cells, table.columns, table.width):
+        table.doubts.append(_Doubt(table.printed, problem, [printed]))
+        return
+    if table.place is not None:
+        table.records.append(record_from(cells, table.columns, table.place, table.permit))
+
+
+def _on_unknown(table: _Table, cells: list[str]) -> None:
+    if not table.columns:
+        _refuse(table, "Row of a kind the reader doesn't know", " | ".join(_filled(cells)))
+    table.doubts.append(
+        _Doubt(table.heading or table.printed, "a row of a kind the reader doesn't know", [_printed(cells)])
+    )
 
 
 def _read_row(table: _Table, cells: list[str]) -> None:
-    filled = _filled(cells)
+    filled, permit = _filled(cells), permit_from(cells)
     if filled[0] == COLUMN_HEADER:
         _on_columns(table, cells)
-        return
-    permit = permit_from(cells)
-    if permit is not None:
-        _on_permit(table, permit)
-        return
-    _refuse_unread_permit(filled, table.source)
-    if _is_inspection(cells):
+    elif permit is not None or any(PERMIT_MENTION in cell.casefold() for cell in filled):
+        _on_permit(table, cells, permit)
+    elif _is_inspection(cells):
         _on_inspection(table, cells)
-        return
-    if len(filled) > 1:
-        msg = f"{table.source}: Row of a kind the reader doesn't know: {' | '.join(filled)!r}"
-        raise SummaryLayoutError(msg)
-    table.heading = filled
+    elif len(filled) > 1:
+        _on_unknown(table, cells)
+    else:
+        table.heading = filled[0]
 
 
-def read_summary(rows: Iterable[list[str]], source: str = "") -> list[SummaryRecord]:
+def read_summary(rows: Iterable[list[str]], source: str = "") -> SummaryReading:
     """The inspection rows of the summary table, each with its place and the permit listed above it.
 
     `source` (the report's file name) starts every SummaryLayoutError message, so a failed run names the PDF.
@@ -230,4 +270,4 @@ def read_summary(rows: Iterable[list[str]], source: str = "") -> list[SummaryRec
     for cells in rows:
         if _filled(cells):
             _read_row(table, cells)
-    return table.records
+    return SummaryReading(table.records, [SetAside(d.printed, tuple(d.rows), d.why) for d in table.doubts if d.rows])

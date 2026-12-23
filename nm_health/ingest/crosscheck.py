@@ -1,5 +1,5 @@
 # Copyright (c) 2026 nm_health contributors
-"""Does an inspection's own detail block name the place the summary table files it under?
+"""Does an inspection's own detail block agree with the summary table: the place, and whether it was a closure?
 
 Why: docs/DESIGN.md#reading-the-pdfs
 """
@@ -30,3 +30,19 @@ def names_place(heading: str, name: str, address: str) -> bool:
     printed, street = _words(heading), _words(address)[:STREET_WORDS]
     telling = [*name_core(name), *_words(name)][:1]
     return bool(street) and _has_run(printed, street) and all(word in printed for word in telling)
+
+
+def _is_closure(result: str) -> bool:
+    return "closure" in result.casefold()
+
+
+def disagreement(name: str, address: str, status: str, heading: str, result: str) -> str:
+    """Why a summary row can't be trusted, given its detail block's heading and result; "" when they agree.
+
+    Other results may differ between the two pages (Nov 8-14 2026 has one), and the summary's is kept.
+    """
+    if not names_place(heading, name, address):
+        return f"its detail block is headed {heading!r}"
+    if _is_closure(status) != _is_closure(result):
+        return f"the summary table says {status!r}, its detail block {result!r}"
+    return ""

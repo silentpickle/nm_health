@@ -1,8 +1,8 @@
 # Rebuild the static site from every archived PDF and publish it to GitHub Pages.
 # Runs on pushes to main, by hand, and from collect.yml after it archives a new report (pushes made by a workflow's
 # own token don't start other workflows, so collect.yml calls this one directly).
-# A report the build can't read is left off and the site still deploys; the `unreadable` job then fails the run, naming
-# the report, so collect.yml's alert opens an issue (docs/DESIGN.md#one-bad-report-never-stops-the-site).
+# A report (or one place in it) the build can't read is left off and the site still deploys; the `unreadable` job then
+# fails the run, naming it, so collect.yml's alert opens an issue (docs/DESIGN.md#one-bad-report-never-stops-the-site).
 name: site
 on:
   push:
@@ -54,10 +54,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Fail, naming each report the site left out
+      - name: Fail, naming each report or place the site left out
         env:
           LIST: ${{ needs.build.outputs.unreadable }}
         run: |
-          { echo "## Reports left off the site (unreadable)"; echo; printf '%s\n' "$LIST" | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Left off the site (unreadable): whole reports, or places set aside"; echo; printf '%s\n' "$LIST" | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
           printf '%s\n' "$LIST"
           exit 1

@@ -1,10 +1,11 @@
 import re  # noqa: CPY001, D100, I001
 from typing import Dict, Any, List, Optional  # noqa: F401, UP035
 from pathlib import Path
-from nm_health.ingest.crosscheck import names_place
+from nm_health.ingest.crosscheck import disagreement
 from nm_health.ingest.normalizer import normalize_address, normalize_establishment_name, clean_text  # noqa: F401
 from nm_health.ingest.pdf_pages import page_texts, table_rows
-from nm_health.ingest.summary import SummaryLayoutError, SummaryRecord, read_summary
+from nm_health.ingest.summary import SummaryLayoutError, SummaryReading, SummaryRecord, read_summary
+from nm_health.model import SetAside
 
 # Layout lines that are not part of any inspection's text.
 CLASS_LINE_RE = re.compile(r"^\s*\S.*\bClass\s+\w+\s*$")  # "Retail Food Establishment Class 5"
@@ -101,14 +102,45 @@ def _heading_above(text: str, date_pos: int) -> str:
     return " ".join([line for line in text[:date_pos].split("\n") if line.strip()][-HEADING_LINES:])
 
 
-def refuse_other_place(item: SummaryRecord, detail: dict[str, Any], source: str) -> None:
-    """An inspection whose own detail block names another place than the summary row was filed under is an error."""
-    place = item["establishment"]
-    if detail and not names_place(detail["heading"], place["name"], place["address"]):
-        msg = (
-            f"{source}: {item['id_num']} is filed under {place['name']!r}, {place['address']!r}, but its detail block "
-            f"is headed {detail['heading']!r}"
+SET_ASIDE_SHARE = 0.25  # more of a report in doubt than this is a new layout, not an odd row: refuse the report
+
+
+def doubtful(item: SummaryRecord, detail: dict[str, Any]) -> SetAside | None:
+    """The inspection set aside when its own detail block names another place or disagrees on a closure."""
+    if not detail:
+        return None
+    name, address = item["establishment"]["name"], item["establishment"]["address"]
+    why = disagreement(name, address, item["status"], detail["heading"], detail["inspection_result"])
+    return SetAside(f"{name} - {address}", (item["raw"],), why) if why else None
+
+
+def unlisted(reading: SummaryReading, details: dict[str, Any]) -> list[SetAside]:
+    """Detail blocks the summary table has no row for, when the report has more blocks than rows (and any rows).
+
+    Equal counts with an ID that doesn't match are the city's typo (Dec 28 2025: two permits swapped), not a lost row.
+    """
+    blocks = list({id(block): block for block in details.values()}.values())
+    raws = [record["raw"] for record in reading.records] + [row for doubt in reading.set_aside for row in doubt.rows]
+    if not raws or len(blocks) <= len(raws):  # no rows at all is a table that can't be read: rebuild.EMPTY_SUMMARY
+        return []
+    listed = " ".join(raws)
+    return [
+        SetAside(
+            block["heading"],
+            (f"{block['inspection_date']}  {block['inspection_id']}  {block['inspection_result']}",),
+            "its detail block is in the report but the summary table has no row for it",
         )
+        for block in blocks
+        if block["inspection_id"] not in listed
+    ]
+
+
+def refuse_mostly_doubtful(set_aside: list[SetAside], read: int, source: str) -> None:
+    """Too much set aside to call the rest a reading of the report."""
+    rows = sum(len(doubt.rows) for doubt in set_aside)
+    if rows > SET_ASIDE_SHARE * (rows + read):
+        first = set_aside[0]
+        msg = f"{source}: {rows} of {rows + read} inspections can't be read for sure; first {first.printed!r}: {first.why}"
         raise SummaryLayoutError(msg)
 
 
@@ -149,7 +181,7 @@ class InspectionReportParser:
                 detail_pages.append((i + 1, page))
 
         # 3. Parse Summary Table records
-        summary_records = self._parse_summary_pages(summary_pages)
+        reading = self._parse_summary_pages(summary_pages)
 
         # 4. Parse Detailed Inspection Sections and Violations
         detail_records = self._parse_detail_pages(detail_pages)
@@ -157,8 +189,9 @@ class InspectionReportParser:
         # 5. Merge Summary records with Detailed Violations
         establishments_map = {}
         inspections = []
+        set_aside = [*reading.set_aside, *unlisted(reading, detail_records)]
 
-        for item in summary_records:
+        for item in reading.records:
             insp_id = item["id_num"]
             insp_date = item["date"]
             key = f"{insp_id}_{insp_date}"
@@ -167,7 +200,10 @@ class InspectionReportParser:
             if not detail_info:
                 # Fallback match by ID alone
                 detail_info = detail_records.get(insp_id, {})
-            refuse_other_place(item, detail_info, self.pdf_path.name)
+            doubt = doubtful(item, detail_info)
+            if doubt is not None:
+                set_aside.append(doubt)
+                continue
 
             violations = detail_info.get("violations", [])
             has_pest = any(v.get("is_pest") for v in violations)
@@ -220,12 +256,14 @@ class InspectionReportParser:
             inspections.append(inspection_entry)
             establishments_map[est_key]["inspections"].append(inspection_entry)
 
+        refuse_mostly_doubtful(set_aside, len(inspections), self.pdf_path.name)
         return {
             "metadata": metadata,
             "total_establishments": len(establishments_map),
             "total_inspections": len(inspections),
             "establishments": establishments_map,
             "inspections": inspections,
+            "set_aside": set_aside,
         }
 
     def _parse_metadata(self, first_page: str) -> Dict[str, Any]:  # noqa: UP006
@@ -260,7 +298,7 @@ class InspectionReportParser:
             return f"{m.group(3)}-{m.group(1)}-{m.group(2)}"
         return d_str.strip()
 
-    def _parse_summary_pages(self, summary_pages: list[tuple[int, str]]) -> list[SummaryRecord]:
+    def _parse_summary_pages(self, summary_pages: list[tuple[int, str]]) -> SummaryReading:
         """The summary table's inspection rows, each with its place and permit (see nm_health.ingest.summary)."""
         return read_summary(self.summary_rows([page_num for page_num, _text in summary_pages]), self.pdf_path.name)
 

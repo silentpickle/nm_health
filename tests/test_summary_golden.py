@@ -34,7 +34,7 @@ def summary_records(report: str) -> list[dict[str, Any]]:
     parser = InspectionReportParser(ARCHIVE / report)
     pages = enumerate(parser.extract_text_pages())
     summary_pages = [(index + 1, page) for index, page in pages if is_summary_page(index, page)]
-    return [dict(record) for record in parser._parse_summary_pages(summary_pages)]  # noqa: SLF001 - the code being pinned
+    return [dict(record) for record in parser._parse_summary_pages(summary_pages).records]  # noqa: SLF001 - the code being pinned
 
 
 @pytest.mark.parametrize("report", REPORTS)
