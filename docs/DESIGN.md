@@ -150,6 +150,12 @@ computer. Nothing in it touches the live site or its daily job.
 - **One page a source can't serve doesn't end its fetch.** Rhode Island's server fails on the same few list pages every
   time. The fetch skips an address that still gives a server error after its retries, records it in the manifest and
   prints it; past `MOST_FAILED` of them it stops, because that is an outage. A refusal always stops it.
+- **Sword Solutions is asked one day at a time.** Over a longer range its list drops some inspections of places that had
+  more than one, with no sign of it. It also shuffles its order between pages, repeating a row and dropping another, so
+  a day is read again until as many inspections have turned up as it has rows.
+- **A place is its agency's number, unless the number is a stand-in.** Four Michigan counties type "PENDING", "555555"
+  or nothing before a license is issued. A license seen with places that differ in both name and address joins
+  nothing; those places are known by name and address, so one may appear twice once its real license arrives.
 - **Shared software, separate agencies.** Two portals share the Hedgehog reader and four counties the Sword Solutions
   one, but each has its own id, caution and row, because each decides what its words mean.
 - **An agency loads completely or not at all.** Its rows are replaced in one transaction and no other agency's change.

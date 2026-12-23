@@ -98,25 +98,63 @@ def test_hedgehog_asks_only_for_findings(saver: collect.Saver, monkeypatch: pyte
     assert results == ["cited", "counted", "unsure"]
 
 
-def test_michigan_asks_month_by_month(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Each month is paged until a short page, the first and last cut to the window."""
-    monkeypatch.setattr(michigan_counties, "today_utc", lambda: datetime(2026, 2, 3, tzinfo=UTC))
-    full = [{"HeaderID": str(n)} for n in range(michigan_counties.PAGE)]
+def _michigan_pages(monkeypatch: pytest.MonkeyPatch, pages: list[list[str]]) -> list[str]:
+    """Answer one day's lists with these pages of inspection numbers, in the order asked; returns what was asked."""
+    monkeypatch.setattr(michigan_counties, "today_utc", lambda: datetime(2026, 1, 15, tzinfo=UTC))
+    left = iter(pages)
+    return answers(monkeypatch, lambda url: [] if "get_details" in url else [{"HeaderID": n} for n in next(left)])
 
-    def reply(url: str) -> object:
-        if "get_details" in url:
-            return []
-        return full if "page=0" in url and "01%2F15" in url else [{"HeaderID": "last"}]
 
-    asked = answers(monkeypatch, reply)
-    michigan_counties.County(1).fetch(saver, date(2026, 1, 15))
+FULL_PAGE = [f"{n:02d}" for n in range(michigan_counties.PAGE)]
+
+
+def test_michigan_asks_day_by_day(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A longer range drops all but one of a place's inspections, so each day is asked for by itself."""
+    asked = _michigan_pages(monkeypatch, [["a"], FULL_PAGE, ["b"]])
+    michigan_counties.County(1).fetch(saver, date(2026, 1, 14))
     lists = [url.partition("from_date=")[2] for url in asked if "get_locations" in url]
     assert lists == [
-        "01%2F15%2F2026&to_date=01%2F31%2F2026&partial=on&page=0&type=sword",
-        "01%2F15%2F2026&to_date=01%2F31%2F2026&partial=on&page=1&type=sword",
-        "02%2F01%2F2026&to_date=02%2F03%2F2026&partial=on&page=0&type=sword",
+        "01%2F14%2F2026&to_date=01%2F14%2F2026&partial=on&page=0&type=sword",
+        "01%2F15%2F2026&to_date=01%2F15%2F2026&partial=on&page=0&type=sword",
+        "01%2F15%2F2026&to_date=01%2F15%2F2026&partial=on&page=1&type=sword",
     ]
-    assert len(asked) == len(lists) + len([*full, "last"]) + 1  # "last" is listed twice and asked once each time
+    assert len(asked) == len(lists) + len(["a", *FULL_PAGE, "b"])
+
+
+def test_michigan_rereads_repeated_rows(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A row listed twice means another was dropped, so the day is read again until it turns up."""
+    asked = _michigan_pages(monkeypatch, [FULL_PAGE, ["00"], FULL_PAGE, ["dropped"]])
+    michigan_counties.County(1).fetch(saver, date(2026, 1, 15))
+    assert sum("header_id=dropped" in url for url in asked) == 1
+
+
+def test_michigan_gives_up_on_a_day(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A day whose pages never agree stops the fetch rather than losing an inspection quietly."""
+    _michigan_pages(monkeypatch, [FULL_PAGE, ["00"]] * michigan_counties.READINGS)
+    with pytest.raises(collect.SourceError, match="2026-01-15 never agreed"):
+        michigan_counties.County(1).fetch(saver, date(2026, 1, 15))
+
+
+def test_michigan_tells_unlicensed_places_apart(tmp_path: Path) -> None:
+    """A stand-in license doesn't join two places; a real one holds through a new name; trial entries are left out."""
+    listed = [
+        ("PENDING", "Cafe A", "1 Elm St"),
+        ("PENDING", "Cafe B", "2 Oak St"),
+        ("", "Cafe C", "3 Ash St"),
+        ("100", "Old Name", "4 Fir St"),
+        ("100", "New Name", "4 Fir St"),
+        ("123", "TEST", "5 Bay St"),
+    ]
+    saver = collect.Saver(tmp_path, "test", 1, 0)
+    rows = [
+        {"HeaderID": str(n), "License": license_number, "Name": name, "Address": address, "IsDeleted": "0"}
+        for n, (license_number, name, address) in enumerate(listed)
+    ]
+    saver.keep(json.dumps(rows).encode(), "listed-2026-01-15-0-0000.json", "")
+    for row in rows:
+        saver.keep(b"[]", f"details-{row['HeaderID']}.json", "")
+    places = [visit.place_id for visit in michigan_counties.AGENCIES[0].read(tmp_path)]
+    assert places == ["cafe-a-1-elm-st", "cafe-b-2-oak-st", "cafe-c-3-ash-st", "100", "100"]
 
 
 def test_error_page_is_not_a_list(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:

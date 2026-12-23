@@ -30,6 +30,7 @@ Every agency's page shows its own caution. These matter most:
 | Omaha | Letters only; an F is a closure, but reopenings aren't given. The violations are in each linked report. Its "Score" column is how well the address matched the map, not an inspection score |
 | Southwest Idaho | The rating is withheld on purpose. The site opens with a notice headed "Disclaimer" (how to search without signing in) that asks for Accept; the data answers without it |
 | Oakland, Wayne, Washtenaw and Livingston counties | Can be posted weeks late, and long rule names arrive cut short |
+| Oakland County | One inspection from March 1 to April 19, 2026: the county's list is empty for those weeks |
 | Baltimore County | Closures and reopenings only |
 | Mississippi | Letter grades only: no violations or closures |
 | Sioux Falls | Each place's two newest scores only |

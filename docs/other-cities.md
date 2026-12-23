@@ -287,11 +287,11 @@ claims; none of these was opened on 2026-11-14.
 | San Diego County | `sdfoodinfo.org` | ArcGIS |
 | Los Angeles County | `ehservices.publichealth.lacounty.gov/ezsearch` | Search form |
 | Maricopa County | `envapp.maricopa.gov/EnvironmentalHealth/FoodInspections` | Custom |
-| Pima County | `healthinspect.pima.gov/Portal/` | EnvisionConnect |
+| Pima County | `healthinspect.pima.gov/Portal/` | Hedgehog |
 | Anchorage | `anchorageonline.envisionconnect.com` | EnvisionConnect |
 | DC | `dc.healthinspections.us` | HealthSpace |
 | Illinois (outside Chicago), Iowa, South Dakota, Vermont | `{state}.safefoodinspection.com` | HealthSpace / SafeFoodInspection |
-| Rhode Island | `ri.healthinspections.us` | HealthSpace |
+| Rhode Island | `ri.healthinspections.us` | Its own feed, five places at a time |
 | North Carolina (Wake, Mecklenburg) | `public.cdpehs.com` | CDPEHS |
 | North Dakota, Arkansas | `PublicInspectionSearch.aspx` forms | ASP.NET form |
 | Wisconsin | `healthspace.com/Clients/WI/State` | HealthSpace |

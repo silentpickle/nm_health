@@ -1,20 +1,20 @@
 # Attack plan: every state, what to go after and how
 
-Written 2026-12-22. Goal: the whole state where one source covers it, otherwise two or three cities or counties.
+Written 2026-12-22; step 1 is done. Goal: the whole state where one source covers it, otherwise two or three cities or counties.
 It works out the building order inside [expansion-plan.md](expansion-plan.md); all sources found are in
 [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **23 states already have something loaded**, four of them whole: Delaware, Florida, Mississippi and South Carolina.
-  New York is nearly whole.
-- **15 more, counting DC, can be built today** with nobody's permission: Arizona, Arkansas, Connecticut, DC, Idaho,
-  Indiana, Montana, Nebraska, New Jersey, North Carolina, North Dakota, Oklahoma, Rhode Island, Utah and Wisconsin.
+- **27 states already have something loaded**, five of them whole: Delaware, Florida, Mississippi, Rhode Island and
+  South Carolina. New York is nearly whole.
+- **11 more, counting DC, can be built today** with nobody's permission: Arkansas, Connecticut, DC, Indiana, Montana,
+  New Jersey, North Carolina, North Dakota, Oklahoma, Utah and Wisconsin.
 - **3 look readable but need a check first:** Iowa, Vermont and Wyoming.
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
-- **Seven kinds of reader do most of the work.** Steps 1 to 9 add about 41 million people to the 77 million loaded.
-- **Start with Rhode Island, Omaha, Tucson and Detroit's suburbs.** All are easy.
+- **Seven kinds of reader do most of the work.** Steps 2 to 9 add about 35 million people to the 83 million loaded.
+- **Next is step 2:** North Carolina, Kentucky, Salt Lake County and Illinois, the most people for one reader.
 
 ## Words used here
 
@@ -32,9 +32,9 @@ One reader often serves many places. Build by method, not by state.
 
 | Method | Where it works | How to attack it | Effort | Proof on 2026-12-22 |
 |---|---|---|---|---|
-| **A. Open data** | Omaha; most of what is loaded | Page through the data service, as the 33 loaded agencies do | Easy | Omaha: 3,977 rows, newest 12-11 |
-| **B. Hedgehog** | Tucson; southwest Idaho | One call lists every place with its last inspection date. Fetch details only where that date changed | Easy | Tucson 5,204 places, southwest Idaho 3,019 |
-| **C. Sword Solutions** | Detroit's suburbs, Ann Arbor, Muskegon | Ask by county and date range; 20 rows a page; then details per inspection | Easy | Oakland and Wayne both answered |
+| **A. Open data** | Omaha; most of what is loaded | Page through the data service | Easy | Loaded: 33 agencies |
+| **B. Hedgehog** | Tucson; southwest Idaho | One call lists every place with its last inspection date. Fetch details only where that date changed | Easy | Loaded: Tucson, southwest Idaho. Reader: `hedgehog.py` |
+| **C. Sword Solutions** | Detroit's suburbs, Ann Arbor, Muskegon | Ask one county and one day at a time, 20 rows a page; then details per inspection. A longer range drops some inspections | Easy, slow | Loaded: four counties. Reader: `michigan_counties.py` |
 | **D. State search form** | Pennsylvania, Arkansas, North Dakota; South Dakota, Vermont and Wyoming when their server answers | Search one day at a time. A plain request got an error page, so start in a real browser and find which form fields it needs. There is an Export button, not tried | Medium | One day: Pennsylvania 146 records, Arkansas 188 |
 | **E. CDP** | North Carolina, Kentucky, Salt Lake County, Illinois outside Chicago | Open a county's list, set 100 rows a page, walk back until the dates are old enough | Medium | Charlotte: 129,511 rows, newest first |
 | **F. Tyler** | Tulsa, Philadelphia, DC, Camden, Montgomery County PA, Fargo | Search a few days at a time, up to 200 rows a page, then one page per place | Medium | Tulsa: 124 inspections in four days |
@@ -51,7 +51,7 @@ vendor once could open more places than building any single reader.
 
 | Step | What | People | Why here |
 |---|---|---|---|
-| 1 | Rhode Island (H), Omaha (A), Tucson and southwest Idaho (B), Detroit's suburbs (C) | 6.1M | All easy, and it adds four states |
+| 1 | **Done 2026-12-22.** Rhode Island (H), Omaha (A), Tucson and southwest Idaho (B), Detroit's suburbs (C) | 6.1M | All easy, and it added four states |
 | 2 | North Carolina, Kentucky, Salt Lake County, Illinois counties (E) | 10.9M | Most people for one reader |
 | 3 | Pennsylvania, Arkansas, North Dakota (D) | 6.7M | Three state agencies for one reader. Add South Dakota, Vermont and Wyoming when their server answers |
 | 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Bucks County PA, Fargo (F) | 5.2M | Four big cities for one reader |
@@ -73,7 +73,7 @@ vendor once could open more places than building any single reader.
 |  | [Birmingham](https://www.jcdh.org/SitePages/Programs-Services/Scores-Lists/Food/FoodServScores.aspx) | Build | H, low priority. Newest score only, 50 places a page. |
 | **Alaska** | [Whole state except Anchorage](https://dec.alaska.gov/eh/fss/inspections/) | Ask | Blocks scripts. Ask for a regular file. |
 |  | [Anchorage](https://www.muni.org/Departments/health/Admin/environment/FSS/Pages/default.aspx) | Ask | Its bot rules set conditions. Ask separately from the state. |
-| **Arizona** | [Tucson (Pima County)](https://healthinspect.pima.gov/Portal/) | Build | B. Ratings from Excellent to Fail, with inspector comments. |
+| **Arizona** | [Tucson (Pima County)](https://healthinspect.pima.gov/Portal/) | Loaded | B. Ratings from Excellent to Fail, with inspector comments. Closures aren't shown. |
 |  | [Phoenix (Maricopa County)](https://envapp.maricopa.gov/EnvironmentalHealth/FoodInspections) | Build | H. An open map layer lists 106,164 permits; each has a plain page. Read them in a slow rotation. Skip the weekly report: it has a CAPTCHA. |
 |  | [Pinal County](https://www.pinal.gov/885/Food-Safety-Program) | Ask | Blocks scripts |
 | **Arkansas** | [Whole state](https://foodserviceprod.adh.arkansas.gov/Web/inspection/publicinspectionsearch.aspx) | Build | D |
@@ -92,7 +92,7 @@ vendor once could open more places than building any single reader.
 | **Georgia** | [Whole state](https://ga.healthinspections.us/stateofgeorgia/) | Ask | Readable, but five places at a time. Ask for a file. |
 |  | [Gwinnett, Newton, Rockdale](https://inspections.myhealthdepartment.com/gwinnett-ga) | Ask | MyHealthDepartment |
 | **Hawaii** | [Whole state](https://inspections.myhealthdepartment.com/soh) | Ask | MyHealthDepartment |
-| **Idaho** | [Nampa and Caldwell (Southwest District)](https://swdh3.hedgerowsoftware.com/) | Build | B. The rating is hidden on purpose, so show violations and no grade. |
+| **Idaho** | [Nampa and Caldwell (Southwest District)](https://swdh3.hedgerowsoftware.com/) | Loaded | B. The rating is hidden on purpose, so show violations and no grade. |
 |  | [Idaho Falls and Pocatello](https://www.inspectionsonline.us/foodsafety/idbonnevilleidahofalls/search.htm) | Build | G |
 |  | [Boise (Central District)](https://aca-prod.accela.com/CDH/Default.aspx) | Ask | Accela |
 | **Illinois** | Chicago | Loaded | A |
@@ -115,7 +115,8 @@ vendor once could open more places than building any single reader.
 |  | [Boston](https://data.boston.gov/dataset/food-establishment-inspections) | Ask | Good open data, but the site turns scripts away. |
 |  | [Worcester and Springfield](https://worcesterma.gov/public-records-requests) | Request | Nothing found online. They must answer in 10 business days. |
 | **Michigan** | Detroit | Loaded | A |
-|  | [Oakland, Wayne, Ann Arbor, Livingston, Muskegon](https://swordsolutions.com/inspections/) | Build | C. Some counties post weeks late. |
+|  | [Oakland, Wayne, Washtenaw (Ann Arbor) and Livingston counties](https://swordsolutions.com/inspections/) | Loaded | C. Some post weeks late, and Oakland has almost nothing from March 1 to April 19, 2026. |
+|  | [Muskegon](https://swordsolutions.com/inspections/) | Build | C. The reader exists: add its county number, 32, and check its sample. |
 |  | [Grand Rapids; Flint; Lansing](https://inspections.kentcountyhealth.org/#/home) | Ask | Grand Rapids has a broken security certificate. The other two are on FetchGIS. |
 | **Minnesota** | Minneapolis | Loaded | A |
 |  | [Hennepin County suburbs](https://www.hennepincounty.gov/government/about/research-data/data-requests/data-practices-requests) | Request | Nothing online |
@@ -127,7 +128,7 @@ vendor once could open more places than building any single reader.
 | **Montana** | [Missoula](https://www.inspectionsonline.us/mt/missoulamissoula/inspect.nsf/Search?OpenForm) | Build | G. Its grade is hidden in the page; confirm that people see it before showing it. |
 |  | [Bozeman (Gallatin County) and Kalispell (Flathead County)](https://www.inspectionsonline.us/mt/gallatinbozeman/inspect.nsf/Search?OpenForm) | Build | G |
 |  | [Billings](https://myhealthdepartment.com/montana/dashboard) | Ask | MyHealthDepartment |
-| **Nebraska** | [Omaha (Douglas County)](https://www.douglascountyfoodinspections.com/) | Build | A. Use the letter. The "Score" column is how well the address matched the map, not an inspection score. |
+| **Nebraska** | [Omaha (Douglas County)](https://www.douglascountyfoodinspections.com/) | Loaded | A. Use the letter. The "Score" column is how well the address matched the map, not an inspection score. |
 |  | [Rest of the state except Lincoln](https://nda.nebraska.gov/records) | Build | H. Search by day, then read a picture of each report. Recent days fill in late. |
 |  | [Lincoln](https://lincoln.ne.gov/City/Departments/Health-Department/Environmental/Food-Safety/) | Ask | Blocks scripts |
 | **Nevada** | Las Vegas | Loaded | A |
@@ -156,7 +157,7 @@ vendor once could open more places than building any single reader.
 | **Pennsylvania** | [Whole state except places with their own program](https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx) | Build | D. Marks each inspection In or Out of compliance. |
 |  | [Philadelphia; Montgomery and Bucks counties](https://philadelphia-pa.healthinspections.us/philadelphia/) | Build | F. Bucks gave an error on 12-22; try again. |
 |  | Pittsburgh | Loaded | A |
-| **Rhode Island** | [Whole state](https://ri.healthinspections.us/) | Build | H, easy. An open feed, newest first, five places a call. Gives violations but no pass or fail, so show none. |
+| **Rhode Island** | [Whole state](https://ri.healthinspections.us/) | Loaded | H. An open feed, newest first, five places a call. Gives violations but no pass or fail, so none is shown. |
 | **South Carolina** | Whole state | Loaded | A |
 | **South Dakota** | Sioux Falls | Loaded | A |
 |  | [Rest of the state](https://sddoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Test | D. The server did not answer on 12-22. |
@@ -225,7 +226,9 @@ Nothing here has been sent. Each needs your yes, and most need your name on it.
 ## How sure this is
 
 - **Opened and answering on 2026-12-22:** every row marked Build, except Bucks County. That means the list or search
-  answered, not that a full load was tried. Loading always turns up surprises.
+  answered, not that a full load was tried. Loading always turns up surprises:
+  step 1 found list pages that always fail, a search that drops inspections, and one license number shared by many
+  places. So check a few places by a second route, not only the total.
 - **Not proven:** the plain-request version of method D, the Export buttons in D and E, how long a full year takes for
   any of them, and Tyler searches outside Tulsa.
 - **Rows marked Ask** rest on the site's bot rules, a block, or an official page that links to the vendor. We made no

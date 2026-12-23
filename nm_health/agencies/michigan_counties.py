@@ -1,15 +1,15 @@
 # Copyright (c) 2026 nm_health contributors
-"""Detroit's suburbs: four Michigan counties that publish through Sword Solutions, asked a month at a time."""
+"""Detroit's suburbs: four Michigan counties that publish through Sword Solutions, asked a day at a time."""
 
 import json
 from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import date, timedelta
-from itertools import count
+from itertools import combinations, count, starmap
 from pathlib import Path
 from urllib.parse import urlencode
 
-from nm_health.agencies.collect import Row, Saver, SourceError, day, number, saved_json, saved_rows, text
+from nm_health.agencies.collect import Row, Saver, SourceError, day, number, saved_json, saved_rows, slugged, text
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
 from nm_health.statuses import GOOD, NO_GRADE, Doors, Meaning, State, status_table
@@ -18,7 +18,8 @@ SITE = "https://swordsolutions.com"
 SERVICE = f"{SITE}/wp-admin/admin-ajax.php"  # its robots.txt allows this path
 LISTED, DETAILS = "listed", "details"
 PAGE = 20
-PAST_ANY_MONTH = timedelta(days=32)
+READINGS = 5  # of one day's pages, before giving up on them
+TRIALS = ("claudia-test-food-establishment", "claudia-test-food-establishment-2", "test")  # counties' own trial entries
 US_DATE = "%m/%d/%Y"
 PRIORITY = "P"
 NO_RESULT = "No overall result given"
@@ -32,12 +33,8 @@ STATUSES = status_table(
 )
 
 
-def _months(first: date, last: date) -> Iterator[tuple[date, date]]:
-    """Each calendar month from the first day to the last, cut to those days."""
-    while first <= last:
-        following = (first.replace(day=1) + PAST_ANY_MONTH).replace(day=1)
-        yield first, min(following - timedelta(days=1), last)
-        first = following
+def _days(first: date, last: date) -> Iterator[date]:
+    return (first + timedelta(days=n) for n in range((last - first).days + 1))
 
 
 def _asked(**query: str | int) -> str:
@@ -64,41 +61,73 @@ class County:
 
     def fetch(self, saver: Saver, since: date) -> None:
         """Save the inspections since the date and each one's violations; violations already saved are reused."""
-        for first, last in _months(since, today_utc().date()):
-            for inspection in self._month(saver, first, last):
+        for asked in _days(since, today_utc().date()):
+            for inspection in sorted(self._day(saver, asked)):
                 saver.once(_asked(action="get_details", header_id=inspection), _details_name(inspection))
 
-    def _month(self, saver: Saver, first: date, last: date) -> list[str]:
+    def _day(self, saver: Saver, asked: date) -> set[str]:
+        """The day's inspections. Its pages can repeat a row and drop another, so they are read until none is owed."""
+        found: set[str] = set()
+        for reading in range(READINGS):
+            rows = self._pages(saver, asked, reading)
+            found.update(rows)
+            if len(found) == len(rows):
+                return found
+        msg = f"Sword Solutions: county {self.number}'s pages for {asked} never agreed"
+        raise SourceError(msg)
+
+    def _pages(self, saver: Saver, asked: date, reading: int) -> list[str]:
         found: list[str] = []
         for page in count():
             url = _asked(
                 action="get_locations",
                 County=self.number,
-                from_date=first.strftime(US_DATE),
-                to_date=last.strftime(US_DATE),
+                from_date=asked.strftime(US_DATE),
+                to_date=asked.strftime(US_DATE),
                 partial="on",
                 page=page,
                 type="sword",
             )
-            rows = _listed(saver.get(url, f"{LISTED}-{first}-{page:04d}.json"))
+            rows = _listed(saver.get(url, f"{LISTED}-{asked}-{reading}-{page:04d}.json"))
             found += [text(row, "HeaderID") for row in rows]
             if len(rows) < PAGE:
-                return found
+                break
         return found
 
 
 def read(folder: Path) -> Iterator[Visit]:
-    """One visit per inspection the county hasn't deleted."""
-    for row in {text(row, "HeaderID"): row for row in saved_rows(folder, LISTED)}.values():
-        if text(row, "IsDeleted") == "0":
-            yield _visit(row, saved_json(folder, _details_name(text(row, "HeaderID"))))
+    """One visit per inspection the county hasn't deleted, less its trial entries."""
+    rows = {text(row, "HeaderID"): row for row in saved_rows(folder, LISTED)}.values()
+    kept = [row for row in rows if text(row, "IsDeleted") == "0" and _known_as(row)[0] not in TRIALS]
+    shared = _shared_licenses(kept)
+    for row in kept:
+        license_number = text(row, "License")
+        place_id = "-".join(_known_as(row)) if license_number in shared else license_number
+        yield _visit(row, place_id, saved_json(folder, _details_name(text(row, "HeaderID"))))
 
 
-def _visit(row: Row, cited: list[Row]) -> Visit:
+def _known_as(row: Row) -> tuple[str, str]:
+    return slugged(text(row, "Name")), slugged(text(row, "Address"))
+
+
+def _shared_licenses(rows: list[Row]) -> set[str]:
+    """Blank, "PENDING", "555555": what a county types when a place has no license yet, so many places have it."""
+    known: dict[str, set[tuple[str, str]]] = {}
+    for row in rows:
+        known.setdefault(text(row, "License"), set()).add(_known_as(row))
+    return {"", *(number for number, places in known.items() if any(starmap(_unrelated, combinations(places, 2))))}
+
+
+def _unrelated(one: tuple[str, str], other: tuple[str, str]) -> bool:
+    """Neither the name nor the address agrees, so it isn't one place renamed or respelled."""
+    return one[0] != other[0] and one[1] != other[1]
+
+
+def _visit(row: Row, place_id: str, cited: list[Row]) -> Visit:
     inspection, compliance = text(row, "HeaderID"), text(row, "Compliance")
     return Visit(
         id=inspection,
-        place_id=text(row, "License"),
+        place_id=place_id,
         name=text(row, "Name"),
         address=f"{text(row, 'Address')} {text(row, 'Address2')}".strip(),
         city=text(row, "City").title(),
