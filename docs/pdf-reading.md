@@ -16,8 +16,10 @@ one odd row should never have been able to hide a week.** So the fix is four hab
 4. **Fail small and out loud.** Set aside the one row in doubt, show it on the page as the city printed it, count its
    closures, and open an issue. Show the rest of the week.
 
-All four are built. On 18 surprises nobody tuned for, the old reader refused 7 weeks and got 2 wrong without a word,
-one of them losing two closures. The new one gets **none wrong** ([table](#the-next-surprise)).
+All four are built. On 18 made-up surprises, the old reader refused 7 weeks and got 2 wrong without a word, one of them
+losing two closures. The new one gets **none wrong** ([table](#the-next-surprise)). That isn't a blind score: two of
+the fixes (counting cells, wrapped text) came from seeing the old reader fail on these. The next real surprise may
+still be one we didn't think of, which is what setting rows aside is for.
 
 If speed ever matters, PDFium's tag interface read all 15 reports just as correctly in 2 seconds, against 31. It needs
 about 75 lines of C calls. It isn't worth it at one report a week.
@@ -130,6 +132,8 @@ trying to stop.
 Small tables printed by Chrome, holding real rows and one surprise each. They were fixed before any reader ran on
 them. This is **our own table reader**, before and after this work (the detail-page check can't help here: there are
 none).
+"Before" is a blind test. "Now" is not: the reader was improved after seeing "Before". The tools further down were
+not adjusted to these cases.
 
 | Surprise | Before | Now |
 |---|---|---|
