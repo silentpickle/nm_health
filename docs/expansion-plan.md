@@ -4,8 +4,8 @@ Written 2026-12-21, hosting revised 2026-12-22. A recommendation, not yet approv
 [DESIGN.md](DESIGN.md#only-code-that-passed-goes-live), and a local database of 43 agencies
 ([what it showed](#what-the-local-build-showed)). Nothing from it is published.
 
-**[attack-plan.md](attack-plan.md) turns this into work:** every state, what to go after, and how. Its building order is
-newer than the waves below.
+**The steps, in order, and where each stands: [plan.md](plan.md).** Its order is newer than the waves below. Every
+state, what to go after and how: [attack-plan.md](attack-plan.md).
 
 Two lists go with it: [every top-200 metro](coverage-200-metros.csv) with its status and planned order, and
 [every source found](inspection-sources.csv) with what was checked.
@@ -148,15 +148,6 @@ inspections of 347,135 places in 12 months, from agencies covering about 92 mill
 - **Drop private details on arrival.** Harris County's data includes owners' phone numbers and emails, and Santa
   Clara's notes can name staff.
 - **Only code that passed goes live,** and an agency's change must not alter another agency's pages.
-
-## Building it, in order
-
-1. Merge the protections (done on this branch).
-2. Make the shared code take an agency instead of assuming Albuquerque, in small steps, each showing "No page changed".
-3. Set up the database and app with Albuquerque's data only, and compare with the live site.
-4. Add South Carolina. Fix whatever the design got wrong while there are only two.
-5. Add Florida. This is the size test: search, map and lists must work with 68,000 places.
-6. Then waves 3 to 6, a reader at a time. Start the wave 7 requests early, since answers take time.
 
 ## Decisions for David
 

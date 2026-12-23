@@ -1,8 +1,9 @@
 # Attack plan: every state, what to go after and how
 
-Written 2026-12-22; step 1 is done; steps 2 and 3 are downloading. Goal: the whole state where one source covers it, otherwise two or three cities or counties.
-It works out the building order inside [expansion-plan.md](expansion-plan.md); all sources found are in
-[inspection-sources.csv](inspection-sources.csv).
+**The steps, in order, and where each stands: [plan.md](plan.md).** This file is the detail behind Part 1.
+
+Written 2026-12-22. Goal: the whole state where one source covers it, otherwise two or three cities or counties. All
+sources found are in [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
@@ -13,9 +14,7 @@ It works out the building order inside [expansion-plan.md](expansion-plan.md); a
 - **One more, Wyoming, is downloading. Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
-- **Seven kinds of reader do most of the work.** The rest of steps 2 to 9 adds about 26 million people to the 92 million loaded.
-- **Downloading now:** the rest of step 2 (Salt Lake County, five Illinois counties and Delaware County, Pennsylvania) and
-  step 3 (Pennsylvania, Arkansas, the Dakotas and Wyoming). Their readers are written.
+- **Seven kinds of reader do most of the work.** The rest of [steps 2 to 9](plan.md#part-1-collect) adds about 26 million people to the 92 million loaded.
 
 ## Words used here
 
@@ -45,25 +44,6 @@ One reader often serves many places. Build by method, not by state.
 **Not worth more effort without a yes:** MyHealthDepartment, HealthSpace, FetchGIS and Accela. The first and third tell
 bots to stay out, HealthSpace refuses our requests, and Accela showed a "verify you are not a bot" page. Asking each
 vendor once could open more places than building any single reader.
-
-## Order of attack
-
-"People" counts the top 200 metros only, so small states look smaller than they are.
-
-| Step | What | People | Why here |
-|---|---|---|---|
-| 1 | **Done 2026-12-22.** Rhode Island (H), Omaha (A), Tucson and southwest Idaho (B), Detroit's suburbs (C) | 6.1M | All easy, and it added four states |
-| 2 | **North Carolina and Kentucky done 2026-12-23.** Salt Lake County; Springfield, Peoria, Madison, St. Clair, McLean and Lee counties in Illinois; Delaware County, Pennsylvania (E) | 11.5M | Most people for one reader |
-| 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming (D) | 6.8M | Six state agencies for one reader |
-| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Bucks County PA, Fargo (F) | 5.2M | Four big cities for one reader |
-| 5 | Alabama (H) | 2.1M | One search per city returns everything on one page |
-| 6 | Phoenix (H) | 4.7M | Biggest single county left. Slow: a page per permit |
-| 7 | Kansas City, Clay County, Ogden, Montana, eastern Idaho (G) | 1.1M | The only way into Montana |
-| 8 | Iowa, once its terms are read (H) | 1.3M | Whole state, new system since October |
-| 9 | Nebraska outside Omaha and Lincoln, Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown, Madison, Evansville, Porter County (H) | 2.8M | One reader each |
-| 10 | Everything marked Test below | | One check each, then place it in steps 1 to 9 or in the asks |
-
-**At the same time, start the asks.** Answers take weeks, and they cover about as many people as steps 1 to 9.
 
 ## State by state
 

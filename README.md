@@ -10,6 +10,8 @@ It only claims what the archive shows. A place with no pest citations reads "No 
 inspections (first – last)", never "pest-free": inspections happen a few times a year, and weeks nobody saved
 are missing.
 
+The plan for more cities, step by step: [docs/plan.md](docs/plan.md).
+
 Design rationale: [docs/DESIGN.md](docs/DESIGN.md). Maintenance candidates:
 [docs/DEAD_CODE.md](docs/DEAD_CODE.md). Local-model experiment:
 [report and skill](docs/local-model-scan-report.md).
