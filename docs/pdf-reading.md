@@ -256,6 +256,15 @@ and quiet, but they share blind spots, and the detail-page check does the same j
 useless: Tesseract disagreed on 56 of 74 rows, Apple Vision on nearly all, RapidOCR on 14, and our reading was right
 each time.
 
+**Tables with no lines.** Corrected on December 23, 2026: this page first recommended OpenDataLoader for these. It finds no table at all without
+ruling lines, on three pages tried. (The Vanderburgh County table it read does have some.)
+
+What worked is about 150 lines of our own: find the strips of page that nearly every row leaves empty, and call those
+the column edges. A value that runs over a strip stays whole. A line joins the row above only if it sits closer than
+usual and under filled cells. On our 15 tagged reports, with the tags ignored, it got 692 of 695 inspections letter for
+letter. It was tuned on those, so expect less elsewhere; on two tables it wasn't tuned on, the columns were right by eye.
+It can't read cells that wrap and are centred up and down.
+
 **Failing smaller.** This mattered more than the library. One missing space hid 51 inspections and 2 closures. Now it
 would cost one place, named on the page. A whole report is still refused when more than a quarter is in doubt, because
 then it is a new layout.
@@ -276,7 +285,8 @@ shows whether there is text at all.
 |---|---|---|
 | Tagged ("Tagged: yes"; Word, recent Chrome) | Its tags: pdfplumber's `structure_tree`, or PDFium if speed matters. Count each row's cells against the header | Anything that guesses |
 | Untagged table with ruling lines | pdfplumber `extract_tables`; OpenDataLoader for a second opinion | Camelot network, Tabula stream |
-| Untagged table, no lines, or cells that wrap | OpenDataLoader (small, no model) or MinerU (better on tight tables), then check | Text by position: wrapped cells interleave |
+| Untagged table with ruling lines and wrapped cells | pdfplumber `extract_tables`, or OpenDataLoader | Text by position: wrapped cells interleave |
+| Untagged table, no lines at all | Columns worked out from the strips that stay empty from row to row ([how](#techniques-beyond-the-library)), then look at the page | OpenDataLoader: it found none on three pages. MinerU failed the one it was given |
 | Blocks or labels at fixed positions | Words with positions: pdfplumber, or PyMuPDF if AGPL is fine | Table finders |
 | Prose | Text by position (poppler, pdfplumber, PDFium) | Table finders; text in drawing order |
 | Fillable form | The form fields: pypdf `get_fields()` | Text extraction |
