@@ -42,14 +42,16 @@ what the document declares instead of guessing from the look of text lines:
   each say "of 33", so the total isn't checked there. In a tagged PDF, a page number printed as content (not marked
   as decoration) is refused too: it would end up inside observations. An untagged PDF makes no such promise.
 
-**Rejected** (35 tools were run side by side in December 2026; scores and reasons in [PDF reading](pdf-reading.md)):
+**Rejected** (25 tools were compared in December 2026; scores and reasons in [PDF reading](pdf-reading.md)):
 
-- *A different library.* PDFium's tag interface is as right and 20 times faster, but takes about 80 lines of C calls to
-  use, and no past failure but one came from the library. The rest were our own reading of correct text.
+- *A different library.* PDFium's tag interface is as right and 20 times faster, but takes about 75 lines of C calls to
+  use. No past failure would have been prevented by swapping libraries: 3 of 13 were page footers, which the tags
+  already cure, and the other 10 were our own reading of correct text.
 - *pdftotext (poppler) + regexes on its layout text*, what we had. It broke three times in two weeks: curly
   apostrophes, parentheses, then a page footer between a place and its rows (Nov 22-28 2026). It also silently dropped a
   row whose Page # cell was blank (Whataburger, Dec 30 2025).
-- *Table finders, layout models, OCR and local language models*: slower, heavier, and each gets some rows wrong here.
+- *Table finders, layout models, OCR and local language models*: slower, heavier, and each gets some rows wrong or loses
+  them here.
 - *An address parser (usaddress, libpostal) to split the name*: both guess, and are wrong more often than the dash.
 - *Tags for the detail pages too*: Word's auto-tagging there is out of order (observations before their bullet,
   headings repeated). The same goes for content-stream order (`use_text_flow`). Position order is right on those pages.
