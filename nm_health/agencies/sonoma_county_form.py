@@ -203,7 +203,8 @@ def _written_result(sheet: Sheet) -> str:
     if not printed:
         return NO_RESULT
     for word in (GREEN, YELLOW, RED, NOT_APPLICABLE):
-        if printed.startswith(word.split()[0].upper()) or printed.startswith(word.split()[0]):
+        first = word.split()[0]
+        if printed.startswith((first, first.upper())):
             return word
     msg = f"the result reads {printed!r}"
     raise UnreadableError(msg)
