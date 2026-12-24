@@ -46,6 +46,9 @@ NONE_LISTED = "No Violations"
 SERIOUS = frozenset(("CRITICAL", "RISK FACTOR/INTERVENTION"))
 TALLIES = ((RISK, "Risk factor", True), (CRITICAL, "Critical", True), (NON_CRITICAL, "Non-critical", False))
 NOTE_HEADING = "OBSERVATIONS & CORRECTIVE ACTIONS:"
+ADVICE_HEADING = "RECOMMENDED RESOLUTION:"  # the only place Idaho's inspectors write
+CORRECTED = "Corrected On Site"
+NAMED_CODE = re.compile(r"_(\S+?)__\S+")  # Idaho Falls prints some codes as "_7-204.11__SANITIZERS,"
 NO_RESULT = "No overall result given"
 STATUSES = status_table({NO_RESULT: NO_GRADE})
 Session = forms.Session[Page]
@@ -337,14 +340,28 @@ def _finding(line: HtmlElement) -> Row:
     code, cited = line.xpath("./td")
     [detail] = cited.xpath("./table")
     flags = {words(flag) for flag in detail.xpath(".//tr/td[not(@colspan)]/b")}
-    notes = (words(cell) for cell in detail.xpath(".//tr/td[b]"))
-    note = " ".join(n.removeprefix(NOTE_HEADING).strip() for n in notes if n.startswith(NOTE_HEADING))
     return {
         "text": redact(" ".join(words(rule) for rule in detail.xpath(".//tr/td/i"))),
-        "code": words(code),
-        "note": redact(note),
+        "code": NAMED_CODE.sub(r"\1", words(code)),
+        "note": redact(_note(detail, corrected=CORRECTED in flags)),
         "serious": bool(flags & SERIOUS),
     }
+
+
+def _note(detail: HtmlElement, *, corrected: bool) -> str:
+    """What the inspector saw, what they advised, and whether it was put right during the visit."""
+    cells = [words(cell) for cell in detail.xpath(".//tr/td[b]")]
+    advice = _under(ADVICE_HEADING, cells)
+    parts = (
+        _under(NOTE_HEADING, cells),
+        f"Recommended resolution: {advice}" if advice else "",
+        "Corrected on site." if corrected else "",
+    )
+    return " ".join(part for part in parts if part)
+
+
+def _under(heading: str, cells: list[str]) -> str:
+    return " ".join(cell.removeprefix(heading).strip() for cell in cells if cell.startswith(heading)).strip()
 
 
 # ---------- The agencies ----------

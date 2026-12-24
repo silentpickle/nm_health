@@ -73,7 +73,7 @@ vendor once could open more places than building any single reader.
 |  | [Gwinnett, Newton, Rockdale](https://inspections.myhealthdepartment.com/gwinnett-ga) | Ask | MyHealthDepartment |
 | **Hawaii** | [Whole state](https://inspections.myhealthdepartment.com/soh) | Ask | MyHealthDepartment |
 | **Idaho** | [Nampa and Caldwell (Southwest District)](https://swdh3.hedgerowsoftware.com/) | Loaded | B. The rating is hidden on purpose, so show violations and no grade. |
-|  | [Idaho Falls and Pocatello](https://www.inspectionsonline.us/foodsafety/idbonnevilleidahofalls/search.htm) | Reader written, downloading | G |
+|  | [Idaho Falls and Pocatello](https://www.inspectionsonline.us/foodsafety/idbonnevilleidahofalls/search.htm) | Loaded | G. The inspector's words are under "Recommended resolution", mostly left blank. |
 |  | [Boise (Central District)](https://aca-prod.accela.com/CDH/Default.aspx) | Ask | Accela |
 | **Illinois** | Chicago | Loaded | A |
 |  | [Springfield, Peoria, Madison and St. Clair counties](https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=sJRNEgWYzzs%3d) | Loaded | E. Springfield alone has 24,623 rows, newest 12-21. |

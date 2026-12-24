@@ -13,6 +13,7 @@ from nm_health.agencies import collect, forms, inspectionsonline
 from nm_health.agencies.collect import SourceError
 from nm_health.agencies.forms import Page, WrongPageError
 from nm_health.agencies.inspectionsonline import NO_RESULT, Site
+from nm_health.agencies.record import Finding
 
 TODAY = date(2026, 3, 20)
 SINCE = date(2026, 1, 1)
@@ -34,6 +35,7 @@ class Report:
     kind: str = "Routine"
     flags: tuple[str, ...] = ()  # one violation for each; "" is one that isn't flagged
     counts: tuple[tuple[str, int], ...] = ((inspectionsonline.RISK, 0),)
+    cited: str = ""  # the page's violations, when a test writes its own
 
 
 @dataclass
@@ -95,7 +97,11 @@ class Server:
             *((label, str(count)) for label, count in report.counts),
         ]
         lines = "".join(f"<TR><TD>{label}</TD><TD>{value}</TD></TR>" for label, value in said)
-        cited = "".join(_violation(flag) for flag in report.flags) or "<TR><TD COLSPAN=2>No Violations</TD></TR>"
+        cited = (
+            report.cited
+            or "".join(_violation(flag) for flag in report.flags)
+            or "<TR><TD COLSPAN=2>No Violations</TD></TR>"
+        )
         return _html(f"<TABLE><TR><TD colspan=3>TEST CAFE - Inspection Report</TD></TR>{lines}</TABLE>{cited}")
 
 
@@ -133,13 +139,15 @@ def _place_line(report: Report) -> str:
     return f"<DIV class='gt row'>{inside}</DIV>"
 
 
-def _violation(flag: str) -> str:
+def _violation(
+    flag: str, code: str = "3-305.11", due: str = "Corrected On Site", advice: str = "Cover it.", note: str = NOTE
+) -> str:
     return (
-        "<TABLE><TR><TD>3-305.11</TD><TD><TABLE>"
+        f"<TABLE><TR><TD>{code}</TD><TD><TABLE>"
         f"<TR><TD COLSPAN=2><I>{RULE}</I></TD></TR>"
-        f"<TR><TD><B>{flag}</B></TD><TD><B>Corrected On Site</B></TD></TR>"
-        "<TR><TD COLSPAN=2><B>RECOMMENDED RESOLUTION:</B> Cover it.</TD></TR>"
-        f"<TR><TD COLSPAN=2><B>{inspectionsonline.NOTE_HEADING}</B> {NOTE}</TD></TR>"
+        f"<TR><TD><B>{flag}</B></TD><TD><B>{due}</B></TD></TR>"
+        f"<TR><TD COLSPAN=2><B>RECOMMENDED RESOLUTION:</B> {advice}</TD></TR>"
+        f"<TR><TD COLSPAN=2><B>{inspectionsonline.NOTE_HEADING}</B> {note}</TD></TR>"
         "</TABLE></TD></TR></TABLE>"
     )
 
@@ -168,6 +176,15 @@ def _fetch(folder: Path, since: date = SINCE) -> None:
     collect.finish(saver, folder)
 
 
+def _read_violation(folder: Path, monkeypatch: pytest.MonkeyPatch, cited: str) -> Finding:
+    """The one violation of an inspection whose page holds this."""
+    _serve(monkeypatch, [_cafe("P1", Report("I1", counts=((inspectionsonline.RISK, 1),), cited=cited))])
+    _fetch(folder / "a")
+    [visit] = SITE.read(folder / "a")
+    [finding] = visit.findings
+    return finding
+
+
 def _cafe(number: str = "P1", *reports: Report) -> Place:
     return Place(number, reports=list(reports) or [Report(f"I-{number}")])
 
@@ -192,7 +209,42 @@ def test_inspection_with_violations_read(tmp_path: Path, monkeypatch: pytest.Mon
         ("3-305.11", RULE, True),
         ("3-305.11", RULE, False),
     ]
-    assert visit.findings[0].note == "Saw an open bin. Call [phone removed] or [email removed]."
+    assert visit.findings[0].note == (
+        "Saw an open bin. Call [phone removed] or [email removed]. Recommended resolution: Cover it. Corrected on site."
+    )
+
+
+@pytest.mark.parametrize(
+    ("written", "shown"),
+    [
+        (("Corrected On Site", "", ""), "Corrected on site."),
+        (("Comply by : Sep 27, 2026", "Datemark every item.", ""), "Recommended resolution: Datemark every item."),
+        (("Comply by : Sep 27, 2026", "", "Saw an open bin."), "Saw an open bin."),
+        (("Comply by : Sep 27, 2026", "", ""), ""),
+    ],
+    ids=["corrected", "advice only", "note only", "nothing written"],
+)
+def test_note_parts_left_blank(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, written: tuple[str, str, str], shown: str
+) -> None:
+    """Only what the inspector filled in is shown; Idaho's write under the resolution and nowhere else."""
+    due, advice, note = written
+    finding = _read_violation(tmp_path, monkeypatch, _violation(RISK_FLAG, due=due, advice=advice, note=note))
+    assert finding.note == shown
+
+
+@pytest.mark.parametrize(
+    ("printed", "code"),
+    [
+        ("_7-204.11__SANITIZERS,", "7-204.11"),
+        ("_8-304.11__RESPONSBILITIES", "8-304.11"),
+        ("3-501.16(A)(2)", "3-501.16(A)(2)"),
+        ("37.110.330 (1)", "37.110.330 (1)"),
+    ],
+)
+def test_code_with_its_name_attached(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, printed: str, code: str) -> None:
+    """Idaho Falls runs some codes together with the rule's first word."""
+    assert _read_violation(tmp_path, monkeypatch, _violation(RISK_FLAG, code=printed)).code == code
 
 
 def test_private_and_hidden_things_not_saved(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
