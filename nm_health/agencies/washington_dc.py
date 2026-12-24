@@ -207,7 +207,7 @@ def _report(page: Page, number: str) -> Row:
     items = _items(page.tree)
     counts = {kind: _counted(page.tree, kind) for kind in KINDS}
     seen = list(_observations(page.tree))
-    forms.expect_all(f"DC inspection {number}", len(seen), sum(count[0] for count in counts.values()))
+    _expect_all_seen(number, items, seen, sum(count[0] for count in counts.values()))
     found = [_finding(items, *observation) for observation in seen]
     explained = {observation[0] for observation in seen}
     found += [
@@ -216,6 +216,13 @@ def _report(page: Page, number: str) -> Row:
         if item["Out"] and key not in explained
     ]
     return {FINDINGS: found, COUNTS: counts, SAID: _said(page.tree)}
+
+
+def _expect_all_seen(number: str, items: dict[str, Row], seen: list[tuple[str, str, str, str]], counted: int) -> None:
+    """The count can be an inspector's slip; then the items marked OUT must be the ones written up."""
+    out = {key for key, item in items.items() if item["Out"]}
+    if not seen or {observation[0] for observation in seen} != out:
+        forms.expect_all(f"DC inspection {number}", len(seen), counted)
 
 
 def _items(tree: HtmlElement) -> dict[str, Row]:

@@ -261,6 +261,27 @@ def test_counts_that_do_not_match_stop(saver: collect.Saver, monkeypatch: pytest
         washington_dc.fetch(saver, DAY)
 
 
+def test_miscounted_report_that_agrees_with_its_checklist(
+    saver: collect.Saver, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The count is one short, but the items written up are the items marked OUT: all are kept."""
+    written = Written(cited=((16, Priority), (54, Core)), counts=(1, 0, 0))
+    _site(monkeypatch, _search(_place("TEST CAFE", _link(11))), lambda _: _report(written))
+    washington_dc.fetch(saver, DAY)
+    [visit] = washington_dc.read(saver.folder)
+    assert len(visit.findings) == len(written.cited)
+
+
+def test_miscounted_report_with_another_item_marked_stops(
+    saver: collect.Saver, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Neither the count nor the checklist agrees with what is written up."""
+    written = Written(cited=((16, Priority),), counts=(2, 0, 0), also_out=54)
+    _site(monkeypatch, _search(_place("TEST CAFE", _link(11))), lambda _: _report(written))
+    with pytest.raises(SourceError):
+        washington_dc.fetch(saver, DAY)
+
+
 def test_link_outside_the_list_stops(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """A report link the listed places don't account for stops the fetch."""
     stray = _search(_place("TEST CAFE", _link(11)))

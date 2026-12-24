@@ -2,7 +2,7 @@
 """inspectionsonline.us: searching past its limit, reading places and reports, and asking only for what is new."""
 
 import gzip
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -54,6 +54,7 @@ class Server:
     places: list[Place]
     asked: list[str] = field(default_factory=list)
     miscount: int = 0
+    knows_zips: bool = True
 
     def send(self, url: str) -> bytes:
         """The page at the address."""
@@ -70,7 +71,8 @@ class Server:
         return sum("SearchView" in url for url in self.asked)
 
     def _search(self, query: str) -> bytes:
-        found = [p for p in self.places if all(_matches(p, clause) for clause in query.split(" AND "))]
+        places = self.places if self.knows_zips else [replace(p, zip="") for p in self.places]
+        found = [p for p, asked in zip(self.places, places, strict=True) if _all_match(asked, query)]
         found = found[: inspectionsonline.MOST_FOUND]
         lines = "".join(_listed_line(place) for place in found)
         return _html(
@@ -95,6 +97,10 @@ class Server:
         lines = "".join(f"<TR><TD>{label}</TD><TD>{value}</TD></TR>" for label, value in said)
         cited = "".join(_violation(flag) for flag in report.flags) or "<TR><TD COLSPAN=2>No Violations</TD></TR>"
         return _html(f"<TABLE><TR><TD colspan=3>TEST CAFE - Inspection Report</TD></TR>{lines}</TABLE>{cited}")
+
+
+def _all_match(place: Place, query: str) -> bool:
+    return all(_matches(place, clause) for clause in query.split(" AND "))
 
 
 def _matches(place: Place, clause: str) -> bool:
@@ -269,6 +275,16 @@ def test_full_zip_split_by_change(tmp_path: Path, monkeypatch: pytest.MonkeyPatc
     _serve(monkeypatch, places)
     _fetch(tmp_path / "a")
     assert len(list(SITE.read(tmp_path / "a"))) == SMALL_LIMIT
+
+
+def test_search_that_ignores_zips_split_by_change(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Kansas City lists zips but finds nothing by them, so the dates of change split its list."""
+    monkeypatch.setattr(inspectionsonline, "MOST_FOUND", SMALL_LIMIT)
+    zips = ("64101", "64102", "66101", "64113")
+    places = [Place(f"P{n}", code, INSPECTED - timedelta(days=n * 7), [Report(f"I{n}")]) for n, code in enumerate(zips)]
+    _serve(monkeypatch, places).knows_zips = False
+    _fetch(tmp_path / "a")
+    assert sorted(v.place_id for v in SITE.read(tmp_path / "a")) == sorted(p.id for p in places)
 
 
 def test_unsplittable_search_stops(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

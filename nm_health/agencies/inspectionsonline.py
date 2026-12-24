@@ -179,17 +179,19 @@ def _zip_clause(prefix: str) -> str:
 
 
 def _everything(ask: Ask, clauses: tuple[str, ...], prefix: str) -> list[Row]:
-    """Every match. A full answer is split by the zips it shows, plus one search for all the others."""
+    """Every match. A full answer is split by the zips it shows, plus one search for all the others.
+
+    Kansas City's search finds nothing by zip, so there it is split by when the records changed.
+    """
     rows = ask(clauses)
     if len(rows) < MOST_FOUND:
         return rows
     parts = _longer_zips(rows, prefix)
-    if not parts:
+    found = [row for part in parts for row in _everything(ask, (*clauses, _zip_clause(part)), part)]
+    if not found:
         return rows + _by_change(ask, clauses, FIRST_DAY, today_utc().date() + timedelta(days=OVERLAP_DAYS))
-    for part in parts:
-        rows += _everything(ask, (*clauses, _zip_clause(part)), part)
     others = (*clauses, *(f"NOT {_zip_clause(part)}" for part in parts))
-    return rows + _everything(ask, others, prefix)
+    return rows + found + _everything(ask, others, prefix)
 
 
 def _longer_zips(rows: list[Row], prefix: str) -> list[str]:
