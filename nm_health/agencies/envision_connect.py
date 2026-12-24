@@ -9,9 +9,10 @@ import json
 import re
 import string
 from collections.abc import Callable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
+from typing import ClassVar
 from urllib.parse import urlencode
 
 from nm_health.agencies import forms
@@ -20,7 +21,7 @@ from nm_health.agencies.forms import Page, WrongPageError
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.archive import download
 from nm_health.feed import today_utc
-from nm_health.statuses import NO_GRADE, status_table
+from nm_health.statuses import CLOSED, GOOD, NO_GRADE, StatusTable, status_table
 from nm_health.viewmodel import redact
 
 PAUSE_SECONDS = 2.0
@@ -31,13 +32,33 @@ MOST_LETTERS = 100  # the longest name the search takes
 FIRST_LETTERS = string.ascii_uppercase + string.digits + "!\"#$&'()*+,-./:;=?@"
 NEXT_LETTERS = f" {FIRST_LETTERS}"
 LAST_RED = 27  # the county's page prints items 1 to 27 in red, as critical
-FOOD = "FOOD"
 STAMP = "%Y%m%dT%H%M%S"
 NAME_CHARS = 16
 CITY_LINE = re.compile(r"(.*?) ([A-Z]{2}) ?([\d-]*)")
 STATE, INSPECTIONS = "state.json", "inspections"
 NO_RESULT = "No overall result given"
 STATUSES = status_table({NO_RESULT: NO_GRADE})
+# Ventura's numbers for what it records among the violations. Why: docs/DESIGN.md#venturas-closures-are-violation-codes
+SUSPENDED, OWNER_CLOSED, REINSTATED = "9998", "9990", "9994"
+RECORDS = "999"  # numbers that start so are records about the permit or the visit
+# Each number that decides a result, its word, and where it comes in a day; the first one a report has wins.
+DECIDING = (
+    (REINSTATED, "PERMIT REINSTATED", "2"),
+    (SUSPENDED, "PERMIT SUSPENDED", "1"),
+    (OWNER_CLOSED, "OWNER INITIATED CLOSURE", "1"),
+)
+# Repeated violations (kept as findings), and the three below that cite nothing.
+REPEATED, RELEASED, NONE_SEEN, CORRECTED = "9996", "9991", "9995", "9997"
+CITES_NOTHING = (RELEASED, NONE_SEEN, CORRECTED)
+KNOWN_RECORDS = (REINSTATED, SUSPENDED, OWNER_CLOSED, REPEATED, *CITES_NOTHING)
+VENTURA_STATUSES = status_table(
+    {
+        NO_RESULT: NO_GRADE,
+        "PERMIT SUSPENDED": CLOSED,
+        "OWNER INITIATED CLOSURE": CLOSED,
+        "PERMIT REINSTATED": GOOD,
+    }
+)
 Ask = Callable[[str, str], list[Row]]  # the places for a start of a zip and a start of a name
 
 
@@ -53,9 +74,13 @@ class Session(forms.Session[Page]):
 class Site:
     """One county's pages."""
 
+    statuses: ClassVar[StatusTable] = STATUSES
     host: str
     page: str  # its food page's number
     route: str  # its food page's name in addresses people open
+    food: str = "FOOD"  # what it calls a food permit's category
+    homes: tuple[str, ...] = ()  # words in a permit's description that mean a private home
+    describes: bool = False  # name a place's several unnamed permits by their descriptions
 
     @property
     def base(self) -> str:
@@ -94,7 +119,7 @@ class Site:
         facility = place["Facility"]
         url = self.url("programs", FacilityId=facility)
         name = f"programs-{started}-{facility}.json"
-        for program in forms.once(session.saver, name, url, lambda: _programs(session, url)):
+        for program in forms.once(session.saver, name, url, lambda: _programs(session, url, self)):
             self._save_program(session, {**place, **program}, started, since)
 
     def _save_program(self, session: Session, row: Row, started: str, since: date) -> None:
@@ -209,12 +234,20 @@ def _expect_match(url: str, row: Row, zip_start: str, name_start: str) -> None:
         raise WrongPageError(msg)
 
 
-def _programs(session: Session, url: str) -> list[Row]:
-    """A place's food permits."""
-    return [
-        {"Program": row["ProgramId"], "Identifier": text(row, "ProgramIdentifier")}
+def _programs(session: Session, url: str, site: Site) -> list[Row]:
+    """A place's food permits, less home kitchens."""
+    permits = [
+        row
         for row in _list(session, url)
-        if row["ProgramCategory"] == FOOD
+        if row["ProgramCategory"] == site.food and not any(w in text(row, "FinDescription") for w in site.homes)
+    ]
+    several = site.describes and len(permits) > 1
+    return [
+        {
+            "Program": row["ProgramId"],
+            "Identifier": text(row, "ProgramIdentifier") or (text(row, "FinDescription") if several else ""),
+        }
+        for row in permits
     ]
 
 
@@ -242,6 +275,34 @@ def _finding(row: Row) -> Row:
     }
 
 
+# ---------- Ventura County ----------
+
+
+class VenturaSite(Site):
+    """Ventura records suspensions and reopenings as numbered violations."""
+
+    statuses: ClassVar[StatusTable] = VENTURA_STATUSES
+
+    def _visit(self, row: Row) -> Visit:
+        visit = super()._visit(row)
+        result, order = _decided(visit.findings)
+        cited = tuple(
+            replace(f, serious=f.code in (SUSPENDED, OWNER_CLOSED))
+            for f in visit.findings
+            if f.code not in CITES_NOTHING
+        )
+        return replace(visit, result=result, order=order, findings=cited)
+
+
+def _decided(findings: tuple[Finding, ...]) -> tuple[str, str]:
+    """The result and its place in the day; a record we don't know gives its own words, which `load` leaves out."""
+    for found in findings:
+        if found.code.startswith(RECORDS) and found.code not in KNOWN_RECORDS:
+            return f"{found.code} {found.text}", ""
+    codes = {found.code for found in findings}
+    return next(((word, order) for code, word, order in DECIDING if code in codes), (NO_RESULT, ""))
+
+
 # ---------- The agencies ----------
 
 
@@ -251,7 +312,7 @@ def _agency(slug: str, area: str, name: str, site: Site, caution: str) -> Agency
         name=name,
         area=area,
         page_url=f"{site.base}/#/{site.route}/search",
-        statuses=STATUSES,
+        statuses=site.statuses,
         fetch=site.fetch,
         read=site.read,
         caution=caution,
@@ -266,5 +327,21 @@ AGENCIES = (
         Site("snohomishonline.envisionconnect.com", "0c75a5fa-3183-4b7c-b28e-a72200ed49a9", "pa1"),
         "Reports list violations with no overall result, and closures aren't marked. The county's violation "
         "points are left out.",
+    ),
+    _agency(
+        "ventura-county",
+        "Ventura County, California",
+        "Ventura County Environmental Health Division",
+        VenturaSite(
+            "eco.vcrma.org",
+            "fc6f4cff-629e-4caa-a7b9-aa7200df7bed",
+            "pa1",
+            food="FOOD PROGRAM",
+            describes=True,
+            homes=("COTTAGE FOOD", "HOME KITCHEN", "MICROENTERPRISE", "MEHKO"),
+        ),
+        "No grade or score. A suspended permit or an owner's own closure is shown closed, though it may cover only "
+        "part of a place, such as its bar; the inspector's note says. A follow-up that doesn't record the permit "
+        "reinstated is shown with no result. Home kitchens are left out.",
     ),
 )

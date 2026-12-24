@@ -13,12 +13,14 @@ import pytest
 from nm_health.agencies import collect, envision_connect
 from nm_health.agencies.collect import Row, SourceError
 from nm_health.agencies.forms import WrongPageError
-from nm_health.agencies.record import Visit
+from nm_health.agencies.record import Agency, Visit
+from nm_health.agencies.store import newest_first
+from nm_health.statuses import unlisted
 from tests.agency_samples import saved_sample
 
 NOW = datetime(2026, 3, 20, 23, 0, tzinfo=UTC)
 SINCE = date(2026, 1, 1)
-[AGENCY] = envision_connect.AGENCIES
+AGENCY, VENTURA = envision_connect.AGENCIES
 CAP = 3
 EACH = 2  # the questions about one place: its permits, then its inspections
 
@@ -90,12 +92,12 @@ def _serve(monkeypatch: pytest.MonkeyPatch, county: County) -> County:
     return county
 
 
-def _fetched(tmp_path: Path) -> list[Visit]:
+def _fetched(tmp_path: Path, agency: Agency = AGENCY) -> list[Visit]:
     folder = tmp_path / "agency"
     saver = collect.start(folder, "test", 1, 0)
-    AGENCY.fetch(saver, SINCE)
+    agency.fetch(saver, SINCE)
     collect.finish(saver, folder)
-    return list(AGENCY.read(folder))
+    return list(agency.read(folder))
 
 
 def test_clean_and_cited(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -191,3 +193,77 @@ def test_sample_reads(tmp_path: Path) -> None:
     assert any(v.findings for v in visits)
     assert any(not v.findings for v in visits)
     assert {v.result for v in visits} == {envision_connect.NO_RESULT}
+
+
+def _record(code: str, text: str) -> Row:
+    return {"violation_code": code, "violation_description": text, "v_memo": ""}
+
+
+def _permit(program: str, description: str, category: str = "FOOD PROGRAM") -> Row:
+    said = {"ProgramId": program, "ProgramIdentifier": None, "ProgramCategory": category}
+    return {**said, "FinDescription": description}
+
+
+@pytest.mark.parametrize(
+    ("codes", "result", "order"),
+    [
+        (["9998", "2343"], "PERMIT SUSPENDED", "1"),
+        (["9990"], "OWNER INITIATED CLOSURE", "1"),
+        (["9994"], "PERMIT REINSTATED", "2"),
+        (["9998", "9994"], "PERMIT REINSTATED", "2"),
+        (["9996", "2343"], "No overall result given", ""),
+    ],
+    ids=["suspended", "owner_closed", "reinstated", "lifted_same_report", "repeat_only"],
+)
+def test_ventura_result_codes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, codes: list[str], result: str, order: str
+) -> None:
+    """Ventura's numbered records decide the result; only suspensions and closures are serious."""
+    county = _serve(monkeypatch, County(_place("FA1", "TEST CAFE")))
+    county.programs["FA1"] = [_permit("PR1", "RESTAURANT")]
+    county.inspections["PR1"] = [_inspection("a", "2026-03-02", *(_record(code, "Said") for code in codes))]
+    [visit] = _fetched(tmp_path, VENTURA)
+    assert (visit.result, visit.order) == (result, order)
+    assert [f.serious for f in visit.findings] == [code in {"9998", "9990"} for code in codes]
+
+
+def test_ventura_unknown_record(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A record number we don't know becomes a word the status table lacks, so loading leaves it out by name."""
+    county = _serve(monkeypatch, County(_place("FA1", "TEST CAFE")))
+    county.programs["FA1"] = [_permit("PR1", "RESTAURANT")]
+    county.inspections["PR1"] = [_inspection("a", "2026-03-02", _record("9999", "PERMIT REVOKED"))]
+    [visit] = _fetched(tmp_path, VENTURA)
+    assert visit.result == "9999 PERMIT REVOKED"
+    assert unlisted(VENTURA.statuses, [visit.result]) == [visit.result]
+
+
+def test_ventura_nothing_cited(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Records that nothing was seen, was corrected or was released from impound aren't violations."""
+    county = _serve(monkeypatch, County(_place("FA1", "TEST CAFE")))
+    county.programs["FA1"] = [_permit("PR1", "RESTAURANT")]
+    records = (_record(code, "Said") for code in ("9991", "9995", "9997"))
+    county.inspections["PR1"] = [_inspection("a", "2026-03-02", *records)]
+    [visit] = _fetched(tmp_path, VENTURA)
+    assert visit.findings == ()
+
+
+def test_ventura_permits_named(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Home kitchens and other programs aren't asked about, and two unnamed permits are told apart."""
+    county = _serve(monkeypatch, County(_place("FA1", "TEST INN")))
+    county.programs["FA1"] = [
+        _permit("PR1", "RESTAURANT"),
+        _permit("PR2", "BAR SECTION"),
+        _permit("PR3", "COTTAGE FOOD TYPE A"),
+        _permit("PR4", "POOL", "POOL PROGRAM"),
+    ]
+    county.inspections = {f"PR{n}": [_inspection("a")] for n in range(1, 5)}
+    assert sorted(v.name for v in _fetched(tmp_path, VENTURA)) == ["TEST INN (BAR SECTION)", "TEST INN (RESTAURANT)"]
+
+
+def test_ventura_sample_reads(tmp_path: Path) -> None:
+    """The county's real rows give each listed word, and a suspension comes before its same-day reinstatement."""
+    visits = list(VENTURA.read(saved_sample("ventura-county", tmp_path)))
+    assert unlisted(VENTURA.statuses, (v.result for v in visits)) == []
+    assert {"PERMIT SUSPENDED", "OWNER INITIATED CLOSURE", "PERMIT REINSTATED"} <= {v.result for v in visits}
+    same_day = [v for v in visits if v.place_id == "PR0074011"]
+    assert newest_first(VENTURA, same_day)[0].result == "PERMIT REINSTATED"
