@@ -3,7 +3,7 @@
 
 import json
 from collections.abc import Callable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from itertools import count
 from pathlib import Path
@@ -16,6 +16,7 @@ from nm_health.statuses import NO_GRADE, status_table
 PLACES, INSPECTIONS = "places", "inspections"
 LAST_INSPECTED, INSPECTED, PURPOSE = "Last Inspection Date", "Inspection Date", "Inspection Purpose"
 US_DASHES = "%m-%d-%Y"
+PAUSE_SECONDS = 2  # the server answers 503 when asked faster
 NUMBER_KEYS = ("inspID", "inspectionID", "mpirID")  # restaurants; shellfish and dairies; milk plants
 REPORT_KEYS = (*NUMBER_KEYS, "domainID", "rtype", "dsn", "public")  # what a report's address needs
 NO_RESULT = "No overall result given"
@@ -73,6 +74,7 @@ class Portal:
 
     def fetch(self, saver: Saver, since: date) -> None:
         """Save the list back to the date, then each listed place's inspections, unless saved since its last one."""
+        saver = replace(saver, pause_seconds=max(saver.pause_seconds, PAUSE_SECONDS))
         listed: dict[str, str] = {}
         for page in count():
             body = saver.attempt(f"{self.api}/facilities/{page}{self.list_end}", f"{PLACES}-{page:05d}.json")

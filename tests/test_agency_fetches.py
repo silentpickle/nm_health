@@ -2,6 +2,7 @@
 """Fetching from the sources that answer a little at a time: when to stop, and what not to ask for."""
 
 import json
+import time
 from collections.abc import Callable
 from datetime import UTC, date, datetime
 from email.message import Message
@@ -12,7 +13,7 @@ import pytest
 
 from nm_health.agencies import collect, michigan_counties
 from nm_health.agencies.hedgehog import Portal
-from nm_health.agencies.tyler_portal import RHODE_ISLAND
+from nm_health.agencies.tyler_portal import PAUSE_SECONDS, RHODE_ISLAND
 
 SINCE = date(2026, 1, 1)
 BEFORE, AFTER = "2025-12-31", "2026-03-01"
@@ -34,6 +35,7 @@ def answers(monkeypatch: pytest.MonkeyPatch, reply: Callable[[str], object]) -> 
         return json.dumps(reply(url)).encode()
 
     monkeypatch.setattr(collect, "download", download)
+    monkeypatch.setattr(time, "sleep", lambda _: None)
     return asked
 
 
@@ -233,3 +235,12 @@ def test_rhode_island_report_links(tmp_path: Path, form: str, number: str) -> No
     [visit] = RHODE_ISLAND.read(tmp_path)
     asked = f"{number}&domainID=62&rtype={form.replace('%20', '+')}&dsn=DHD_62&public=1"
     assert visit.link == f"{RHODE_ISLAND.site}/{path}?{asked}"
+
+
+def test_rhode_island_pauses_two_seconds(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The server answers 503 when asked faster, so a shorter configured pause is lengthened."""
+    answers(monkeypatch, lambda _: [])
+    waited: list[float] = []
+    monkeypatch.setattr(time, "sleep", waited.append)
+    RHODE_ISLAND.fetch(saver, SINCE)
+    assert waited == [PAUSE_SECONDS]
