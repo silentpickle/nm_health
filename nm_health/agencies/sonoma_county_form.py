@@ -202,8 +202,8 @@ def _written_result(sheet: Sheet) -> str:
     printed = _field(sheet, SHORT_RESULT).replace(" ", "")
     if not printed:
         return NO_RESULT
-    for word in (GREEN, YELLOW, RED):
-        if printed.startswith(word.split()[0]):
+    for word in (GREEN, YELLOW, RED, NOT_APPLICABLE):
+        if printed.startswith(word.split()[0].upper()) or printed.startswith(word.split()[0]):
             return word
     msg = f"the result reads {printed!r}"
     raise UnreadableError(msg)
