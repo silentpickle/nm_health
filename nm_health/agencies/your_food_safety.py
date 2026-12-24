@@ -293,16 +293,21 @@ def _findings(facts: Mapping[str, str], blocks: list[list[str]], name: str) -> l
     return [_finding(code, unused, name) for code in codes]
 
 
+def _cites(line: str, ending: str) -> bool:
+    """Whether a line is only the rule with this number: "3717-1-04.5(A)", or "VR01.()" for a variance."""
+    return line.endswith(ending) and " " not in line and not line.removesuffix(ending)[-1:].isdigit()
+
+
 def _finding(listed: str, unused: list[list[str]], name: str) -> Row:
     """The item's block of the comments: its rule number, what the rule is about, then the inspector's note."""
     parts = LISTED_CODE.match(listed)
     if parts is None:
         msg = f"{name}: a violation numbered {listed!r}"
         raise SourceError(msg)
-    ending = f"-{parts[2]}({parts[3]})"
+    ending = f"{parts[2]}({parts[3]})"
     for block in unused:
         cited = [line for line in block if line != CRITICAL_LINE]
-        if len(cited) > 1 and cited[0].endswith(ending) and " " not in cited[0]:
+        if len(cited) > 1 and _cites(cited[0], ending):
             unused.remove(block)
             note = redact(" ".join(cited[2:]))
             return {"Code": cited[0], "Text": cited[1], "Note": note, "Serious": bool(parts[1])}
