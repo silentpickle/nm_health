@@ -21,7 +21,7 @@ from nm_health.agencies.forms import Page, WrongPageError
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.archive import download
 from nm_health.feed import today_utc
-from nm_health.statuses import CLOSED, GOOD, NO_GRADE, StatusTable, status_table
+from nm_health.statuses import CLOSED, NO_GRADE, Doors, Meaning, State, StatusTable, status_table
 from nm_health.viewmodel import redact
 
 PAUSE_SECONDS = 2.0
@@ -56,7 +56,7 @@ VENTURA_STATUSES = status_table(
         NO_RESULT: NO_GRADE,
         "PERMIT SUSPENDED": CLOSED,
         "OWNER INITIATED CLOSURE": CLOSED,
-        "PERMIT REINSTATED": GOOD,
+        "PERMIT REINSTATED": Meaning(State.NO_GRADE, Doors.OPEN),  # what closed it is fixed; not a pass
     }
 )
 Ask = Callable[[str, str], list[Row]]  # the places for a start of a zip and a start of a name
