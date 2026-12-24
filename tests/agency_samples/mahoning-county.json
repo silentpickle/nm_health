@@ -1,0 +1,57 @@
+{
+ "list-2026-12.json": [
+  {
+   "Place": "frf-2532",
+   "Type": "FRF",
+   "Number": "2532",
+   "GUID": "F430B13A-1763-4693-AA59-EBA20C2C1EE1",
+   "Name": "13573 STRUTHERS DAIRY QUEEN",
+   "Street": "928 YOUNGSTOWN-POLAND ROAD",
+   "City": "STRUTHERS",
+   "Zip": "44471"
+  },
+  {
+   "Place": "frf-387",
+   "Type": "FRF",
+   "Number": "387",
+   "GUID": "EC51525F-E4FE-4086-A1F1-FDA8246EF5B9",
+   "Name": "SCHOOL - LOWELLVILLE SCHOOL K-12",
+   "Street": "52 ROCKET PLACE",
+   "City": "LOWELLVILLE",
+   "Zip": "44436"
+  }
+ ],
+ "inspection-D3DBA552-5DE0-4811-922D-665587BE00BF.json": [
+  {
+   "Inspection": "D3DBA552-5DE0-4811-922D-665587BE00BF",
+   "Table": "FRFFIN",
+   "Place": "frf-2532",
+   "Date": "2026-11-16",
+   "Kind": "Standard",
+   "Findings": [
+    {
+     "Code": "3717-1-04.4(A)",
+     "Text": "Equipment - cutting or piercing parts of can opener not maintained.",
+     "Note": "OBSERVED CAN OPENER HAD AN ACCUMULATION OF DEBRIS. CAN OPENER BLADE SHOULD BE CLEANED OR REPLACED TO PREVENT ANY RISK OF CONTAMINATION.",
+     "Serious": false
+    },
+    {
+     "Code": "3717-1-04.0(I)",
+     "Text": "Nonfood-contact surfaces - materials.",
+     "Note": "ICE BUILD UP OBSERVED INSIDE REACH-IN FREEZER. UNIT SHOULD BE DEFROSTED/SERVICED TO ELIMINATE BUILD UP",
+     "Serious": false
+    }
+   ]
+  }
+ ],
+ "inspection-473DB40C-2F22-4378-BD69-7D6DA9731585.json": [
+  {
+   "Inspection": "473DB40C-2F22-4378-BD69-7D6DA9731585",
+   "Table": "FRFFIN",
+   "Place": "frf-387",
+   "Date": "2026-11-16",
+   "Kind": "Complaint",
+   "Findings": []
+  }
+ ]
+}
