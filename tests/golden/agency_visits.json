@@ -990,6 +990,164 @@
    ]
   }
  ],
+ "brazos-county": [
+  {
+   "id": "4014",
+   "place_id": "MF-001283",
+   "name": "TAQUERIA LOS DRAGONCITOS",
+   "address": "1522 S TEXAS AVE",
+   "date": "2026-04-26",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Bryan",
+   "zip": "77803",
+   "lat": null,
+   "lng": null,
+   "score": "99",
+   "order": "",
+   "link": "https://brazos.inspect2go33.com/DownloadInspectionCheckListPdf?id=bCV52UdH-iUgtQYlqP7Qsw",
+   "findings": [
+    {
+     "text": "Utensils, equipment, & linens; properly used, stored, dried, & handled/ In use utensils; properly used",
+     "code": "39",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "3952",
+   "place_id": "RF-000130",
+   "name": "DAIRY QUEEN # 3",
+   "address": "413 VILLA MARIA",
+   "date": "2026-04-21",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Bryan",
+   "zip": "77802",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://brazos.inspect2go33.com/DownloadInspectionCheckListPdf?id=v1rA-_KwBu4hIjQp2gSxPw",
+   "findings": [
+    {
+     "text": "Approved Sewage/Wastewater Disposal System, proper disposal",
+     "code": "20",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Environmental contamination",
+     "code": "37",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "The report prints \"PS\" where the score goes, and doesn't say what it means",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "The report is marked for a follow-up",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "6275",
+   "place_id": "RF-001098",
+   "name": "VARIEDADES VICTORIAS",
+   "address": "1100 HARVEY RD",
+   "date": "2026-11-16",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "College Station",
+   "zip": "77845",
+   "lat": null,
+   "lng": null,
+   "score": "81",
+   "order": "",
+   "link": "https://brazos.inspect2go33.com/DownloadInspectionCheckListPdf?id=kNyiUiM1uv3dkUzJ7qS0-Q",
+   "findings": [
+    {
+     "text": "Food and ice obtained from approved source; Food in good condition, safe, and unadulterated; parasite destruction",
+     "code": "7",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Food contact surfaces and Returnables ; Cleaned and Sanitized at___ppm/temperature",
+     "code": "10",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Person in charge present, demonstration of knowledge, and perform duties/ Certified Food Manager (CFM)",
+     "code": "21",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Thermometers provided, accurate, and calibrated; Chemical/ Thermal test strips",
+     "code": "29",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Adequate handwashing facilities: Accessible and properly supplied, used",
+     "code": "31",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Warewashing Facilities; installed, maintained, used/Service sink or curb cleaning facility provided",
+     "code": "33",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "No Evidence of Insect contamination, rodent/other animals",
+     "code": "34",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Environmental contamination",
+     "code": "37",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Utensils, equipment, & linens; properly used, stored, dried, & handled/ In use utensils; properly used",
+     "code": "39",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Toilet Facilities; properly constructed, supplied, and clean",
+     "code": "46",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Other Violations",
+     "code": "47",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "The report is marked for a follow-up",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
  "cambridge": [
   {
    "id": "1424278",

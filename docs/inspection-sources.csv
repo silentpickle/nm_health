@@ -170,7 +170,7 @@ later: test it,OH,Warren County Health District (OH),"Warren County, OH",257181,
 4,CA,Marin County Environmental Health Services,"Marin County, CA",253694,Socrata 73zb-z5me,open_api,2026-12-17,yes,yes,unknown,live,corrected,https://data.marincounty.gov/resource/73zb-z5me.json
 ask first,AZ,Yavapai County Community Health Services,"Yavapai County, AZ",252552,unknown,blocks_scripts,,unknown,unknown,unknown,search,,
 ask first,TX,"Northeast Texas Public Health District (NET Health, Tyler)","Smith County, TX",252549,MyHealthDepartment (undocumented JSON POST),asks bots to stay out,2026-12-21,yes,unknown,yes,live,confirmed,https://inspections.myhealthdepartment.com/net
-later: test it,TX,"Brazos County Health District (Bryan, College Station)","Brazos County, TX",249088,Inspect2Go,html_lookup,,unknown,unknown,unknown,page,,https://brazos.inspect2go33.com/Establishments
+later: test it,TX,"Brazos County Health District (Bryan, College Station)","Brazos County, TX",249088,Inspect2Go,html_lookup,2026-12-23,no,no,yes,live,,https://brazos.inspect2go33.com/Establishments
 ask first,TX,City of Frisco Health and Food Safety,Frisco,236955,MyHealthDepartment (undocumented JSON POST),asks bots to stay out,2026-12-21,unknown,unknown,yes,live,could_not_check,https://inspections.myhealthdepartment.com/frisco
 4,TX,City of McKinney,McKinney,236001,ArcGIS,open_api,2026-12-17,yes,unknown,unknown,live,corrected,https://maps.mckinneytexas.org/mckinney/rest/services/MapServices/FoodPermitsAndInspections/MapServer/4
 later: test it,OH,Lake County General Health District (OH),"Lake County, OH",232217,HealthSpace,blocks_scripts,,unknown,unknown,unknown,page,corrected,https://www.healthspace.com/Clients/Ohio/Lake/Lake_Web_Live.nsf/food-frameset
