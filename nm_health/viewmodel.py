@@ -56,7 +56,7 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 # An area code in parentheses or followed by a separator. Run together with the next three digits ("408555-0100") it
 # counts only on its own and when both could be a phone's, so inspection IDs ("RT-FOODEST-102027-2026") never match.
 PHONE = re.compile(
-    r"(?:\(\d{3}\)[-.\s]?\d{3}|\b\d{3}[-. ]\d{3}|(?<![\w-])[2-9]\d{2}[2-9]\d{2})[-. ]\d{4}\b",
+    r"\(\d{3}\)\s?\d{7}\b|(?:\(\d{3}\)[-.\s]?\d{3}|\b\d{3}[-. ]\d{3}|(?<![\w-])[2-9]\d{2}[2-9]\d{2})[-. ]\d{4}\b",
 )
 QUOTE_LABELS = ("Pest Type", "Pest Condition", "Number of Pests Present", "Location")
 QUOTE_INSTRUCTION = re.compile(r"\s+(?:instructed|instruct|advised|discussed)\b.*$", re.IGNORECASE)

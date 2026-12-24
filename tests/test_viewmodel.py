@@ -119,6 +119,7 @@ def report(start: str, end: str) -> Report:
         pytest.param("Call 505.768.2738 now", "Call [phone removed] now", id="phone_dots"),
         pytest.param("Call ((505)-768-2738) now", "Call ([phone removed]) now", id="parentheses_dash"),
         pytest.param("Call 505768-2738 now", "Call [phone removed] now", id="run_together"),
+        pytest.param("Call (505) 7682738 now", "Call [phone removed] now", id="no_dash"),
         pytest.param("EPA Reg num. 1839-220-1658.", "EPA Reg num. 1839-220-1658.", id="epa_kept"),
         pytest.param("Case 102027-2026 stays.", "Case 102027-2026 stays.", id="case_kept"),
         pytest.param(
