@@ -7340,6 +7340,188 @@
    ]
   }
  ],
+ "sonoma-county": [
+  {
+   "id": "PR0028033-2026-11-23-2026-11-18-1",
+   "place_id": "PR0028033",
+   "name": "Annas Seafood Inc dba Annas Seafood",
+   "address": "901 Lakeville St",
+   "date": "2026-11-18",
+   "result": "Placard not applicable at this time",
+   "kind": "",
+   "city": "Petaluma",
+   "zip": "94952",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://onbaseprodext.sonoma-county.org/EHSEP5/services/document-search/index.html",
+   "findings": [
+    {
+     "text": "Acceptable demonstration of food safety knowledge",
+     "code": "1a",
+     "note": "Management does not have adequate training in HACCP for handling of raw fish.",
+     "serious": false
+    },
+    {
+     "text": "Compliance with HACCP plan or variance conditions [\"COS\"]",
+     "code": "18",
+     "note": "The food facility is performing special processes without an approved HACCP plan or is not following the approved HACCP plan. Facility found to vacuum package and cold hold raw fish without an approved HACCP plan from CDPH. Operator voluntarily discarded all raw ROP fish held under embargo by CDPH. Operator must discontinue all ROP until given approval by CDPH and/or EH. Corrected on site.",
+     "serious": true
+    },
+    {
+     "text": "Equipment and utensils approved and in good repair",
+     "code": "35",
+     "note": "Observed 3 rice cookers, household toaster oven, Vacuum sealer in main cutting area. Facility does not have approval to use these appliances under current permit.",
+     "serious": false
+    },
+    {
+     "text": "Other",
+     "code": "50",
+     "note": "Facility has sushi making equipment stored on site. Sushi production does not fall under moderate permit category. Submit plans to EH for the elevated change in food preparation.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "PR0028256-2026-09-18-2026-09-15-1",
+   "place_id": "PR0028256",
+   "name": "Bird, The",
+   "address": "4776 Sonoma Hwy",
+   "date": "2026-09-15",
+   "result": "RED - Closed",
+   "kind": "",
+   "city": "Santa Rosa",
+   "zip": "95409",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://onbaseprodext.sonoma-county.org/EHSEP5/services/document-search/index.html",
+   "findings": [
+    {
+     "text": "Adequate handwashing facilities supplied and accessible",
+     "code": "6",
+     "note": "Soap not dispensing at handwashing sink in kitchen. Repair/replace as needed for consistent dispensing.",
+     "serious": true
+    },
+    {
+     "text": "Food free from contamination and adulteration",
+     "code": "13",
+     "note": "Observed rodent droppings in contact with dry pasta. Discard. Inspect all packaging to ensure food is free from contamination due to rodent droppings, urine, and/or gnaw marks.",
+     "serious": true
+    },
+    {
+     "text": "No rodents, insects, birds, or animals inside the facility",
+     "code": "23",
+     "note": "Observed a live rodent on a glue trap in storage room with soda syrups, and a loose live rodent in storage room on lowest floor of facility. Two dead rodents were observed on/in traps in storage room with soda syrups. An additional dead rodent was observed on glue trap under prep table adjacent to steam table. Observed rodent droppings and urine stains in the following locations: -Storage closet adjacent to range: on containers, in open food, on equipment, on clean linens, on floor -Kitchen: on stored cutting board, on pan holding seasonings, on cart, on butcher block prep table, on shelf with spices, on counter under stand mixer, on plates wrapped in plastic, on floor -Lower levels: on floor in storage room, and on floor in-wall storage closet adjacent to stage Rodent droppings were also observed on back deck, between fence and metal wall, and on mancala board. Deep clean to remove all droppings, urine stains, and rodents. Sanitize any affected areas. Discard any packaging with gnaw marks or other evidence of contamination. Ensure employees wear proper PPE when cleaning.",
+     "serious": true
+    },
+    {
+     "text": "No rodents, insects, birds, or animals inside the facility",
+     "code": "23",
+     "note": "Observed approximately 10 small flies emerging from floor sink at bar. Clean, flush, and treat floor sinks as frequently as needed to halt life cycle and prevent further harborage of flies.",
+     "serious": false
+    },
+    {
+     "text": "Premises kept free of debris and unnecessary equipment",
+     "code": "44a",
+     "note": "Observed multiple pieces of unused equipment near dumpsters. Remove any unnecessary equipment to prevent harborage of vermin.",
+     "serious": false
+    },
+    {
+     "text": "Facility is equipped to prevent vermin entrance/harborage",
+     "code": "44e",
+     "note": "1. Observed heavy accumulation of grease and food debris on/around outdoor used oil containers. One container observed with open lid. Clean and properly store used oil as to prevent attracting vermin. 2. Observed ivy growing on outside wall of facility, and trees hanging over roof. Trim back vegetation as needed to prevent roof access. 3. Observed figs on ground outside under fig tree. Remove any fruit that drops and trim vegetation as needed to prevent attracting vermin.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "PR0030179-2026-02-16-2026-02-11-1",
+   "place_id": "PR0030179",
+   "name": "Black Bear Diner",
+   "address": "201 W Napa St Ste 34",
+   "date": "2026-02-11",
+   "result": "GREEN - Pass",
+   "kind": "",
+   "city": "Sonoma",
+   "zip": "95476",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://onbaseprodext.sonoma-county.org/EHSEP5/services/document-search/index.html",
+   "findings": [
+    {
+     "text": "Equipment and utensils approved and in good repair",
+     "code": "35",
+     "note": "Observed prep fridge at the cookline under the hood that was not being used to store any food. Ensure that equipment is fully operative and in good repair. If replacing the unit, ensure that it is properly installed and certified by NSF or equivalent. Repeat violation.",
+     "serious": false
+    },
+    {
+     "text": "Floors, walls, and ceilings are maintained and kept clean",
+     "code": "45",
+     "note": "Observed food and dust debris accumulating by the boxed soda area. Ensure that non-food contact surfaces are clean to sight and touch.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "PR0032754-2026-10-19-2026-10-14-1",
+   "place_id": "PR0032754",
+   "name": "Boulevard Fruits M F F",
+   "address": "1096 PETALUMA BLVD N",
+   "date": "2026-10-14",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://onbaseprodext.sonoma-county.org/EHSEP5/services/document-search/index.html",
+   "findings": [
+    {
+     "text": "Adequate handwashing facilities supplied and accessible",
+     "code": "6",
+     "note": "Ensure soap and paper towels are provided in dispensers.",
+     "serious": false
+    },
+    {
+     "text": "Warewashing facilities: installed, maintained, used; test strips",
+     "code": "29",
+     "note": "Provide test strips for the sanitizer.",
+     "serious": false
+    },
+    {
+     "text": "Thermometers provided and accurate",
+     "code": "30",
+     "note": "Provide thermometers inside each refrigerator and a probe thermometer to measure the internal temperature of PHF.",
+     "serious": false
+    },
+    {
+     "text": "Potable water and wastewater tanks installed/adequate, shut-off valves/cap(s) and tank overflow line(s) installed and in good repair",
+     "code": "40",
+     "note": "Add a valve and cap to the wastewater drain line on the MFF.",
+     "serious": false
+    },
+    {
+     "text": "Proper, unobstructed height and width of occupied areas 2 3",
+     "code": "43",
+     "note": "The unobstructed horizontal aisle space is 27.5 inches instead of the minimum of 30inches as required. The unobstructed ceiling height was 74.5 inches. Reinspection required.",
+     "serious": false
+    },
+    {
+     "text": "Compliance with safety requirements/first-aid kit/fire extinguisher/2nd exit/latches",
+     "code": "50",
+     "note": "The emergency exit measured 31 inches by 32 inches instead of 24 inches by 36 inches as required. You may either modify the existing emergency exit to meet this size requirement or you could potentially change out one of the windows to be an emergency exit. Reinspection required.",
+     "serious": false
+    }
+   ]
+  }
+ ],
  "south-carolina": [
   {
    "id": "000011d9-29aa-487f-8aa1-972560385a33",
