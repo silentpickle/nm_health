@@ -8,6 +8,7 @@ import hashlib
 import json
 import re
 import string
+import sys
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, replace
 from datetime import date
@@ -31,6 +32,8 @@ MOST_LETTERS = 100  # the longest name the search takes
 # What a name may start with, and go on with; % _ and [ mean something else to the search.
 FIRST_LETTERS = string.ascii_uppercase + string.digits + "!\"#$&'()*+,-./:;=?@"
 NEXT_LETTERS = f" {FIRST_LETTERS}"
+WILD = "%_"
+SHORTEST_NAME = 3  # no place is known by one or two letters
 LAST_RED = 27  # the county's page prints items 1 to 27 in red, as critical
 STAMP = "%Y%m%dT%H%M%S"
 NAME_CHARS = 16
@@ -59,7 +62,8 @@ VENTURA_STATUSES = status_table(
         "PERMIT REINSTATED": Meaning(State.NO_GRADE, Doors.OPEN),  # what closed it is fixed; not a pass
     }
 )
-Ask = Callable[[str, str], list[Row]]  # the places for a start of a zip and a start of a name
+Ask = Callable[[str, str], list[Row]]  # the places for a start of a zip and some letters of a name
+Split = Callable[[Ask, str, list[Row]], list[Row]]  # finds the rest of a zip whose answer is full
 
 
 class Session(forms.Session[Page]):
@@ -80,6 +84,7 @@ class Site:
     route: str  # its food page's name in addresses people open
     food: str = "FOOD"  # what it calls a food permit's category
     homes: tuple[str, ...] = ()  # words in a permit's description that mean a private home
+    anywhere: bool = False  # its name search finds the letters anywhere in a name, not only at the start
     describes: bool = False  # name a place's several unnamed permits by their descriptions
 
     @property
@@ -110,9 +115,10 @@ class Site:
             asked = json.dumps(question)
             name = f"search-{started}-{hashlib.sha256(asked.encode()).hexdigest()[:NAME_CHARS]}.json"
             url = self.url("searchFacilities")
-            return forms.once(session.saver, name, url, lambda: _search(session, url, question))
+            return forms.once(session.saver, name, url, lambda: _search(session, url, question, anywhere=self.anywhere))
 
-        found = [row for digit in string.digits for row in _by_zip(ask, digit)]
+        split = _by_parts if self.anywhere else _by_start
+        found = [row for digit in string.digits for row in _by_zip(ask, split, digit)]
         return list({row["Facility"]: row for row in found}.values())
 
     def _save_place(self, session: Session, place: Row, started: str, since: date) -> None:
@@ -170,14 +176,49 @@ def _started(saver: Saver, source: str) -> str:
 # ---------- Searching ----------
 
 
-def _by_zip(ask: Ask, zip_start: str) -> list[Row]:
+def _by_zip(ask: Ask, split: Split, zip_start: str) -> list[Row]:
     """Every place in the zips that start so."""
     rows = ask(zip_start, "")
     if len(rows) < MOST_FOUND:
         return rows
     if len(zip_start) == ZIP_DIGITS:
-        return rows + _by_name(ask, zip_start, "", rows)
-    return rows + [row for digit in string.digits for row in _by_zip(ask, zip_start + digit)]
+        return rows + split(ask, zip_start, rows)
+    return rows + [row for digit in string.digits for row in _by_zip(ask, split, zip_start + digit)]
+
+
+def _by_parts(ask: Ask, zip_code: str, shown: list[Row]) -> list[Row]:
+    """A full answer for one zip, where the search finds letters anywhere in a name.
+
+    Every name with a letter whose answer wasn't full is found. Those left are made of full letters alone, so they hold
+    a pair of them; then of full pairs alone, so they hold three letters made of two such pairs; and so on.
+    """
+    rows = list(shown)
+    parts = list(NEXT_LETTERS)
+    while parts:
+        full: list[str] = []
+        for part in parts:
+            found = ask(zip_code, part)
+            rows += found
+            if len(found) >= MOST_FOUND:
+                _say_hidden(zip_code, part, found)
+                full.append(part)
+        parts = [one + other[-1] for one in full for other in full if one[1:] == other[:-1]]
+    return rows + [row for letter in _other_letters(rows) for row in ask(zip_code, letter)]
+
+
+def _say_hidden(zip_code: str, part: str, found: list[Row]) -> None:
+    """No longer part finds a place named just this one; answers go by name, so it's hidden if they end before it."""
+    if len(part) >= SHORTEST_NAME and _name(found[-1]) <= part:
+        sys.stderr.write(f"zip {zip_code}: a place named just {part!r} would be missing\n")
+
+
+def _other_letters(rows: list[Row]) -> list[str]:
+    """What names hold besides the usual letters, such as an accented one; the search reads % and _ as "anything"."""
+    return sorted({letter for row in rows for letter in _name(row)} - {*NEXT_LETTERS, *WILD})
+
+
+def _by_start(ask: Ask, zip_code: str, shown: list[Row]) -> list[Row]:
+    return _by_name(ask, zip_code, "", shown)
 
 
 def _by_name(ask: Ask, zip_code: str, start: str, shown: list[Row]) -> list[Row]:
@@ -217,20 +258,22 @@ def _expect_list(page: Page) -> None:
         raise WrongPageError(msg)
 
 
-def _search(session: Session, url: str, question: Row) -> list[Row]:
+def _search(session: Session, url: str, question: Row, *, anywhere: bool) -> list[Row]:
     rows = _list(session, url, question)
     wanted = question.get("FacilityName", "")
     for row in rows:
-        _expect_match(url, row, question["Zip"], wanted)
+        _expect_match(url, row, question["Zip"], wanted, anywhere=anywhere)
     fields = {"Facility": "FacilityId", "Name": "FacilityName", "Address": "Address", "CityStateZip": "CityStateZip"}
     return [{ours: row[theirs] or "" for ours, theirs in fields.items()} for row in rows]
 
 
-def _expect_match(url: str, row: Row, zip_start: str, name_start: str) -> None:
+def _expect_match(url: str, row: Row, zip_start: str, wanted: str, *, anywhere: bool) -> None:
     """A place that wasn't asked for would mean the question wasn't understood."""
     town = CITY_LINE.fullmatch(" ".join(row["CityStateZip"].split()))
-    if not (town and town[3].startswith(zip_start) and row["FacilityName"].upper().startswith(name_start)):
-        msg = f"{url}: asked for {name_start!r} in zip {zip_start} and was shown {row['FacilityName']!r}"
+    name = row["FacilityName"].upper()
+    named = wanted in name if anywhere else name.startswith(wanted)
+    if not (town and town[3].startswith(zip_start) and named):
+        msg = f"{url}: asked for {wanted!r} in zip {zip_start} and was shown {row['FacilityName']!r}"
         raise WrongPageError(msg)
 
 
@@ -337,6 +380,7 @@ AGENCIES = (
             "fc6f4cff-629e-4caa-a7b9-aa7200df7bed",
             "pa1",
             food="FOOD PROGRAM",
+            anywhere=True,
             describes=True,
             homes=("COTTAGE FOOD", "HOME KITCHEN", "MICROENTERPRISE", "MEHKO"),
         ),

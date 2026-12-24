@@ -274,6 +274,13 @@ addresses and results are the same in both.
 
 Sources: [agencies](../nm_health/agencies/), [how to add one](agencies.md).
 
+## Ventura's search finds letters anywhere in a name
+
+Its answers stop at 50 places, and a full zip can't be split by how names start, as Everett's can: "A" also finds "3
+AMIGOS". So each letter is asked for; a name with any letter whose answer wasn't full is then found. Names left over hold
+only full letters, so pairs of those are asked for, then three letters made of two full pairs, until nothing is full.
+Rejected: `%` as a wildcard, which the search honours but doesn't offer.
+
 ## Ventura's closures are violation codes
 
 Ventura County runs the same Envision Connect pages as Snohomish County, so it uses the same reader. It gives no overall

@@ -3,6 +3,7 @@
 
 import gzip
 import json
+import random
 import time
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -49,6 +50,7 @@ class County:
         self.programs: dict[str, list[Row]] = {}
         self.asked: list[str] = []
         self.broken = ""
+        self.anywhere = False  # whether a search finds its letters anywhere in a name, as Ventura's does
 
     def answer(self, url: str, form: bytes | None) -> object:
         """What the county says to one question."""
@@ -70,7 +72,8 @@ class County:
         return [
             row
             for row in self.places
-            if row["FacilityName"].startswith(name) and row["CityStateZip"].split()[-1].startswith(zips)
+            if (name in row["FacilityName"] if self.anywhere else row["FacilityName"].startswith(name))
+            and row["CityStateZip"].split()[-1].startswith(zips)
         ][: envision_connect.MOST_FOUND]
 
 
@@ -135,6 +138,39 @@ def test_full_searches_split(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
     county = _serve(monkeypatch, County(*places, _place("FA9", "OTHER", "98294")))
     county.inspections = {f"PR{p['FacilityId']}": [_inspection("a")] for p in county.places}
     assert sorted(v.name for v in _fetched(tmp_path)) == sorted([*names, "OTHER"])
+
+
+def _ventura_names(monkeypatch: pytest.MonkeyPatch, folder: Path, names: list[str]) -> list[str]:
+    """The names a Ventura fetch finds when these places share one zip."""
+    county = County(*(_place(f"FA{n}", name) for n, name in enumerate(names)))
+    county.anywhere = True
+    county.programs = {f"FA{n}": [_permit(f"PR{n}", "RESTAURANT")] for n in range(len(names))}
+    county.inspections = {f"PR{n}": [_inspection("a")] for n in range(len(names))}
+    _serve(monkeypatch, county)
+    return sorted(visit.name for visit in _fetched(folder, VENTURA))
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_every_place_found_by_parts_of_names(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], seed: int
+) -> None:
+    """However alike the names, a search that finds letters anywhere gives up every place, or says which it can't."""
+    pick = random.Random(seed)  # noqa: S311 - names for a test
+    names = sorted({" ".join("".join(pick.choices("AB C", k=6)).split()) for _ in range(40)})
+    names = [*(name for name in names if len(name) > CAP), "CAF\u00c9"]
+    found = _ventura_names(monkeypatch, tmp_path, names)
+    said = capsys.readouterr().err
+    assert all(f"just {name!r}" in said for name in set(names) - set(found))
+    assert len(found) >= len(names) - 1
+
+
+def test_name_that_could_hide_is_said(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A place named just "CAFE" can hide behind a full answer of longer names, so the fetch says so."""
+    longer = ["A CAFE", "B CAFE", "BB CAFE"]
+    assert "CAFE" not in _ventura_names(monkeypatch, tmp_path, [*longer, "CAFE"])
+    assert "a place named just 'CAFE' would be missing" in capsys.readouterr().err
 
 
 def test_nothing_found(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
