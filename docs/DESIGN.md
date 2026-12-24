@@ -274,6 +274,16 @@ addresses and results are the same in both.
 
 Sources: [agencies](../nm_health/agencies/), [how to add one](agencies.md).
 
+## Ventura's closures are violation codes
+
+Ventura County runs the same Envision Connect pages as Snohomish County, so it uses the same reader. It gives no overall
+result, but records a suspension (9998), an owner's own closure (9990) and a reinstatement (9994) as numbered entries
+among the violations, each with the county's own sentence, and its page highlights them. Those numbers decide the result
+([closures](https://rma.venturacounty.gov/divisions/environmental-health/food-facilities-closures/); the sentences are on
+any detail page). A number starting 999 that we don't know makes a result no status table lists, so loading leaves the
+inspection out by name rather than showing it as open. Rejected: the county's two closure lists, which hold one year and
+give no number to join on except through the permit.
+
 ## Downloads are backed up outside Git
 
 Other agencies' downloads are too big for GitHub ([expansion-plan.md](expansion-plan.md#hosting)), so

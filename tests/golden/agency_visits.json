@@ -1625,6 +1625,188 @@
    "findings": []
   }
  ],
+ "ventura-county": [
+  {
+   "id": "PR0000682-a3b5139b-b6ae-4994-ac4a-b51d00acf985",
+   "place_id": "PR0000682",
+   "name": "CARL'S JR. #183",
+   "address": "2427 E THOMPSON BLVD",
+   "date": "2026-12-11",
+   "result": "PERMIT REINSTATED",
+   "kind": "Inspection, follow-up",
+   "city": "Ventura",
+   "zip": "93003",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "2",
+   "link": "https://eco.vcrma.org/#/pa1/detail/FA0000679/PR0000682",
+   "findings": [
+    {
+     "text": "PERMIT REINSTATED",
+     "code": "9994",
+     "note": "Exhaust hood is in good, working order. Facility may resume all food preparation activities.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "PR0000682-c4303dfb-7c9b-4964-970d-b51b00eb3fa2",
+   "place_id": "PR0000682",
+   "name": "CARL'S JR. #183",
+   "address": "2427 E THOMPSON BLVD",
+   "date": "2026-12-09",
+   "result": "OWNER INITIATED CLOSURE",
+   "kind": "Inspection, follow-up",
+   "city": "Ventura",
+   "zip": "93003",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://eco.vcrma.org/#/pa1/detail/FA0000679/PR0000682",
+   "findings": [
+    {
+     "text": "OWNER INITIATED CLOSURE",
+     "code": "9990",
+     "note": "This Division was notified by the City of Ventura Fire Department that the ansul system at the above named facility was activated. \r\n\r\nFire department arrived on scene. Per fire department, the exhaust hood is getting red-tagged. \r\n\r\nThe health permit for facility has been suspended on this date due to a fire and damage to the exhaust hood\r\n\r\nNotice of temporary suspension of permit and order of immediate closure was provided to the operator.\r\n\r\nDo not begin food preparation, resume retail food sales, or open the food facility without written approval from the environmental health division. Failure to comply with this order is a misdemeanor (Health and Safety Code Section 114395) and may result in revocation of the permit to operate.\r\n\r\nTo reinstate the permit, complete the following:\r\n\r\n1)\tRepair the exhaust hood.\r\n\r\n2)\tObtain an Air Balance Report for the exhaust hood.\r\n\r\n3)             Obtain clearance from the Ventura County Fire Department regarding the facility as safe. \r\n\r\n4)\tCall the main line at [phone removed] and ask to speak to a supervisor to schedule a follow-up inspection to reinstate permit. \r\n\r\nIf permit is not reinstated during requested follow-up inspection, an additional non-compliance fee of $259.00 must be paid prior to scheduling an additional follow-up inspection.\r\n\r\nInspection seal from most recent inspection is posted in public view.\r\n\r\nMaintain a copy of this report at the facility for review.",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "PR0072586-f5b8d292-04b7-4baf-9331-b4d400d4d67c",
+   "place_id": "PR0072586",
+   "name": "LA BONITA - TO GO",
+   "address": "1411 W CHANNEL ISLANDS BLVD",
+   "date": "2026-09-29",
+   "result": "PERMIT SUSPENDED",
+   "kind": "Inspection, routine",
+   "city": "Oxnard",
+   "zip": "93033",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://eco.vcrma.org/#/pa1/detail/FA0043057/PR0072586",
+   "findings": [
+    {
+     "text": "PERMIT SUSPENDED",
+     "code": "9998",
+     "note": "Facility closed due to walk in cooler inoperable.",
+     "serious": true
+    },
+    {
+     "text": "RESTROOMS- HAND SINK, SOAP, TOWELS",
+     "code": "2522",
+     "note": "No soap was observed in the restroom.\r\nProvide soap in the restroom.\r\nEducation was provided at the time of the inspection.\r\ncorrected on site.",
+     "serious": false
+    },
+    {
+     "text": "EQUIPMENT MAINTENANCE- REQUIRED EQUIPMENT INOPERABLE",
+     "code": "2519",
+     "note": "Measured the internal temperature of the walk in cooler at 46.9F.\r\nMaintain the temperature of the unit at or below 41F.\r\nEducation provided.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "PR0072586-5ff9b985-a40f-4b24-b075-b3fb00d70788",
+   "place_id": "PR0072586",
+   "name": "LA BONITA - TO GO",
+   "address": "1411 W CHANNEL ISLANDS BLVD",
+   "date": "2026-02-24",
+   "result": "No overall result given",
+   "kind": "Inspection, routine",
+   "city": "Oxnard",
+   "zip": "93033",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://eco.vcrma.org/#/pa1/detail/FA0043057/PR0072586",
+   "findings": [
+    {
+     "text": "EQUIPMENT MAINTENANCE- REQUIRED EQUIPMENT INOPERABLE",
+     "code": "2519",
+     "note": "Measured the ambient temperature of the walk in cooler at 45 degrees Fahrenheit. \r\n\r\nA service call was placed at the time of the inspection. Corrected on-site to 41 degrees Fahrenheit.",
+     "serious": false
+    },
+    {
+     "text": "THERMOMETER- REFRIGERATION UNIT",
+     "code": "2262",
+     "note": "Observed that a thermometer was not available inside the reach in cooler at the cook line.\r\n\r\nProvide a thermometer inside the reach in cooler at the cook line.",
+     "serious": false
+    },
+    {
+     "text": "EQUIPMENT MAINTENANCE- UNAPPROVED EQUIPMENT",
+     "code": "2245",
+     "note": "Observed an unapproved tortilla press. Provide only NSF approved equipment in the facility.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "PR0074011-e598ef56-18e9-4c73-8a0a-b523010827f1",
+   "place_id": "PR0074011",
+   "name": "PC'S BAR & GRILL",
+   "address": "4250 E LOS ANGELES AVE",
+   "date": "2026-12-17",
+   "result": "PERMIT REINSTATED",
+   "kind": "Inspection, follow-up",
+   "city": "Simi Valley",
+   "zip": "93063",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "2",
+   "link": "https://eco.vcrma.org/#/pa1/detail/FA0044108/PR0074011",
+   "findings": [
+    {
+     "text": "PERMIT REINSTATED",
+     "code": "9994",
+     "note": "The permit is hereby reinstated this date. This food facility may resume all food operations.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "PR0074011-26a90d40-9a3f-41ea-937a-b52300ce0168",
+   "place_id": "PR0074011",
+   "name": "PC'S BAR & GRILL",
+   "address": "4250 E LOS ANGELES AVE",
+   "date": "2026-12-17",
+   "result": "PERMIT SUSPENDED",
+   "kind": "Inspection, routine",
+   "city": "Simi Valley",
+   "zip": "93063",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://eco.vcrma.org/#/pa1/detail/FA0044108/PR0074011",
+   "findings": [
+    {
+     "text": "PERMIT SUSPENDED",
+     "code": "9998",
+     "note": "The permit for the bar section is hereby temporarily suspended this date due to the floor sink is not draining below the bar 3-compartment sink. A Notice of Temporary Suspension of Permit and Order of Immediate Closure issued. \r\n\r\nImmediately cease all food operations, including food preparation, food sales, and food service. Do not resume food operations until the violations noted have been corrected and a follow-up inspection conducted by EHD. Call [phone removed] to schedule a follow-up inspection. Remit a reinspection fee of $259 to this Division prior to scheduling a reinspection.",
+     "serious": true
+    },
+    {
+     "text": "EQUIPMENT MAINTENANCE- PLUMBING INOPERABLE",
+     "code": "2517",
+     "note": "Observed the floor sink is not draining below the bar 3-compartment sink at the bar. Operator attempted to clear this floor sink, however, was unable to at the time of inspection. \r\n\r\nConduct all necessary repairs to allow the floor sink to drain freely.",
+     "serious": false
+    },
+    {
+     "text": "EMPLOYEE PRACTICES- HAND WASH SINK ACCESSIBLE",
+     "code": "2505",
+     "note": "Observed the bar hand wash sink is obstructed by a bucket of lottery tickets stored inside this sink. \r\n\r\nProvide clear access to the bar hand wash sink at all times for use by food handlers. \r\n\r\n-Corrected by the inspector to access the hand wash sink.",
+     "serious": false
+    }
+   ]
+  }
+ ],
  "evansville": [
   {
    "id": "ape-aquaponics-111-se-third-st/2026-12-04",
