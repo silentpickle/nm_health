@@ -576,6 +576,144 @@
    "findings": []
   }
  ],
+ "baltimore-city": [
+  {
+   "id": "1769-tres-ventures-llc-1769-washington-blvd-21230/closed/2025-12-30",
+   "place_id": "1769-tres-ventures-llc-1769-washington-blvd-21230",
+   "name": "1769 Tres Ventures LLC",
+   "address": "1769 Washington Blvd.",
+   "date": "2025-12-30",
+   "result": "Closed",
+   "kind": "Closure",
+   "city": "Baltimore",
+   "zip": "21230",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://s3.amazonaws.com/baltimorecity.gov.if-us-east-1/s3fs-public/2026-02/2025%20Closures.pdf",
+   "findings": [
+    {
+     "text": "Operating without a valid license",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "1769-tres-ventures-llc-1769-washington-blvd-21230/reopened/2026-01-05",
+   "place_id": "1769-tres-ventures-llc-1769-washington-blvd-21230",
+   "name": "1769 Tres Ventures LLC",
+   "address": "1769 Washington Blvd.",
+   "date": "2026-01-05",
+   "result": "Approved to re-open",
+   "kind": "Reopening",
+   "city": "Baltimore",
+   "zip": "21230",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "2",
+   "link": "https://s3.amazonaws.com/baltimorecity.gov.if-us-east-1/s3fs-public/2026-02/2025%20Closures.pdf",
+   "findings": []
+  },
+  {
+   "id": "los-primos-grocery-carryout-157-n-lakewood-ave-21224/closed/2026-01-02",
+   "place_id": "los-primos-grocery-carryout-157-n-lakewood-ave-21224",
+   "name": "Los Primos Grocery & Carryout",
+   "address": "157 N. Lakewood Ave.",
+   "date": "2026-01-02",
+   "result": "Closed",
+   "kind": "Closure",
+   "city": "Baltimore",
+   "zip": "21224",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://www.baltimorecity.gov/health/our-work/permits-regulations/public-health/recent-food-establishment-closures",
+   "findings": [
+    {
+     "text": "Operating without a valid license",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "los-primos-grocery-carryout-157-n-lakewood-ave-21224/reopened/2026-01-02",
+   "place_id": "los-primos-grocery-carryout-157-n-lakewood-ave-21224",
+   "name": "Los Primos Grocery & Carryout",
+   "address": "157 N. Lakewood Ave.",
+   "date": "2026-01-02",
+   "result": "Approved to re-open",
+   "kind": "Reopening",
+   "city": "Baltimore",
+   "zip": "21224",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "2",
+   "link": "https://www.baltimorecity.gov/health/our-work/permits-regulations/public-health/recent-food-establishment-closures",
+   "findings": []
+  },
+  {
+   "id": "la-cuchara-3600-clipper-mill-rd-21211/closed/2026-01-05",
+   "place_id": "la-cuchara-3600-clipper-mill-rd-21211",
+   "name": "La Cuchara",
+   "address": "3600 Clipper Mill Rd.",
+   "date": "2026-01-05",
+   "result": "Closed",
+   "kind": "Closure",
+   "city": "Baltimore",
+   "zip": "21211",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://www.baltimorecity.gov/health/our-work/permits-regulations/public-health/recent-food-establishment-closures",
+   "findings": [
+    {
+     "text": "Fire",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "a-day-in-june-2007-fleet-st-21231/closed/2026-10-01",
+   "place_id": "a-day-in-june-2007-fleet-st-21231",
+   "name": "A Day in June",
+   "address": "2007 Fleet St.",
+   "date": "2026-10-01",
+   "result": "Closed",
+   "kind": "Closure",
+   "city": "Baltimore",
+   "zip": "21231",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://www.baltimorecity.gov/health/our-work/permits-regulations/public-health/recent-food-establishment-closures",
+   "findings": [
+    {
+     "text": "Operating without a valid license",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Date Approved to Re-open",
+     "code": "",
+     "note": "OOB",
+     "serious": false
+    }
+   ]
+  }
+ ],
  "baltimore-county": [
   {
    "id": "FA0000054/1793201640000/Closed",
@@ -5059,6 +5197,150 @@
    "order": "",
    "link": "https://public.cdpehs.com/NCENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=1",
    "findings": []
+  }
+ ],
+ "oklahoma": [
+  {
+   "id": "felt-public-school-101-s-lincoln-st-73937-cimarron/2026-11-20",
+   "place_id": "felt-public-school-101-s-lincoln-st-73937-cimarron",
+   "name": "FELT PUBLIC SCHOOL",
+   "address": "101 S LINCOLN ST",
+   "date": "2026-11-20",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "FELT",
+   "zip": "73937",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.phin.state.ok.us/inspections/",
+   "findings": []
+  },
+  {
+   "id": "felt-public-school-101-s-lincoln-st-73937-cimarron/2026-04-15",
+   "place_id": "felt-public-school-101-s-lincoln-st-73937-cimarron",
+   "name": "FELT PUBLIC SCHOOL",
+   "address": "101 S LINCOLN ST",
+   "date": "2026-04-15",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "FELT",
+   "zip": "73937",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.phin.state.ok.us/inspections/",
+   "findings": [
+    {
+     "text": "Adequate hand wash facilities: supplied, accessible; Toilets properly supplied",
+     "code": "",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "moores-food-pride-201-e-main-73933-cimarron/2026-04-15",
+   "place_id": "moores-food-pride-201-e-main-73933-cimarron",
+   "name": "MOORES FOOD PRIDE",
+   "address": "201 E. MAIN",
+   "date": "2026-04-15",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "BOISE CITY",
+   "zip": "73933",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.phin.state.ok.us/inspections/",
+   "findings": [
+    {
+     "text": "Food seperated/protected; Proper tasting procedures; Self-serve operations; Single service use when required",
+     "code": "",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Sinks used for intended purposes",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Date marking and disposition",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food & non-food contact surfaces cleanable, design",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Floors,walls,ceilings (physical facilities):design, maintained, good repair, Outer openings protect",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "scoopz-and-more-on-main-611-e-main-st-73933-cimarron/2026-05-22",
+   "place_id": "scoopz-and-more-on-main-611-e-main-st-73933-cimarron",
+   "name": "SCOOPZ AND MORE ON MAIN",
+   "address": "611 E MAIN ST",
+   "date": "2026-05-22",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "BOISE CITY",
+   "zip": "73933",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.phin.state.ok.us/inspections/",
+   "findings": []
+  },
+  {
+   "id": "scoopz-and-more-on-main-611-e-main-st-73933-cimarron/2026-05-19",
+   "place_id": "scoopz-and-more-on-main-611-e-main-st-73933-cimarron",
+   "name": "SCOOPZ AND MORE ON MAIN",
+   "address": "611 E MAIN ST",
+   "date": "2026-05-19",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "BOISE CITY",
+   "zip": "73933",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.phin.state.ok.us/inspections/",
+   "findings": [
+    {
+     "text": "Warewash,sanitize equipment:Design,supplies, operated; Test strips; Temp guages; Alarms",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food & non-food contact surfaces cleanable, design",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Floors,walls,ceilings (physical facilities):design, maintained, good repair, Outer openings protect",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
   }
  ],
  "omaha": [

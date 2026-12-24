@@ -298,8 +298,8 @@ def _findings(closure: Closure) -> tuple[Finding, ...]:
 
 AGENCY = Agency(
     id="baltimore-city",
-    name="Closures only: Baltimore City, Maryland",
-    area="Baltimore City, Maryland (closings only)",
+    name="Baltimore City Health Department",
+    area="Baltimore City, Maryland: closures only",
     page_url=URL,
     statuses=STATUSES,
     fetch=fetch,
