@@ -62,6 +62,8 @@ Every agency's page shows its own caution. These matter most:
 | Farmington Valley, Connecticut | Letter ratings since January 2025, with no violations or closures. A U means unsatisfactory, not closed |
 | Evansville, Indiana | Weekly PDFs, restaurants only. Until September 2026 the county dated only the clean inspections, so those weeks are left out whole: shown alone they would look spotless |
 | Monmouth County, New Jersey | Each place's latest inspection only. The violations are in the linked PDF, which isn't read: its forms come in several layouts that can't be checked against themselves. The county doesn't define "Incomplete" |
+| Baltimore City | Closures and reopenings only, so a place that isn't listed hasn't been shown to be clean. The city gives no reopening date for some |
+| Oklahoma outside Tulsa County | No result, no closures, and no search by date: every fetch opens all of about 20,000 places, 13 to 18 hours |
 | Dayton, Ohio | Read from the state's PDF form. A report that doesn't agree with itself is left out by name, as are visits where nothing was inspected. A place's second report on one day isn't listed by the site's search, so it would be missed |
 | Mahoning County (Youngstown), Ohio | Its site shows only about the last six months, though it says since 2019 |
 | Madison, Wisconsin | Says only whether the department will come back. "No Reinspection Required" isn't defined and can come with an uncorrected violation, so it isn't shown as a pass |
