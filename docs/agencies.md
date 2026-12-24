@@ -47,7 +47,7 @@ Every agency's page shows its own caution. These matter most:
 | South Dakota, Vermont | A score out of 100. Vermont needs 70 and no uncorrected critical violation to pass; South Dakota sets no passing score. Vermont's violations are only in its PDF reports |
 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | Closures aren't marked, and the links go to the state's search page, not the single inspection. Vermont, South Dakota and Wyoming are one server: fetch them one after another |
 | Arkansas, North Dakota | No overall result. North Dakota mixes in hotels and campgrounds, and promises only each place's two newest inspections |
-| Salt Lake County | The score counts violation points, so lower is better. Closures drop off the list after six months, or two weeks after reopening |
+| Salt Lake County | The score counts violation points, so lower is better. Its list of closures drops a place six months after it closed, or two weeks after it reopened. So a report that suspends the permit (rule 7.4.4) is shown closed too: the county's brochure says a suspended place must stop operating |
 | North Carolina, Kentucky, Salt Lake County, the Illinois counties; Delaware County, Pennsylvania | All on one server: fetch them one after another. A first fetch of the counties and Salt Lake takes hours; later ones ask only for what is new |
 | Mississippi | Letter grades only: no violations or closures |
 | Sioux Falls | Each place's two newest scores only |

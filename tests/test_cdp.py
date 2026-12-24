@@ -378,3 +378,36 @@ def test_salt_lake_closures_of_food_places(saver: collect.Saver, monkeypatch: py
         ("DINER", "2026-02-01", salt_lake_county.SHUT),
         ("DINER", "2026-02-03", salt_lake_county.REOPENED),
     ]
+
+
+@pytest.mark.parametrize(
+    ("code", "note", "result"),
+    [
+        ("7.4.4 (ii)", "Live cockroaches on the dish machine.", salt_lake_county.SUSPENDED),
+        ("7.4.4 (i)", "This permit has been suspended due to a leak.", salt_lake_county.SUSPENDED),
+        ("7.4.4 (i)", "Process suspension for sous vide.", salt_lake_county.NO_RESULT),
+        ("4.4.101", "The permit suspension notice was posted.", salt_lake_county.NO_RESULT),
+    ],
+    ids=["rule_cited", "note_says", "one_process", "another_rule"],
+)
+def test_salt_lake_suspended_permit(saver: collect.Saver, code: str, note: str, result: str) -> None:
+    """A report closes the place when it cites the rule for suspending a permit, or says so under the one beside it."""
+    counted = {salt_lake_county.CRITICAL: "1", salt_lake_county.OTHER: ""}
+    visit = {"Date": "3/2/2026", "Inspection Type": "01 - Routine", "Score": "9", **counted}
+    place = {
+        "Establishment Name": "DINER",
+        "Address": "1 MAIN ST",
+        "City": "SANDY",
+        "City/State/ZIP": "SANDY, UT 84070",
+    }
+    cited = {"PHR": "A rule*", "Code": f"{code}*", "Observed Violations": note, "Critical": "Yes"}
+    key = "2026-03-02-diner-1-main-st-01-routine-9-1"
+    rows = {
+        salt_lake_county.PLACES: [{**place, "Visits": [visit]}],
+        salt_lake_county.CITED: [{**cited, "Key": key}],
+        salt_lake_county.CLOSURES: [],
+    }
+    for name, saved_as in rows.items():
+        saver.keep(json.dumps(saved_as).encode(), f"{name}-all.json", "https://example.test")
+    [read] = salt_lake_county.read(saver.folder)
+    assert (read.id, read.result) == (key, result)

@@ -3,6 +3,7 @@
 
 import json
 import math
+import re
 from collections.abc import Iterator
 from dataclasses import replace
 from datetime import date
@@ -20,10 +21,16 @@ FOOD = "Food Service"
 PAGE = 100  # rows on each page of the list but the last
 PLACES, CITED, CLOSURES = "places", "violations", "closures"
 CRITICAL, OTHER = "Critical Violations", "Non-Critical Violations"
-NO_RESULT, SHUT, REOPENED = "No overall result given", "Closed", "Reopened"
+NO_RESULT, SHUT, REOPENED, SUSPENDED = "No overall result given", "Closed", "Reopened", "Permit suspended"
+# A report suspends a permit by citing the rule for it, or in what it says under the rule beside it. The place must stop:
+# https://www.saltlakecounty.gov/globalassets/1-site-files/health/print-materials/food-service/food_service_reopening_brochure.pdf
+ORDER, SUSPENSION = "7.4.4 (i)", "7.4.4 (ii)"
+SAYS_SUSPENDED = re.compile(r"\bpermit\b[^.]{0,20}\bsuspen(?:ded|sion)\b", re.IGNORECASE)
 LAST_THAT_DAY = "~"  # sorts after an inspection of the same day, which is what closed or reopened the place
 EVENTS = {SHUT: "Date Closed", REOPENED: "Date Reopened"}
-STATUSES = status_table({NO_RESULT: NO_GRADE, SHUT: CLOSED, REOPENED: Meaning(State.NO_GRADE, Doors.OPEN)})
+STATUSES = status_table(
+    {NO_RESULT: NO_GRADE, SHUT: CLOSED, SUSPENDED: CLOSED, REOPENED: Meaning(State.NO_GRADE, Doors.OPEN)}
+)
 
 
 def fetch(saver: Saver, since: date) -> None:
@@ -101,12 +108,20 @@ def read(folder: Path) -> Iterator[Visit]:
 
 
 def _visit(place: Row, inspection: Row, key: str, cited: list[Row]) -> Visit:
+    findings = tuple(_finding(row) for row in cited)
+    result = SUSPENDED if any(map(_suspends, findings)) else NO_RESULT
     return replace(
-        _event(place, key, us_day(inspection, "Date"), NO_RESULT),
+        _event(place, key, us_day(inspection, "Date"), result),
         kind=text(inspection, "Inspection Type").partition(" - ")[2],
         score=text(inspection, "Score"),
-        findings=tuple(_finding(row) for row in cited),
+        findings=findings,
     )
+
+
+def _suspends(finding: Finding) -> bool:
+    if finding.code == ORDER:
+        return bool(SAYS_SUSPENDED.search(finding.note))
+    return finding.code == SUSPENSION
 
 
 def _closure(place: Row, row: Row, event: str) -> Visit:
@@ -142,7 +157,8 @@ AGENCY = Agency(
     fetch=fetch,
     read=read,
     caution=(
-        "The score counts points for violations, so lower is better, and the county gives no pass or fail. It lists a "
-        "closure for six months, or for two weeks once the place has reopened."
+        "The score counts points for violations, so lower is better, and the county gives no pass or fail. A place whose "
+        "permit an inspection suspended is shown closed that day. The county lists reopenings for only two weeks, so "
+        "without a later report here it may still have reopened."
     ),
 )

@@ -3,12 +3,12 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-23.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 70 agencies in 37 states are loaded on David's Mac: 735,661 inspections of 473,728 places in the last
+**Where we are:** 72 agencies in 38 states are loaded on David's Mac: 743,989 inspections of 479,542 places in the last
 12 months. Only Albuquerque is on the public site.
 
 | Part | What it does | Steps | Now |
 |---|---|---|---|
-| **1. Collect** | Get each place's inspections into one database | 1 to 10 | Steps 2 to 7 are downloading, except step 5, which is done |
+| **1. Collect** | Get each place's inspections into one database | 1 to 10 | Steps 1, 2, 3 and 5 are done. Steps 4, 6, 7, 9 and 10 are downloading |
 | **2. Publish** | Turn that database into the public site | 11 to 17 | Not started. Needs David's choices |
 | **3. Ask** | Get permission where a site keeps bots out | Alongside | Nothing sent. Needs David's yes |
 
@@ -19,12 +19,12 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | Step | What | People | Now |
 |---|---|---|---|
 | 1 | Rhode Island, Omaha, Tucson, southwest Idaho, Detroit's suburbs | 6.1M | **Done** 2026-12-22 |
-| 2 | North Carolina, Kentucky, Salt Lake County, seven Illinois counties, Delaware County PA | 11.5M | **Downloading.** Loaded: North Carolina, Kentucky, Lee, Sangamon, St. Clair, Peoria, McLean, Madison and Delaware counties. Left: Salt Lake County |
+| 2 | North Carolina, Kentucky, Salt Lake County, seven Illinois counties, Delaware County PA | 11.5M | **Done** 2026-12-24 |
 | 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | 6.8M | **Done** 2026-12-23 |
 | 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Downloading,** one after another. Loaded: Montgomery County. Bucks County PA is out: nothing on its site since March 2026 |
 | 5 | Alabama | 2.1M | **Done** 2026-12-23 |
 | 6 | Phoenix | 4.7M | **Downloading**, about a day and a half |
-| 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: Helena, Missoula and Bozeman |
+| 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: all of Montana's four |
 | 8 | Iowa | 1.3M | Waiting for David: do its terms allow this? |
 | 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | All but Dayton are loaded. **Dayton is downloading.** Nebraska and Porter County IN moved to the asks: their terms forbid it |
 | 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | **Checked,** all but Iowa. San Diego, Everett and Baltimore's closures are loaded. Oklahoma outside Tulsa, San Bernardino and Fresno are downloading. Dallas, Indianapolis and Naugatuck Valley are out. Harris County waits for David |

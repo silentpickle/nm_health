@@ -7,9 +7,9 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **37 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
+- **38 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
   Rhode Island, South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
-- **3 more, counting DC, can be built today** with nobody's permission: DC, Oklahoma and Utah.
+- **2 more can be built today** with nobody's permission: DC and Oklahoma.
 - **Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
@@ -106,7 +106,7 @@ vendor once could open more places than building any single reader.
 |  | [Kansas City and Clay County](https://www.inspectionsonline.us/mo/usakansascity/inspect.nsf/Search?OpenForm) | Reader written, downloading | G |
 |  | [Springfield](https://www1.springfieldmo.gov/foodpermits/Default.aspx) | Build | H. Shows the last seven days only, so run it daily and build history from now. |
 | **Montana** | [Missoula and Helena](https://www.inspectionsonline.us/mt/missoulamissoula/inspect.nsf/Search?OpenForm) | Loaded | G. Their grades are hidden in the page, so they aren't read. |
-|  | [Bozeman (Gallatin County) and Kalispell (Flathead County)](https://www.inspectionsonline.us/mt/gallatinbozeman/inspect.nsf/Search?OpenForm) | Bozeman loaded, Kalispell downloading | G |
+|  | [Bozeman (Gallatin County) and Kalispell (Flathead County)](https://www.inspectionsonline.us/mt/gallatinbozeman/inspect.nsf/Search?OpenForm) | Loaded | G |
 |  | [Billings](https://myhealthdepartment.com/montana/dashboard) | Ask | MyHealthDepartment |
 | **Nebraska** | [Omaha (Douglas County)](https://www.douglascountyfoodinspections.com/) | Loaded | A. Use the letter. The "Score" column is how well the address matched the map, not an inspection score. |
 |  | [Rest of the state except Lincoln](https://nda.nebraska.gov/records) | Ask | Its terms forbid bots and republishing without written permission. |
@@ -147,7 +147,7 @@ vendor once could open more places than building any single reader.
 | **Texas** | Austin, McKinney and Beaumont | Loaded | A |
 |  | [Harris County (around Houston); Dallas](https://secureweb.hcphtx.org/fspportal/home) | Decide | H. Harris is current and marks closures, but its service sends every owner's phone, email and an ID number: see the choices below. Dallas: skip, its site doesn't answer and its open data stopped in February 2024. |
 |  | [San Antonio, Fort Worth, El Paso](https://foodscores.elpasotexas.gov/) | Ask | The first two block scripts; El Paso wants a disclaimer accepted. |
-| **Utah** | [Salt Lake County](https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx) | Reader written, downloading | E. Has a list of closures with closed and reopened dates. |
+| **Utah** | [Salt Lake County](https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx) | Loaded | E. Has a list of closures with closed and reopened dates. |
 |  | [Ogden (Weber-Morgan)](https://www.inspectionsonline.us/ut/weberogden/inspect.nsf/Search?OpenForm) | Reader written, downloading | G |
 |  | [Provo; Davis County](https://inspections.myhealthdepartment.com/utah-utahcounty) | Ask | MyHealthDepartment; Accela. |
 | **Vermont** | [Whole state](https://vtdoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 3,563 inspections in 12 months. Scores out of 100; violations only in PDF reports. |
