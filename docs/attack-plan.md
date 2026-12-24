@@ -194,7 +194,7 @@ Nothing here has been sent. Each needs your yes, and most need your name on it.
 | 15 | Porter County, Indiana | 0.2M | in.gov allows personal use only, except as the public records law allows. Ask for written permission, or make a records request |
 | 16 | Connecticut, Massachusetts and New Jersey cities | not counted | Nothing online. One records request per city |
 
-**Four choices that decide how far this goes:**
+**Choices that decide how far this goes:**
 
 - **Data with no page per inspection.** Most open data gives a row, not a document, and today's rule wants a
   document. Omaha links a PDF for each inspection, so it already fits. This is decision 2 in [expansion-plan.md](expansion-plan.md#decisions-for-david).
@@ -204,10 +204,14 @@ Nothing here has been sent. Each needs your yes, and most need your name on it.
   carries the owner's name, phone, email and an identification number the public page doesn't show. We would keep none
   of it, yet we would be receiving it about 9,000 times. Either read it and drop those fields on arrival, or tell the
   county about the leak first and wait. Telling them first is the safer choice.
+- **Sites that refuse AI crawlers by name.** Seven of those checked on 2026-12-24 allow bots but list Claude's crawler
+  among the ones to stay out: the five in the last row above, Williamson County TX and Tulare County CA. Our script
+  isn't that crawler and trains nothing, but Claude writes and runs it. None of the sources loaded from other servers do
+  this. Until David decides, we leave such sites alone.
 - **Disclaimers.** El Paso TX and Jefferson County CO want a visitor to click "accept" first. A person may; a script
   should not.
 
-**Ten more county sites, checked 2026-12-24:**
+**More county and city sites, checked 2026-12-24:**
 
 | Site | People | Finding |
 |---|---|---|
@@ -223,6 +227,12 @@ Nothing here has been sent. Each needs your yes, and most need your name on it.
 | Stanislaus County, California | 558,000 | The server drops our connection. Ask |
 | Solano County, California | 455,000 | Its lookup finds nothing, and the county's own site tells bots to stay out. Ask |
 | Davis County, Utah | 381,000 | Using the page means accepting its terms. Ask |
+| Sonoma County, California | 486,000 | Readable: typed reports with a green, yellow or red placard. Reader being written |
+| Erie County, Pennsylvania | 266,000 | Bots allowed, but both its searches answer "An error occurred while trying to retrieve data". Try again in January |
+| Pasadena, California | 136,000 | No `robots.txt`, but its page asks search engines not to list it. Not tried further |
+| El Dorado County, California | 192,000 | The server refuses scripts. Ask |
+| Floyd County, Indiana | 82,000 | in.gov allows personal use only, as for Porter County |
+| DuPage County IL, Yakima WA, Longview and Sugar Land TX, Needham MA | 1.6M together | `robots.txt` refuses AI crawlers by name, among them Claude's, and allows others. Not opened |
 
 ## Rules for every target
 
