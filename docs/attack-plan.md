@@ -211,7 +211,7 @@ Nothing here has been sent. Each needs your yes, and most need your name on it.
 
 | Site | People | Finding |
 |---|---|---|
-| Brazos County, Texas | 249,000 | Readable: a list, histories, and a PDF per inspection. Reader being written |
+| Brazos County, Texas | 249,000 | Readable: a list, histories, and a PDF per inspection. Reader written, downloading |
 | Pearland, Texas | 130,000 | Latest letter only, nothing newer than September, and one request a minute allowed. Not worth it |
 | Williamson County, Texas | 753,000 | Its data is on Quickbase, whose `robots.txt` names and refuses Claude's crawler but allows others. David's choice |
 | Tulare County, California | 485,000 | The same: its `robots.txt` refuses AI crawlers by name. David's choice |
