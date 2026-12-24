@@ -208,6 +208,15 @@ def test_clean_inspection_critical_counts(tmp_path: Path, monkeypatch: pytest.Mo
     assert visit.findings == ()
 
 
+def test_counted_violation_not_described(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A report that counts a risk factor and lists "No Violations" isn't shown as clean."""
+    _serve(monkeypatch, [_cafe("P1", Report("I1", counts=((inspectionsonline.RISK, 1),)))])
+    _fetch(tmp_path / "a")
+    [visit] = SITE.read(tmp_path / "a")
+    [finding] = visit.findings
+    assert (finding.text, finding.serious) == (inspectionsonline.UNDESCRIBED.format(1), True)
+
+
 @pytest.mark.parametrize(
     "counts",
     [
@@ -313,7 +322,7 @@ def test_longer_window_searches_again(tmp_path: Path, monkeypatch: pytest.Monkey
 
 def test_stopped_fetch_resumes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A fetch stopped part way asks again only for what it hadn't saved, even a day later."""
-    broken = Report("I2", counts=((inspectionsonline.RISK, 1),))
+    broken = Report("I2", counts=())
     server = _serve(monkeypatch, [_cafe("P1"), _cafe("P2", broken)])
     with pytest.raises(SourceError):
         _fetch(tmp_path / "a")

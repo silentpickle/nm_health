@@ -225,6 +225,8 @@ computer. Nothing in it touches the live site or its daily job.
   SUSPENSION" does; anything else about closing is quoted without a result.
 - **Alabama's places are known by name, street and town,** since the state prints no number. A closing joins a scored
   place only when name, street and zip agree.
+- **A report that contradicts itself isn't shown as clean.** One Helena report counts a risk factor violation and then
+  says "No Violations". It is kept, with a line saying a violation was counted and not described.
 - **Never half a week that looks clean.** Evansville publishes clean inspections and violations in separate PDFs. A week
   where the two can't be joined is left out, because its clean half alone would say nobody had violations.
 - **Kentucky lists some buildings twice** (a school and its kitchen, a hotel and its pool) without saying which is
