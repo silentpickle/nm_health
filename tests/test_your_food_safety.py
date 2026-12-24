@@ -169,14 +169,15 @@ def test_count_that_does_not_match(
         COUNTY.fetch(saver, SINCE)
 
 
-def test_rule_without_a_letter(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
-    """A rule listed as "02.G." is the one the comments cite as 901:3-4-02.G()."""
-    comments = f"{DASH}<br>901:3-4-02.G()<br>Display the license.<br>Not posted.<br>{DASH}<br>"
-    page = _detail("DIRTY CAFE", "03/02/2026", "02.G.", (1, 0), comments)
+@pytest.mark.parametrize(("listed", "rule"), [("02.G.", "901:3-4-02.G()"), ("20..", "3717-1-20.()")])
+def test_rule_without_a_letter(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch, listed: str, rule: str) -> None:
+    """A rule number listed with a part blank is still matched to its comments."""
+    comments = f"{DASH}<br>{rule}<br>Display the license.<br>Not posted.<br>{DASH}<br>"
+    page = _detail("DIRTY CAFE", "03/02/2026", listed, (1, 0), comments)
     _site(monkeypatch, lambda form: page if form.get("pcInspectionGUID") == "D-1" else _county(form))
     COUNTY.fetch(saver, SINCE)
     [finding] = [finding for visit in COUNTY.read(saver.folder) for finding in visit.findings]
-    assert (finding.code, finding.text, finding.note) == ("901:3-4-02.G()", "Display the license.", "Not posted.")
+    assert (finding.code, finding.text, finding.note) == (rule, "Display the license.", "Not posted.")
 
 
 def test_violation_without_its_block(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:

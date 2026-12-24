@@ -39,7 +39,7 @@ INSPECTION_TABLE = re.compile(r"pcInspectionTable='(\w+)'")
 CITY_LINE = re.compile(r"^(.*), (?:[A-Z]{2} ?)?([\d-]*)$")  # a few leave the state out
 KIND_NOTE = re.compile(r"^\(\w+\)$")  # "(Mobile)" or "(Vending)" under the name
 HISTORY_CELLS = 3  # date, a gap, type
-LISTED_CODE = re.compile(r"^(\*?)(\d\d\.[\dA-Z]+)\.([A-Z]*)$")  # "*04.5.A"; "02.G." is cited as "...-02.G()"
+LISTED_CODE = re.compile(r"^(\*?)(\d\d\.[\dA-Z]*)\.([A-Z]*)$")  # "*04.5.A"; any part may be blank: "02.G.", "20.."
 DASHES = re.compile(r"^(?:- )+-?$")
 CRITICAL_LINE = "*CRITICAL VIOLATION*"
 
