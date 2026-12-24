@@ -78,6 +78,7 @@ STATUSES = status_table(
         NO_RESULT: NO_GRADE,
     }
 )
+DAY_ORDER = {CLOSED_BY: "1", STILL_CLOSED: "1", REOPENED_BY: "2"}  # on one day, over any other visit
 NOT_POSTED = "The county hasn't posted the report of this inspection yet"
 NOT_READ = "The violations couldn't be read with certainty; see the county's report"
 
@@ -337,14 +338,15 @@ def _findings(row: Row, report: Row | None) -> tuple[Finding, ...]:
 
 
 def _visit(row: Row, report: Row | None) -> Visit:
-    score = _score(row)
+    score, result = _score(row), _result(row)
     return Visit(
         id=row["Serial"],
         place_id=row["Place"],
         name=text(row, "Name"),
         address=text(row, "Address"),
         date=row["Date"],
-        result=_result(row),
+        order=DAY_ORDER.get(result, ""),
+        result=result,
         kind=" ".join(row["Service"].split()[1:]),
         city=text(row, "City"),
         zip=text(row, "Zip"),

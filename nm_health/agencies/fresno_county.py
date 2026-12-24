@@ -214,6 +214,7 @@ def _visit(row: Row, report: Row | None) -> Visit:
         name=text(row, "Name"),
         address=text(row, "Address"),
         date=row["Date"] if report is None else report["Date"],
+        order=str(int(result == STAMPED)),  # a stamped report outranks others of its day
         result=result,
         kind=row["Title"].removeprefix(FOOD_TITLE),
         city=text(row, "City"),

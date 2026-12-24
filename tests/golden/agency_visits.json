@@ -1872,6 +1872,68 @@
    "findings": []
   }
  ],
+ "fresno-county": [
+  {
+   "id": "4951907",
+   "place_id": "FA00000487",
+   "name": "SUPER SAVE MARKET",
+   "address": "1302 11TH",
+   "date": "2026-08-04",
+   "result": "Facility closed",
+   "kind": "Facility Routine Reinspection",
+   "city": "REEDLEY",
+   "zip": "93654",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://www.fresnohealthinspections.org/search-results/inspection/facility?id=FA00000487",
+   "findings": [
+    {
+     "text": "No rodents, insects, birds, or animals observed",
+     "code": "23",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "No imminent health hazard",
+     "code": "51",
+     "note": "**Facility was ordered closed due to a rodent infestation. Facility is to stay closed until written authorization to reopen is given from our office. **",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "5012888",
+   "place_id": "FA00276289",
+   "name": "KFC #208",
+   "address": "7152 N BLACKSTONE",
+   "date": "2026-11-03",
+   "result": "No overall result given",
+   "kind": "Facility Routine Inspection",
+   "city": "FRESNO",
+   "zip": "93650",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "0",
+   "link": "https://www.fresnohealthinspections.org/search-results/inspection/facility?id=FA00276289",
+   "findings": [
+    {
+     "text": "Nonfood contact surfaces clean; cooking equipment is clean",
+     "code": "33",
+     "note": "Wheels on the fryer were observed to be greasy. -Maintain routine cleaning of the wheels to prevent attraction of vermin.",
+     "serious": false
+    },
+    {
+     "text": "Floor, walls, and ceilings properly built, maintained and clean",
+     "code": "45",
+     "note": "1) Observed trash and debris around the ice machine. -Clean floor around the ice machine routinely to remove trash and debris. 2) Observed the vent covers above the preparation line to be dirty/have dust accumulation. -Clean the covers to prevent contamination of foods.",
+     "serious": false
+    }
+   ]
+  }
+ ],
  "florida": [
   {
    "id": "13725747",
@@ -6151,6 +6213,73 @@
    "order": "~",
    "link": "https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx",
    "findings": []
+  }
+ ],
+ "san-bernardino-county": [
+  {
+   "id": "DAX4NHEIW",
+   "place_id": "FA0011766",
+   "name": "ROLLER CITY",
+   "address": "7391 EAST AV",
+   "date": "2026-12-09",
+   "result": "15 Permit Reinstated / Facility Re-opened",
+   "kind": "Inspection - Follow Up Inspection",
+   "city": "FONTANA",
+   "zip": "92336",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "2",
+   "link": "https://uploads.dph.sbcounty.gov/reports/DAX4NHEIW.pdf",
+   "findings": []
+  },
+  {
+   "id": "DAA7PO0NM",
+   "place_id": "FA0011766",
+   "name": "ROLLER CITY",
+   "address": "7391 EAST AV",
+   "date": "2026-12-08",
+   "result": "13 Permit Suspended / Facility Closed",
+   "kind": "Inspection - Routine",
+   "city": "FONTANA",
+   "zip": "92336",
+   "lat": null,
+   "lng": null,
+   "score": "90",
+   "order": "1",
+   "link": "https://uploads.dph.sbcounty.gov/reports/DAA7PO0NM.pdf",
+   "findings": [
+    {
+     "text": "PERMIT SUSPENSION",
+     "code": "54",
+     "note": "On this date, the health permit to this facility was suspended this date due to the lack of hot water in crucial sinks for food preparation, hand washing, and sanitizing food-contact surface. A closure sign had been posted. The facility must remain closed until a re-inspection is conducted and the health permit is reinstated by environmental health. Do not move, relocate, or remove the closure sign. Failure to comply will result in a charged inspection at an hourly rate of minimum $245. Note - The restroom sinks and janitorial sink within the restroom were able to provide hot water, however all crucial sinks for food preparation on the west side of the facility were unable to dispense hot water (120 F) at time of inspection. The facility may continue selling only prepackaged foods and must cease all food operations that involves food preparation, dispensed drinks, and/or any other activity that is beyond selling non-opened, prepackaged foods",
+     "serious": false
+    },
+    {
+     "text": "PROPER HOT AND COLD HOLDING TEMPERATURES",
+     "code": "7",
+     "note": "Observed a plastic bag of nacho cheese measuring at 62.3 F located inside the cheese dispenser machine that was unplugged near the hand washing sink and front counter at time of inspection. Upon questioning, the person-in-charge stated they were uncertain of how long the cheese had been out of safe holding temperature. Ensure potentially hazardous foods are held at 135 F or higher for hot holding. Corrected on site - See VC&D.",
+     "serious": true
+    },
+    {
+     "text": "HOT AND COLD WATER AVAILABLE",
+     "code": "21",
+     "note": "Observed the following sinks to be unable to reach 100 F at the food preparation areas, in front service area and in the back preparation area, maximum water temperatures ranging from 62.0F to 63.7F: - hand washing sinks near the nacho cheese dispenser - 3-compartment sink located near the ice machine and entryway to the back preparation area - janitorial sink near the entryway and 3-compartment sink Upon questioning, the person-in-charge stated the pilot light for the water heater was out and required the service person to correct this issue. Note - The restroom sinks and janitorial sink within the restroom were able to provide hot water, however all crucial sinks for food preparation on the west side of the facility were unable to dispense hot water (120 F) at time of inspection. The facility may continue selling only prepackaged foods and must cease all food operations that involves food preparation, dispensed drinks, and any other activity that is beyond selling non-opened, prepackaged foods.",
+     "serious": true
+    },
+    {
+     "text": "DEMONSTRATION OF KNOWLEDGE; FOOD SAFETY CERTIFICATION",
+     "code": "1",
+     "note": "Observed Certified Food Manager’s Certificate missing. Obtain at least one manager certificate from one of the accredited organizations below which has been certified by the American National Standards Institute (ANSI): 1. 360training.com,Inc.- Learn2Serve® Food Protection Manager Certification Program 2. AboveTraining/StateFoodSafety.com. 3. National Registry of Food Safety Professionals- Food Protection Manager Certification Program 4. National Restaurant Association-ServSafe® Food Protection Manager Certification Program 5. Prometric Inc.- Food Protection Manager Certification Program Provide the manager's certification at this facility within 60 days. Failure to comply will result in a billable re-inspection of $245.00 per hour. Note - Original certificate must be available at facility in order to be valid.",
+     "serious": false
+    },
+    {
+     "text": "VC & D",
+     "code": "52",
+     "note": "Operator has voluntarily consented to the condemnation and destruction of one (1) plastic bag of nacho cheese weighing approximately three (3) pounds as said material is unfit for human consumption or otherwise in violation of California Health and Safety Code.",
+     "serious": false
+    }
+   ]
   }
  ],
  "san-diego-county": [

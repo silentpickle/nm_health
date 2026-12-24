@@ -257,7 +257,7 @@ def test_fetch_saves_rows_not_the_pdf(quiet: Path, monkeypatch: pytest.MonkeyPat
     (visit,) = fresno_county.read(quiet)
     assert (visit.id, visit.place_id, visit.date) == (DOCUMENT, PLACE, DAY.isoformat())
     assert (visit.name, visit.zip, visit.kind) == ("TEST CAFE", "93600", "Facility Routine Inspection")
-    assert visit.result == fresno_county.STAMPED
+    assert (visit.result, visit.order) == (fresno_county.STAMPED, "1")
     assert [finding.code for finding in visit.findings] == ["23"]
     assert visit.link == f"{fresno_county.PLACE_URL}?id={PLACE}"
 
@@ -297,7 +297,7 @@ def test_report_without_stamp_gives_no_result(quiet: Path, monkeypatch: pytest.M
     """An unstamped report states no result."""
     _fetch(monkeypatch, quiet, _one(report()))
     (visit,) = fresno_county.read(quiet)
-    assert (visit.result, visit.findings) == (fresno_county.NO_RESULT, ())
+    assert (visit.result, visit.findings, visit.order) == (fresno_county.NO_RESULT, (), "0")
 
 
 def test_unreadable_report_is_set_aside_by_name(

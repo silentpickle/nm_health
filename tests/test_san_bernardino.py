@@ -421,6 +421,15 @@ def test_result_from_action_then_score(
     assert result.casefold() in san_bernardino.AGENCY.statuses
 
 
+def test_closing_and_reopening_come_last_on_their_day(quiet: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Whatever order the county lists one day's visits in, a routine score never hides a closing or reopening."""
+    actions = {"DA1": san_bernardino.REOPENED_BY, "DA2": san_bernardino.CLOSED_BY, "DA3": NOTHING}
+    rows = [_inspection(serial, Action=action, Report="") for serial, action in actions.items()]
+    _fetch(monkeypatch, quiet, Site({PLACE: _history(rows)}))
+    visits = sorted(san_bernardino.read(quiet), key=lambda visit: (visit.date, visit.order))
+    assert [visit.id for visit in visits] == ["DA3", "DA2", "DA1"]
+
+
 def test_unposted_report_says_so_and_is_asked_again(quiet: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Without a report the inspection doesn't look clean, and the history is asked for another day."""
     site = _one_place(_inspection(Report=""))
