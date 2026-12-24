@@ -7,9 +7,9 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **35 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
+- **36 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
   Rhode Island, South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
-- **5 more, counting DC, can be built today** with nobody's permission: DC, Montana, Oklahoma, Utah and Wisconsin.
+- **4 more, counting DC, can be built today** with nobody's permission: DC, Oklahoma, Utah and Wisconsin.
 - **Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
@@ -105,7 +105,7 @@ vendor once could open more places than building any single reader.
 | **Missouri** | St. Louis | Loaded | A |
 |  | [Kansas City and Clay County](https://www.inspectionsonline.us/mo/usakansascity/inspect.nsf/Search?OpenForm) | Reader written, downloading | G |
 |  | [Springfield](https://www1.springfieldmo.gov/foodpermits/Default.aspx) | Build | H. Shows the last seven days only, so run it daily and build history from now. |
-| **Montana** | [Missoula, Bozeman, Kalispell and Helena](https://www.inspectionsonline.us/mt/missoulamissoula/inspect.nsf/Search?OpenForm) | Reader written, downloading | G. Their grades are hidden in the page, so they aren't read. |
+| **Montana** | [Missoula, Bozeman, Kalispell and Helena](https://www.inspectionsonline.us/mt/missoulamissoula/inspect.nsf/Search?OpenForm) | Helena loaded, the rest downloading | G. Their grades are hidden in the page, so they aren't read. |
 |  | [Bozeman (Gallatin County) and Kalispell (Flathead County)](https://www.inspectionsonline.us/mt/gallatinbozeman/inspect.nsf/Search?OpenForm) | Build | G |
 |  | [Billings](https://myhealthdepartment.com/montana/dashboard) | Ask | MyHealthDepartment |
 | **Nebraska** | [Omaha (Douglas County)](https://www.douglascountyfoodinspections.com/) | Loaded | A. Use the letter. The "Score" column is how well the address matched the map, not an inspection score. |

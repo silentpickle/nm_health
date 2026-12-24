@@ -3,7 +3,7 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-23.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 57 agencies in 35 states are loaded on David's Mac: 627,654 inspections of 404,977 places in the last
+**Where we are:** 59 agencies in 36 states are loaded on David's Mac: 631,747 inspections of 406,839 places in the last
 12 months. Only Albuquerque is on the public site.
 
 | Part | What it does | Steps | Now |
@@ -19,12 +19,12 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | Step | What | People | Now |
 |---|---|---|---|
 | 1 | Rhode Island, Omaha, Tucson, southwest Idaho, Detroit's suburbs | 6.1M | **Done** 2026-12-22 |
-| 2 | North Carolina, Kentucky, Salt Lake County, seven Illinois counties, Delaware County PA | 11.5M | **Downloading.** Loaded: North Carolina, Kentucky, Lee, Sangamon, St. Clair, Peoria and McLean counties. Left: Madison County, Delaware County, Salt Lake County |
+| 2 | North Carolina, Kentucky, Salt Lake County, seven Illinois counties, Delaware County PA | 11.5M | **Downloading.** Loaded: North Carolina, Kentucky, Lee, Sangamon, St. Clair, Peoria, McLean and Madison counties. Left: Delaware County, Salt Lake County |
 | 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | 6.8M | **Downloading.** Loaded: Vermont, North Dakota, South Dakota, Wyoming, Arkansas. Left: Pennsylvania |
-| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Readers written**, downloads queued. Bucks County PA is out: nothing on its site since March 2026 |
+| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Downloading,** one after another. Bucks County PA is out: nothing on its site since March 2026 |
 | 5 | Alabama | 2.1M | **Done** 2026-12-23 |
 | 6 | Phoenix | 4.7M | **Downloading**, about a day and a half |
-| 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading**, about a day |
+| 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: Helena |
 | 8 | Iowa | 1.3M | Waiting for David: do its terms allow this? |
 | 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | Farmington Valley, Evansville and Monmouth are loaded. **The rest are downloading.** Nebraska and Porter County IN moved to the asks: their terms forbid it |
 | 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | **Being checked,** all but Iowa. One check each, then it joins a step or the asks |
