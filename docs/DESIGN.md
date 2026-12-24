@@ -213,6 +213,18 @@ computer. Nothing in it touches the live site or its daily job.
   violations. North Dakota had 19 such rows in 12 months; dropping them as repeats would have lost their violations.
 - **Their street and town stay one line,** because the page prints them with nothing in between. Search still finds the
   town. The page's own spacing is saved, should we ever learn to split it.
+- **A search that hides its limit is split until every part is under it.** Philadelphia's stops at 100 places and
+  inspectionsonline.us's at 1,000, neither saying so. A full Philadelphia day is asked again by type of place; a full
+  inspectionsonline.us search by zip, plus one search for every other zip. A part that is still full stops the fetch.
+- **A list can run ahead of the page it leads to.** Tulsa lists an inspection before the place's page shows it. The page
+  is kept as it is under a name that says so (`forms.once_shown`) and asked for again on a later day.
+- **inspectionsonline.us is asked only for places changed since the last fetch,** by the date its record changed. In a
+  check of 24 places not changed since September 2026, none had a later inspection.
+- **Scores an agency hides are not read.** They are in the page's code but not shown to visitors, so they aren't saved.
+- **Closures told only in an inspector's comments count when the words are the agency's fixed ones.** DC's "SUMMARY
+  SUSPENSION" does; anything else about closing is quoted without a result.
+- **Alabama's places are known by name, street and town,** since the state prints no number. A closing joins a scored
+  place only when name, street and zip agree.
 - **Kentucky lists some buildings twice** (a school and its kitchen, a hotel and its pool) without saying which is
   which. They stay two places: merging them could show the pool's result as the kitchen's.
 - **A place is its agency's number, unless the number is a stand-in.** Four Michigan counties type "PENDING", "555555"

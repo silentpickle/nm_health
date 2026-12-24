@@ -11,9 +11,16 @@ uv run nm-health agencies serve            # pages at http://localhost:8795
 uv run --env-file secrets.env nm-health agencies backup    # copy finished downloads to R2 (backups.md)
 ```
 
-Four sources answer a few places at a time, so their first fetch takes hours: Rhode Island, Pima County, southwest
-Idaho and the four Michigan counties. A stopped fetch picks up where it left off, and later ones ask only for what is
-new.
+Many sources answer a few places at a time, so a first fetch takes hours; Phoenix takes a day and a half. A stopped
+fetch picks up where it left off, and later ones ask only for what is new. Agencies that share a server are fetched one
+after another, never at once:
+
+| Server | Agencies |
+|---|---|
+| healthinspections.us | Rhode Island; Montgomery County, Pennsylvania; Philadelphia; Camden County; Fargo; Washington, DC; Tulsa. It answers "busy" (503) when asked faster than about every two seconds |
+| inspectionsonline.us | Kansas City; Clay County, Missouri; Weber and Morgan counties, Utah; Missoula, Gallatin, Flathead, and Lewis and Clark counties, Montana; eastern and southeastern Idaho |
+| public.cdpehs.com | North Carolina, Kentucky, Salt Lake County, the Illinois counties, Delaware County, Pennsylvania |
+| safefoodinspection.com | South Dakota, Vermont, Wyoming |
 
 Settings are in `[agencies]` in `config.toml`. The list of agencies is `nm_health/agencies/registry.py`; the home page
 shows how many places and inspections each has and its newest date.
@@ -44,16 +51,26 @@ Every agency's page shows its own caution. These matter most:
 | North Carolina, Kentucky, Salt Lake County, the Illinois counties; Delaware County, Pennsylvania | All on one server: fetch them one after another. A first fetch of the counties and Salt Lake takes hours; later ones ask only for what is new |
 | Mississippi | Letter grades only: no violations or closures |
 | Sioux Falls | Each place's two newest scores only |
+| Alabama | Each place's latest score only, with no violations. Closures come from the state's own list of the last 90 days, which says most places reopen within hours. A score below 60 isn't shown as closed: the rule closes such a place, but the score doesn't say this one shut. Scores leave out Jefferson and Mobile counties; the closings don't say their county |
+| Maricopa County (Phoenix) | Violations only where the county counts a priority one, grades B to D, or notes a re-inspection. Each permit is looked at once a month, so an inspection can take that long to appear. The county's map layer says any use accepts its terms, so it isn't used |
+| Washington, DC | No grade. A closure is told only in the inspector's comments ("SUMMARY SUSPENSION"), and a "Restoration" inspection reopens the place. Mobile vendors are listed under people's names at home addresses, so they show as "Mobile vendor" and a number |
+| Philadelphia | The place pages give item numbers; their names come from the city's report form (`philadelphia_form.py`). Its search stops at 100 places without saying so, so a full day is asked by type of place |
+| Camden County, New Jersey | "Unsatisfactory" means the health officer asks the place to stop operating; the data doesn't say whether it did |
+| Tulsa | "Compliant" can include violations. Only places typed as food are kept. The search lists an inspection at once, but its page shows it about two weeks later |
+| Montgomery County, Pennsylvania | An order to close is only in the inspector's overall comments, which name people and aren't saved |
+| Fargo and the nine inspectionsonline.us agencies | No overall result and no closures. Most of the nine keep a score or grade in the page but hide it from visitors, so it is never read |
 | St. Louis, Los Angeles County, Clark County | No link to the single inspection, only to the dataset or lookup |
 
 Result words mapped without the agency's own definition: Cincinnati, Fairfax County, Beaumont, Detroit, St. Louis, Wyoming, and the letters
 some Kentucky counties add to a score. Ask
 them before publishing.
 
-## Tried and passed over, 2026-12-22
+## Tried and passed over, 2026-12-22 and 23
 
 | Source | Why |
 |---|---|
+| Bucks County, Pennsylvania | Its site has 357 inspections for March 2026 and none since |
+| Provo (Utah County) | Its search is broken: "The database is not full-text indexed" |
 | Georgia, Louisiana | The portal answers scripts but gives five places at a time: roughly 45,000 requests for Georgia. Ask the state for a file, or agree a slow schedule |
 | Prince George's County, Maryland | 21 inspections in 12 months; the dataset is no longer kept up |
 | Columbus, Ohio; Kitsap County, Washington | Current status or score only, with no inspection date |

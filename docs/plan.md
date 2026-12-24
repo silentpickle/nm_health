@@ -3,12 +3,12 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-23.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 52 agencies in 31 states are loaded on David's Mac: 570,218 inspections of 364,308 places in the last
+**Where we are:** 53 agencies in 31 states are loaded on David's Mac: 588,671 inspections of 382,693 places in the last
 12 months. Only Albuquerque is on the public site.
 
 | Part | What it does | Steps | Now |
 |---|---|---|---|
-| **1. Collect** | Get each place's inspections into one database | 1 to 10 | Steps 2 and 3 are downloading |
+| **1. Collect** | Get each place's inspections into one database | 1 to 10 | Steps 2 to 7 are downloading, except step 5, which is done |
 | **2. Publish** | Turn that database into the public site | 11 to 17 | Not started. Needs David's choices |
 | **3. Ask** | Get permission where a site keeps bots out | Alongside | Nothing sent. Needs David's yes |
 
@@ -21,12 +21,12 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | 1 | Rhode Island, Omaha, Tucson, southwest Idaho, Detroit's suburbs | 6.1M | **Done** 2026-12-22 |
 | 2 | North Carolina, Kentucky, Salt Lake County, seven Illinois counties, Delaware County PA | 11.5M | **Downloading.** Loaded: North Carolina, Kentucky, Lee, Sangamon, St. Clair, Peoria and McLean counties. Left: Madison County, Delaware County, Salt Lake County |
 | 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | 6.8M | **Downloading.** Loaded: Vermont, North Dakota, South Dakota, Wyoming. Left: Pennsylvania, Arkansas |
-| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery and Bucks counties PA, Fargo | 5.2M | **Next.** Four big cities for one reader |
-| 5 | Alabama | 2.1M | Not started. One search per city returns everything |
-| 6 | Phoenix | 4.7M | Not started. Biggest single county left; slow, a page per permit |
-| 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | Not started. The only way into Montana |
+| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Readers written**, downloads queued. Bucks County PA is out: nothing on its site since March 2026 |
+| 5 | Alabama | 2.1M | **Done** 2026-12-23 |
+| 6 | Phoenix | 4.7M | **Downloading**, about a day and a half |
+| 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading**, about a day |
 | 8 | Iowa | 1.3M | Waiting for David: do its terms allow this? |
-| 9 | Nebraska outside Omaha and Lincoln, Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown, Madison, Evansville, Porter County | 2.8M | Not started. One reader each |
+| 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | **Readers being written,** one each. Nebraska and Porter County IN moved to the asks: their terms forbid it |
 | 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | Not started. One check each, then it joins a step or the asks |
 
 **Each step goes the same way:** read the site's rules, save a sample, write down what each result word means, build the
@@ -48,7 +48,7 @@ The live Albuquerque site stays where it is until step 14 matches it page for pa
 
 ## Part 3: Ask
 
-About 14 letters or requests, the biggest to MyHealthDepartment, a vendor whose sites cover about 34 million people.
+About 16 letters or requests, the biggest to MyHealthDepartment, a vendor whose sites cover about 34 million people.
 Answers take weeks, so these can start any time. The list: [What only David can do](attack-plan.md#what-only-david-can-do).
 
 ## What needs David
