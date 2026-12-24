@@ -5,6 +5,7 @@ The county's list shows no last inspection or change, so a permit's page is aske
 """
 
 import json
+import re
 import zlib
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -14,11 +15,12 @@ from pathlib import Path
 from lxml.html import HtmlElement
 
 from nm_health.agencies import forms
-from nm_health.agencies.collect import Row, Saver, SourceError, groups, saved_rows, text, us_day
-from nm_health.agencies.forms import Page, WrongPageError, words
+from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, text, us_day
+from nm_health.agencies.forms import Page, WrongPageError, lines, words
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
 from nm_health.statuses import FIXES_OWED, GOOD, NO_GRADE, Doors, Meaning, State, status_table
+from nm_health.viewmodel import redact
 
 SITE = "https://envapp.maricopa.gov"
 SEARCH_PAGE = f"{SITE}/EnvironmentalHealth/FoodInspections"
@@ -35,6 +37,20 @@ HEADINGS = ("Inspection Date", "Purpose", "Grade", "Status", "Priority Violation
 PERMIT_NUMBER, PURPOSE, INSPECTED = "Permit Number", "Inspection Purpose", "Inspection Date"
 CITED_NUMBER, CITED_RULE, COMMENTS = "Violation #:", "Description:", "Comments:"
 PRIORITY_MARK = "PRIORITY VIOLATION"
+SAID_TITLE = "Inspector's comments"
+# The sentence on nearly every report, and the one on every page's grade card: neither says anything happened.
+ROUTINE = re.compile(
+    r"no county legal action will result from this inspection"
+    r"|any legal action for a pattern of non-compliance or permit suspension results in a d",
+    re.IGNORECASE,
+)
+# What in the general comments may tell of a closure or suspension; the rest of them names people and isn't saved.
+CLOSING = re.compile(
+    r"legal action|(?<![-\w])(?:clos(?:e|ed|es|ing|ure|ures)|cease\w*|ceasing|cessation|re-?open\w*)\b"
+    r"|suspen|imminent|health (?:hazard|risk)",
+    re.IGNORECASE,
+)
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+|(?<=[a-z0-9][.!?])(?=[A-Z])")  # some run together
 NO_RESULT = "No overall result given"
 NOT_GRADED = "R"  # printed in the grade's place at a re-inspection
 LETTERS = ("A+", "A", "B", "C", "D")
@@ -192,7 +208,7 @@ def _save_report(walk: Walk, row: Row) -> None:
 
     def ask() -> list[Row]:
         page = walk.session.ask(url, check=lambda shown: _expect_report(shown, row))
-        return [{**cited, "Key": _key(row)} for cited in _cited(page, row)]
+        return [{"Key": _key(row), "Cited": _cited(page, row), "Said": _said(page)}]
 
     forms.once(walk.session.saver, f"{REPORTS}-{_key(row)}.json", url, ask)
 
@@ -243,12 +259,22 @@ def _read_line(line: HtmlElement, cited: list[Row]) -> None:
     cited[-1]["Priority"] |= printed.startswith(PRIORITY_MARK)
 
 
+def _said(page: Page) -> list[str]:
+    """The general comments' sentences about closing, suspending or legal action."""
+    boxes = page.tree.xpath("//div[@id='linkify']")
+    if not boxes:
+        msg = f"{page.url}: no place for comments"
+        raise SourceError(msg)
+    sentences = (sentence for line in lines(boxes[0]) for sentence in SENTENCE_END.split(line))
+    return [redact(sentence) for sentence in sentences if CLOSING.search(ROUTINE.sub("", sentence))]
+
+
 def read(folder: Path) -> Iterator[Visit]:
     """One visit per inspection of each listed permit."""
     places = {text(row, "permitId"): row for row in saved_rows(folder, PLACES)}
-    cited = groups(saved_rows(folder, REPORTS), "Key")
+    reports = {report["Key"]: report for report in saved_rows(folder, REPORTS)}
     for row in saved_rows(folder, PERMITS):
-        yield _visit(row, places[row["Permit"]], cited.get((_key(row),), []))
+        yield _visit(row, places[row["Permit"]], reports.get(_key(row), {}))
 
 
 def _split_address(whole: str) -> tuple[str, str]:
@@ -273,7 +299,16 @@ def _link(row: Row) -> str:
     return f"{SITE}/Inspection/{row['Permit']}/{row['Id']}"
 
 
-def _visit(row: Row, place: Row, cited: list[Row]) -> Visit:
+def _findings(report: Row) -> tuple[Finding, ...]:
+    """What a report cited, then what its comments said of closing; nothing for an inspection without one."""
+    cited = [
+        Finding(found["Rule"], found["Code"], " ".join(found["Notes"]), found["Priority"])
+        for found in report.get("Cited", [])
+    ]
+    return (*cited, *(Finding(SAID_TITLE, note=sentence) for sentence in report.get("Said", [])))
+
+
+def _visit(row: Row, place: Row, report: Row) -> Visit:
     address, zip_code = _split_address(text(place, "businessAddressConcat"))
     return Visit(
         id=_key(row),
@@ -285,9 +320,7 @@ def _visit(row: Row, place: Row, cited: list[Row]) -> Visit:
         kind=text(row, "Purpose"),
         result=_result(row),
         link=_link(row),
-        findings=tuple(
-            Finding(found["Rule"], found["Code"], " ".join(found["Notes"]), found["Priority"]) for found in cited
-        ),
+        findings=_findings(report),
     )
 
 
@@ -301,7 +334,7 @@ AGENCY = Agency(
     read=read,
     caution=(
         "Violations are shown only where the county counts a priority violation, grades B, C or D, or notes a "
-        "re-inspection, so other inspections may have had minor ones. Grades are voluntary, closures aren't marked, "
-        "and a new inspection can take a month to appear here."
+        "re-inspection, so other inspections may have had minor ones. Grades are voluntary, a new inspection can take "
+        "a month to appear, and closures aren't marked: comments on closing or legal action are only quoted."
     ),
 )

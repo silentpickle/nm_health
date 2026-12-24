@@ -67,13 +67,16 @@ def _violations(*numbers: str) -> str:
     )
 
 
-def _report_page(line: Line, violations: str, permit: str = PERMIT) -> bytes:
+SIGNED = "Signer: Pat Doe, 602-555-0100"
+
+
+def _report_page(line: Line, violations: str, permit: str = PERMIT, said: str = SIGNED) -> bytes:
     fields = {"Business Name": "TEST CAFE", "Permit Number": permit, "Inspection Purpose": line[1]}
     fields["Inspection Date"] = line[0]
     body = "".join(
         f"<div><span class='fw-bold'>{label}</span><br /><span>{value}</span></div>" for label, value in fields.items()
     )
-    comments = "<h2>Comments/Details</h2><div id='linkify'>Signer: Pat Doe, 602-555-0100</div>"
+    comments = f"<h2>Comments/Details</h2><div id='linkify'><br>{said}</div>"
     return f"<html><body>{body}<div id='Violations'>{violations}</div>{comments}</body></html>".encode()
 
 
@@ -104,7 +107,7 @@ def _site(monkeypatch: pytest.MonkeyPatch, answer: Callable[[str], bytes]) -> li
     return asked
 
 
-def _county(*lines: Line, violations: str = "", count: int | None = None) -> Callable[[str], bytes]:
+def _county(*lines: Line, violations: str = "", count: int | None = None, said: str = SIGNED) -> Callable[[str], bytes]:
     def answer(what: str) -> bytes:
         if what == "licenseSearchParams[Zip]=85003":
             return _listing((PERMIT, "Food Establishment - Eating & Drinking"), ("SP-1", "Swimming Pool"))
@@ -113,7 +116,7 @@ def _county(*lines: Line, violations: str = "", count: int | None = None) -> Cal
         if what.startswith("/Permit/"):
             return _permit_page(*lines, count=count)
         line = next(line for line in lines if what.endswith(line[5]))
-        return _report_page(line, violations)
+        return _report_page(line, violations, said=said)
 
     return answer
 
@@ -154,6 +157,43 @@ def test_violations_read_without_private_fields(saver: collect.Saver, monkeypatc
     assert first.serious
     for private in ("Pat Doe", "602-555", "call PAT", "Signer"):
         assert private not in _saved(saver)
+
+
+def _report_saved(saver: collect.Saver) -> list[dict[str, object]]:
+    [path] = saver.folder.glob("report-*.gz")
+    return list(json.loads(gzip.decompress(path.read_bytes())))
+
+
+def test_routine_comment_is_not_kept(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The sentence nearly every report carries says nothing, and the report is saved as read and silent."""
+    said = "Predefined Comment: No County legal action will result from this inspection.<br>Signer: Pat Doe"
+    _site(monkeypatch, _county(CITED, violations=_violations("22"), said=said))
+    [visit] = _visits(saver)
+    assert [finding.code for finding in visit.findings] == ["22"]
+    assert _report_saved(saver)[0]["Said"] == []
+
+
+def test_suspension_sentence_kept_alone(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A sentence about a suspension is quoted; the name beside it is not saved, nor a phone inside it."""
+    said = "Spoke with Pat Doe.The permit is suspended, call 602-555-0100. Legal action may follow.<br>Signer: Pat Doe"
+    _site(monkeypatch, _county(CITED, violations=_violations("22"), said=said))
+    [visit] = _visits(saver)
+    quoted = [finding.note for finding in visit.findings if finding.text == maricopa_county.SAID_TITLE]
+    assert len(quoted) == 2
+    assert quoted[0].startswith("The permit is suspended, call ")
+    assert quoted[1] == "Legal action may follow."
+    assert visit.result == "Re-inspection required"
+    for private in ("Pat Doe", "602-555"):
+        assert private not in _saved(saver)
+
+
+def test_silent_report_with_nothing_cited(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A report with no violations and nothing said is still saved as read."""
+    line: Line = ("3/9/2026", "Re-Inspection", "R", "Re-Inspection Completed", "0", "INSP-3")
+    _site(monkeypatch, _county(line, said=""))
+    [visit] = _visits(saver)
+    assert visit.findings == ()
+    assert _report_saved(saver) == [{"Key": f"{PERMIT}-INSP-3", "Cited": [], "Said": []}]
 
 
 def test_stopped_fetch_asks_nothing_twice(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
