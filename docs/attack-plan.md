@@ -7,9 +7,9 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **33 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
+- **34 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
   Rhode Island, South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
-- **7 more, counting DC, can be built today** with nobody's permission: DC, Indiana, Montana,
+- **6 more, counting DC, can be built today** with nobody's permission: DC, Montana,
   New Jersey, Oklahoma, Utah and Wisconsin.
 - **Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
@@ -79,7 +79,7 @@ vendor once could open more places than building any single reader.
 | **Illinois** | Chicago | Loaded | A |
 |  | [Springfield, Peoria, Madison and St. Clair counties](https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=sJRNEgWYzzs%3d) | Build | E. Springfield alone has 24,623 rows, newest 12-21. |
 |  | [Lake County; Will County](https://willcountyhealth.org/food-establishment-safety-inspections/) | Ask | Lake blocks scripts. Will has nothing online and needs a records request. |
-| **Indiana** | [Evansville (Vanderburgh County)](https://vanderburghhealth.org/food-inspection-report/) | Reader written, downloading | H. Weekly PDFs in pairs, since July 2026, usable from September. |
+| **Indiana** | [Evansville (Vanderburgh County)](https://vanderburghhealth.org/food-inspection-report/) | Loaded | H. Weekly PDFs in pairs, since July 2026, usable from September. |
 |  | [Porter County](https://www.in.gov/localhealth/portercounty/food-service-division/food-service-inspections) | Ask | H. One PDF table a month, easy to read, but in.gov's terms allow personal use only, except as the public records law allows. |
 |  | [Indianapolis (Marion County)](https://hhcwebfood.hhcorp.org/default.aspx) | Test | Its site timed out twice. Try again from another network. |
 | **Iowa** | [Whole state](https://safher-portal.dial.iowa.gov/safher-portal/group/public-search/page/inspections) | Test | H. List needs a browser; reports are PDFs with real text. Settle its terms first. |
