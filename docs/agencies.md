@@ -87,7 +87,10 @@ them before publishing.
 | Jefferson County, Alabama (Birmingham) | Newest score only, 50 places a page, through a form |
 | Springfield, Missouri | The last seven days only, ten at a time |
 | Thurston County, Washington | One page of tables pasted from Word, with the newest inspection only |
-| Harris County, Texas | Undocumented service that includes owners' phone numbers |
+| Harris County, Texas | Its service sends owners' phones, emails and an ID number with every place. Waits for a [decision](attack-plan.md#what-only-david-can-do) |
+| Dallas | Its site doesn't answer, and its open data stopped in February 2024 |
+| Indianapolis | Its site answers with an error (502). Try again in 2027 |
+| Naugatuck Valley, Connecticut | Handwritten, scanned reports that text recognition garbles |
 | Boston; Wake County, North Carolina | Their servers tell bots to stay out. Wake County is loaded from the state's site instead |
 
 ## Add an agency

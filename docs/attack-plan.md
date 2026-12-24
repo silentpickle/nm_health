@@ -64,7 +64,7 @@ vendor once could open more places than building any single reader.
 |  | [Denver](https://aca-prod.accela.com/DENVER/) | Ask | Accela. Its older site stops in September 2024. |
 |  | [Colorado Springs, Arapahoe, Larimer, Weld](https://inspections.myhealthdepartment.com/epcph) | Ask | MyHealthDepartment |
 | **Connecticut** | [Farmington Valley (10 towns)](https://fvhd.org/environmental-health/food/food-ratings/simsbury/) | Loaded | H. One page per town, letter grades with dates since January 2025. No violations. |
-|  | [Naugatuck Valley (6 towns)](https://www.nvhd.org/ratings-by-town/?city=Shelton) | Test | H. The reports are scanned pictures. Check that text recognition reads them. |
+|  | [Naugatuck Valley (6 towns)](https://www.nvhd.org/ratings-by-town/?city=Shelton) | Skip | H. The page gives only a date. The results are in handwritten, scanned forms that text recognition garbles. |
 |  | Hartford, New Haven, Bridgeport, Stamford | Request | Nothing found online. Anyone may ask; no answer in 4 business days counts as a no. |
 | **Delaware** | Whole state | Loaded | A |
 | **District of Columbia** | [Washington](https://dc.healthinspections.us/) | Reader written, downloading | F. About 6,300 inspections a year. Closures are only in the inspector's comments. |
@@ -80,7 +80,7 @@ vendor once could open more places than building any single reader.
 |  | [Lake County; Will County](https://willcountyhealth.org/food-establishment-safety-inspections/) | Ask | Lake blocks scripts. Will has nothing online and needs a records request. |
 | **Indiana** | [Evansville (Vanderburgh County)](https://vanderburghhealth.org/food-inspection-report/) | Loaded | H. Weekly PDFs in pairs, since July 2026, usable from September. |
 |  | [Porter County](https://www.in.gov/localhealth/portercounty/food-service-division/food-service-inspections) | Ask | H. One PDF table a month, easy to read, but in.gov's terms allow personal use only, except as the public records law allows. |
-|  | [Indianapolis (Marion County)](https://hhcwebfood.hhcorp.org/default.aspx) | Test | Its site timed out twice. Try again from another network. |
+|  | [Indianapolis (Marion County)](https://hhcwebfood.hhcorp.org/default.aspx) | Skip | Its site answers with an error (502). The county still links to it, so look again in the new year. Its terms allow only non-commercial, educational reuse, so ask first. |
 | **Iowa** | [Whole state](https://safher-portal.dial.iowa.gov/safher-portal/group/public-search/page/inspections) | Test | H. List needs a browser; reports are PDFs with real text. Settle its terms first. |
 | **Kansas** | [Whole state](https://portal.kda.ks.gov/Food/FoodInspectionSearch) | Ask | CAPTCHA on the search. It updates nightly, so a nightly file is a fair ask. |
 | **Kentucky** | Louisville | Loaded | A |
@@ -89,7 +89,7 @@ vendor once could open more places than building any single reader.
 | **Maine** | [Whole state](https://apps.web.maine.gov/online/hip_search/health-inspection-search.html) | Ask | CAPTCHA on the search. Ask for a file. |
 |  | [Portland](https://portlandmaine.gov/1228/Public-Records-Requests-FOAA) | Request | Backup if the state says no. The city acknowledges in 5 working days. |
 | **Maryland** | Montgomery, Baltimore and Anne Arundel counties | Loaded | A |
-|  | [Baltimore City](https://www.baltimorecity.gov/health/our-work/permits-regulations/public-health/recent-food-establishment-closures) | Test | H. Lists closures only. Useful, but not a full record. |
+|  | [Baltimore City](https://www.baltimorecity.gov/health/our-work/permits-regulations/public-health/recent-food-establishment-closures) | Build | H. Closures and reopenings only, with reasons. |
 |  | [Howard and Harford counties](https://www.howardcountymd.gov/health/food-protection-program) | Request | Nothing online |
 | **Massachusetts** | Cambridge | Loaded | A |
 |  | [Boston](https://data.boston.gov/dataset/food-establishment-inspections) | Ask | Good open data, but the site turns scripts away. |
@@ -132,7 +132,7 @@ vendor once could open more places than building any single reader.
 |  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Reader written, downloading | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site. |
 |  | [Cleveland, Toledo and most other big counties](https://inspections.myhealthdepartment.com/ccbh) | Ask | MyHealthDepartment. Columbus has open data, but only a current status with no date. |
 | **Oklahoma** | [Tulsa](https://ok.healthinspections.us/tulsa/) | Reader written, downloading | F |
-|  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Test | H. The newest inspection seen was from March 2026. Check that it is still kept up. |
+|  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Build | H. Current to November 2026. One search per county, then every place opened: there is no search by date. |
 | **Oregon** | [Whole state, including Portland](https://inspections.myhealthdepartment.com/oregon) | Ask | MyHealthDepartment |
 | **Pennsylvania** | [Whole state except places with their own program](https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx) | Build | D. Reader written, downloading. Marks each inspection In or Out of compliance. |
 |  | [Philadelphia; Montgomery County](https://philadelphia-pa.healthinspections.us/philadelphia/) | Reader written, downloading | F. Bucks County's site has nothing since March 2026: ask the county where it went. |
@@ -144,7 +144,7 @@ vendor once could open more places than building any single reader.
 | **Tennessee** | [Whole state, including Nashville, Memphis and Knoxville](https://inspections.myhealthdepartment.com/tennessee) | Ask | MyHealthDepartment |
 |  | [Nashville](https://nashville.gov/departments/health/services/submit-public-records-request-health) | Request | Backup if the state says no. Needs a Tennessee resident. |
 | **Texas** | Austin, McKinney and Beaumont | Loaded | A |
-|  | [Harris County (around Houston); Dallas](https://secureweb.hcphtx.org/fspportal/home) | Test | H. Harris answers, but its data has owners' phones that must be dropped. The Dallas site did not answer on 12-22. |
+|  | [Harris County (around Houston); Dallas](https://secureweb.hcphtx.org/fspportal/home) | Decide | H. Harris is current and marks closures, but its service sends every owner's phone, email and an ID number: see the choices below. Dallas: skip, its site doesn't answer and its open data stopped in February 2024. |
 |  | [San Antonio, Fort Worth, El Paso](https://foodscores.elpasotexas.gov/) | Ask | The first two block scripts; El Paso wants a disclaimer accepted. |
 | **Utah** | [Salt Lake County](https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx) | Build | E. Has a list of closures with closed and reopened dates. |
 |  | [Ogden (Weber-Morgan)](https://www.inspectionsonline.us/ut/weberogden/inspect.nsf/Search?OpenForm) | Reader written, downloading | G |
@@ -185,12 +185,16 @@ Nothing here has been sent. Each needs your yes, and most need your name on it.
 | 15 | Porter County, Indiana | 0.2M | in.gov allows personal use only, except as the public records law allows. Ask for written permission, or make a records request |
 | 16 | Connecticut, Massachusetts and New Jersey cities | not counted | Nothing online. One records request per city |
 
-**Three choices that decide how far this goes:**
+**Four choices that decide how far this goes:**
 
 - **Data with no page per inspection.** Most open data gives a row, not a document, and today's rule wants a
   document. Omaha links a PDF for each inspection, so it already fits. This is decision 2 in [expansion-plan.md](expansion-plan.md#decisions-for-david).
 - **Iowa's terms.** Its `robots.txt` allows visits but says using the site means accepting its content rules. Someone
   has to decide whether republishing fits them.
+- **Harris County, around Houston.** Its public search works for scripts and has no terms against it, but every answer
+  carries the owner's name, phone, email and an identification number the public page doesn't show. We would keep none
+  of it, yet we would be receiving it about 9,000 times. Either read it and drop those fields on arrival, or tell the
+  county about the leak first and wait. Telling them first is the safer choice.
 - **Disclaimers.** El Paso TX and Jefferson County CO want a visitor to click "accept" first. A person may; a script
   should not.
 
