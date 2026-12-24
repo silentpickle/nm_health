@@ -1211,6 +1211,85 @@
    ]
   }
  ],
+ "dayton": [
+  {
+   "id": "fd19905458020261214",
+   "place_id": "1990",
+   "name": "COUSIN VINNY'S PIZZA",
+   "address": "834 WATERTOWER LN",
+   "date": "2026-12-14",
+   "result": "No overall result given",
+   "kind": "Standard",
+   "city": "WEST CARROLLTON",
+   "zip": "45449",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.phdmc.org/data/ir_pdfs/2026/12/fd19905458020261214.pdf",
+   "findings": []
+  },
+  {
+   "id": "fd42425478120261221",
+   "place_id": "4242",
+   "name": "SARAH'S PIZZA AND SUBS",
+   "address": "224 MARKET ST",
+   "date": "2026-12-21",
+   "result": "No overall result given",
+   "kind": "Standard",
+   "city": "BROOKVILLE",
+   "zip": "45309",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.phdmc.org/data/ir_pdfs/2026/12/fd42425478120261221.pdf",
+   "findings": [
+    {
+     "text": "Ready-to-eat, time/temperature controlled for safety food is to be discarded by the date mark, discarded if not date marked or discarded when the date mark exceeds the required time/temperature combination.",
+     "code": "3717-1-03.4(H)(1)",
+     "note": "Observed 2 packages of sliced deli meat past the 7 day date mark. PIC will discard. To prevent possible bacterial growth, open packs of deli meats are to be used/discarded within the date mark. Corrected on site.",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "fd54945347720261020",
+   "place_id": "5494",
+   "name": "SOSO CUISINE",
+   "address": "1913 S ALEX RD",
+   "date": "2026-10-20",
+   "result": "No overall result given",
+   "kind": "Standard Critical Control Point (FSO)",
+   "city": "WEST CARROLLTON",
+   "zip": "45449",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://inspections.phdmc.org/data/ir_pdfs/2026/10/fd54945347720261020.pdf",
+   "findings": [
+    {
+     "text": "Nonfood-contact surfaces of equipment are to be cleaned at a frequency necessary to preclude accumulation of soil residues.",
+     "code": "3717-1-04.5(D)",
+     "note": "Observed buildup in the bottom and on the outside of the reach in coolers. Observed build up on the walls of the walk in cooler. Spoke to PIC about increasing cleaning frequency of coolers to avoid buildup.*",
+     "serious": false
+    },
+    {
+     "text": "The physical facilities are to be cleaned as often as necessary to keep them clean.",
+     "code": "3717-1-06.4(B)(1)",
+     "note": "Observed buildup and debris on floors under reach in coolers and around dish area. Spoke to PIC increasing cleaning frequency of floors under equipment.*",
+     "serious": false
+    },
+    {
+     "text": "The presence of insects, rodents, and other pests is to be controlled to minimize their presence on the premises.",
+     "code": "3717-1-06.4(K)",
+     "note": "Observed 2 live pest near dish area and 2 live pest in out of order reach in cooler. Spoke to PIC about having a licensed pest control company treat for pests.*",
+     "serious": true
+    }
+   ]
+  }
+ ],
  "delaware": [
   {
    "id": "3 Countries Pizzeria 2/3 South Orange Street/2026-10-05/Routine",
