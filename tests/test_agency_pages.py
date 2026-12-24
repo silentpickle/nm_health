@@ -125,6 +125,16 @@ def test_window_keeps_edges_and_counts_future() -> None:
     assert future == 1
 
 
+def test_made_up_places_left_out() -> None:
+    """Places an agency made up to try its system go; real ones with "test" in their name stay."""
+    made_up = ["1 a test", "PAT'S TEST FACILITY #2", "PAT BACK OFFICE TEST", "TEST PARCEL", "zz test - contact test"]
+    real = ["GOLD STAR CHILI TEST KITCHEN", "TEST OF TIME BAKERY", "MISSION SUPPORT & TEST SERVICES", "TESTA FACILITY"]
+    base = Visit(id="1", place_id="9", name="", address="", date="2026-01-03", result="Pass")
+    kept, left_out = commands.real_places(replace(base, name=name) for name in (*made_up, *real))
+    assert [visit.name for visit in kept] == real
+    assert sorted(left_out) == sorted(made_up)
+
+
 def test_load_before_fetch_says_what_to_run(settings: Settings, tmp_path: Path) -> None:
     """Loading with nothing saved names the command to run."""
     empty = replace(settings, agencies_raw_dir=tmp_path)

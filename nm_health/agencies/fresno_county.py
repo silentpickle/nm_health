@@ -2,7 +2,8 @@
 """Fresno County, California: one search for the places, each place's documents, then each food report PDF.
 
 The search gives every place with inspection reports since a date in one reply. The list of a place's documents
-covers all its programs; food inspections are the ones titled "FOOD ...". A document's address changes each time the
+covers all its programs; food inspections are the ones titled "FOOD ...". Paper forms, mostly handwritten, are scanned
+in under any title or none and dated the day they were added, so they aren't read. A document's address changes each time the
 list is shown, so reports are saved under the document's number. The PDFs name people, so only the rows read from
 them are saved (`fresno_county_form.py`).
 """
@@ -10,6 +11,7 @@ them are saved (`fresno_county_form.py`).
 import json
 import re
 import sys
+from collections import Counter
 from collections.abc import Iterable, Iterator
 from datetime import date
 from pathlib import Path
@@ -30,6 +32,8 @@ SEARCH_URL = f"{SITE}/search-results/inspection"
 PLACE_URL = f"{SITE}/search-results/inspection/facility"
 REPORTS_KIND = "Inspection Reports"
 FOOD_TITLE = "FOOD "  # how the title of a food inspection starts; hazardous materials are "CUPA ..."
+HOME_KITCHENS = "FOOD Cottage "  # private people's homes
+PROGRAMS = ("BODY ", "CUPA ", "EH ", "INST ", "LWST ", "Milk ", "REC ", "SWFP ", "WSYS ")  # not food service
 PAUSE_SECONDS = 2.0
 NOT_FOUND = 404
 READER_VERSION = 1  # raise after mending the reader, so reports it set aside are asked for again
@@ -61,16 +65,27 @@ def read(folder: Path) -> Iterator[Visit]:
     for row in aside:
         sys.stderr.write(f"fresno-county: set aside {row['Document']}: {row['SetAside']}\n")
     documents = {row["Document"]: row for row in saved_rows(folder, DOCUMENTS)}
-    food = [row for row in documents.values() if row["Title"].startswith(FOOD_TITLE)]
+    food = [row for row in documents.values() if _is_food(row)]
     _say_left_out(documents.values())
     for row in food:
         yield _visit(row, reports.get(row["Document"]))
 
 
+def _is_food(row: Row) -> bool:
+    title = row["Title"]
+    return bool(title.startswith(FOOD_TITLE) and not title.startswith(HOME_KITCHENS))
+
+
 def _say_left_out(documents: Iterable[Row]) -> None:
-    other = sorted(row["Title"] for row in documents if not row["Title"].startswith(FOOD_TITLE))
-    for title in dict.fromkeys(other):
-        sys.stderr.write(f"fresno-county: {other.count(title)} report(s) not about food left out: {title!r}\n")
+    left_out = Counter(_why_left_out(row["Title"]) for row in documents if not _is_food(row))
+    for why, count in left_out.items():
+        sys.stderr.write(f"fresno-county: left out {count:,} report(s): {why}\n")
+
+
+def _why_left_out(title: str) -> str:
+    if title.startswith(HOME_KITCHENS):
+        return "home kitchens"
+    return "other programs" if title.startswith(PROGRAMS) else "no standard title, mostly handwritten"
 
 
 def _expect_mostly_read(read_count: int, aside_count: int) -> None:
@@ -163,7 +178,7 @@ def _names(document: str) -> tuple[str, str]:
 
 def _wanted(saver: Saver, row: Row) -> bool:
     """Whether a report is to be asked for: a food inspection that isn't saved."""
-    if not row["Title"].startswith(FOOD_TITLE):
+    if not _is_food(row):
         return False
     return all(saver.reuse(PLACE_URL, name) is None for name in _names(row["Document"]))
 
@@ -234,6 +249,7 @@ AGENCY = Agency(
     read=read,
     caution=(
         "The county gives no score or grade. A place is shown closed only when a report is stamped Facility Closed; "
-        "a later report without the stamp doesn't by itself say the place has reopened."
+        "a later report without the stamp doesn't by itself say the place has reopened. Handwritten reports, more than "
+        "one in ten, can't be read here; some are about complaints, closings or reopenings."
     ),
 )

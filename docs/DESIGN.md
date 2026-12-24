@@ -236,6 +236,9 @@ computer. Nothing in it touches the live site or its daily job.
 - **Dayton's PDFs are read by their drawn boxes and ruled tables.** The items marked OUT must be the items written up,
   and the date, place and inspection numbers must match, or the report is set aside. `ohio_form.py` reads the state's
   form, which other Ohio counties may use too.
+- **Fresno's paper forms aren't read.** They are handwritten, titled anything or nothing, and dated the day they were
+  scanned, which can be a year after the visit. Placed by that date, an old one could hide a newer closure. The page
+  says they exist.
 - **Never half a week that looks clean.** Evansville publishes clean inspections and violations in separate PDFs. A week
   where the two can't be joined is left out, because its clean half alone would say nobody had violations.
 - **Kentucky lists some buildings twice** (a school and its kitchen, a hotel and its pool) without saying which is
@@ -247,7 +250,8 @@ computer. Nothing in it touches the live site or its daily job.
   one, but each has its own id, caution and row, because each decides what its words mean.
 - **An agency loads completely or not at all.** Its rows are replaced in one transaction and no other agency's change.
 - **Left out and counted, never guessed:** a result word its table lacks, and a visit dated after the download (a typing
-  slip). A row with too many cells stops the load, except in Las Vegas's file, which breaks on semicolons inside names.
+  slip). Places an agency made up to try its system are left out by name (`commands.MADE_UP`); three of Fresno's would
+  have shown as closed. A row with too many cells stops the load, except in Las Vegas's file, which breaks on semicolons inside names.
 - **Doors stay "unknown" unless the agency says.** Where a rule closes a place at some score (McKinney, Mobile County)
   but the data doesn't say it shut, it shows as failing and the page states the rule.
 - **A closure is shown with the next result on file,** never as "closed now".

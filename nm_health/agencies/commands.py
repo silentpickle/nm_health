@@ -2,6 +2,7 @@
 """``nm-health agencies fetch|load|serve|backup|restore``: collect each agency, load it, and keep a copy."""
 
 import argparse
+import re
 import sys
 import time
 from collections.abc import Iterable
@@ -13,6 +14,12 @@ from nm_health.agencies.record import Agency, Visit
 from nm_health.agencies.registry import AGENCIES
 from nm_health.commands import window_start
 from nm_health.settings import Settings
+
+# Seen in Fresno, Detroit, Flathead and Lewis and Clark counties. Real places have "test" in their names too: kitchens,
+# "Test of Time Bakery".
+MADE_UP = re.compile(
+    r"\btest (facility|parcel|pool|food & pool|m \d)|\bback office test\b|^zz test\b|^\d a test$", re.IGNORECASE
+)
 
 
 def _say(line: str) -> None:
@@ -40,6 +47,13 @@ def fetch(agency: Agency, settings: Settings, since: date) -> list[str]:
     return [said, *(f"  the source's server fails on {url}" for url in saver.failed)]
 
 
+def real_places(visits: Iterable[Visit]) -> tuple[list[Visit], list[str]]:
+    """Visits to real places, and the names of those an agency made up to try its system."""
+    every = list(visits)
+    made_up = {visit.name for visit in every if MADE_UP.search(visit.name)}
+    return [visit for visit in every if visit.name not in made_up], sorted(made_up)
+
+
 def in_window(visits: Iterable[Visit], since: str, until: str) -> tuple[list[Visit], int]:
     """Visits from the first day kept to the day of the fetch, and how many are dated after it (a typing slip)."""
     recent = [visit for visit in visits if visit.date >= since]
@@ -54,13 +68,16 @@ def load(agency: Agency, settings: Settings, since: date) -> list[str]:
     if not fetched:
         msg = f"{agency.id}: nothing saved yet; run: nm-health agencies fetch {agency.id}"
         raise store.LoadError(msg)
-    visits, future = in_window(agency.read(folder), since.isoformat(), fetched[: len("2026-12-17")])
+    real, made_up = real_places(agency.read(folder))
+    visits, future = in_window(real, since.isoformat(), fetched[: len("2026-12-17")])
     conn = store.connect(settings.agencies_db)
     loaded = store.load(conn, agency, visits, fetched)
     conn.close()
     said = [f"{agency.id}: {loaded.inspections:,} inspections of {loaded.places:,} places, to {loaded.last_day}"]
     if future:
         said.append(f"  left out {future:,} dated after the download")
+    if made_up:
+        said.append(f"  left out {len(made_up):,} made-up test places: {', '.join(made_up)}")
     unlisted = loaded.unlisted.items()
     return said + [f"  left out {n:,}: result {word!r} is not in its status table" for word, n in unlisted]
 

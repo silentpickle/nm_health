@@ -284,12 +284,17 @@ def test_unsaved_report_gets_a_fresh_address(quiet: Path, monkeypatch: pytest.Mo
 def test_other_programs_and_older_reports_left(
     quiet: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """Only food inspections in the window are read; other programs are counted out."""
-    documents = [_document("2", "CUPA Routine Inspection"), _document("3", day=date(2026, 2, 1))]
+    """Only food businesses' inspections in the window are read; what is left out is counted by reason."""
+    titles = ("CUPA Routine Inspection", "Milk General Inspection", "FOOD Cottage Food Routine Inspection", "")
+    documents = [_document(str(n), title) for n, title in enumerate(titles, 4)]
+    documents.append(_document("3", day=date(2026, 2, 1)))
     site = Site(documents)
     _fetch(monkeypatch, quiet, site)
     assert list(fresno_county.read(quiet)) == []
-    assert "1 report(s) not about food" in capsys.readouterr().err
+    said = capsys.readouterr().err
+    assert "left out 2 report(s): other programs" in said
+    assert "left out 1 report(s): home kitchens" in said
+    assert "left out 1 report(s): no standard title, mostly handwritten" in said
     assert not any("return-document" in url for url in site.asked)
 
 

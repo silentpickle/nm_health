@@ -63,7 +63,7 @@ Every agency's page shows its own caution. These matter most:
 | Evansville, Indiana | Weekly PDFs, restaurants only. Until September 2026 the county dated only the clean inspections, so those weeks are left out whole: shown alone they would look spotless |
 | Monmouth County, New Jersey | Each place's latest inspection only. The violations are in the linked PDF, which isn't read: its forms come in several layouts that can't be checked against themselves. The county doesn't define "Incomplete" |
 | San Bernardino County | A place is shown closed only when the county recorded that it closed; its guide calls any score under 70 "Closure". Violations are read from each PDF and must add up to the score |
-| Fresno County | No score or result. A report stamped "Facility Closed" is shown closed; reopenings are only free text, so they aren't read |
+| Fresno County | No score or result. A report stamped "Facility Closed" is shown closed; reopenings are only free text, so they aren't read. About 2,100 reports a year have no standard title and are mostly handwritten scans, so they aren't read either: complaints, summer meal sites, a few closings. Home kitchens are left out |
 | San Diego County | Home kitchens and cottage food businesses are left out: they are private people's homes. "Self Closed" means the place chose to stay shut that day |
 | Snohomish County (Everett), Washington | No result, and closures aren't marked. Its page doesn't show the violation points it sends, so they aren't read |
 | Baltimore City | Closures and reopenings only, so a place that isn't listed hasn't been shown to be clean. The city gives no reopening date for some |

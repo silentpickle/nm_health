@@ -58,7 +58,7 @@ vendor once could open more places than building any single reader.
 |  | [Pinal County](https://www.pinal.gov/885/Food-Safety-Program) | Ask | Blocks scripts |
 | **Arkansas** | [Whole state](https://foodserviceprod.adh.arkansas.gov/Web/inspection/publicinspectionsearch.aspx) | Loaded | D. 34,934 inspections in 12 months. What was found, with no overall result. |
 | **California** | Los Angeles, San Francisco, Santa Clara, Sacramento, Alameda and Marin counties | Loaded | A |
-|  | [San Diego, San Bernardino, Fresno](https://www.sdfoodinfo.org/restaurants/list_restaurants.html) | San Diego loaded, the rest downloading | H. Three readers. San Diego: everything in about 17 requests, closures marked. San Bernardino: scores and closures in its lists, violations in a PDF each. Fresno: PDFs only, closures stamped on them, mixed with pools and other programs. |
+|  | [San Diego, San Bernardino, Fresno](https://www.sdfoodinfo.org/restaurants/list_restaurants.html) | San Diego and Fresno loaded, San Bernardino downloading | H. Three readers. San Diego: everything in about 17 requests, closures marked. San Bernardino: scores and closures in its lists, violations in a PDF each. Fresno: PDFs only, closures stamped on them, mixed with pools and other programs; handwritten ones aren't read. |
 |  | [Orange, Riverside, Contra Costa](https://inspections.myhealthdepartment.com/orange-county) | Ask | Orange is on MyHealthDepartment; the other two block scripts. |
 | **Colorado** | Boulder | Loaded | A. The state data set it comes from runs months behind. |
 |  | [Denver](https://aca-prod.accela.com/DENVER/) | Ask | Accela. Its older site stops in September 2024. |
