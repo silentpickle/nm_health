@@ -1,15 +1,17 @@
 # Copyright (c) 2026 nm_health contributors
-"""``nm-health agencies fetch|load|serve|backup|restore``: collect each agency, load it, and keep a copy."""
+"""``nm-health agencies fetch|load|quiet|serve|backup|restore``: collect each agency, load it, and keep a copy."""
 
 import argparse
 import re
+import sqlite3
 import sys
 import time
 from collections.abc import Iterable
-from datetime import date
+from contextlib import closing
+from datetime import date, datetime
 
 from nm_health import settings as settings_module
-from nm_health.agencies import backup, collect, store, web
+from nm_health.agencies import backup, collect, history, queries, store, web
 from nm_health.agencies.record import Agency, Visit
 from nm_health.agencies.registry import AGENCIES
 from nm_health.commands import window_start
@@ -42,9 +44,12 @@ def fetch(agency: Agency, settings: Settings, since: date) -> list[str]:
     folder = settings.agencies_raw_dir / agency.id
     saver = collect.start(folder, settings.agencies_user_agent, settings.timeout_seconds, settings.agencies_pause)
     agency.fetch(saver, since)
+    kept = history.carry_over(agency, saver, folder, since)
     collect.finish(saver, folder)
-    said = f"{agency.id}: saved {len(saver.files):,} files in {time.monotonic() - began:.0f}s"
-    return [said, *(f"  the source's server fails on {url}" for url in saver.failed)]
+    said = [f"{agency.id}: saved {len(saver.files):,} files in {time.monotonic() - began:.0f}s"]
+    if kept:
+        said.append(f"  kept {kept:,} inspections the site no longer shows")
+    return [*said, *(f"  the source's server fails on {url}" for url in saver.failed)]
 
 
 def real_places(visits: Iterable[Visit]) -> tuple[list[Visit], list[str]]:
@@ -68,7 +73,7 @@ def load(agency: Agency, settings: Settings, since: date) -> list[str]:
     if not fetched:
         msg = f"{agency.id}: nothing saved yet; run: nm-health agencies fetch {agency.id}"
         raise store.LoadError(msg)
-    real, made_up = real_places(agency.read(folder))
+    real, made_up = real_places(history.read(agency, folder))
     visits, future = in_window(real, since.isoformat(), fetched[: len("2026-12-17")])
     conn = store.connect(settings.agencies_db)
     loaded = store.load(conn, agency, visits, fetched)
@@ -116,6 +121,33 @@ def cmd_restore(args: argparse.Namespace) -> None:
         _say(backup.restore(bucket, settings.agencies_raw_dir / agency.id))
 
 
+def quiet(rows: Iterable[sqlite3.Row], most_days: int) -> list[str]:
+    """What to say of each agency whose newest inspection was already old when we last asked."""
+    behind = [(_days_behind(row), row) for row in rows]
+    late = sorted(((days, row) for days, row in behind if days > most_days), key=lambda found: -found[0])
+    return [
+        f"{row['id']}: newest inspection {row['last_day']}, {days} days before we asked on {_day_asked(row)}"
+        for days, row in late
+    ]
+
+
+def _day_asked(row: sqlite3.Row) -> date:
+    return datetime.fromisoformat(row["fetched_at"]).date()
+
+
+def _days_behind(row: sqlite3.Row) -> int:
+    return (_day_asked(row) - date.fromisoformat(row["last_day"])).days
+
+
+def cmd_quiet(_args: argparse.Namespace) -> None:
+    """Name the agencies whose data has stopped moving."""
+    settings = settings_module.load()
+    with closing(queries.open_read_only(settings.agencies_db)) as conn:
+        said = quiet(queries.agencies(conn), settings.agencies_quiet_days)
+    for line in said or ["no agency has gone quiet"]:
+        _say(line)
+
+
 def cmd_serve(_args: argparse.Namespace) -> None:
     """Serve the pages on this computer."""
     settings = settings_module.load()
@@ -136,5 +168,7 @@ def add_commands(subparsers: "argparse._SubParsersAction[argparse.ArgumentParser
         command = commands.add_parser(name, help=f"{words}: all agencies, or those named")
         command.add_argument("agency", nargs="*", help="agency ids; none means all")
         command.set_defaults(func=run)
+    p_quiet = commands.add_parser("quiet", help="Name the agencies whose data has stopped moving")
+    p_quiet.set_defaults(func=cmd_quiet)
     p_serve = commands.add_parser("serve", help="Serve the pages on this computer")
     p_serve.set_defaults(func=cmd_serve)

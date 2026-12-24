@@ -3,7 +3,7 @@
 
 import calendar
 import re
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass
 from datetime import date, timedelta
 from functools import cached_property
@@ -16,7 +16,7 @@ from lxml.html import HtmlElement
 from nm_health.agencies import forms
 from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, slugged, us_day
 from nm_health.agencies.forms import WrongPageError, lines, words
-from nm_health.agencies.record import Agency, Finding, Visit
+from nm_health.agencies.record import Agency, Finding, Visit, always, never
 from nm_health.feed import today_utc
 from nm_health.statuses import NO_GRADE, status_table
 from nm_health.viewmodel import redact
@@ -331,7 +331,7 @@ def _visit(row: Row, place: Row, link: str) -> Visit:
     )
 
 
-def _agency(agency_id: str, county: County, area: str, name: str) -> Agency:
+def _agency(agency_id: str, county: County, area: str, name: str, rolls_off: Callable[[Visit], bool] = never) -> Agency:
     return Agency(
         id=agency_id,
         name=name,
@@ -340,6 +340,7 @@ def _agency(agency_id: str, county: County, area: str, name: str) -> Agency:
         statuses=STATUSES,
         fetch=county.fetch,
         read=county.read,
+        rolls_off=rolls_off,
         caution=(
             "The district publishes what each inspection cited, with no overall result, and closures aren't marked. "
             "Its links open the district's search page, not the one inspection."
@@ -353,6 +354,7 @@ AGENCIES = (
         County("mahoning", temporary=True),
         "Mahoning County (Youngstown), Ohio",
         "Mahoning County District Board of Health",
+        rolls_off=always,  # it shows about six months
     ),
     _agency(
         "greene-county-oh",

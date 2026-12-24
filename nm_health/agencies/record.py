@@ -41,6 +41,16 @@ class Visit:
     findings: tuple[Finding, ...] = ()
 
 
+def never(_visit: Visit) -> bool:
+    """For an agency whose site keeps its history: an inspection that vanishes was withdrawn, so ours goes too."""
+    return False
+
+
+def always(_visit: Visit) -> bool:
+    """For an agency whose site shows only the latest or recent inspections."""
+    return True
+
+
 @dataclass(frozen=True)
 class Agency:
     """Who inspects, where, what its words mean, and how its data is fetched and read."""
@@ -54,3 +64,4 @@ class Agency:
     read: Callable[[Path], Iterable[Visit]]  # read the saved originals
     ids_are_slugs: bool = False  # its place ids already read like "acapulco-taco-840-san-mateo-blvd-se"
     caution: str = ""  # what this agency's data does not say
+    rolls_off: Callable[[Visit], bool] = never  # whether its site stops showing such an inspection after a while

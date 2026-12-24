@@ -246,6 +246,13 @@ computer. Nothing in it touches the live site or its daily job.
 - **A place is its agency's number, unless the number is a stand-in.** Four Michigan counties type "PENDING", "555555"
   or nothing before a license is issued. A license seen with places that differ in both name and address joins
   nothing; those places are known by name and address, so one may appear twice once its real license arrives.
+- **What vanishes from a source is kept only where the source forgets.** Five sites show only the latest or recent
+  inspections, and Salt Lake County's list of closures drops them. There, `history.py` carries what is gone into the new
+  download, inside its folder so backups hold it too, and the page says the agency no longer lists it. Everywhere else
+  an inspection that vanishes was withdrawn or corrected, so ours goes with it. Each agency says which it is
+  (`rolls_off`).
+- **A source that stops moving is named, not hidden.** `nm-health agencies quiet` lists those whose newest inspection
+  was more than `quiet_days` old when we asked.
 - **Shared software, separate agencies.** Two portals share the Hedgehog reader and four counties the Sword Solutions
   one, but each has its own id, caution and row, because each decides what its words mean.
 - **An agency loads completely or not at all.** Its rows are replaced in one transaction and no other agency's change.

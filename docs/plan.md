@@ -44,7 +44,7 @@ The live Albuquerque site stays where it is until step 14 matches it page for pa
 | 14 | Host the database and site with Albuquerque only, and compare with the live site | Not started |
 | 15 | Add South Carolina, then Florida, which tests the size. Say plainly what we don't have ([no-results.md](no-results.md)) | Not started |
 | 16 | Add the other agencies in groups. A person compares some pages of each with the source, and every closure in them, including those told only in an inspector's notes | Not started |
-| 17 | Update every agency daily, asking only for what is new; keep inspections a source has since dropped; back up each download; warn when a source goes quiet | Backups work, by hand. The rest is not started |
+| 17 | Update every agency daily, asking only for what is new; keep inspections a source has since dropped; back up each download; warn when a source goes quiet | Backups work, by hand. Dropped inspections are kept, and `nm-health agencies quiet` names the sources that stopped. The daily run waits for the hosting |
 
 ## Part 3: Ask
 

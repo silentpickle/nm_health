@@ -94,6 +94,8 @@ user_agent = "inspection-archiver/1.0"
 pause_seconds = 0.5
 # Where `nm-health agencies serve` puts the pages on this computer (http://localhost:<port>).
 port = 8795
+# `nm-health agencies quiet` names an agency whose newest inspection was older than this when we asked.
+quiet_days = 30
 # The Cloudflare R2 bucket that keeps a copy of every download (docs/backups.md). This project's alone, and locked:
 # nothing in it can be changed or deleted.
 bucket = "nm-health-archive"

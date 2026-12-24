@@ -19,7 +19,7 @@ from lxml.html import HtmlElement
 from nm_health.agencies import forms
 from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, slugged, text, us_day
 from nm_health.agencies.forms import Form, Page, WrongPageError, lines, words
-from nm_health.agencies.record import Agency, Finding, Visit
+from nm_health.agencies.record import Agency, Finding, Visit, always
 from nm_health.feed import today_utc
 from nm_health.statuses import GOOD, NO_GRADE, Doors, Meaning, State, status_table
 
@@ -322,6 +322,7 @@ AGENCY = Agency(
     statuses=STATUSES,
     fetch=fetch,
     read=read,
+    rolls_off=always,
     caution=(
         "The state gives only each place's latest score, with no violations or earlier inspections. Its list of "
         "closings covers 90 days; most places reopen within hours, so a listing doesn't mean a place is still closed."

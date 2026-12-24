@@ -156,6 +156,7 @@ AGENCY = Agency(
     statuses=STATUSES,
     fetch=fetch,
     read=read,
+    rolls_off=lambda visit: visit.result in EVENTS,  # the list of closures drops them; the inspections stay
     caution=(
         "The score counts points for violations, so lower is better, and the county gives no pass or fail. A place whose "
         "permit an inspection suspended is shown closed that day. The county lists reopenings for only two weeks, so "

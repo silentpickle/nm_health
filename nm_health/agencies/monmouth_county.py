@@ -17,7 +17,7 @@ from lxml.html import HtmlElement
 from nm_health.agencies import forms
 from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, slugged, text, us_day
 from nm_health.agencies.forms import Form, Page, WrongPageError, words
-from nm_health.agencies.record import Agency, Visit
+from nm_health.agencies.record import Agency, Visit, always
 from nm_health.agencies.tyler_facilities import NEW_JERSEY
 from nm_health.feed import today_utc
 from nm_health.statuses import NO_GRADE, status_table
@@ -147,6 +147,7 @@ AGENCY = Agency(
     statuses=STATUSES,
     fetch=fetch,
     read=read,
+    rolls_off=always,
     caution=(
         "The county lists only each place's latest inspection, and its violations are in the linked report, not here. "
         'It doesn\'t say what "Incomplete" means. "Unsatisfactory" means the place is asked to stop operating; the '

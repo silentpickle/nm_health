@@ -31,7 +31,7 @@ Every agency's page shows its own caution. These matter most:
 
 | Agencies | What's missing |
 |---|---|
-| Alameda, Allegheny (Pittsburgh), Anne Arundel, Boulder, Los Angeles County | Data stops between July and September 2026. Check whether it moves again before publishing |
+| Alameda, Allegheny (Pittsburgh), Anne Arundel, Boulder, Los Angeles County, St. Louis, Cambridge | Data stops between July and November 2026. `nm-health agencies quiet` names them. Check whether it moves again before publishing |
 | New York State, Delaware, Cambridge, Anne Arundel, Rhode Island, southwest Idaho; Oakland, Wayne and Washtenaw counties; Salt Lake County; the Illinois counties; Delaware County, Pennsylvania | No overall result, so inspections show without a grade, except Salt Lake County's closures |
 | Chicago, McKinney, Mobile County, St. Louis, Louisville, Austin, Sioux Falls, Pima County (Tucson), Livingston County, North Carolina, Kentucky | Closures aren't marked |
 | Rhode Island | The state's server fails on two pages of its list, so up to 10 places are missing. Some places' newest inspection is on the list but not served |
@@ -72,7 +72,7 @@ Every agency's page shows its own caution. These matter most:
 | Greene County, Ohio | Lists a place's variance papers ("HACCP plan on premises") among its violations; they are shown as printed |
 | Mahoning County (Youngstown), Ohio | Its site shows only about the last six months, though it says since 2019. A closure is told only in the inspector's notes ("the operator voluntarily closed"), so it is shown there and not as a result |
 | Madison, Wisconsin | Says only whether the department will come back. "No Reinspection Required" isn't defined and can come with an uncorrected violation, so it isn't shown as a pass. "Immediate Suspension" is shown closed: the department says a place with a suspended license must stop at once. Three inspections that ordered a place closed say so only in the notes, under "Reinspection Required" |
-| Alabama, Farmington Valley, Evansville, Monmouth and Mahoning counties | Their sites drop or replace older inspections. A new download replaces ours, so older ones survive only in the backups until step 17 of the [plan](plan.md) keeps them |
+| Alabama, Farmington Valley, Evansville, Monmouth and Mahoning counties | Their sites drop or replace older inspections. A new download keeps ours and marks them as no longer listed. The same goes for Salt Lake County's closings and reopenings |
 | Los Angeles County | More than 700 inspections, 11 of them with an A, cite "Permit suspended, revoked, or modified". That probably means most were closed, but the county's guide to the words is offline. Ask what it means, or compare with the closures on its own site, before publishing |
 | Minneapolis | Seven inspections cite the rule on closing a place at once. The file doesn't say whether the place closed |
 | St. Louis, Los Angeles County, Clark County | No link to the single inspection, only to the dataset or lookup |

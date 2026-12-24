@@ -18,7 +18,7 @@ from lxml.html import HtmlElement
 from nm_health.agencies import forms
 from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, slugged, text
 from nm_health.agencies.forms import Page, WrongPageError, lines
-from nm_health.agencies.record import Agency, Visit
+from nm_health.agencies.record import Agency, Visit, always
 from nm_health.feed import today_utc
 from nm_health.statuses import FIXES_OWED, GOOD, Doors, Meaning, State, status_table
 
@@ -171,6 +171,7 @@ AGENCY = Agency(
     statuses=STATUSES,
     fetch=fetch,
     read=read,
+    rolls_off=always,
     caution=(
         "The district gives a letter rating only, with no violations, and doesn't mark closures. A U, its lowest, "
         "doesn't say whether the place stayed open."
