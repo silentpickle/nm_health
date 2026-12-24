@@ -105,7 +105,7 @@ vendor once could open more places than building any single reader.
 | **Missouri** | St. Louis | Loaded | A |
 |  | [Kansas City and Clay County](https://www.inspectionsonline.us/mo/usakansascity/inspect.nsf/Search?OpenForm) | Reader written, downloading | G |
 |  | [Springfield](https://www1.springfieldmo.gov/foodpermits/Default.aspx) | Build | H. Shows the last seven days only, so run it daily and build history from now. |
-| **Montana** | [Missoula, Bozeman, Kalispell and Helena](https://www.inspectionsonline.us/mt/missoulamissoula/inspect.nsf/Search?OpenForm) | Helena loaded, the rest downloading | G. Their grades are hidden in the page, so they aren't read. |
+| **Montana** | [Missoula, Bozeman, Kalispell and Helena](https://www.inspectionsonline.us/mt/missoulamissoula/inspect.nsf/Search?OpenForm) | Helena and Missoula loaded, the rest downloading | G. Their grades are hidden in the page, so they aren't read. |
 |  | [Bozeman (Gallatin County) and Kalispell (Flathead County)](https://www.inspectionsonline.us/mt/gallatinbozeman/inspect.nsf/Search?OpenForm) | Build | G |
 |  | [Billings](https://myhealthdepartment.com/montana/dashboard) | Ask | MyHealthDepartment |
 | **Nebraska** | [Omaha (Douglas County)](https://www.douglascountyfoodinspections.com/) | Loaded | A. Use the letter. The "Score" column is how well the address matched the map, not an inspection score. |
@@ -129,7 +129,7 @@ vendor once could open more places than building any single reader.
 | **North Dakota** | [Whole state except cities with their own program](https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 4,987 inspections in 12 months. The state promises only the two newest reports per place, but a year-old day still listed 26. |
 |  | [Fargo](https://fargo-nd.healthinspections.us/fargo/) | Reader written, downloading | F |
 | **Ohio** | Cincinnati | Loaded | A |
-|  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Reader written, downloading | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site. |
+|  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Youngstown loaded, the rest downloading | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site. |
 |  | [Cleveland, Toledo and most other big counties](https://inspections.myhealthdepartment.com/ccbh) | Ask | MyHealthDepartment. Columbus has open data, but only a current status with no date. |
 | **Oklahoma** | [Tulsa](https://ok.healthinspections.us/tulsa/) | Reader written, downloading | F |
 |  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Reader written, downloading | H. Current to November 2026. One search per county, then every place opened: there is no search by date. |

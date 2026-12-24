@@ -70,7 +70,7 @@ Every agency's page shows its own caution. These matter most:
 | Oklahoma outside Tulsa County | No result, no closures, and no search by date: every fetch opens all of about 20,000 places, 13 to 18 hours |
 | Dayton, Ohio | Read from the state's PDF form. A report that doesn't agree with itself is left out by name, as are visits where nothing was inspected. A place's second report on one day isn't listed by the site's search, so it would be missed |
 | Greene County, Ohio | Lists a place's variance papers ("HACCP plan on premises") among its violations; they are shown as printed |
-| Mahoning County (Youngstown), Ohio | Its site shows only about the last six months, though it says since 2019 |
+| Mahoning County (Youngstown), Ohio | Its site shows only about the last six months, though it says since 2019. A closure is told only in the inspector's notes ("the operator voluntarily closed"), so it is shown there and not as a result |
 | Madison, Wisconsin | Says only whether the department will come back. "No Reinspection Required" isn't defined and can come with an uncorrected violation, so it isn't shown as a pass |
 | Alabama, Farmington Valley, Evansville, Monmouth and Mahoning counties | Their sites drop or replace older inspections. A new download replaces ours, so older ones survive only in the backups until step 17 of the [plan](plan.md) keeps them |
 | St. Louis, Los Angeles County, Clark County | No link to the single inspection, only to the dataset or lookup |
