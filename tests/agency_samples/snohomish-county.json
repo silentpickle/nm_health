@@ -1,0 +1,77 @@
+{
+ "state.json": {
+  "started": "20261223T000000"
+ },
+ "inspections-sample-PR0000578.json": [
+  {
+   "Facility": "FA0001262",
+   "Name": "THE CHANNEL MARKER PUB & GRILL",
+   "Address": "120 W DAYTON ST D1 STE ",
+   "CityStateZip": "EDMONDS WA 98020-4181 ",
+   "Program": "PR0000578",
+   "Identifier": "",
+   "Inspection": "085cce9f-d25f-442f-b150-b507008937a6",
+   "Date": "2026-11-19",
+   "Kind": "ROUTINE INSPECTION",
+   "Findings": [
+    {
+     "text": "Hands washed as required",
+     "code": "04",
+     "note": "Observed an employee handle a raw beef patty with gloved hands then continue to prepare orders and in use utensils without removing the gloves or washing their hands.\r\n\r\n(WAC 246-215-02310.7) Food employees shall clean their hands and exposed portions of their arms immediately when switching between working with raw food and working with ready to eat food.\r\n\r\nThe employee was instructed to remove the gloves and wash their hands.",
+     "serious": true
+    },
+    {
+     "text": "Proper disposition of returned, unsafe, or contaminated; proper date marking high risk for Listeria",
+     "code": "11",
+     "note": "Observed hot dogs stored in the 2 door upright refrigerator without a date label indicating when the commercial seal had been broken.  Observed an opened half and half in the 3 door glass face bar refrigerator on the right without a date label indicating when the commercial seal had been broken.\r\n\r\n(WAC 246-215-03527.1) Refrigerated, ready-to-eat, time/temperature control for safety food prepared and held in a food establishment and open, refrigerated, ready-to-eat, time/temperature control for safety food prepared and packaged by a food processing plant held at a temperature of 41\u00b0F (5\u00b0C) or less for a maximum of seven days must be discarded unless it is cooked or reheated to 165\u00b0F (74\u00b0C) prior to service, if it:  \n\n(a) Exceeds a maximum of seven days held at a temperature of 41\u00b0F (5\u00b0C) or less, except time that the product is frozen;  \n(b) Is in a container or package that does not bear a date or day and no ability to validate the opening date; or  \n(c) Is inappropriately marked with a date or day that exceeds a temperature and time combination as specified in 03526(1).  \n\nThe day of preparation or opening date must be counted as day one.\r\n\r\nThe half and half was voluntarily discarded and an accurate date label was added to the hot dogs.\r\n\r\nThis is the second inspection in a row that 11 was cited as a violation. A risk control plan will be required if 11 is cited again during the next inspection.",
+     "serious": true
+    },
+    {
+     "text": "Warewashing facilities properly installed, maint, used; sanitizer conc; test strips available/used",
+     "code": "41",
+     "note": "Observed the dishwasher in the bar measured 157 F after 3 cycles.  The unit did not reach the required 165 F for sanitizing dishes.  Observed the chemical dish machine located behind the kitchen measured at 0 ppm chlorine.  The unit did not give any sanitizer after being primed and ran several times.\r\n\r\n(WAC 246-215-04555) In a mechanical operation, the temperature of the fresh hot water sanitizing rinse as it enters the manifold may not be more than 194\u00b0F (90\u00b0C) or less than: (a) For a stationary rack, single temperature machine, 165\u00b0F (74\u00b0C); or (b) For all other machines, 180\u00b0F (82\u00b0C). These maximum temperatures do not apply to the high pressure and temperature systems with wand-type, hand-held, spraying devices used for the in-place cleaning and sanitizing of equipment such as meat saws.\r\n\r\n(WAC 246-215-04565.1) A chlorine sanitizer solution must have a concentration between 50-200 ppm chlorine.\r\n\r\nA work order was placed for these units.  Until serviced dishes will be washed, rinsed, and sanitized at the 3 compartment sink.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "Facility": "FA0001262",
+   "Name": "THE CHANNEL MARKER PUB & GRILL",
+   "Address": "120 W DAYTON ST D1 STE ",
+   "CityStateZip": "EDMONDS WA 98020-4181 ",
+   "Program": "PR0000578",
+   "Identifier": "",
+   "Inspection": "e8d8076f-3803-4eb6-bdfa-b44100887598",
+   "Date": "2026-05-05",
+   "Kind": "ROUTINE INSPECTION",
+   "Findings": [
+    {
+     "text": "Proper disposition of returned, unsafe, or contaminated; proper date marking high risk for Listeria",
+     "code": "11",
+     "note": "Observed the 2 door prep top on the left holding deli ham and roast beef that had been thawed the day prior without a date label indicating when the products were thawed.  Observed the bar 3 door glass face refrigerator holding an opened half and half without a date label indicating when the commercial seal had been broken.\r\n\r\n(WAC 246-215-03527.1) Refrigerated, ready-to-eat, time/temperature control for safety food prepared and held in a food establishment and open, refrigerated, ready-to-eat, time/temperature control for safety food prepared and packaged by a food processing plant held at a temperature of 41\u00b0F (5\u00b0C) or less for a maximum of seven days must be discarded unless it is cooked or reheated to 165\u00b0F (74\u00b0C) prior to service, if it:  \n\n(a) Exceeds a maximum of seven days held at a temperature of 41\u00b0F (5\u00b0C) or less, except time that the product is frozen;  \n(b) Is in a container or package that does not bear a date or day and no ability to validate the opening date; or  \n(c) Is inappropriately marked with a date or day that exceeds a temperature and time combination as specified in 03526(1).  \n\nThe day of preparation or opening date must be counted as day one.\r\n\r\nThe deli meats were labeled with an accurate date label.  The half and half was removed from retail use.",
+     "serious": true
+    },
+    {
+     "text": "Proper hot holding temperatures (5 points if 130F to 134F)",
+     "code": "17",
+     "note": "Observed the steam well holding taco beef measured at 113 F and stroganoff 115 F and the grill hot holding a large portion of taco beef measured between 108-137 F.  All other hot holding products were measured over 135 F.\r\n\r\n(WAC 246-215-03525.1a) Time/temperature control for safety food must be hot held at 135\u00b0F or above. \r\n\r\nThe products were all placed on the stove top burners to heat over 165 F.",
+     "serious": true
+    }
+   ]
+  }
+ ],
+ "inspections-sample-PR0000663.json": [
+  {
+   "Facility": "FA0000777",
+   "Name": "7-ELEVEN #34585B",
+   "Address": "851 N BROADWAY 103 STE ",
+   "CityStateZip": "EVERETT WA 98201-1261 ",
+   "Program": "PR0000663",
+   "Identifier": "Grocery",
+   "Inspection": "9d5f6fea-18aa-4a25-b83a-b46300cd033b",
+   "Date": "2026-06-08",
+   "Kind": "ROUTINE INSPECTION",
+   "Findings": []
+  }
+ ]
+}

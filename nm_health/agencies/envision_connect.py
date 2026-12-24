@@ -1,0 +1,270 @@
+# Copyright (c) 2026 nm_health contributors
+"""Envision Connect's public pages: search for every place, then each one's permits, then each permit's inspections.
+
+A search shows 50 places at most and doesn't say there were more, so a full one is split by zip, then by name.
+"""
+
+import hashlib
+import json
+import re
+import string
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlencode
+
+from nm_health.agencies import forms
+from nm_health.agencies.collect import TRUST, Row, Saver, SourceError, saved_json, saved_rows, text
+from nm_health.agencies.forms import Page, WrongPageError
+from nm_health.agencies.record import Agency, Finding, Visit
+from nm_health.archive import download
+from nm_health.feed import today_utc
+from nm_health.statuses import NO_GRADE, status_table
+from nm_health.viewmodel import redact
+
+PAUSE_SECONDS = 2.0
+MOST_FOUND = 50  # a search that shows this many may have left some out
+ZIP_DIGITS = 5
+MOST_LETTERS = 100  # the longest name the search takes
+# What a name may start with, and go on with; % _ and [ mean something else to the search.
+FIRST_LETTERS = string.ascii_uppercase + string.digits + "!\"#$&'()*+,-./:;=?@"
+NEXT_LETTERS = f" {FIRST_LETTERS}"
+LAST_RED = 27  # the county's page prints items 1 to 27 in red, as critical
+FOOD = "FOOD"
+STAMP = "%Y%m%dT%H%M%S"
+NAME_CHARS = 16
+CITY_LINE = re.compile(r"(.*?) ([A-Z]{2}) ?([\d-]*)")
+STATE, INSPECTIONS = "state.json", "inspections"
+NO_RESULT = "No overall result given"
+STATUSES = status_table({NO_RESULT: NO_GRADE})
+Ask = Callable[[str, str], list[Row]]  # the places for a start of a zip and a start of a name
+
+
+class Session(forms.Session[Page]):
+    """Posts a question as JSON, as the site's own page does."""
+
+    def _answer(self, url: str, form: forms.Form | None) -> Page:
+        question = None if form is None else json.dumps(form).encode()
+        return self.shown(url, download(url, self.user_agent, self.saver.timeout_seconds, TRUST, question))
+
+
+@dataclass(frozen=True)
+class Site:
+    """One county's pages."""
+
+    host: str
+    page: str  # its food page's number
+    route: str  # its food page's name in addresses people open
+
+    @property
+    def base(self) -> str:
+        """The county's address."""
+        return f"https://{self.host}"
+
+    def url(self, call: str, **asked: str) -> str:
+        """The address of one of the page's questions."""
+        return f"{self.base}/api/pressAgentClient/{call}?{urlencode({'PressAgentOid': self.page, **asked})}"
+
+    def place_url(self, facility: str, program: str) -> str:
+        """The page a person opens for one permit."""
+        return f"{self.base}/#/{self.route}/detail/{facility}/{program}"
+
+    def fetch(self, saver: Saver, since: date) -> None:
+        """Ask for every place, its food permits and their inspections; a stopped fetch goes on where it was."""
+        saver.pause_seconds = max(saver.pause_seconds, PAUSE_SECONDS)
+        session = Session(saver, saver.user_agent, Page)
+        started = _started(saver, self.base)
+        for place in self._places(session, started):
+            self._save_place(session, place, started, since)
+        saver.keep(json.dumps({"started": started}).encode(), STATE, self.base)
+
+    def _places(self, session: Session, started: str) -> list[Row]:
+        def ask(zip_start: str, name_start: str) -> list[Row]:
+            question = {"Zip": zip_start} | ({"FacilityName": name_start} if name_start else {})
+            asked = json.dumps(question)
+            name = f"search-{started}-{hashlib.sha256(asked.encode()).hexdigest()[:NAME_CHARS]}.json"
+            url = self.url("searchFacilities")
+            return forms.once(session.saver, name, url, lambda: _search(session, url, question))
+
+        found = [row for digit in string.digits for row in _by_zip(ask, digit)]
+        return list({row["Facility"]: row for row in found}.values())
+
+    def _save_place(self, session: Session, place: Row, started: str, since: date) -> None:
+        facility = place["Facility"]
+        url = self.url("programs", FacilityId=facility)
+        name = f"programs-{started}-{facility}.json"
+        for program in forms.once(session.saver, name, url, lambda: _programs(session, url)):
+            self._save_program(session, {**place, **program}, started, since)
+
+    def _save_program(self, session: Session, row: Row, started: str, since: date) -> None:
+        url = self.url("inspections", ProgramId=row["Program"])
+
+        def ask() -> list[Row]:
+            return [{**row, **found} for found in _inspections(session, url, since)]
+
+        forms.once(session.saver, f"{INSPECTIONS}-{started}-{row['Program']}.json", url, ask)
+
+    def read(self, folder: Path) -> Iterator[Visit]:
+        """One visit per saved inspection."""
+        saved_json(folder, STATE)  # only a finished fetch has it
+        for row in saved_rows(folder, INSPECTIONS):
+            yield self._visit(row)
+
+    def _visit(self, row: Row) -> Visit:
+        street = " ".join(row["Address"].split())
+        line = " ".join(row["CityStateZip"].split())
+        town = CITY_LINE.fullmatch(line)
+        permit = f" ({row['Identifier']})" if row["Identifier"] else ""
+        return Visit(
+            id=f"{row['Program']}-{row['Inspection']}",
+            place_id=row["Program"],
+            name=f"{' '.join(row['Name'].split())}{permit}",
+            address=street,
+            city=town[1].title() if town else line,
+            zip=town[3] if town else "",
+            date=row["Date"],
+            kind=row["Kind"].capitalize(),
+            result=NO_RESULT,
+            link=self.place_url(row["Facility"], row["Program"]),
+            findings=tuple(Finding(**finding) for finding in row["Findings"]),
+        )
+
+
+def _started(saver: Saver, source: str) -> str:
+    """When this fetch began; a stopped one keeps its first time, even past midnight."""
+    finished = (saved_json(f, STATE)["started"] for f in saver.earlier if (f / f"{STATE}.gz").exists())
+    previous = next(finished, "nothing")
+
+    def now() -> list[Row]:
+        return [{"Started": today_utc().strftime(STAMP)}]
+
+    return text(forms.once(saver, f"started-after-{previous}.json", source, now)[0], "Started")
+
+
+# ---------- Searching ----------
+
+
+def _by_zip(ask: Ask, zip_start: str) -> list[Row]:
+    """Every place in the zips that start so."""
+    rows = ask(zip_start, "")
+    if len(rows) < MOST_FOUND:
+        return rows
+    if len(zip_start) == ZIP_DIGITS:
+        return rows + _by_name(ask, zip_start, "", rows)
+    return rows + [row for digit in string.digits for row in _by_zip(ask, zip_start + digit)]
+
+
+def _by_name(ask: Ask, zip_code: str, start: str, shown: list[Row]) -> list[Row]:
+    """A full answer for one zip, split by how the names go on. Stops when that can't find them all."""
+    where = f"zip {zip_code}, names starting {start!r}"
+    if sum(_name(row) == start for row in shown) >= MOST_FOUND or len(start) >= MOST_LETTERS:
+        msg = f"{where}: {MOST_FOUND} or more, and no way left to split them"
+        raise SourceError(msg)
+    rows: list[Row] = []
+    for letter in NEXT_LETTERS if start else FIRST_LETTERS:
+        found = ask(zip_code, start + letter)
+        full = len(found) >= MOST_FOUND
+        rows += found + _by_name(ask, zip_code, start + letter, found) if full else found
+    missed = {row["Facility"] for row in shown if _name(row) != start} - {row["Facility"] for row in rows}
+    if missed:
+        msg = f"{where}: {len(missed)} go on with a character we don't ask for"
+        raise SourceError(msg)
+    return rows
+
+
+def _name(row: Row) -> str:
+    return str(row["Name"]).upper()
+
+
+# ---------- Asking ----------
+
+
+def _list(session: Session, url: str, question: Row | None = None) -> list[Row]:
+    """The list the site answers with, to a question posted as JSON or to the address alone."""
+    page = session.ask(url, question, _expect_list)
+    return list(json.loads(page.body))
+
+
+def _expect_list(page: Page) -> None:
+    if not page.body.lstrip().startswith(b"["):
+        msg = f"{page.url}: not a list"
+        raise WrongPageError(msg)
+
+
+def _search(session: Session, url: str, question: Row) -> list[Row]:
+    rows = _list(session, url, question)
+    wanted = question.get("FacilityName", "")
+    for row in rows:
+        _expect_match(url, row, question["Zip"], wanted)
+    fields = {"Facility": "FacilityId", "Name": "FacilityName", "Address": "Address", "CityStateZip": "CityStateZip"}
+    return [{ours: row[theirs] or "" for ours, theirs in fields.items()} for row in rows]
+
+
+def _expect_match(url: str, row: Row, zip_start: str, name_start: str) -> None:
+    """A place that wasn't asked for would mean the question wasn't understood."""
+    town = CITY_LINE.fullmatch(" ".join(row["CityStateZip"].split()))
+    if not (town and town[3].startswith(zip_start) and row["FacilityName"].upper().startswith(name_start)):
+        msg = f"{url}: asked for {name_start!r} in zip {zip_start} and was shown {row['FacilityName']!r}"
+        raise WrongPageError(msg)
+
+
+def _programs(session: Session, url: str) -> list[Row]:
+    """A place's food permits."""
+    return [
+        {"Program": row["ProgramId"], "Identifier": text(row, "ProgramIdentifier")}
+        for row in _list(session, url)
+        if row["ProgramCategory"] == FOOD
+    ]
+
+
+def _inspections(session: Session, url: str, since: date) -> list[Row]:
+    return [
+        {
+            "Inspection": row["Oid"],
+            "Date": row["activity_date"][: len("2026-12-17")],
+            "Kind": text(row, "service"),
+            "Findings": [_finding(violation) for violation in row["violations"]],
+        }
+        for row in _list(session, url)
+        if row["activity_date"] >= since.isoformat()
+    ]
+
+
+def _finding(row: Row) -> Row:
+    """One violation, less any phone or email the inspector typed."""
+    code = text(row, "violation_code")
+    return {
+        "text": text(row, "violation_description").removeprefix(f"{code} - "),
+        "code": code,
+        "note": redact(str(row["v_memo"] or "").strip()),
+        "serious": code.isdigit() and int(code) <= LAST_RED,
+    }
+
+
+# ---------- The agencies ----------
+
+
+def _agency(slug: str, area: str, name: str, site: Site, caution: str) -> Agency:
+    return Agency(
+        id=slug,
+        name=name,
+        area=area,
+        page_url=f"{site.base}/#/{site.route}/search",
+        statuses=STATUSES,
+        fetch=site.fetch,
+        read=site.read,
+        caution=caution,
+    )
+
+
+AGENCIES = (
+    _agency(
+        "snohomish-county",
+        "Snohomish County, Washington (Everett)",
+        "Snohomish County Health Department",
+        Site("snohomishonline.envisionconnect.com", "0c75a5fa-3183-4b7c-b28e-a72200ed49a9", "pa1"),
+        "Reports list violations with no overall result, and closures aren't marked. The county's violation "
+        "points are left out.",
+    ),
+)
