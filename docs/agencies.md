@@ -32,7 +32,7 @@ Every agency's page shows its own caution. These matter most:
 | Agencies | What's missing |
 |---|---|
 | Alameda, Allegheny (Pittsburgh), Anne Arundel, Boulder, Los Angeles County | Data stops between July and September 2026. Check whether it moves again before publishing |
-| New York State, Delaware, Cambridge, Anne Arundel, Rhode Island, southwest Idaho; Oakland, Wayne and Washtenaw counties; Salt Lake County; the Illinois counties; Delaware County, Pennsylvania | No overall result, so every inspection shows without a grade |
+| New York State, Delaware, Cambridge, Anne Arundel, Rhode Island, southwest Idaho; Oakland, Wayne and Washtenaw counties; Salt Lake County; the Illinois counties; Delaware County, Pennsylvania | No overall result, so inspections show without a grade, except Salt Lake County's closures |
 | Chicago, McKinney, Mobile County, St. Louis, Louisville, Austin, Sioux Falls, Pima County (Tucson), Livingston County, North Carolina, Kentucky | Closures aren't marked |
 | Rhode Island | The state's server fails on two pages of its list, so up to 10 places are missing. Some places' newest inspection is on the list but not served |
 | Omaha | Letters only; an F is a closure, but reopenings aren't given. The violations are in each linked report. Its "Score" column is how well the address matched the map, not an inspection score |
