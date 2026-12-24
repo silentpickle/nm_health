@@ -21,7 +21,6 @@ from lxml.html import HtmlElement
 
 from nm_health.agencies import forms
 from nm_health.agencies.collect import (
-    MOST_FAILED,
     SERVER_ERROR,
     TRUST,
     Row,
@@ -296,10 +295,7 @@ def _download(saver: Saver, url: str) -> bytes | None:
     time.sleep(saver.pause_seconds)
     if is_pdf(body):
         return body
-    if len(saver.failed) == MOST_FAILED:
-        msg = f"{url}: more than {MOST_FAILED} reports the site won't give"
-        raise SourceError(msg)
-    saver.failed.append(url)
+    saver.skip(url)
     return None
 
 

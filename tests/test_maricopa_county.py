@@ -276,6 +276,44 @@ def test_corrected_count_not_described(saver: collect.Saver, monkeypatch: pytest
     ]
 
 
+def _broken(*lines: Line) -> Callable[[str], bytes]:
+    """A county whose report pages load without the report, as its site sometimes answers."""
+    county = _county(*lines)
+    gone = f"<p>{maricopa_county.UNAVAILABLE}</p><p>Please try again later.</p></body>".encode()
+
+    def answer(what: str) -> bytes:
+        page = county(what)
+        return page.partition(b"<div id='Violations'>")[0] + gone if what.startswith("/Inspection/") else page
+
+    return answer
+
+
+def test_unavailable_report_shows_its_count(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The inspection keeps its grade and count, the address is listed as failed, and the next fetch asks again."""
+    graded: Line = ("3/9/2026", "Food Routine Inspection", "D", "Re-inspection required", "3", "INSP-3")
+    asked = _site(monkeypatch, _broken(graded))
+    [visit] = _visits(saver)
+    assert visit.result == "D"
+    assert [(finding.text, finding.serious) for finding in visit.findings] == [
+        (forms.UNDESCRIBED.format("Priority", "3"), True)
+    ]
+    assert saver.failed == [visit.link]
+    asked.clear()
+    maricopa_county.fetch(saver, SINCE)
+    assert f"/Inspection/{PERMIT}/INSP-3" in asked
+
+
+def test_many_unavailable_reports_stop(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When the county can't show more than a few, it is an outage and the fetch stops."""
+    lines = [
+        ("3/9/2026", "Food Routine Inspection", "D", "Re-inspection required", "3", f"INSP-{number}")
+        for number in range(collect.MOST_FAILED + 1)
+    ]
+    _site(monkeypatch, _broken(*lines))
+    with pytest.raises(SourceError, match="reports the site won't give"):
+        maricopa_county.fetch(saver, SINCE)
+
+
 ROUTINE_DONE: Line = ("2/3/2026", "Mobile Food Routine Inspection", "Not Participating", "Completed", "0", "INSP-5")
 CORRECTED: Line = ("2/3/2026", "Re-Inspection", "R", "Re-Inspection Completed", "0", "INSP-1")
 STILL_OWED: Line = ("2/3/2026", "Re-Inspection", "R", "Re-inspection required", "0", "INSP-9")

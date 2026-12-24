@@ -57,6 +57,7 @@ NOT_GRADED = "R"  # printed in the grade's place at a re-inspection
 LETTERS = ("Cutting Edge A+", "A", "B", "C", "D")
 COMPLETED, CORRECTED = "completed", "re-inspection completed"
 KNOWN_STATUSES = (COMPLETED, "re-inspection required", CORRECTED)
+UNAVAILABLE = "Data Not Currently Available"  # what a report's page says when the county can't load it
 SUSPENSION = "Food Immediate Suspension"  # the purpose of the inspection that suspends a permit
 SUSPENDED_THEN, LIFTED_THEN = "1", "2"  # their turns on one day, after the inspection that led to them
 LOWER_GRADES = ("B", "C", "D")
@@ -216,13 +217,20 @@ def _key(row: Row) -> str:
 
 
 def _save_report(walk: Walk, row: Row) -> None:
-    url = _link(row)
+    """Save what the report says; one the county can't show now isn't saved, so the next fetch asks again."""
+    url, name, saver = _link(row), f"{REPORTS}-{_key(row)}.json", walk.session.saver
+    if saver.reuse(url, name) is not None:
+        return
+    page = walk.session.ask(url, check=lambda shown: _expect_report(shown, row))
+    if _unavailable(page):
+        saver.skip(url)
+        return
+    report = [{"Key": _key(row), "Cited": _cited(page, row), "Said": _said(page)}]
+    saver.keep(json.dumps(report).encode(), name, url)
 
-    def ask() -> list[Row]:
-        page = walk.session.ask(url, check=lambda shown: _expect_report(shown, row))
-        return [{"Key": _key(row), "Cited": _cited(page, row), "Said": _said(page)}]
 
-    forms.once(walk.session.saver, f"{REPORTS}-{_key(row)}.json", url, ask)
+def _unavailable(page: Page) -> bool:
+    return not page.tree.xpath("//div[@id='Violations']") and UNAVAILABLE in words(page.tree)
 
 
 def _field(page: Page, label: str) -> str:
@@ -322,17 +330,15 @@ def _order(row: Row, report: Row) -> str:
 
 
 def _findings(row: Row, report: Row) -> tuple[Finding, ...]:
-    """What a report cited, then what its comments said of closing; nothing for an inspection without one."""
-    if not report:
-        return ()
+    """What a report cited, then what its comments said of closing; without one, only the count of the list."""
     suspends = text(row, "Purpose") == SUSPENSION
     cited = [
         Finding(found["Rule"], found["Code"], " ".join(found["Notes"]), found["Priority"] or suspends)
-        for found in report["Cited"]
+        for found in report.get("Cited", [])
     ]
     if not cited and _counts_priority(row):
         cited = [Finding(forms.UNDESCRIBED.format("Priority", text(row, "Priority")), serious=True)]
-    return (*cited, *(Finding(SAID_TITLE, note=sentence) for sentence in report["Said"]))
+    return (*cited, *(Finding(SAID_TITLE, note=sentence) for sentence in report.get("Said", [])))
 
 
 def _visit(row: Row, place: Row, report: Row) -> Visit:

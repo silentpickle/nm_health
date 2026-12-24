@@ -130,6 +130,26 @@ def test_pages_food_places_and_violations(saver: collect.Saver, monkeypatch: pyt
     assert PHONE not in _saved_text(saver.folder)
 
 
+@pytest.mark.parametrize(("shown", "accepted"), [(91, True), (92, False)], ids=["same inspection", "another"])
+def test_place_under_another_name(
+    saver: collect.Saver, monkeypatch: pytest.MonkeyPatch, shown: int, *, accepted: bool
+) -> None:
+    """A page under another name is the place listed only when it holds the inspection listed."""
+
+    def reply(file: str, _query: dict[str, str]) -> str:
+        if file == "search.cfm":
+            return _results(_listed("permitID", "1", "TEST CAFE"), total=1)
+        return _place("TEST DAY CARE", _camden_box("TEST DAY CARE", ON, shown, "Satisfactory"))
+
+    _serve(monkeypatch, reply)
+    if not accepted:
+        with pytest.raises(WrongPageError, match="was shown"):
+            tyler.CAMDEN.fetch(saver, DAY)
+        return
+    tyler.CAMDEN.fetch(saver, DAY)
+    assert [visit.name for visit in tyler.CAMDEN.read(saver.folder)] == ["TEST DAY CARE"]
+
+
 def test_nothing_found(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """A day without inspections is a normal answer."""
     _serve(monkeypatch, lambda _file, _query: _results(total=0))

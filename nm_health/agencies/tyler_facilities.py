@@ -117,8 +117,10 @@ def _box_date(box: HtmlElement, label: str) -> str:
 
 
 def _expect_place(page: Page, entry: Row) -> None:
+    """The place listed: by its name, or by the inspection listed, as Philadelphia lists some under another name."""
     heading = [words(found) for found in page.tree.xpath(HEADING)]
-    if heading != [entry["Name"]]:
+    inspections = {_query(str(link), "inspectionID") for link in page.tree.xpath(REPORT_LINK)}
+    if heading != [entry["Name"]] and not (len(heading) == 1 and entry["Inspection"] in inspections):
         msg = f"asked for {entry['Name']!r} and was shown {heading}"
         raise WrongPageError(msg)
 

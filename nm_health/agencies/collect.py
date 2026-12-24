@@ -94,6 +94,13 @@ class Saver:
         self.failed.append(url)
         return None
 
+    def skip(self, url: str) -> None:
+        """Go on without an address whose answer the source can't give; `finish` lists those, and too many stop us."""
+        if len(self.failed) == MOST_FAILED:
+            msg = f"{url}: more than {MOST_FAILED} reports the site won't give"
+            raise SourceError(msg)
+        self.failed.append(url)
+
     def keep(self, body: bytes, name: str, source: str) -> None:
         """Save body gzipped as `name`.gz and note where it came from."""
         writing = self.folder / f"{name}{WRITING_SUFFIX}"  # so a stopped fetch never leaves half a file to reuse

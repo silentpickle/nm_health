@@ -24,7 +24,7 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Downloading,** one after another. Loaded: Montgomery County. Bucks County PA is out: nothing on its site since March 2026 |
 | 5 | Alabama | 2.1M | **Done** 2026-12-23 |
 | 6 | Phoenix | 4.7M | **Downloading**, about a day and a half |
-| 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: all of Montana's four, and eastern and southeastern Idaho. Their reports with violations are being asked for again, to add "corrected on site" and Idaho's inspectors' advice |
+| 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: all of Montana's four, and eastern and southeastern Idaho. Montana's reports with violations are being asked for again, to add "corrected on site" |
 | 8 | Iowa | 1.3M | Waiting for David: do its terms allow this? |
 | 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | All but Dayton are loaded. **Dayton is downloading.** Nebraska and Porter County IN moved to the asks: their terms forbid it |
 | 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | **Checked,** all but Iowa. San Diego, Everett, Baltimore's closures and Oklahoma outside Tulsa are loaded. San Bernardino and Fresno are downloading. Dallas, Indianapolis and Naugatuck Valley are out. Harris County waits for David |
