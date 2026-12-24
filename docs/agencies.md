@@ -39,7 +39,7 @@ Every agency's page shows its own caution. These matter most:
 | Southwest Idaho | The rating is withheld on purpose. The site opens with a notice headed "Disclaimer" (how to search without signing in) that asks for Accept; the data answers without it |
 | Oakland, Wayne, Washtenaw and Livingston counties | Can be posted weeks late, and long rule names arrive cut short |
 | Oakland County | One inspection from March 1 to April 19, 2026: the county's list is empty for those weeks |
-| Baltimore County | Closures and reopenings only |
+| Baltimore County; Long Beach, California | Closures and reopenings only |
 | North Carolina | Scores and grades only. Violations are on a page per inspection, which the state's file doesn't link to. Buncombe County (Asheville) isn't on the site |
 | Kentucky | Each place's latest inspection and follow-up only. Pools, hotels and tattoo shops are mixed in and can't be told apart |
 | Pennsylvania | "In compliance" can include violations, if the serious ones were corrected on the spot. "Out of compliance" means another inspection follows, not a closure |
@@ -73,7 +73,7 @@ Every agency's page shows its own caution. These matter most:
 | Greene County, Ohio | Lists a place's variance papers ("HACCP plan on premises") among its violations; they are shown as printed |
 | Mahoning County (Youngstown), Ohio | Its site shows only about the last six months, though it says since 2019. A closure is told only in the inspector's notes ("the operator voluntarily closed"), so it is shown there and not as a result |
 | Madison, Wisconsin | Says only whether the department will come back. "No Reinspection Required" isn't defined and can come with an uncorrected violation, so it isn't shown as a pass. "Immediate Suspension" is shown closed: the department says a place with a suspended license must stop at once. Three inspections that ordered a place closed say so only in the notes, under "Reinspection Required" |
-| Alabama, Farmington Valley, Evansville, Monmouth and Mahoning counties | Their sites drop or replace older inspections. A new download keeps ours and marks them as no longer listed. The same goes for Salt Lake County's closings and reopenings |
+| Alabama, Farmington Valley, Evansville, Long Beach, Monmouth and Mahoning counties | Their sites drop or replace older inspections. A new download keeps ours and marks them as no longer listed. The same goes for Salt Lake County's closings and reopenings |
 | Los Angeles County | More than 700 inspections, 11 of them with an A, cite item 52, "Permit suspended, revoked, or modified", and are shown closed that day. The county's [inspection guide](http://publichealth.lacounty.gov/eh/inspection/retail-food-inspection-guide.htm) marks it when a permit was suspended or revoked, or a place closed for having none; 93% of them have a violation of 11 points or more, against 5% of other B and C grades. The county's site refuses scripts, so the guide was read in a search engine's copy: open it before publishing. Visits that reopen a place aren't in the data |
 | Minneapolis | Seven inspections cite the rule on closing a place at once. The file doesn't say whether the place closed |
 | St. Louis, Los Angeles County, Clark County | No link to the single inspection, only to the dataset or lookup |

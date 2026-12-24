@@ -3378,6 +3378,114 @@
    ]
   }
  ],
+ "long-beach": [
+  {
+   "id": "art-s-market-2295-pasadena-ave/2026-12-02/Closed",
+   "place_id": "art-s-market-2295-pasadena-ave",
+   "name": "Art's Market",
+   "address": "2295 Pasadena Ave.",
+   "date": "2026-12-02",
+   "result": "Closed",
+   "kind": "",
+   "city": "Long Beach",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "0",
+   "link": "https://www.longbeach.gov/health/inspections-and-reporting/inspections/restaurant-closures/",
+   "findings": [
+    {
+     "text": "Vermin Infestation & Harborage",
+     "code": "",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "art-s-market-2295-pasadena-ave/2026-12-02/Reopened",
+   "place_id": "art-s-market-2295-pasadena-ave",
+   "name": "Art's Market",
+   "address": "2295 Pasadena Ave.",
+   "date": "2026-12-04",
+   "result": "Reopened",
+   "kind": "",
+   "city": "Long Beach",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://www.longbeach.gov/health/inspections-and-reporting/inspections/restaurant-closures/",
+   "findings": []
+  },
+  {
+   "id": "bach-yaki/2026-11-01/Closed",
+   "place_id": "bach-yaki",
+   "name": "Bach Yaki",
+   "address": "",
+   "date": "2026-11-01",
+   "result": "Closed",
+   "kind": "",
+   "city": "Long Beach",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "0",
+   "link": "https://www.longbeach.gov/health/inspections-and-reporting/inspections/restaurant-closures/",
+   "findings": [
+    {
+     "text": "Inadequate Water Supply",
+     "code": "",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "los-olmos-carnes-mini-market-601-atlantic-ave/2026-05-05/Closed",
+   "place_id": "los-olmos-carnes-mini-market-601-atlantic-ave",
+   "name": "Los Olmos Carnes & Mini Market",
+   "address": "601 Atlantic Ave",
+   "date": "2026-05-05",
+   "result": "Closed",
+   "kind": "",
+   "city": "Long Beach",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "0",
+   "link": "https://www.longbeach.gov/health/inspections-and-reporting/inspections/restaurant-closures/",
+   "findings": [
+    {
+     "text": "Vermin Infestation and Harborage",
+     "code": "",
+     "note": "",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "los-olmos-carnes-mini-market-601-atlantic-ave/2026-05-05/Reopened",
+   "place_id": "los-olmos-carnes-mini-market-601-atlantic-ave",
+   "name": "Los Olmos Carnes & Mini Market",
+   "address": "601 Atlantic Ave",
+   "date": "2026-05-07",
+   "result": "Reopened",
+   "kind": "",
+   "city": "Long Beach",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://www.longbeach.gov/health/inspections-and-reporting/inspections/restaurant-closures/",
+   "findings": []
+  }
+ ],
  "los-angeles-county": [
   {
    "id": "DA5703623",

@@ -85,10 +85,17 @@ def test_only_the_window_is_carried(tmp_path: Path, day: str, kept: int) -> None
 
 
 def test_who_rolls_off() -> None:
-    """Five sites drop old inspections; Salt Lake County's drops only its closings and reopenings."""
+    """Six sites drop old inspections; Salt Lake County's drops only its closings and reopenings."""
     salt_lake = AGENCIES["salt-lake-county"]
     rolling = {agency.id for agency in AGENCIES.values() if agency.rolls_off(_visit("1"))}
-    assert rolling == {"alabama", "evansville", "farmington-valley-ct", "mahoning-county", "monmouth-county"}
+    assert rolling == {
+        "alabama",
+        "evansville",
+        "farmington-valley-ct",
+        "long-beach",
+        "mahoning-county",
+        "monmouth-county",
+    }
     said = {word: salt_lake.rolls_off(replace(_visit("1"), result=word)) for word in (SHUT, REOPENED, NO_RESULT)}
     assert said == {SHUT: True, REOPENED: True, NO_RESULT: False}
 

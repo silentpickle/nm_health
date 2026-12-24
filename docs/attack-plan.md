@@ -60,6 +60,7 @@ vendor once could open more places than building any single reader.
 | **California** | Los Angeles, San Francisco, Santa Clara, Sacramento, Alameda and Marin counties | Loaded | A |
 |  | [San Diego, San Bernardino, Fresno](https://www.sdfoodinfo.org/restaurants/list_restaurants.html) | San Diego and Fresno loaded, San Bernardino downloading | H. Three readers. San Diego: everything in about 17 requests, closures marked. San Bernardino: scores and closures in its lists, violations in a PDF each. Fresno: PDFs only, closures stamped on them, mixed with pools and other programs; handwritten ones aren't read. |
 |  | [Ventura County](https://eco.vcrma.org/#/pa1/search) | Reader written, downloading | H. The same software and reader as Everett. Suspensions, owners' closures and reopenings are numbered entries among the violations. |
+|  | [Long Beach](https://www.longbeach.gov/health/inspections-and-reporting/inspections/restaurant-closures/) | Loaded | One page of closures and reopenings in the last 12 months. Its inspections aren't online. |
 |  | [Orange, Riverside, Contra Costa](https://inspections.myhealthdepartment.com/orange-county) | Ask | Orange is on MyHealthDepartment; the other two block scripts. |
 | **Colorado** | Boulder | Loaded | A. The state data set it comes from runs months behind. |
 |  | [Denver](https://aca-prod.accela.com/DENVER/) | Ask | Accela. Its older site stops in September 2024. |

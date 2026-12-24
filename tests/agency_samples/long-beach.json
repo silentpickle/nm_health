@@ -1,0 +1,25 @@
+{
+ "closures-all.json": [
+  {
+   "Name": "Art's Market",
+   "Address": "2295 Pasadena Ave.",
+   "Why": "Vermin Infestation & Harborage",
+   "Closed": "2026-12-02",
+   "Reopened": "2026-12-04"
+  },
+  {
+   "Name": "Bach Yaki",
+   "Address": "",
+   "Why": "Inadequate Water Supply",
+   "Closed": "2026-11-01",
+   "Reopened": ""
+  },
+  {
+   "Name": "Los Olmos Carnes & Mini Market",
+   "Address": "601 Atlantic Ave",
+   "Why": "Vermin Infestation and Harborage",
+   "Closed": "2026-05-05",
+   "Reopened": "2026-05-07"
+  }
+ ]
+}
