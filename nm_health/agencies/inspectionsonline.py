@@ -43,8 +43,9 @@ STATE, INSPECTION = "places.json", "inspection"
 CRITICAL, NON_CRITICAL = "Critical Violations", "Non-critical Violations"
 RISK = "Risk Factor/Intervention (RFI) Violations"
 NONE_LISTED = "No Violations"
-UNDESCRIBED = "Risk factor violations the report counts but doesn't describe: {}"
+UNDESCRIBED = "{} violations the report counts but doesn't describe: {}"
 SERIOUS = frozenset(("CRITICAL", "RISK FACTOR/INTERVENTION"))
+TALLIES = ((RISK, "Risk factor", True), (CRITICAL, "Critical", True), (NON_CRITICAL, "Non-critical", False))
 NOTE_HEADING = "OBSERVATIONS & CORRECTIVE ACTIONS:"
 NO_RESULT = "No overall result given"
 STATUSES = status_table({NO_RESULT: NO_GRADE})
@@ -301,17 +302,23 @@ def _expect_inspection(page: Page, row: Row) -> None:
 def _findings(page: Page) -> list[Row]:
     """Every violation, checked against the counts the report prints."""
     found = [_finding(line) for line in page.tree.xpath("//tr[td/table]")]
-    counted = _undescribed(page)
-    if counted and not found:
-        return [{"text": UNDESCRIBED.format(counted), "code": "", "note": "", "serious": True}]
+    undescribed = _undescribed(page)
+    if undescribed and not found:
+        return undescribed
     _expect_counts(page, len(found), sum(finding["serious"] for finding in found))
     return found
 
 
-def _undescribed(page: Page) -> int:
-    """How many risk factor violations a report counts while its list says there are none; seen in Helena."""
-    says_none = any(words(cell) == NONE_LISTED for cell in page.tree.xpath("//td[@colspan]"))
-    return int(_said(page).get(RISK, "0")) if says_none else 0
+def _undescribed(page: Page) -> list[Row]:
+    """The violations a report counts while its list says there are none; seen in Helena and Ogden."""
+    if not any(words(cell) == NONE_LISTED for cell in page.tree.xpath("//td[@colspan]")):
+        return []
+    said = _said(page)
+    return [
+        {"text": UNDESCRIBED.format(kind, said[label]), "code": "", "note": "", "serious": serious}
+        for label, kind, serious in TALLIES
+        if int(said.get(label, "0"))
+    ]
 
 
 def _expect_counts(page: Page, violations: int, serious: int) -> None:

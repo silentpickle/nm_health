@@ -214,13 +214,30 @@ def test_clean_inspection_critical_counts(tmp_path: Path, monkeypatch: pytest.Mo
     assert visit.findings == ()
 
 
-def test_counted_violation_not_described(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """A report that counts a risk factor and lists "No Violations" isn't shown as clean."""
-    _serve(monkeypatch, [_cafe("P1", Report("I1", counts=((inspectionsonline.RISK, 1),)))])
+@pytest.mark.parametrize(
+    ("counts", "shown"),
+    [
+        (((inspectionsonline.RISK, 1),), [("Risk factor", 1, True)]),
+        (
+            ((inspectionsonline.CRITICAL, 3), (inspectionsonline.NON_CRITICAL, 2)),
+            [("Critical", 3, True), ("Non-critical", 2, False)],
+        ),
+        (((inspectionsonline.CRITICAL, 0), (inspectionsonline.NON_CRITICAL, 2)), [("Non-critical", 2, False)]),
+    ],
+    ids=["risk_factor", "both_kinds", "minor_only"],
+)
+def test_counted_violation_not_described(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    counts: tuple[tuple[str, int], ...],
+    shown: list[tuple[str, int, bool]],
+) -> None:
+    """A report that counts violations and lists "No Violations" isn't shown as clean."""
+    _serve(monkeypatch, [_cafe("P1", Report("I1", counts=counts))])
     _fetch(tmp_path / "a")
     [visit] = SITE.read(tmp_path / "a")
-    [finding] = visit.findings
-    assert (finding.text, finding.serious) == (inspectionsonline.UNDESCRIBED.format(1), True)
+    expected = [(inspectionsonline.UNDESCRIBED.format(kind, number), serious) for kind, number, serious in shown]
+    assert [(finding.text, finding.serious) for finding in visit.findings] == expected
 
 
 @pytest.mark.parametrize(
