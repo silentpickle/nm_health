@@ -54,7 +54,8 @@ SCANNED = "Image"
 PAUSE_SECONDS = 3.0
 SEARCH_TIMEOUT_SECONDS = 240  # a common first letter lists tens of thousands of documents
 NOT_FOUND = 404
-STARTS = string.ascii_uppercase + string.digits + "\"'#$&(+-.@![{_~`¡"
+# The county's firewall refuses a search for "¡", so a name that starts so isn't found.
+STARTS = string.ascii_uppercase + string.digits + "\"'#$&(+-.@![{_~`"
 LONGEST_START = 4  # a search still cut short at this many characters stops the fetch
 HOME_KITCHEN = re.compile(r"cottage food|\bCFO\b|\bMEHKO\b|home kitchen|microenterprise", re.IGNORECASE)
 PERMIT = re.compile(r"PR\d{7}")

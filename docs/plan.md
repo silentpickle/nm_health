@@ -6,7 +6,7 @@ When a step changes, change it here and nowhere else.
 **Where we are:** 77 agencies in 39 states are loaded on David's Mac: 787,612 inspections of 504,781 places in the last
 12 months. Only Albuquerque is on the public site.
 
-**Downloads are paused** since 2026-12-24, 1:10 pm. To go on: [resume.md](resume.md).
+**Downloads are running** again since 2026-12-24, 2:47 pm. If they stop: [resume.md](resume.md).
 
 | Part | What it does | Steps | Now |
 |---|---|---|---|
