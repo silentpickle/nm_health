@@ -279,6 +279,7 @@ AGENCY = Agency(
     read=read,
     caution=(
         "The state gives no grade, result or inspection type and marks no closures, and two inspections of a place "
-        "on one day may show as one. Links open the search page, not the place."
+        "on one day may show as one. The violations it highlights leave out food temperatures and clean food surfaces, so "
+        "one that isn't highlighted can still matter. Links open the search page, not the place."
     ),
 )

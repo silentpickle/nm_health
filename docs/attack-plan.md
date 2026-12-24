@@ -7,9 +7,9 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **38 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
+- **39 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
   Rhode Island, South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
-- **2 more can be built today** with nobody's permission: DC and Oklahoma.
+- **1 more can be built today** with nobody's permission: DC.
 - **Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
@@ -132,7 +132,7 @@ vendor once could open more places than building any single reader.
 |  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Youngstown and Greene County loaded, Dayton downloading | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site. |
 |  | [Cleveland, Toledo and most other big counties](https://inspections.myhealthdepartment.com/ccbh) | Ask | MyHealthDepartment. Columbus has open data, but only a current status with no date. |
 | **Oklahoma** | [Tulsa](https://ok.healthinspections.us/tulsa/) | Reader written, downloading | F |
-|  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Reader written, downloading | H. Current to November 2026. One search per county, then every place opened: there is no search by date. |
+|  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Loaded | H. One search per county, then every place opened: there is no search by date. |
 | **Oregon** | [Whole state, including Portland](https://inspections.myhealthdepartment.com/oregon) | Ask | MyHealthDepartment |
 | **Pennsylvania** | [Whole state except places with their own program](https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 47,448 inspections in 12 months, each In or Out of compliance. |
 |  | [Philadelphia; Montgomery County](https://philadelphia-pa.healthinspections.us/philadelphia/) | Montgomery County loaded, Philadelphia downloading | F. Bucks County's site has nothing since March 2026: ask the county where it went. |

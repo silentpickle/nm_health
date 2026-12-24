@@ -67,7 +67,7 @@ Every agency's page shows its own caution. These matter most:
 | San Diego County | Home kitchens and cottage food businesses are left out: they are private people's homes. "Self Closed" means the place chose to stay shut that day |
 | Snohomish County (Everett), Washington | No result, and closures aren't marked. Its page doesn't show the violation points it sends, so they aren't read |
 | Baltimore City | Closures and reopenings only, so a place that isn't listed hasn't been shown to be clean. The city gives no reopening date for some |
-| Oklahoma outside Tulsa County | No result, no closures, and no search by date: every fetch opens all of about 20,000 places, 13 to 18 hours |
+| Oklahoma outside Tulsa County | No result and no closures, and its Notes column is always blank. It highlights hand washing and licenses as causes of illness, but not food temperatures. No search by date: every fetch opens all of about 20,000 places, about 14 hours |
 | Dayton, Ohio | Read from the state's PDF form. A report that doesn't agree with itself is left out by name, as are visits where nothing was inspected. A place's second report on one day isn't listed by the site's search, so it would be missed |
 | Greene County, Ohio | Lists a place's variance papers ("HACCP plan on premises") among its violations; they are shown as printed |
 | Mahoning County (Youngstown), Ohio | Its site shows only about the last six months, though it says since 2019. A closure is told only in the inspector's notes ("the operator voluntarily closed"), so it is shown there and not as a result |
