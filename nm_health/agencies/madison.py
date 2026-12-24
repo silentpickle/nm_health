@@ -16,7 +16,7 @@ from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, us_d
 from nm_health.agencies.forms import Page, WrongPageError, lines, words
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
-from nm_health.statuses import FIXES_OWED, NO_GRADE, Doors, Meaning, status_table
+from nm_health.statuses import CLOSED, FIXES_OWED, NO_GRADE, Doors, Meaning, status_table
 from nm_health.viewmodel import redact
 
 URL = "https://publichealthmdc.com/HealthInspections/"
@@ -26,11 +26,14 @@ PLACES, PLACE, INSPECTION = "places", "place", "inspection"
 NO_NAME = "Name not given"
 NO_RESULT = "No overall result given"
 REINSPECT, NO_REINSPECT = "Reinspection Required", "No Reinspection Required"
-# Neither word is defined by the department. Not needing another visit isn't said to be a pass.
+SUSPENDED = "Immediate Suspension"
+# The department defines none of these. Not needing another visit isn't said to be a pass. A place whose license is
+# suspended "must immediately cease all operations": https://publichealthmdc.com/documents/shared_food_facility_agreement.pdf
 STATUSES = status_table(
     {
         REINSPECT: Meaning(FIXES_OWED.state, Doors.UNKNOWN),
         NO_REINSPECT: NO_GRADE,
+        SUSPENDED: CLOSED,
         NO_RESULT: NO_GRADE,
     }
 )
@@ -323,7 +326,8 @@ AGENCY = Agency(
     fetch=fetch,
     read=read,
     caution=(
-        "The department says only whether it will come back, not whether a place passed, and doesn't mark closures. "
+        "The department says only whether it will come back, not whether a place passed. A suspended license is shown "
+        "as closed; other closures are told only in the inspector's notes. "
         "Pools, hotels, bed and breakfasts and body art are left out. Its links open the search page, not the one "
         "inspection."
     ),

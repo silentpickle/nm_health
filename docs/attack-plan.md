@@ -7,9 +7,9 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **36 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
+- **37 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
   Rhode Island, South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
-- **4 more, counting DC, can be built today** with nobody's permission: DC, Oklahoma, Utah and Wisconsin.
+- **3 more, counting DC, can be built today** with nobody's permission: DC, Oklahoma and Utah.
 - **Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
@@ -157,7 +157,7 @@ vendor once could open more places than building any single reader.
 |  | [Everett (Snohomish County)](https://snohomishonline.envisionconnect.com/#/pa1/search) | Loaded | H. Its search shows 50 places at most, so it is split by zip and name. Ventura County CA seems to use the same software. |
 |  | [Tacoma; Spokane](https://aca-prod.accela.com/TPCHD/GeneralProperty/PropertyLookUp.aspx?isFoodFacility=Y&TabName=APO) | Ask | Tacoma is on Accela. Spokane posts one PDF, but its server tells bots to stay out. |
 | **West Virginia** | [Charleston, Huntington and Morgantown](https://kchd.wv.gov/environmental/Food/Pages/default.aspx) | Ask | MyHealthDepartment. If it says no, anyone may file a request; 5 business days. |
-| **Wisconsin** | [Madison (Dane County)](https://publichealthmdc.com/HealthInspections/) | Reader written, downloading | H. Searching "%" lists every place; then open each. |
+| **Wisconsin** | [Madison (Dane County)](https://publichealthmdc.com/HealthInspections/) | Loaded | H. Searching "%" lists every place; then open each. |
 |  | [Milwaukee, Waukesha, Racine](https://www.healthspace.com/Clients/WI/Milwaukee/Web.nsf/home.xsp) | Ask | HealthSpace |
 |  | [Rest of the state](https://inspections.myhealthdepartment.com/wisconsin-datcp) | Ask | MyHealthDepartment |
 | **Wyoming** | [Whole state except Cheyenne and Casper](https://wda.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 4,122 inspections in 12 months. Marks each inspection In or Out of compliance. |

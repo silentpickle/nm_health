@@ -11,6 +11,7 @@ import pytest
 from nm_health.agencies import collect, forms, madison
 from nm_health.agencies.collect import SourceError
 from nm_health.agencies.forms import Page, WrongPageError
+from nm_health.statuses import CLOSED, meaning
 
 TODAY, SINCE = date(2026, 3, 20), date(2026, 1, 1)
 Form = dict[str, str]
@@ -142,6 +143,14 @@ def test_only_priority_needs_one_page(saver: collect.Saver, monkeypatch: pytest.
     madison.fetch(saver, SINCE)
     assert "rblCDC$1" not in pressed
     assert [f.serious for v in madison.read(saver.folder) for f in v.findings] == [True]
+
+
+def test_suspended_license_is_closed(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The department says a place whose license is suspended must stop operating at once."""
+    _site(monkeypatch, _replies(place=_history("TEST CAFE", ("12", "3/2/2026", "Immediate Suspension"))))
+    madison.fetch(saver, SINCE)
+    [visit] = madison.read(saver.folder)
+    assert meaning(madison.STATUSES, visit.result) == CLOSED
 
 
 @pytest.mark.parametrize("typed", ["Observations:", "observation :", ""], ids=["plural", "spaced", "missing"])

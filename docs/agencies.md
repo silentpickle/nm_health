@@ -71,11 +71,11 @@ Every agency's page shows its own caution. These matter most:
 | Dayton, Ohio | Read from the state's PDF form. A report that doesn't agree with itself is left out by name, as are visits where nothing was inspected. A place's second report on one day isn't listed by the site's search, so it would be missed |
 | Greene County, Ohio | Lists a place's variance papers ("HACCP plan on premises") among its violations; they are shown as printed |
 | Mahoning County (Youngstown), Ohio | Its site shows only about the last six months, though it says since 2019. A closure is told only in the inspector's notes ("the operator voluntarily closed"), so it is shown there and not as a result |
-| Madison, Wisconsin | Says only whether the department will come back. "No Reinspection Required" isn't defined and can come with an uncorrected violation, so it isn't shown as a pass |
+| Madison, Wisconsin | Says only whether the department will come back. "No Reinspection Required" isn't defined and can come with an uncorrected violation, so it isn't shown as a pass. "Immediate Suspension" is shown closed: the department says a place with a suspended license must stop at once. Three inspections that ordered a place closed say so only in the notes, under "Reinspection Required" |
 | Alabama, Farmington Valley, Evansville, Monmouth and Mahoning counties | Their sites drop or replace older inspections. A new download replaces ours, so older ones survive only in the backups until step 17 of the [plan](plan.md) keeps them |
 | St. Louis, Los Angeles County, Clark County | No link to the single inspection, only to the dataset or lookup |
 
-Result words mapped without the agency's own definition: Tulsa, Madison, Maricopa County's re-inspection words, Cincinnati, Fairfax County, Beaumont, Detroit, St. Louis, Wyoming, and the letters
+Result words mapped without the agency's own definition: Tulsa, Madison's reinspection words, Maricopa County's re-inspection words, Cincinnati, Fairfax County, Beaumont, Detroit, St. Louis, Wyoming, and the letters
 some Kentucky counties add to a score. Ask
 them before publishing.
 
