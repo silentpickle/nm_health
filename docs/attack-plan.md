@@ -58,7 +58,7 @@ vendor once could open more places than building any single reader.
 |  | [Pinal County](https://www.pinal.gov/885/Food-Safety-Program) | Ask | Blocks scripts |
 | **Arkansas** | [Whole state](https://foodserviceprod.adh.arkansas.gov/Web/inspection/publicinspectionsearch.aspx) | Loaded | D. 34,934 inspections in 12 months. What was found, with no overall result. |
 | **California** | Los Angeles, San Francisco, Santa Clara, Sacramento, Alameda and Marin counties | Loaded | A |
-|  | [San Diego, San Bernardino, Fresno](https://www.sdfoodinfo.org/restaurants/list_restaurants.html) | Test | H. All three open without a block. Check that dates and violations can be read. |
+|  | [San Diego, San Bernardino, Fresno](https://www.sdfoodinfo.org/restaurants/list_restaurants.html) | Build | H. Three readers. San Diego: everything in about 17 requests, closures marked. San Bernardino: scores and closures in its lists, violations in a PDF each. Fresno: PDFs only, closures stamped on them, mixed with pools and other programs. |
 |  | [Orange, Riverside, Contra Costa](https://inspections.myhealthdepartment.com/orange-county) | Ask | Orange is on MyHealthDepartment; the other two block scripts. |
 | **Colorado** | Boulder | Loaded | A. The state data set it comes from runs months behind. |
 |  | [Denver](https://aca-prod.accela.com/DENVER/) | Ask | Accela. Its older site stops in September 2024. |
@@ -153,7 +153,7 @@ vendor once could open more places than building any single reader.
 | **Virginia** | Fairfax County | Loaded | A |
 |  | [Rest of the state](https://inspections.myhealthdepartment.com/virginia) | Ask | MyHealthDepartment. Ask the state for its file. |
 | **Washington** | Seattle (King County) | Loaded | A |
-|  | [Everett (Snohomish County)](https://snohomishonline.envisionconnect.com/#/pa1/search) | Test | H. Check that its search answers scripts. |
+|  | [Everett (Snohomish County)](https://snohomishonline.envisionconnect.com/#/pa1/search) | Build | H. Its search shows 50 places at most, so it is split by zip and name. Ventura County CA seems to use the same software. |
 |  | [Tacoma; Spokane](https://aca-prod.accela.com/TPCHD/GeneralProperty/PropertyLookUp.aspx?isFoodFacility=Y&TabName=APO) | Ask | Tacoma is on Accela. Spokane posts one PDF, but its server tells bots to stay out. |
 | **West Virginia** | [Charleston, Huntington and Morgantown](https://kchd.wv.gov/environmental/Food/Pages/default.aspx) | Ask | MyHealthDepartment. If it says no, anyone may file a request; 5 business days. |
 | **Wisconsin** | [Madison (Dane County)](https://publichealthmdc.com/HealthInspections/) | Reader written, downloading | H. Searching "%" lists every place; then open each. |
