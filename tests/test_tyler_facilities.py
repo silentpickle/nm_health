@@ -378,3 +378,23 @@ def test_bad_report_stops(
     _serve(monkeypatch, _fargo_site({"91": report}))
     with pytest.raises(error):
         tyler.FARGO.fetch(saver, SINCE)
+
+
+@pytest.mark.parametrize(
+    ("listed", "shown"),
+    [
+        ("Doe, Jane/Test Cart/V05104", "Test Cart / V05104"),
+        ("Jane Doe / Test Cart / V00051 / Roamer", "Test Cart / V00051 / Roamer"),
+        ("V00780/Doe, Jane/Test Cart", "V00780 / Test Cart"),
+        ("Jane Doe/Test Truck, #03247", "Test Truck, #03247"),
+        ("Doe, Jane/Fruit Truck, V03233", "Fruit Truck, V03233"),
+        ("Doe, Jane/Test Kitchen", "Test Kitchen"),
+        ("Test Cart/ V08197", "Test Cart/ V08197"),
+        ("Test Deli, Inc.", "Test Deli, Inc."),
+        ("Test Deli, Inc/Kitchen", "Test Deli, Inc/Kitchen"),
+        ("Test Cafe/Bakery", "Test Cafe/Bakery"),
+    ],
+)
+def test_cart_is_shown_without_its_owner(listed: str, shown: str) -> None:
+    """Philadelphia puts an owner's name before a food cart's; a business with a slash or comma keeps its name."""
+    assert tyler.without_owner(listed) == shown

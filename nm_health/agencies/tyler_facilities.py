@@ -24,6 +24,10 @@ PHILADELPHIA_MOST = 100  # its search stops here without saying so
 RISK_ITEMS = 29  # Fargo's report form: items up to here are foodborne illness risk factors
 CHECKLIST_CELLS = 8  # number, IN, OUT, N/A, N/O, item, COS, R
 RETAIL_CELLS = 5  # number, X when out, item, COS, R
+# Philadelphia lists food carts as owner / business / vendor number.
+VENDOR = re.compile(r"[V#]\W*\d{4,5}\b", re.IGNORECASE)
+NUMBER_ONLY = re.compile(r"\W*(?:ID)?\W*V?\W*\d{4,5}\W*", re.IGNORECASE)
+PERSON = re.compile(r"(?!.*\b(?:inc|llc|corp|ltd|co)\b)[^,&\d]+,[^,&\d]+", re.IGNORECASE)  # "Last, First"
 OBSERVED_CELLS = 4  # number, code, observation, corrected by
 PLACES, REPORTS, DAYS = "place", "report", "day"
 MATCHED = re.compile(r"([\d,]+)\s+Facilities matched")
@@ -146,6 +150,17 @@ def _report_id(box: HtmlElement) -> str:
         msg = f"{words(box)[:80]!r}: an inspection without its report's number"
         raise SourceError(msg)
     return number
+
+
+def without_owner(listed: str) -> str:
+    """The business's own name, from a listing that may put its owner's before it."""
+    parts = [part.strip() for part in listed.split("/") if part.strip()]
+    named = [part for part in parts if not NUMBER_ONLY.fullmatch(part)]
+    owner = next((part for part in named if PERSON.fullmatch(part)), named[0] if VENDOR.search(listed) else None)
+    if owner is None or len(named) == 1:
+        return listed
+    parts.remove(owner)
+    return " / ".join(parts)
 
 
 def _philadelphia_finding(printed: str) -> Finding:
@@ -318,6 +333,7 @@ class Site:
     most: int = 0  # the search finds no more than this and doesn't say when there were more
     typed: bool = False  # the list names each place's kind of permit, which may not be food
     reports: bool = False  # violations are on a separate report page
+    called: Callable[[str], str] = str  # the name to show for a place, from the one listed
     by_inspection: bool = False  # the place page's address also names an inspection
 
     def fetch(self, saver: Saver, since: date) -> None:
@@ -442,7 +458,7 @@ class Site:
         for number, row in rows.items():
             cited = reports.get(number) if self.reports else row["Findings"]
             if cited is not None:
-                yield _visit(row, cited)
+                yield replace(_visit(row, cited), name=self.called(text(row, "Name")))
 
 
 def _carry_report(saver: Saver, url: str, row: Row) -> None:
@@ -496,6 +512,7 @@ PHILADELPHIA = Site(
     label="Inspection Date:",
     row=_philadelphia_row,
     most=PHILADELPHIA_MOST,
+    called=without_owner,
 )
 CAMDEN = Site(
     "https://camden-nj.healthinspections.us/camden",
