@@ -59,9 +59,15 @@ Every agency's page shows its own caution. These matter most:
 | Tulsa | "Compliant" can include violations. Only places typed as food are kept. The search lists an inspection at once, but its page shows it about two weeks later |
 | Montgomery County, Pennsylvania | An order to close is only in the inspector's overall comments, which name people and aren't saved |
 | Fargo and the nine inspectionsonline.us agencies | No overall result and no closures. Most of the nine keep a score or grade in the page but hide it from visitors, so it is never read |
+| Farmington Valley, Connecticut | Letter ratings since January 2025, with no violations or closures. A U means unsatisfactory, not closed |
+| Evansville, Indiana | Weekly PDFs, restaurants only. Until September 2026 the county dated only the clean inspections, so those weeks are left out whole: shown alone they would look spotless |
+| Monmouth County, New Jersey | Each place's latest inspection only. The violations are in the linked PDF, which isn't read: its forms come in several layouts that can't be checked against themselves. The county doesn't define "Incomplete" |
+| Mahoning County (Youngstown), Ohio | Its site shows only about the last six months, though it says since 2019 |
+| Madison, Wisconsin | Says only whether the department will come back. "No Reinspection Required" isn't defined and can come with an uncorrected violation, so it isn't shown as a pass |
+| Alabama, Farmington Valley, Evansville, Monmouth and Mahoning counties | Their sites drop or replace older inspections. A new download replaces ours, so older ones survive only in the backups until step 17 of the [plan](plan.md) keeps them |
 | St. Louis, Los Angeles County, Clark County | No link to the single inspection, only to the dataset or lookup |
 
-Result words mapped without the agency's own definition: Cincinnati, Fairfax County, Beaumont, Detroit, St. Louis, Wyoming, and the letters
+Result words mapped without the agency's own definition: Tulsa, Madison, Maricopa County's re-inspection words, Cincinnati, Fairfax County, Beaumont, Detroit, St. Louis, Wyoming, and the letters
 some Kentucky counties add to a score. Ask
 them before publishing.
 

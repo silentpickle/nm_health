@@ -26,7 +26,7 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | 6 | Phoenix | 4.7M | **Downloading**, about a day and a half |
 | 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading**, about a day |
 | 8 | Iowa | 1.3M | Waiting for David: do its terms allow this? |
-| 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | **Readers being written,** one each. Nebraska and Porter County IN moved to the asks: their terms forbid it |
+| 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | **Downloading,** except Dayton, whose reader is being written. Nebraska and Porter County IN moved to the asks: their terms forbid it |
 | 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | Not started. One check each, then it joins a step or the asks |
 
 **Each step goes the same way:** read the site's rules, save a sample, write down what each result word means, build the
@@ -44,7 +44,7 @@ The live Albuquerque site stays where it is until step 14 matches it page for pa
 | 14 | Host the database and site with Albuquerque only, and compare with the live site | Not started |
 | 15 | Add South Carolina, then Florida, which tests the size. Say plainly what we don't have ([no-results.md](no-results.md)) | Not started |
 | 16 | Add the other agencies in groups. A person compares some pages of each with the source, and every closure in them | Not started |
-| 17 | Update every agency daily, asking only for what is new; back up each download; warn when a source goes quiet | Backups work, by hand. The rest is not started |
+| 17 | Update every agency daily, asking only for what is new; keep inspections a source has since dropped; back up each download; warn when a source goes quiet | Backups work, by hand. The rest is not started |
 
 ## Part 3: Ask
 

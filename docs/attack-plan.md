@@ -64,7 +64,7 @@ vendor once could open more places than building any single reader.
 | **Colorado** | Boulder | Loaded | A. The state data set it comes from runs months behind. |
 |  | [Denver](https://aca-prod.accela.com/DENVER/) | Ask | Accela. Its older site stops in September 2024. |
 |  | [Colorado Springs, Arapahoe, Larimer, Weld](https://inspections.myhealthdepartment.com/epcph) | Ask | MyHealthDepartment |
-| **Connecticut** | [Farmington Valley (10 towns)](https://fvhd.org/environmental-health/food/food-ratings/simsbury/) | Build | H. One page per town, letter grades with dates since January 2025. No violations. |
+| **Connecticut** | [Farmington Valley (10 towns)](https://fvhd.org/environmental-health/food/food-ratings/simsbury/) | Reader written, downloading | H. One page per town, letter grades with dates since January 2025. No violations. |
 |  | [Naugatuck Valley (6 towns)](https://www.nvhd.org/ratings-by-town/?city=Shelton) | Test | H. The reports are scanned pictures. Check that text recognition reads them. |
 |  | Hartford, New Haven, Bridgeport, Stamford | Request | Nothing found online. Anyone may ask; no answer in 4 business days counts as a no. |
 | **Delaware** | Whole state | Loaded | A |
@@ -79,7 +79,7 @@ vendor once could open more places than building any single reader.
 | **Illinois** | Chicago | Loaded | A |
 |  | [Springfield, Peoria, Madison and St. Clair counties](https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=sJRNEgWYzzs%3d) | Build | E. Springfield alone has 24,623 rows, newest 12-21. |
 |  | [Lake County; Will County](https://willcountyhealth.org/food-establishment-safety-inspections/) | Ask | Lake blocks scripts. Will has nothing online and needs a records request. |
-| **Indiana** | [Evansville (Vanderburgh County)](https://vanderburghhealth.org/food-inspection-report/) | Build | H. Weekly PDFs in pairs, only since July 2026. In some weeks inspections with violations have no date but the week. |
+| **Indiana** | [Evansville (Vanderburgh County)](https://vanderburghhealth.org/food-inspection-report/) | Reader written, downloading | H. Weekly PDFs in pairs, since July 2026, usable from September. |
 |  | [Porter County](https://www.in.gov/localhealth/portercounty/food-service-division/food-service-inspections) | Ask | H. One PDF table a month, easy to read, but in.gov's terms allow personal use only, except as the public records law allows. |
 |  | [Indianapolis (Marion County)](https://hhcwebfood.hhcorp.org/default.aspx) | Test | Its site timed out twice. Try again from another network. |
 | **Iowa** | [Whole state](https://safher-portal.dial.iowa.gov/safher-portal/group/public-search/page/inspections) | Test | H. List needs a browser; reports are PDFs with real text. Settle its terms first. |
@@ -118,7 +118,7 @@ vendor once could open more places than building any single reader.
 | **New Hampshire** | [Whole state except the cities that inspect for themselves](https://dhhs.nh.gov/programs-services/environmental-health-and-you/food-protection/learn-about-food-inspections-view) | Ask | Blocks scripts |
 |  | [Manchester](https://www.manchesternh.gov/Departments/Health/Inspections) | Request | Reports on request, through the City Clerk. |
 |  | [Nashua](https://inspections.myhealthdepartment.com/nashua-nh) | Ask | MyHealthDepartment |
-| **New Jersey** | [Monmouth County](https://mcapps.co.monmouth.nj.us/HealthDept/RestaurantInspection.aspx) | Build | H. One search per town, then a PDF whose answers are in form fields, in three layouts. Each place's latest inspection only. |
+| **New Jersey** | [Monmouth County](https://mcapps.co.monmouth.nj.us/HealthDept/RestaurantInspection.aspx) | Reader written, downloading | H. One search per town, then a PDF whose answers are in form fields, in three layouts. Each place's latest inspection only. |
 |  | [Camden County](https://camden-nj.healthinspections.us/camden/) | Reader written, downloading | F |
 |  | [Newark and Jersey City](https://www.jerseycitynj.gov/cityhall/Clerk/oprarequests) | Request | Newark blocks scripts; nothing found for Jersey City. 7 business days. |
 | **New Mexico** | Albuquerque | Loaded | The live site |
@@ -130,7 +130,7 @@ vendor once could open more places than building any single reader.
 | **North Dakota** | [Whole state except cities with their own program](https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 4,987 inspections in 12 months. The state promises only the two newest reports per place, but a year-old day still listed 26. |
 |  | [Fargo](https://fargo-nd.healthinspections.us/fargo/) | Reader written, downloading | F |
 | **Ohio** | Cincinnati | Loaded | A |
-|  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Build | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site. |
+|  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Build | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site and are downloading. |
 |  | [Cleveland, Toledo and most other big counties](https://inspections.myhealthdepartment.com/ccbh) | Ask | MyHealthDepartment. Columbus has open data, but only a current status with no date. |
 | **Oklahoma** | [Tulsa](https://ok.healthinspections.us/tulsa/) | Reader written, downloading | F |
 |  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Test | H. The newest inspection seen was from March 2026. Check that it is still kept up. |
@@ -157,7 +157,7 @@ vendor once could open more places than building any single reader.
 |  | [Everett (Snohomish County)](https://snohomishonline.envisionconnect.com/#/pa1/search) | Test | H. Check that its search answers scripts. |
 |  | [Tacoma; Spokane](https://aca-prod.accela.com/TPCHD/GeneralProperty/PropertyLookUp.aspx?isFoodFacility=Y&TabName=APO) | Ask | Tacoma is on Accela. Spokane posts one PDF, but its server tells bots to stay out. |
 | **West Virginia** | [Charleston, Huntington and Morgantown](https://kchd.wv.gov/environmental/Food/Pages/default.aspx) | Ask | MyHealthDepartment. If it says no, anyone may file a request; 5 business days. |
-| **Wisconsin** | [Madison (Dane County)](https://publichealthmdc.com/HealthInspections/) | Build | H. Searching "%" lists every place; then open each. |
+| **Wisconsin** | [Madison (Dane County)](https://publichealthmdc.com/HealthInspections/) | Reader written, downloading | H. Searching "%" lists every place; then open each. |
 |  | [Milwaukee, Waukesha, Racine](https://www.healthspace.com/Clients/WI/Milwaukee/Web.nsf/home.xsp) | Ask | HealthSpace |
 |  | [Rest of the state](https://inspections.myhealthdepartment.com/wisconsin-datcp) | Ask | MyHealthDepartment |
 | **Wyoming** | [Whole state except Cheyenne and Casper](https://wda.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 4,122 inspections in 12 months. Marks each inspection In or Out of compliance. |
