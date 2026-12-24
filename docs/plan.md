@@ -3,7 +3,7 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-23.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 51 agencies in 31 states are loaded on David's Mac: 566,630 inspections of 363,179 places in the last
+**Where we are:** 52 agencies in 31 states are loaded on David's Mac: 570,218 inspections of 364,308 places in the last
 12 months. Only Albuquerque is on the public site.
 
 | Part | What it does | Steps | Now |
@@ -19,7 +19,7 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | Step | What | People | Now |
 |---|---|---|---|
 | 1 | Rhode Island, Omaha, Tucson, southwest Idaho, Detroit's suburbs | 6.1M | **Done** 2026-12-22 |
-| 2 | North Carolina, Kentucky, Salt Lake County, seven Illinois counties, Delaware County PA | 11.5M | **Downloading.** Loaded: North Carolina, Kentucky, Lee, Sangamon, St. Clair and Peoria counties. Left: McLean and Madison counties, Delaware County, Salt Lake County |
+| 2 | North Carolina, Kentucky, Salt Lake County, seven Illinois counties, Delaware County PA | 11.5M | **Downloading.** Loaded: North Carolina, Kentucky, Lee, Sangamon, St. Clair, Peoria and McLean counties. Left: Madison County, Delaware County, Salt Lake County |
 | 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | 6.8M | **Downloading.** Loaded: Vermont, North Dakota, South Dakota, Wyoming. Left: Pennsylvania, Arkansas |
 | 4 | Philadelphia, DC, Tulsa, Camden, Montgomery and Bucks counties PA, Fargo | 5.2M | **Next.** Four big cities for one reader |
 | 5 | Alabama | 2.1M | Not started. One search per city returns everything |
