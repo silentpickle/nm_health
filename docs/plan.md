@@ -27,7 +27,7 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: Helena |
 | 8 | Iowa | 1.3M | Waiting for David: do its terms allow this? |
 | 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | Farmington Valley, Evansville and Monmouth are loaded. **The rest are downloading.** Nebraska and Porter County IN moved to the asks: their terms forbid it |
-| 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | **Checked,** all but Iowa. Baltimore's closures are loaded and Oklahoma outside Tulsa is downloading. Readers being written for San Diego, San Bernardino, Fresno and Everett. Dallas, Indianapolis and Naugatuck Valley are out. Harris County waits for David |
+| 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | **Checked,** all but Iowa. Baltimore's closures are loaded and Oklahoma outside Tulsa is downloading. San Diego, San Bernardino, Fresno and Everett are downloading. Dallas, Indianapolis and Naugatuck Valley are out. Harris County waits for David |
 
 **Each step goes the same way:** read the site's rules, save a sample, write down what each result word means, build the
 reader with tests, download 12 months, load it, compare with the source, back it up to R2, update this page.
