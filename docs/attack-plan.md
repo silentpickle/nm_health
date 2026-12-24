@@ -206,8 +206,8 @@ Nothing here has been sent. Each needs your yes, and most need your name on it.
   county about the leak first and wait. Telling them first is the safer choice.
 - **Sites that refuse AI crawlers by name.** Seven of those checked on 2026-12-24 allow bots but list Claude's crawler
   among the ones to stay out: the five in the last row above, Williamson County TX and Tulare County CA. Our script
-  isn't that crawler and trains nothing, but Claude writes and runs it. None of the sources loaded from other servers do
-  this. Until David decides, we leave such sites alone.
+  isn't that crawler and trains nothing, but Claude writes and runs it. None of the 53 servers of loaded sources asked that
+  day do this. Until David decides, we leave such sites alone.
 - **Disclaimers.** El Paso TX and Jefferson County CO want a visitor to click "accept" first. A person may; a script
   should not.
 
