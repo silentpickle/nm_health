@@ -7,10 +7,9 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **34 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
+- **35 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
   Rhode Island, South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
-- **6 more, counting DC, can be built today** with nobody's permission: DC, Montana,
-  New Jersey, Oklahoma, Utah and Wisconsin.
+- **5 more, counting DC, can be built today** with nobody's permission: DC, Montana, Oklahoma, Utah and Wisconsin.
 - **Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
@@ -118,7 +117,7 @@ vendor once could open more places than building any single reader.
 | **New Hampshire** | [Whole state except the cities that inspect for themselves](https://dhhs.nh.gov/programs-services/environmental-health-and-you/food-protection/learn-about-food-inspections-view) | Ask | Blocks scripts |
 |  | [Manchester](https://www.manchesternh.gov/Departments/Health/Inspections) | Request | Reports on request, through the City Clerk. |
 |  | [Nashua](https://inspections.myhealthdepartment.com/nashua-nh) | Ask | MyHealthDepartment |
-| **New Jersey** | [Monmouth County](https://mcapps.co.monmouth.nj.us/HealthDept/RestaurantInspection.aspx) | Reader written, downloading | H. One search per town, then a PDF whose answers are in form fields, in three layouts. Each place's latest inspection only. |
+| **New Jersey** | [Monmouth County](https://mcapps.co.monmouth.nj.us/HealthDept/RestaurantInspection.aspx) | Loaded | H. One search per town, then a PDF whose answers are in form fields, in three layouts. Each place's latest inspection only. |
 |  | [Camden County](https://camden-nj.healthinspections.us/camden/) | Reader written, downloading | F |
 |  | [Newark and Jersey City](https://www.jerseycitynj.gov/cityhall/Clerk/oprarequests) | Request | Newark blocks scripts; nothing found for Jersey City. 7 business days. |
 | **New Mexico** | Albuquerque | Loaded | The live site |
