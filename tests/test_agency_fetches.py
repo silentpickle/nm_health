@@ -10,8 +10,9 @@ from urllib.error import HTTPError
 
 import pytest
 
-from nm_health.agencies import collect, michigan_counties, rhode_island
+from nm_health.agencies import collect, michigan_counties
 from nm_health.agencies.hedgehog import Portal
+from nm_health.agencies.tyler_portal import RHODE_ISLAND
 
 SINCE = date(2026, 1, 1)
 BEFORE, AFTER = "2025-12-31", "2026-03-01"
@@ -52,7 +53,7 @@ def test_rhode_island_stops_at_first_old_place(saver: collect.Saver, monkeypatch
         return [{"id": name, "columns": {"1": f"Last Inspection Date:{day}"}} for name, day in page]
 
     asked = answers(monkeypatch, reply)
-    rhode_island.fetch(saver, SINCE)
+    RHODE_ISLAND.fetch(saver, SINCE)
     assert [url.rpartition("/")[2] for url in asked if "inspectionsData" in url] == ["new", "edge"]
     assert len([url for url in asked if "/facilities/" in url]) == len(pages)
 
@@ -69,9 +70,9 @@ def test_rhode_island_goes_past_broken_page(saver: collect.Saver, monkeypatch: p
         return listed if url.endswith("/facilities/1/0") else []
 
     asked = answers(monkeypatch, reply)
-    rhode_island.fetch(saver, SINCE)
+    RHODE_ISLAND.fetch(saver, SINCE)
     assert asked[-1].endswith("/inspectionsData/kept")
-    assert saver.failed == [f"{rhode_island.API}/facilities/0/0"]
+    assert saver.failed == [f"{RHODE_ISLAND.api}/facilities/0/0"]
 
 
 def test_hedgehog_asks_only_for_findings(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -161,7 +162,7 @@ def test_error_page_is_not_a_list(saver: collect.Saver, monkeypatch: pytest.Monk
     """An answer that isn't a list stops the fetch, so nothing half-read is loaded."""
     answers(monkeypatch, lambda _: {"error": "busy"})
     with pytest.raises(collect.SourceError, match="Rhode Island: not a list"):
-        rhode_island.fetch(saver, SINCE)
+        RHODE_ISLAND.fetch(saver, SINCE)
     with pytest.raises(collect.SourceError, match="Sword Solutions: not a list"):
         michigan_counties.County(1).fetch(saver, SINCE)
 
@@ -208,7 +209,7 @@ def test_rhode_island_address_split(tmp_path: Path, printed: str, street: str, z
     row = {"inspectionId": 1, "facilityId": "p", "printablePath": report, "columns": columns, "violations": {}}
     saver.keep(json.dumps([place]).encode(), "places-00000.json", "")
     saver.keep(json.dumps([row]).encode(), "inspections-p.json", "")
-    [visit] = rhode_island.read(tmp_path)
+    [visit] = RHODE_ISLAND.read(tmp_path)
     assert (visit.address, visit.zip, visit.date) == (street, zip_code, "2026-12-21")
 
 
@@ -229,6 +230,6 @@ def test_rhode_island_report_links(tmp_path: Path, form: str, number: str) -> No
     ]
     saver.keep(json.dumps([{"id": "p", "name": "A", "mapAddress": ""}]).encode(), "places-00000.json", "")
     saver.keep(json.dumps(rows).encode(), "inspections-p.json", "")
-    [visit] = rhode_island.read(tmp_path)
+    [visit] = RHODE_ISLAND.read(tmp_path)
     asked = f"{number}&domainID=62&rtype={form.replace('%20', '+')}&dsn=DHD_62&public=1"
-    assert visit.link == f"{rhode_island.SITE}/{path}?{asked}"
+    assert visit.link == f"{RHODE_ISLAND.site}/{path}?{asked}"

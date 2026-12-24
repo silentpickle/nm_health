@@ -34,7 +34,6 @@ from nm_health.agencies import (
     north_carolina,
     omaha,
     pima_county,
-    rhode_island,
     sacramento_county,
     salt_lake_county,
     san_francisco,
@@ -45,6 +44,7 @@ from nm_health.agencies import (
     southwest_idaho,
     st_louis,
     state_searches,
+    tyler_portal,
 )
 from nm_health.agencies.record import Agency
 
@@ -83,7 +83,7 @@ AGENCIES: dict[str, Agency] = {
         north_carolina.AGENCY,
         omaha.AGENCY,
         pima_county.AGENCY,
-        rhode_island.AGENCY,
+        tyler_portal.AGENCIES[0],
         sacramento_county.AGENCY,
         salt_lake_county.AGENCY,
         san_francisco.AGENCY,
