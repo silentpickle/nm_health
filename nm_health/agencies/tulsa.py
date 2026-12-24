@@ -17,7 +17,7 @@ from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, text
 from nm_health.agencies.forms import WrongPageError, lines, words
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
-from nm_health.statuses import GOOD, NO_GRADE, status_table
+from nm_health.statuses import GOOD, NO_GRADE, Doors, Meaning, State, status_table
 from nm_health.viewmodel import redact
 
 SITE = "https://ok.healthinspections.us/tulsa"
@@ -29,8 +29,11 @@ LONG_DATE = "%B %d, %Y"
 MIDNIGHT = "00:00 AM"  # what the site's own form sends
 DAYS, PLACES, INSPECTIONS = "day", "place", "inspection"
 NO_RESULT = "No overall result given"
-# "Compliant" is mapped without the department's definition.
-STATUSES = status_table({"Compliant": GOOD, NO_RESULT: NO_GRADE})
+# Both words are mapped without the department's definition. A "Compliance" visit follows a "Non-Compliant" one within
+# weeks, and nothing says the place closed in between.
+STATUSES = status_table(
+    {"Compliant": GOOD, "Non-Compliant": Meaning(State.FAILING, Doors.UNKNOWN), NO_RESULT: NO_GRADE}
+)
 FOOD_TYPES = frozenset(
     {
         "Bar",

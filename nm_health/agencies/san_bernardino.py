@@ -63,6 +63,8 @@ NOTHING_CITED = "0 violations"
 CLOSED_BY = "13 Permit Suspended / Facility Closed"
 STILL_CLOSED = "18 Permit Suspension Continuance"
 REOPENED_BY = "15 Permit Reinstated / Facility Re-opened"
+SUSPENDED = "Permit suspension"  # a report's own item for it, when the list's action doesn't say so
+SUSPENSION_ITEM = re.compile(r"permit\W*suspension\b", re.IGNORECASE)
 BELOW_C = "Closure"  # the county's guide's word for under 70; only the action says a place was closed
 NO_RESULT = "No overall result given"
 STATUSES = status_table(
@@ -73,11 +75,12 @@ STATUSES = status_table(
         BELOW_C: Meaning(State.FAILING, Doors.UNKNOWN),
         CLOSED_BY: CLOSED,
         STILL_CLOSED: CLOSED,
+        SUSPENDED: CLOSED,
         REOPENED_BY: GOOD,
         NO_RESULT: NO_GRADE,
     }
 )
-DAY_ORDER = {CLOSED_BY: "1", STILL_CLOSED: "1", REOPENED_BY: "2"}  # on one day, over any other visit
+DAY_ORDER = {CLOSED_BY: "1", STILL_CLOSED: "1", SUSPENDED: "1", REOPENED_BY: "2"}  # on one day, over any other visit
 NOT_POSTED = "The county hasn't posted the report of this inspection yet"
 NOT_READ = "The violations couldn't be read with certainty; see the county's report"
 
@@ -308,11 +311,13 @@ def _score(row: Row) -> float:
     return float(value) if value.replace(".", "", 1).isdigit() else 0
 
 
-def _result(row: Row) -> str:
-    """The action says whether a place closed or reopened; otherwise the score gives the county's grade."""
+def _result(row: Row, report: Row | None) -> str:
+    """The action, or an item of the report, says a place closed; otherwise the score gives the county's grade."""
     action = text(row, "Action")
     if action in (CLOSED_BY, STILL_CLOSED, REOPENED_BY):
         return action
+    if report is not None and any(SUSPENSION_ITEM.match(found["Text"]) for found in report["Findings"]):
+        return SUSPENDED
     score = _score(row)
     if not score:
         return NO_RESULT
@@ -334,7 +339,7 @@ def _findings(row: Row, report: Row | None) -> tuple[Finding, ...]:
 
 
 def _visit(row: Row, report: Row | None) -> Visit:
-    score, result = _score(row), _result(row)
+    score, result = _score(row), _result(row, report)
     return Visit(
         id=row["Serial"],
         place_id=row["Place"],

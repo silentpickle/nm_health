@@ -70,15 +70,15 @@ def read_report(body: bytes, pdf_date: date, numbers: Sequence[str]) -> Row:
     rows = [row for sheet in sheets for row in sheet.rows]
     notes = " ".join(sheet.notes for sheet in sheets if sheet.notes)
     kind = _one_value(sheets[1:], "type of inspection")
-    if not rows and not any(ticked for _, _, ticked in marks):
-        if ATTEMPT_WORD in notes.casefold():
-            return {"Attempt": True}
-        _expect_need_not_mark(kind)
+    blank = not rows and not any(ticked for _, _, ticked in marks)
+    if blank and ATTEMPT_WORD in notes.casefold():
+        return {"Attempt": True}
     _expect_marked(marks, rows)
     return {
         "Name": _one_value(sheets, "name of facility"),
         **_where(sheets),
         "Kind": kind,
+        "Unmarked": blank and STANDARD in kind,  # a complaint or follow-up need not mark any
         "Findings": [_finding(row) for row in rows],
         "Said": [redact(sentence) for sentence in SENTENCE_END.split(notes) if CLOSING.search(sentence)],
     }
@@ -249,13 +249,6 @@ def _checklist(sheets: list[Sheet]) -> list[tuple[int, str, bool]]:
         msg = "an item has two answers ticked"
         raise UnreadableError(msg)
     return marks
-
-
-def _expect_need_not_mark(kind: str) -> None:
-    """A complaint or follow-up may mark no item; a standard inspection marks them."""
-    if STANDARD in kind:
-        msg = "a standard inspection with no item marked"
-        raise UnreadableError(msg)
 
 
 def _expect_marked(marks: list[tuple[int, str, bool]], rows: list[list[str]]) -> None:

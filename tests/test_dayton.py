@@ -189,6 +189,7 @@ def test_clean_report_has_no_findings() -> None:
         "City": "DAYTON",
         "Zip": "45400",
         "Kind": "Standard",
+        "Unmarked": False,
         "Findings": [],
         "Said": [],
     }
@@ -239,7 +240,6 @@ def test_complaint_may_mark_nothing() -> None:
 @pytest.mark.parametrize(
     ("made", "why"),
     [
-        pytest.param(Made(ticks={}), "no item marked", id="standard_unmarked"),
         pytest.param(Made(ticks=_marked(56)), "marked out", id="mark_without_row"),
         pytest.param(Made(rows=[Cited()]), "marked out", id="row_without_mark"),
         pytest.param(Made(ticks=_marked(56), rows=[Cited(level="")]), "lacks", id="row_without_level"),
@@ -431,6 +431,13 @@ def test_unexpected_name_is_set_aside(
     _fetch(monkeypatch, quiet, _one_day(404, "other.pdf"))
     assert list(dayton.read(quiet)) == []
     assert "set aside other.pdf" in capsys.readouterr().err
+
+
+def test_blank_standard_form_says_so(quiet: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A standard inspection filed with no box marked is shown, and not as a clean one."""
+    _fetch(monkeypatch, quiet, _one_day(report(ticks={})))
+    (visit,) = dayton.read(quiet)
+    assert [finding.text for finding in visit.findings] == [dayton.UNMARKED]
 
 
 def test_attempt_is_counted_out(

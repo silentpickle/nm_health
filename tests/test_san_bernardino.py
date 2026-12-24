@@ -421,6 +421,28 @@ def test_result_from_action_then_score(
     assert result.casefold() in san_bernardino.AGENCY.statuses
 
 
+@pytest.mark.parametrize(
+    ("action", "title", "result"),
+    [
+        pytest.param(NOTHING, "PERMIT SUSPENSION", san_bernardino.SUSPENDED, id="only the report says"),
+        pytest.param(NOTHING, "Permit - Suspension CRITICAL", san_bernardino.SUSPENDED, id="visit form's title"),
+        pytest.param(san_bernardino.CLOSED_BY, "PERMIT SUSPENSION", san_bernardino.CLOSED_BY, id="both say"),
+        pytest.param(NOTHING, "PERMITS AVAILABLE", "A", id="another item"),
+    ],
+)
+def test_suspension_item_closes(
+    quiet: Path, monkeypatch: pytest.MonkeyPatch, action: str, title: str, result: str
+) -> None:
+    """A report that suspends the permit closes the place, even when the list's action doesn't say so."""
+    _fetch(monkeypatch, quiet, _one_place(_inspection(Action=action, Score="96.00", Report="")))
+    item = {"Text": title, "Code": "54", "Note": "Suspended this date.", "Serious": True}
+    (visit,) = [
+        san_bernardino._visit(row, {"Findings": [item]})  # noqa: SLF001 - the report's PDF isn't what is tested
+        for row in collect.saved_rows(quiet, san_bernardino.HISTORY)
+    ]
+    assert visit.result == result
+
+
 def test_closing_and_reopening_come_last_on_their_day(quiet: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Whatever order the county lists one day's visits in, a routine score never hides a closing or reopening."""
     actions = {"DA1": san_bernardino.REOPENED_BY, "DA2": san_bernardino.CLOSED_BY, "DA3": NOTHING}
