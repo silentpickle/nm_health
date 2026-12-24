@@ -89,7 +89,7 @@ vendor once could open more places than building any single reader.
 | **Maine** | [Whole state](https://apps.web.maine.gov/online/hip_search/health-inspection-search.html) | Ask | CAPTCHA on the search. Ask for a file. |
 |  | [Portland](https://portlandmaine.gov/1228/Public-Records-Requests-FOAA) | Request | Backup if the state says no. The city acknowledges in 5 working days. |
 | **Maryland** | Montgomery, Baltimore and Anne Arundel counties | Loaded | A |
-|  | [Baltimore City](https://www.baltimorecity.gov/health/our-work/permits-regulations/public-health/recent-food-establishment-closures) | Build | H. Closures and reopenings only, with reasons. |
+|  | [Baltimore City](https://www.baltimorecity.gov/health/our-work/permits-regulations/public-health/recent-food-establishment-closures) | Loaded | H. Closures and reopenings only, with reasons. |
 |  | [Howard and Harford counties](https://www.howardcountymd.gov/health/food-protection-program) | Request | Nothing online |
 | **Massachusetts** | Cambridge | Loaded | A |
 |  | [Boston](https://data.boston.gov/dataset/food-establishment-inspections) | Ask | Good open data, but the site turns scripts away. |
@@ -132,7 +132,7 @@ vendor once could open more places than building any single reader.
 |  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Reader written, downloading | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site. |
 |  | [Cleveland, Toledo and most other big counties](https://inspections.myhealthdepartment.com/ccbh) | Ask | MyHealthDepartment. Columbus has open data, but only a current status with no date. |
 | **Oklahoma** | [Tulsa](https://ok.healthinspections.us/tulsa/) | Reader written, downloading | F |
-|  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Build | H. Current to November 2026. One search per county, then every place opened: there is no search by date. |
+|  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Reader written, downloading | H. Current to November 2026. One search per county, then every place opened: there is no search by date. |
 | **Oregon** | [Whole state, including Portland](https://inspections.myhealthdepartment.com/oregon) | Ask | MyHealthDepartment |
 | **Pennsylvania** | [Whole state except places with their own program](https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx) | Build | D. Reader written, downloading. Marks each inspection In or Out of compliance. |
 |  | [Philadelphia; Montgomery County](https://philadelphia-pa.healthinspections.us/philadelphia/) | Reader written, downloading | F. Bucks County's site has nothing since March 2026: ask the county where it went. |
