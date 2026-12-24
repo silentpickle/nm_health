@@ -1,0 +1,199 @@
+{
+ "page-sample-001.json": [
+  {
+   "total": 2
+  },
+  {
+   "business_id": "211943846586",
+   "business_type": "Restaurant Food Facility",
+   "name": "SAYA BRASSERIE CAFE",
+   "address": "411 BROADWAY, SAN DIEGO, CA 92101",
+   "city": "SAN DIEGO",
+   "zip": "92101",
+   "lat": "32.7154694",
+   "long": "-117.1607787",
+   "inspections": [
+    {
+     "inspection_id": "8025091",
+     "type": "Re-inspection",
+     "score": "0",
+     "grade": "",
+     "completed_date": "2026-05-23",
+     "status": "Approved to Reopen",
+     "violations": []
+    },
+    {
+     "inspection_id": "8025088",
+     "type": "Routine",
+     "score": "99",
+     "grade": "A",
+     "completed_date": "2026-05-23",
+     "status": "Complete",
+     "violations": [
+      {
+       "violation": "Plumbing",
+       "violation_accela": "41. Plumbing -proper backflow devices",
+       "major_violation": "N"
+      }
+     ]
+    },
+    {
+     "inspection_id": "8025014",
+     "type": "Routine",
+     "score": "0",
+     "grade": "",
+     "completed_date": "2026-05-22",
+     "status": "Ordered Closed",
+     "violations": [
+      {
+       "violation": "Proper Handwashing Facilities",
+       "violation_accela": "6. Adequate handwashing facilities supplied & accessible",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Holding Temperatures",
+       "violation_accela": "7. Proper hot & cold holding temperatures",
+       "major_violation": "Y"
+      },
+      {
+       "violation": "Approved Procedures",
+       "violation_accela": "18. Compliance with:",
+       "major_violation": "Y"
+      },
+      {
+       "violation": "Vermin",
+       "violation_accela": "23. No rodents, insects, birds or animals",
+       "major_violation": "Y"
+      },
+      {
+       "violation": "Warewashing Facilities Maintained",
+       "violation_accela": "34. Warewashing facilities -installed, maintained, used; Test strips available",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Equipment and Utensil Storage, Use",
+       "violation_accela": "35. Equipment / Utensils -approved, installed, good repair, capacity",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Plumbing",
+       "violation_accela": "41. Plumbing -proper backflow devices",
+       "major_violation": "N"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "business_id": "211898282824",
+   "business_type": "Restaurant Food Facility",
+   "name": "PIZZA ON FIFTH",
+   "address": "734 05TH AVE, SAN DIEGO, CA 92101",
+   "city": "SAN DIEGO",
+   "zip": "92101",
+   "lat": "32.7130445",
+   "long": "-117.1604508",
+   "inspections": [
+    {
+     "inspection_id": "8032160",
+     "type": "Re-inspection",
+     "score": "0",
+     "grade": "",
+     "completed_date": "2026-06-04",
+     "status": "Complete",
+     "violations": []
+    },
+    {
+     "inspection_id": "8032159",
+     "type": "Routine",
+     "score": "97",
+     "grade": "A",
+     "completed_date": "2026-06-04",
+     "status": "Complete",
+     "violations": [
+      {
+       "violation": "Thawing Methods",
+       "violation_accela": "26. Approved thawing methods used, frozen food",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Equipment and Utensil Storage, Use",
+       "violation_accela": "35. Equipment / Utensils -approved, installed, good repair, capacity",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Floors, Walls, and Ceilings",
+       "violation_accela": "45. Floor, walls and ceilings - built, maintained, clean",
+       "major_violation": "N"
+      }
+     ]
+    },
+    {
+     "inspection_id": "7740042",
+     "type": "Routine",
+     "score": "85",
+     "grade": "B",
+     "completed_date": "2026-06-03",
+     "status": "Complete",
+     "violations": [
+      {
+       "violation": "Food Handler Training",
+       "violation_accela": "1b. Food Handler Training\r\n",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Proper Handwashing Facilities",
+       "violation_accela": "6. Adequate handwashing facilities supplied & accessible",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Time as Public Health Control",
+       "violation_accela": "8. Time as a public health control - procedures & records",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Food Contact Surfaces",
+       "violation_accela": "14. Food contact surfaces clean & sanitized",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Personal Cleanliness",
+       "violation_accela": "25. Personal cleanliness & hair restraints",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Food Separated and Protected",
+       "violation_accela": "27. Food separated and protected",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Nonfood Contact Surfaces Clean",
+       "violation_accela": "33. Nonfood contact surfaces clean",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Equipment and Utensil Storage, Use",
+       "violation_accela": "35. Equipment / Utensils -approved, installed, good repair, capacity",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Thermometers",
+       "violation_accela": "39. Thermometers -provided, accurate",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Premises, Personal/Cleaning Items, Exclusion Measures",
+       "violation_accela": "44. Premises, personal / cleaning items, vermin-proofing",
+       "major_violation": "N"
+      },
+      {
+       "violation": "Floors, Walls, and Ceilings",
+       "violation_accela": "45. Floor, walls and ceilings - built, maintained, clean",
+       "major_violation": "N"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
