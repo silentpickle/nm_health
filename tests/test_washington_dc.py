@@ -20,9 +20,9 @@ SIGN_IN = "wguid=1&wgunm=someone&wgdmn=2"
 Core, Foundation, Priority = "Clean it.", "Label it. Pf", "Keep it cold. P"
 
 
-def _link(number: int, day: str = PRINTED_DAY) -> str:
+def _link(number: int, day: str = PRINTED_DAY, kind: str = "Routine") -> str:
     href = f"../lib/_paper_food_inspection_report.cfm?inspectionID={number}&{SIGN_IN}"
-    return f"<li><a href='{href}'>Routine: {day}</a> (HTML)</li>"
+    return f"<li><a href='{href}'>{kind}: {day}</a> (HTML)</li>"
 
 
 def _place(name: str, *links: str, kind: str = "Delicatessen", permit: int = 7) -> str:
@@ -65,6 +65,7 @@ class Written:
     repeat: int = 0
     said: str = ""
     also_out: int = 0
+    kind: str = "Routine"
 
 
 def _report(written: Written | None = None) -> Page:
@@ -78,7 +79,7 @@ def _report(written: Written | None = None) -> Page:
         + _part("License Holder", "A PERSON")
         + "<div class='container'><span>Date of Inspection</span><div>&nbsp;03</div><span>/</span>"
         "<div>&nbsp;02</div><span>/</span><div>&nbsp;2026</div></div>"
-        "<span>&nbsp;Type of Inspection</span><div>&nbsp;Routine</div>"
+        f"<span>&nbsp;Type of Inspection</span><div>&nbsp;{w.kind}</div>"
     )
     tallies = "".join(
         f"<tr><td><b>{kind}</b> Violations</td><td>&nbsp;{n}</td><td>COS</td><td>0</td><td>R</td><td>0</td></tr>"
@@ -163,7 +164,7 @@ def test_marked_out_without_a_note(saver: collect.Saver, monkeypatch: pytest.Mon
 
 
 def test_closing_words_are_kept_as_said(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
-    """The inspector's sentence about closing is shown, and no result claims a closure."""
+    """A sentence about closing in other words than the usual ones is shown, and no result claims a closure."""
     said = "Thank you. This establishment is closed until restored."
     _site(monkeypatch, _search(_place("TEST CAFE", _link(11))), lambda _: _report(Written(said=said)))
     washington_dc.fetch(saver, DAY)
@@ -172,6 +173,39 @@ def test_closing_words_are_kept_as_said(saver: collect.Saver, monkeypatch: pytes
         ("Inspector Comments", "This establishment is closed until restored.")
     ]
     assert visit.result == washington_dc.NO_RESULT
+
+
+@pytest.mark.parametrize(
+    ("kind", "said", "result"),
+    [
+        ("Follow-up", "SUMMARY SUSPENSION for no hot water.", washington_dc.SUSPENDED),
+        ("Routine", "CFPM Exp. 11/08/2026. SUMMARY SUSPENSION is issued due to pests.", washington_dc.SUSPENDED),
+        ("Complaint", "Your Restaurant Total has been closed for a violation.", washington_dc.SUSPENDED),
+        ("Routine", "Failure to correct may lead to summary suspension.", washington_dc.NO_RESULT),
+        ("Restoration", "Delicatessen License restored.", washington_dc.RESTORED),
+        ("Restoration", "Approved for the restoration of the license.", washington_dc.RESTORED),
+        ("Restoration", "SUMMARY SUSPENSION of 03/01/2026 was corrected. License restored.", washington_dc.RESTORED),
+        ("Restoration", "5 calendar day notices have been corrected.", washington_dc.NO_RESULT),
+    ],
+    ids=[
+        "suspended_first",
+        "suspended_later",
+        "has_been_closed",
+        "only_a_warning",
+        "license_restored",
+        "approved_to_reopen",
+        "restored_after_suspension",
+        "restoration_unsaid",
+    ],
+)
+def test_closures_and_reopenings(
+    saver: collect.Saver, monkeypatch: pytest.MonkeyPatch, kind: str, said: str, result: str
+) -> None:
+    """A suspension closes a place and a restoration reopens it; a warning about one does neither."""
+    search = _search(_place("TEST CAFE", _link(11, kind=kind)))
+    _site(monkeypatch, search, lambda _: _report(Written(kind=kind, said=said)))
+    washington_dc.fetch(saver, DAY)
+    assert [visit.result for visit in washington_dc.read(saver.folder)] == [result]
 
 
 def test_private_fields_are_not_saved(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:

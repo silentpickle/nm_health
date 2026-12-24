@@ -16,7 +16,7 @@ from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, text
 from nm_health.agencies.forms import Page, WrongPageError, lines, words
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
-from nm_health.statuses import NO_GRADE, status_table
+from nm_health.statuses import CLOSED, GOOD, NO_GRADE, status_table
 from nm_health.viewmodel import redact
 
 SITE = "https://dc.healthinspections.us"
@@ -59,8 +59,14 @@ NUMBER, PLACE, NAME, ADDRESS, KIND, ON = "Inspection", "Place", "Name", "Address
 CODE, RULE, NOTE, SERIOUS = "Code", "Rule", "Note", "Serious"
 FINDINGS, COUNTS, SAID = "Findings", "Counts", "Said"
 
-NO_RESULT = "No overall result given"
-STATUSES = status_table({NO_RESULT: NO_GRADE})
+# The inspector's comments are the only place a closure is told: "SUMMARY SUSPENSION for no hot water ... Your School
+# Cafeteria Unit has been closed". A later "Restoration" inspection gives the license back.
+# "All food service operations must cease immediately": https://dchealth.dc.gov/node/1341026
+SUSPENDING = re.compile(r"^SUMMARY SUSPENSION\b|\bhas been closed\b")
+RESTORING = re.compile(r"\brestored\b|\bapproved for the restoration\b", re.IGNORECASE)
+RESTORATION = "Restoration"  # the kind of inspection
+NO_RESULT, SUSPENDED, RESTORED = "No overall result given", "Summary suspension", "License restored"
+STATUSES = status_table({NO_RESULT: NO_GRADE, SUSPENDED: CLOSED, RESTORED: GOOD})
 
 
 @dataclass(frozen=True)
@@ -271,6 +277,13 @@ def read(folder: Path) -> Iterator[Visit]:
     yield from (_visit(row, reports[number]) for number, row in rows.items())
 
 
+def _result(kind: str, said: list[str]) -> str:
+    """Whether the inspector's comments suspend or restore the license; most do neither."""
+    if kind == RESTORATION:
+        return RESTORED if any(map(RESTORING.search, said)) else NO_RESULT
+    return SUSPENDED if any(map(SUSPENDING.search, said)) else NO_RESULT
+
+
 def _visit(row: Row, report: Row) -> Visit:
     address = text(row, ADDRESS)
     zip_code = STATE_AND_ZIP.search(address)
@@ -285,7 +298,7 @@ def _visit(row: Row, report: Row) -> Visit:
         date=text(row, ON),
         order=text(row, NUMBER),
         kind=text(row, KIND),
-        result=NO_RESULT,
+        result=_result(text(row, KIND), report[SAID]),
         link=_place_link(text(row, PLACE)),
         findings=tuple(cited + said),
     )
@@ -299,6 +312,7 @@ AGENCY = Agency(
     statuses=STATUSES,
     fetch=fetch,
     read=read,
-    caution="DC Health gives no grade or overall result, and this doesn't mark closures. A closure means only that "
-    "the place was closed that day, and no reinspection report here doesn't mean it is still closed.",
+    caution="DC Health gives no grade or overall result. Closures are shown where the inspector's comments say the "
+    "license was summarily suspended. That means only that the place was closed that day: without a later report here, "
+    "it may still have reopened.",
 )
