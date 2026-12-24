@@ -56,6 +56,9 @@ NONE_LISTED = "There were no Inspections associated with"
 OBSERVED, CODE, CATEGORY = "Observation:", "Code reference:", "Category"
 ACTION, REPEAT = "Action taken notes:", "Repeat Violation:"
 LABELS = (OBSERVED, "Corrective action:", CODE, ACTION, REPEAT, "Corrected Onsite:")
+# Inspectors type the labels, so one may be "Observations:".
+LABELLED = {label: re.compile(rf"{label.rstrip(':')}s?\s*:", re.IGNORECASE) for label in LABELS}
+UNLABELLED = ""  # what is said before any label
 Session = forms.Session[Page]
 
 
@@ -238,22 +241,24 @@ def _cited(page: Page, expected: int) -> list[Row]:
 def _sections(printed: list[str]) -> dict[str, str]:
     """The labelled parts; the unlabelled line after the code is the kind of violation."""
     found: dict[str, str] = {}
-    current = ""
+    current = UNLABELLED
     for line in printed:
-        label = next((label for label in LABELS if line.startswith(label)), "")
+        label = next((label for label, typed in LABELLED.items() if typed.match(line)), "")
         current = label or current
-        found[current] = f"{found.get(current, '')} {line.removeprefix(label)}".strip()
+        said = LABELLED[label].sub("", line, count=1) if label else line
+        found[current] = f"{found.get(current, '')} {said.strip()}".strip()
         current = CATEGORY if label == CODE else current
     return found
 
 
 def _violation(title: str, printed: list[str]) -> Row:
     parts = _sections(printed)
-    if OBSERVED not in parts:
+    observed = parts.get(OBSERVED) or parts.get(UNLABELLED)
+    if not observed:
         msg = f"a violation without its observation: {title!r}"
         raise SourceError(msg)
     action = parts.get(ACTION, "")
-    note = [parts[OBSERVED], f"Action taken: {action}" if action else ""]
+    note = [observed, f"Action taken: {action}" if action else ""]
     note.append("Repeat violation." if parts.get(REPEAT) == "Yes" else "")
     return {"Code": parts.get(CODE, ""), "Text": title, "Note": redact(" ".join(filter(None, note)))}
 

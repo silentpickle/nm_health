@@ -144,6 +144,16 @@ def test_only_priority_needs_one_page(saver: collect.Saver, monkeypatch: pytest.
     assert [f.serious for v in madison.read(saver.folder) for f in v.findings] == [True]
 
 
+@pytest.mark.parametrize("typed", ["Observations:", "observation :", ""], ids=["plural", "spaced", "missing"])
+def test_observation_labelled_another_way(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch, typed: str) -> None:
+    """Inspectors type the labels, so what was seen is read however it is introduced."""
+    item = HOT.replace("Observation:", typed)
+    _site(monkeypatch, _replies(first=_violations("TEST CAFE", "3/2/2026", 1, 1, item)))
+    madison.fetch(saver, SINCE)
+    [note] = [finding.note for visit in madison.read(saver.folder) for finding in visit.findings]
+    assert note == "Soup at 90F. Action taken: Told the cook, [email removed]. Repeat violation."
+
+
 def test_name_punctuated_differently(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """The list says "TEST CAFE 7" and the place's own page "TEST CAFE #7"; both are the same place."""
     listing = _listing(("LIC-1", "TEST CAFE 7", "Primarily Restaurant"))
