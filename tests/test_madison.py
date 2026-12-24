@@ -144,6 +144,14 @@ def test_only_priority_needs_one_page(saver: collect.Saver, monkeypatch: pytest.
     assert [f.serious for v in madison.read(saver.folder) for f in v.findings] == [True]
 
 
+def test_name_punctuated_differently(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The list says "TEST CAFE 7" and the place's own page "TEST CAFE #7"; both are the same place."""
+    listing = _listing(("LIC-1", "TEST CAFE 7", "Primarily Restaurant"))
+    _site(monkeypatch, _replies(search=listing, place=_history("TEST CAFE #7")))
+    madison.fetch(saver, SINCE)
+    assert not list(madison.read(saver.folder))
+
+
 def test_place_without_name_or_inspections(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """A licence with no name and no inspections gives no visit."""
     listing = _listing(("LIC-1", "", "Retail Food Establishment"))

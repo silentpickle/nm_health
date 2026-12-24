@@ -143,10 +143,15 @@ def _place(row: HtmlElement) -> Row:
     }
 
 
+def _letters(name: str) -> str:
+    """The name without punctuation: the list drops some, such as the # of "Ace Hardware #677"."""
+    return "".join(filter(str.isalnum, name.casefold()))
+
+
 def _expect_heading(page: Page, place: Row) -> None:
     shown = _shown(page, "MainContent_lblEstablishment")
     address = _shown(page, "MainContent_lblAddress")
-    if (shown, address) != (f"{place['Name']} {TITLE_SUFFIX}".strip(), place["Address"]):
+    if (_letters(shown), address) != (_letters(place["Name"] + TITLE_SUFFIX), place["Address"]):
         msg = f"asked for {place['Place']} and was shown {shown!r} at {address!r}"
         raise WrongPageError(msg)
 
