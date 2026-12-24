@@ -2,7 +2,8 @@
 """Vanderburgh County, Indiana (Evansville): the county's two weekly PDFs of restaurant inspections.
 
 One lists inspections with their dates and counts, the other the violations with no date. They are joined by week and
-place. Violations whose inspection the dated list leaves out can't be dated, so they are counted and not shown.
+place. Violations whose inspection the dated list leaves out can't be dated, so they are counted and not shown; a week
+that dates only its clean inspections is left out whole, since showing those alone would mislead.
 The PDFs are read by their ruled tables (docs/pdf-reading.md). One odd row is left out; a PDF that doesn't agree
 with itself is set aside whole.
 """
@@ -247,7 +248,8 @@ def read(folder: Path) -> Iterator[Visit]:
             ids[visit.id] += 1
             yield visit if ids[visit.id] == 1 else replace(visit, id=f"{visit.id}/{ids[visit.id]}")
     sys.stderr.write(
-        f"evansville: left out {left['undated']} inspection(s) with violations and no date, and "
+        f"evansville: left out {left['weeks']} week(s) without dated violations, "
+        f"{left['undated']} other inspection(s) with violations and no date, and "
         f"{left['unmatched']} dated one(s) whose violations don't match their count\n"
     )
 
@@ -258,6 +260,9 @@ def _week(week: dict[str, list[Row]], left: Counter[str]) -> Iterator[Visit]:
         cited.setdefault(_key(row), []).append(row)
     inspections = list({tuple(sorted(row.items())): row for row in week[INSPECTIONS]}.values())
     dated = Counter(_key(row) for row in inspections if int(row["Violations"]))
+    if not (cited and dated):  # shown alone, the week's clean inspections would hide the others
+        left["weeks"] += 1
+        return
     left["undated"] += len(cited.keys() - dated.keys())
     for row in inspections:
         count = int(row["Violations"])
@@ -296,13 +301,13 @@ def _finding(row: Row) -> Finding:
 AGENCY = Agency(
     id="evansville",
     name="Vanderburgh County Health Department",
-    area="Restaurants in Vanderburgh County (Evansville), Indiana, since July 2026",
+    area="Restaurants in Vanderburgh County (Evansville), Indiana, since September 2026",
     page_url=LIST_URL,
     statuses=STATUSES,
     fetch=fetch,
     read=read,
     caution=(
-        "The county gives no overall result. In some weeks it doesn't say when the inspections that found violations "
-        "were made, so those are left out: a place may have violations that aren't shown here."
+        "The county gives no overall result. Until September 2026 it didn't say when the inspections that found "
+        "violations were made, so those weeks are left out, clean inspections included."
     ),
 )

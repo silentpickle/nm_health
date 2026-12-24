@@ -125,9 +125,19 @@ def test_undated_violations_counted(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Violations whose inspection has no date are not given one."""
-    saver = fetched(tmp_path, monkeypatch, inspections(CLEAN), violations(FOUND))
-    assert [visit.name for visit in read(saver)] == ["TEST CAFE"]
-    assert "left out 1 inspection(s) with violations and no date" in capsys.readouterr().err
+    undated = ("ODD PLACE", *FOUND[1:])
+    saver = fetched(tmp_path, monkeypatch, inspections(CLEAN, CITED), violations(FOUND, undated))
+    assert [visit.name for visit in read(saver)] == ["TEST CAFE", "TEST DINER"]
+    assert "1 other inspection(s) with violations and no date" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("cited", [violations(FOUND), b"not a PDF"], ids=["violations_undated", "report_unreadable"])
+def test_week_of_only_clean_left_out(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], cited: bytes
+) -> None:
+    """A week that dates only its clean inspections, or lacks its violations, isn't shown as a spotless week."""
+    assert not read(fetched(tmp_path, monkeypatch, inspections(CLEAN), cited))
+    assert "left out 1 week(s)" in capsys.readouterr().err
 
 
 def test_count_that_differs_left_out(
@@ -145,8 +155,8 @@ def test_bad_row_left_out_alone(
     """One row with an unreadable count is named; the rest are kept."""
     odd = ("ODD PLACE", "3 MAIN ST", "December 2, 2026", "N 0", "")
     others = [(f"TEST CAFE {n}", *CLEAN[1:]) for n in "ABC"]
-    saver = fetched(tmp_path, monkeypatch, inspections(odd, *others), violations(FOUND))
-    assert len(read(saver)) == len(others)
+    saver = fetched(tmp_path, monkeypatch, inspections(odd, *others, CITED), violations(FOUND))
+    assert len(read(saver)) == len([*others, CITED])
     assert "ODD PLACE's row can't be read" in capsys.readouterr().err
 
 
@@ -176,8 +186,8 @@ def test_untrusted_report_set_aside(
 
 def test_closing_page_without_rows_allowed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """The disclaimer's page holds no table of places."""
-    every = pdf(_page(WEEK, [ALL_TITLES, CLEAN]), _page("Disclaimer", []))
-    assert len(read(fetched(tmp_path, monkeypatch, every, violations(FOUND)))) == 1
+    every = pdf(_page(WEEK, [ALL_TITLES, CLEAN, CITED]), _page("Disclaimer", []))
+    assert len(read(fetched(tmp_path, monkeypatch, every, violations(FOUND)))) == len([CLEAN, CITED])
 
 
 def test_missing_list_stops(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

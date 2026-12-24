@@ -1323,6 +1323,79 @@
    ]
   }
  ],
+ "evansville": [
+  {
+   "id": "ape-aquaponics-111-se-third-st/2026-12-04",
+   "place_id": "ape-aquaponics-111-se-third-st",
+   "name": "APE Aquaponics",
+   "address": "111 SE Third St",
+   "date": "2026-12-04",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://vanderburghhealth.org/wp-content/uploads/2026/12/Media-report-Nov.-29-Dec.-5-2026-all.pdf",
+   "findings": []
+  },
+  {
+   "id": "covert-una-pizza-2950-covert-ave/2026-12-03",
+   "place_id": "covert-una-pizza-2950-covert-ave",
+   "name": "Covert Una Pizza",
+   "address": "2950 Covert Ave",
+   "date": "2026-12-03",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://vanderburghhealth.org/wp-content/uploads/2026/12/Media-report-Nov.-29-Dec.-5-2026-all.pdf",
+   "findings": [
+    {
+     "text": "Priority foundation item",
+     "code": "Pf",
+     "note": "Observed establishment does not have an in date certified food handler.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "firefly-12252-n-hwy-41/2026-11-30",
+   "place_id": "firefly-12252-n-hwy-41",
+   "name": "Firefly",
+   "address": "12252 N HWY 41",
+   "date": "2026-11-30",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://vanderburghhealth.org/wp-content/uploads/2026/12/Media-report-Nov.-29-Dec.-5-2026-all.pdf",
+   "findings": [
+    {
+     "text": "Priority foundation item",
+     "code": "Pf",
+     "note": "Observed establishment does not have a certified food handler.",
+     "serious": false
+    },
+    {
+     "text": "Core item",
+     "code": "C",
+     "note": "Observed rodent activity under drink station in establishment",
+     "serious": false
+    }
+   ]
+  }
+ ],
  "fairfax-county": [
   {
    "id": "3769376",
@@ -1390,6 +1463,110 @@
    "score": "",
    "order": "1778622142000",
    "link": "https://www.fairfaxcounty.gov/gispub2/rest/services/Health/PermittedFoodEstablishments/FeatureServer/1/query?where=INSPECTIONID=%274076401%27&outFields=*&f=pjson",
+   "findings": []
+  }
+ ],
+ "farmington-valley-ct": [
+  {
+   "id": "avon-avon-indian-grill-320-w-main-st/2026-12-17",
+   "place_id": "avon-avon-indian-grill-320-w-main-st",
+   "name": "Avon Indian Grill",
+   "address": "320 W Main St",
+   "date": "2026-12-17",
+   "result": "A",
+   "kind": "",
+   "city": "Avon",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://fvhd.org/environmental-health/food/food-ratings/avon/",
+   "findings": []
+  },
+  {
+   "id": "avon-avon-indian-grill-320-w-main-st/2026-07-30",
+   "place_id": "avon-avon-indian-grill-320-w-main-st",
+   "name": "Avon Indian Grill",
+   "address": "320 W Main St",
+   "date": "2026-07-30",
+   "result": "B",
+   "kind": "",
+   "city": "Avon",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://fvhd.org/environmental-health/food/food-ratings/avon/",
+   "findings": []
+  },
+  {
+   "id": "avon-avon-indian-grill-320-w-main-st/2026-01-14",
+   "place_id": "avon-avon-indian-grill-320-w-main-st",
+   "name": "Avon Indian Grill",
+   "address": "320 W Main St",
+   "date": "2026-01-14",
+   "result": "A",
+   "kind": "",
+   "city": "Avon",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://fvhd.org/environmental-health/food/food-ratings/avon/",
+   "findings": []
+  },
+  {
+   "id": "farmington-farmington-sports-arena-main-kitchen-11-executive-dr/2026-06-18",
+   "place_id": "farmington-farmington-sports-arena-main-kitchen-11-executive-dr",
+   "name": "Farmington Sports Arena - Main Kitchen",
+   "address": "11 Executive Dr",
+   "date": "2026-06-18",
+   "result": "A",
+   "kind": "",
+   "city": "Farmington",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://fvhd.org/environmental-health/food/food-ratings/farmington/",
+   "findings": []
+  },
+  {
+   "id": "farmington-farmington-sports-arena-outdoor-concession-11-executive-dr/2026-06-18",
+   "place_id": "farmington-farmington-sports-arena-outdoor-concession-11-executive-dr",
+   "name": "Farmington Sports Arena - Outdoor Concession",
+   "address": "11 Executive Dr",
+   "date": "2026-06-18",
+   "result": "A",
+   "kind": "",
+   "city": "Farmington",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://fvhd.org/environmental-health/food/food-ratings/farmington/",
+   "findings": []
+  },
+  {
+   "id": "farmington-farmington-sports-arena-skybar-11-executive-dr/2026-06-18",
+   "place_id": "farmington-farmington-sports-arena-skybar-11-executive-dr",
+   "name": "Farmington Sports Arena - Skybar",
+   "address": "11 Executive Dr",
+   "date": "2026-06-18",
+   "result": "A",
+   "kind": "",
+   "city": "Farmington",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://fvhd.org/environmental-health/food/food-ratings/farmington/",
    "findings": []
   }
  ],
@@ -2925,6 +3102,97 @@
    "findings": []
   }
  ],
+ "madison": [
+  {
+   "id": "3809893",
+   "place_id": "LICFDD-2023-00772",
+   "name": "A8 China",
+   "address": "608 University AVE",
+   "date": "2026-08-25",
+   "result": "No Reinspection Required",
+   "kind": "Re-Inspection",
+   "city": "Madison",
+   "zip": "53715",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3809893",
+   "link": "https://publichealthmdc.com/HealthInspections/",
+   "findings": [
+    {
+     "text": "GOOD REPAIR - EQUIPMENT - Not Corrected",
+     "code": "WFC 4-501.11",
+     "note": "Chest freezer in basement has a broken, warped lid.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "3834340",
+   "place_id": "LICFDD-2024-00207",
+   "name": "Antlers Tavern",
+   "address": "2202 W Broadway",
+   "date": "2026-09-18",
+   "result": "No Reinspection Required",
+   "kind": "Re-Inspection",
+   "city": "Madison",
+   "zip": "53713",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3834340",
+   "link": "https://publichealthmdc.com/HealthInspections/",
+   "findings": []
+  },
+  {
+   "id": "3835174",
+   "place_id": "LICFDD-2024-00207",
+   "name": "Antlers Tavern",
+   "address": "2202 W Broadway",
+   "date": "2026-09-08",
+   "result": "Reinspection Required",
+   "kind": "Routine Inspection",
+   "city": "Madison",
+   "zip": "53713",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3835174",
+   "link": "https://publichealthmdc.com/HealthInspections/",
+   "findings": [
+    {
+     "text": "AIR GAP - DRAIN",
+     "code": "WFC 5-402.11",
+     "note": "The bar ice machine and large ice machine in rear room do not have proper air gaps between the drain and the sewage system.",
+     "serious": false
+    },
+    {
+     "text": "BACKFLOW PREVENTOR",
+     "code": "WFC 5-202.14",
+     "note": "Backflow preventer is missing on mop sink.",
+     "serious": false
+    },
+    {
+     "text": "CLEAN - FREQUENCY/CONTAMINATION",
+     "code": "WFC 4-602.11",
+     "note": "Pizza oven trays used with TCS food not cleaned at least every 4 hours or after being used. Action taken: Discussed importance of wash, rinse, sanitize cycle with operator. Operator made aware that all equipment and utensils in contact with TCS foods need to be be washed, rinsed, and sanitized at least once every 4 hours or when done with use.",
+     "serious": true
+    },
+    {
+     "text": "GOOD REPAIR - EQUIPMENT",
+     "code": "WFC 4-501.11, WFC 4-204.117",
+     "note": "Beer walk in cooler ambient air tempeture indicating 63F. No TCS food products are stored in this cooler. Low temp dish machine in bar is in disrepair. Unit does not have automatic sanitizing dispenser. Dish machine observed at 0ppm chlorine, and will not drain properly. Action taken: Operator to use 3 compartment sink to wash, rinse, and sanitize dishware until unit can be replaced or unit must be removed if only utilizing 3 compartment sink for ware washing. Repeat violation.",
+     "serious": false
+    },
+    {
+     "text": "PHYSICAL FACILITY - GOOD REPAIR",
+     "code": "WFC 6-501.11",
+     "note": "Several ceiling tiles in the back room are missing or in disrepair.",
+     "serious": false
+    }
+   ]
+  }
+ ],
  "maricopa-county": [
   {
    "id": "FD-00003-INSP-110463-2026",
@@ -4106,6 +4374,59 @@
    "score": "65",
    "order": "",
    "link": "https://services5.arcgis.com/iTkvnIp1V0G8Aliu/arcgis/rest/services/Inspections_Geocoded/FeatureServer/0/query?where=ObjectID=654&outFields=*&f=html",
+   "findings": []
+  }
+ ],
+ "monmouth-county": [
+  {
+   "id": "2850",
+   "place_id": "local-130-seafood-1305-memorial-dr-asbury-park",
+   "name": "Local 130 Seafood",
+   "address": "1305 Memorial Dr",
+   "date": "2026-03-10",
+   "result": "Satisfactory",
+   "kind": "",
+   "city": "Asbury Park",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://mcapps.co.monmouth.nj.us/HealthDept/SansReports/2850/report.pdf",
+   "findings": []
+  },
+  {
+   "id": "4002",
+   "place_id": "annie-s-cafe-at-atlantic-club-325-maple-ave-red-bank",
+   "name": "Annie's Cafe At Atlantic Club",
+   "address": "325 Maple Ave",
+   "date": "2026-05-20",
+   "result": "Incomplete",
+   "kind": "",
+   "city": "Red Bank",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://mcapps.co.monmouth.nj.us/HealthDept/SansReports/4002/report.pdf",
+   "findings": []
+  },
+  {
+   "id": "4295",
+   "place_id": "hot-bagels-brooklyns-finest-368-broad-st-red-bank",
+   "name": "Hot Bagels Brooklyns Finest",
+   "address": "368 Broad St",
+   "date": "2026-05-13",
+   "result": "Conditionally Satisfactory",
+   "kind": "",
+   "city": "Red Bank",
+   "zip": "",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://mcapps.co.monmouth.nj.us/HealthDept/SansReports/4295/report.pdf",
    "findings": []
   }
  ],
@@ -6932,6 +7253,110 @@
      "serious": false
     }
    ]
+  }
+ ],
+ "mahoning-county": [
+  {
+   "id": "473db40c-2f22-4378-bd69-7d6da9731585",
+   "place_id": "frf-387",
+   "name": "SCHOOL - LOWELLVILLE SCHOOL K-12",
+   "address": "52 ROCKET PLACE",
+   "date": "2026-11-16",
+   "result": "No overall result given",
+   "kind": "Complaint",
+   "city": "LOWELLVILLE",
+   "zip": "44436",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.yourfoodsafety.com/mahoning/",
+   "findings": []
+  },
+  {
+   "id": "d3dba552-5de0-4811-922d-665587be00bf",
+   "place_id": "frf-2532",
+   "name": "13573 STRUTHERS DAIRY QUEEN",
+   "address": "928 YOUNGSTOWN-POLAND ROAD",
+   "date": "2026-11-16",
+   "result": "No overall result given",
+   "kind": "Standard",
+   "city": "STRUTHERS",
+   "zip": "44471",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.yourfoodsafety.com/mahoning/",
+   "findings": [
+    {
+     "text": "Equipment - cutting or piercing parts of can opener not maintained.",
+     "code": "3717-1-04.4(A)",
+     "note": "OBSERVED CAN OPENER HAD AN ACCUMULATION OF DEBRIS. CAN OPENER BLADE SHOULD BE CLEANED OR REPLACED TO PREVENT ANY RISK OF CONTAMINATION.",
+     "serious": false
+    },
+    {
+     "text": "Nonfood-contact surfaces - materials.",
+     "code": "3717-1-04.0(I)",
+     "note": "ICE BUILD UP OBSERVED INSIDE REACH-IN FREEZER. UNIT SHOULD BE DEFROSTED/SERVICED TO ELIMINATE BUILD UP",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "greene-county-oh": [
+  {
+   "id": "248154a5-4a21-4bc0-99d0-01bfb9f45557",
+   "place_id": "frf-1150",
+   "name": "1375 NORTH FAIRFIELD, INC./EL TORO",
+   "address": "1375 N. FAIRFIELD ROAD",
+   "date": "2026-08-31",
+   "result": "No overall result given",
+   "kind": "Standard",
+   "city": "BEAVERCREEK",
+   "zip": "45432",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.yourfoodsafety.com/greene/",
+   "findings": [
+    {
+     "text": "Handwashing aids and devices - use restrictions.",
+     "code": "3717-1-06.2(D)",
+     "note": "Observed the hand sink near the three bay sink was blocked. In order to properly wash your hands when needed, ensure that the hand sink is only used to wash your hands and nothing is stored in the sink or blocking it.",
+     "serious": false
+    },
+    {
+     "text": "Equipment Food Contact Surfaces and Utensils: Clean to Sight and Touch",
+     "code": "3717-1-04.5(A)",
+     "note": "Observed knives on the wall hanger to have food debris on them. In order to reduce the risk of contamination, ensure that all working utensils are cleaned after using them. PIC took them and washed them.",
+     "serious": true
+    },
+    {
+     "text": "Ready-to-eat, time/temperature controlled for safety food - date marking.",
+     "code": "3717-1-03.4(G)",
+     "note": "Observed several items in the walk in fridge not properly date marked. In order to reduce the risk of a foodborne illness, ensure that all items are properly date marked. PIC date marked the items.",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "a96935a1-d57c-44c0-bd4d-40fde6882469",
+   "place_id": "fsm-303",
+   "name": "YOUR AVERAGE WEINER",
+   "address": "4239 SHAWNEE TRL",
+   "date": "2026-06-17",
+   "result": "No overall result given",
+   "kind": "Standard",
+   "city": "JAMESTOWN",
+   "zip": "45335",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.yourfoodsafety.com/greene/",
+   "findings": []
   }
  ]
 }
