@@ -7,6 +7,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.parse import parse_qs
 
+import lxml.html
 import pytest
 
 from nm_health.agencies import cdp, cdp_counties, collect, kentucky, north_carolina, salt_lake_county
@@ -62,6 +63,12 @@ def site(monkeypatch: pytest.MonkeyPatch, reply: Callable[[str, Form], Page]) ->
 def saved(saver: collect.Saver, name: str) -> list[collect.Row]:
     """The rows saved under this name."""
     return list(collect.saved_rows(saver.folder, name))
+
+
+def test_control_characters_dropped() -> None:
+    """An invisible control character in a note, raw or written as a reference, doesn't stop the reading."""
+    cell = lxml.html.fragment_fromstring("<div>Clean<br>the\x0bhood.&#7; Now<br>and \x02again</div>")
+    assert lines(cell) == ["Clean", "the hood. Now", "and again"]
 
 
 def test_page_reads_table_under_wide_heading() -> None:

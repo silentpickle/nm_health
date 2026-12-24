@@ -2,6 +2,7 @@
 """Sites where every page is one big form, and every button sends the whole page back (ASP.NET Web Forms)."""
 
 import json
+import re
 import time
 import urllib.request
 from collections.abc import Callable, Mapping
@@ -17,6 +18,7 @@ from nm_health.agencies.collect import TRUST, Row, Saver, SourceError, patiently
 from nm_health.feed import today_utc
 
 LINE_BREAK = "\u2028"
+CONTROLS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")  # invisible, sometimes pasted into a note; lxml won't write them
 Form = Mapping[str, str]
 
 
@@ -27,8 +29,8 @@ class WrongPageError(ConnectionError):
 def lines(cell: HtmlElement) -> list[str]:
     """The lines the cell prints, without the blank ones."""
     for line_break in cell.iter("br"):
-        line_break.tail = LINE_BREAK + (line_break.tail or "")
-    printed = (" ".join(line.split()) for line in cell.text_content().split(LINE_BREAK))
+        line_break.tail = LINE_BREAK + CONTROLS.sub(" ", line_break.tail or "")
+    printed = (" ".join(line.split()) for line in CONTROLS.sub(" ", cell.text_content()).split(LINE_BREAK))
     return [line for line in printed if line]
 
 
