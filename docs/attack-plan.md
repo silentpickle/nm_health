@@ -134,7 +134,7 @@ vendor once could open more places than building any single reader.
 | **Oklahoma** | [Tulsa](https://ok.healthinspections.us/tulsa/) | Reader written, downloading | F |
 |  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Reader written, downloading | H. Current to November 2026. One search per county, then every place opened: there is no search by date. |
 | **Oregon** | [Whole state, including Portland](https://inspections.myhealthdepartment.com/oregon) | Ask | MyHealthDepartment |
-| **Pennsylvania** | [Whole state except places with their own program](https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx) | Build | D. Reader written, downloading. Marks each inspection In or Out of compliance. |
+| **Pennsylvania** | [Whole state except places with their own program](https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 47,448 inspections in 12 months, each In or Out of compliance. |
 |  | [Philadelphia; Montgomery County](https://philadelphia-pa.healthinspections.us/philadelphia/) | Reader written, downloading | F. Bucks County's site has nothing since March 2026: ask the county where it went. |
 |  | Pittsburgh | Loaded | A |
 | **Rhode Island** | [Whole state](https://ri.healthinspections.us/) | Loaded | H. An open feed, newest first, five places a call. Gives violations but no pass or fail, so none is shown. |
