@@ -7,9 +7,9 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **31 states already have something loaded**, six of them whole: Delaware, Florida, Mississippi, Rhode Island,
-  South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
-- **9 more, counting DC, can be built today** with nobody's permission: Arkansas, Connecticut, DC, Indiana, Montana,
+- **32 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
+  Rhode Island, South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
+- **8 more, counting DC, can be built today** with nobody's permission: Connecticut, DC, Indiana, Montana,
   New Jersey, Oklahoma, Utah and Wisconsin.
 - **Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
@@ -57,7 +57,7 @@ vendor once could open more places than building any single reader.
 | **Arizona** | [Tucson (Pima County)](https://healthinspect.pima.gov/Portal/) | Loaded | B. Ratings from Excellent to Fail, with inspector comments. Closures aren't shown. |
 |  | [Phoenix (Maricopa County)](https://envapp.maricopa.gov/EnvironmentalHealth/FoodInspections) | Reader written, downloading | H. Search by zip finds about 26,000 food permits; each has a plain page. Leave alone the map layer (any use accepts its terms) and the weekly report (a CAPTCHA). |
 |  | [Pinal County](https://www.pinal.gov/885/Food-Safety-Program) | Ask | Blocks scripts |
-| **Arkansas** | [Whole state](https://foodserviceprod.adh.arkansas.gov/Web/inspection/publicinspectionsearch.aspx) | Build | D. Reader written, downloading. What was found, with no overall result. |
+| **Arkansas** | [Whole state](https://foodserviceprod.adh.arkansas.gov/Web/inspection/publicinspectionsearch.aspx) | Loaded | D. 34,934 inspections in 12 months. What was found, with no overall result. |
 | **California** | Los Angeles, San Francisco, Santa Clara, Sacramento, Alameda and Marin counties | Loaded | A |
 |  | [San Diego, San Bernardino, Fresno](https://www.sdfoodinfo.org/restaurants/list_restaurants.html) | Test | H. All three open without a block. Check that dates and violations can be read. |
 |  | [Orange, Riverside, Contra Costa](https://inspections.myhealthdepartment.com/orange-county) | Ask | Orange is on MyHealthDepartment; the other two block scripts. |
