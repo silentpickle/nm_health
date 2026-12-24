@@ -1,0 +1,38 @@
+{
+ "places.json": {
+  "started": "20261224T030000",
+  "since": "2025-12-24",
+  "places": {
+   "412AA87741EF551086258B25007752A9": {
+    "Place": "412AA87741EF551086258B25007752A9",
+    "Name": "McDonald's 2111 (Prospect) - McDonald's 1901 Prospect",
+    "Street": "1901 Prospect Ave",
+    "City": "Helena",
+    "Zip": "59601",
+    "Stamp": "20261224T030000"
+   }
+  }
+ },
+ "inspection-368C29044D6B18B986258ECE008257B1.json": [
+  {
+   "Inspection": "368C29044D6B18B986258ECE008257B1",
+   "Kind": "Routine",
+   "Date": "2026-12-15",
+   "Place": "412AA87741EF551086258B25007752A9",
+   "Findings": [
+    {
+     "text": "Direct hand contact when handling ready-to-eat foods.",
+     "code": "3-301.11",
+     "note": "Observed an employee bag/box fries using the scoop. Gloves were not worn and it was observed that fries touched the person's hands during scooping. Observed an employee pick up a box of fries and thumb was in contact with fries. Box of fries was placed into a bag for an order. Direct hand contact with ready to eat food is not allowed. Employees must either wash hands and put on gloves to bag/box fries and to put open fry containers into bags or boxes for orders or utensils that do not allow contact between hands and food product must be used. One option is to use single use gloves on a tear away tab which, if used correctly, can be used without a hand wash step and in place of a utensil since there is no hand contact with the glove during installation.",
+     "serious": true
+    },
+    {
+     "text": "Handwashing not done when required.",
+     "code": "2-301.14",
+     "note": "Observed one employee who was working the fryer use a gloved hand to handle either raw chicken or fish to put in fryer basket, then put the basket down with gloved hand, then discarded glove. Hands were not washed. Employee who was working the grill side, and not wearing gloves, came and touched same fryer basket handle in order to shake up the product in the basket, then put on clear gloves to get a tray from the hot cabinet to stage it for beef product, then discarded gloves, then touched tray again to move it to a new position. Product was loaded to this tray and placed into hot hold cabinet. Employees making ready to eat sandwiches were observed touching the same trays in order to pull meats for sandwiches. This is a change in station from the fryer/grill side where raw meats are handled (gloves are discarded after handling raw meat but hands are not washed consistently every time after handling raw chicken, fish, burgers, sausage), after cross contamination of raw meat juice to hand, to a clean surface at the ready to eat station. Hands must be washed when changing stations. Designate the fryer/grill side as a station and implement policy and training that hands must be washed when leaving this station and before touching clean surfaces, equipment, or ready to eat foods. OR Eliminate the crossover between a raw meat handling station and the ready to eat food handling area. This would mean develop a different procedure/equipment to get cooked product to the hot holding cabinet that is in the RTE station, rather than having employee who handle raw meats without subsequent hand washing sharing hand contact surfaces with employees who are assembling ready to eat food. Also observed an employee working fryer/grill cross to RTE station to pull trays out on hot cabinet (probably to inventory cooked product). At another time an employee went from the fryer/grill side to stock buns on the RTE side. Hands were not washed either time. Observed employees working fryer/grill side handle raw burgers and chicken, discard gloves, but not wash hands. Sometimes hands were washed and multiple employees were observed washing hands during inspection. At times observed employees who were working the fryer/grill to wash hands upon leaving their station and going to other parts of the store. At other times same employees did not wash hands upon going to other parts of the store. One employee was observed to stock buns and no hand wash was observed when leaving the station. Another time and employee was observed to be either loading trays of hot product or checking inventory of hot product on the far side of sandwich assembly line, no hand wash observed. Employees must either wash hands immediately after handling raw meats, every time, or employees working the fryer and grill stations must not leave their stations without an immediately hand wash and there must be no shared hand contact surfaces (ie trays) between employees working in a station where raw meat is handled and any other area of the store, particularly area where ready to eat food is handled. Observed several different employees put gloves on and bag/box French fries. Fries often contact hands during packaging and fries coming in contact with gloved hands was observed. Also observed an employee pick up a box of fries, with thumb in contact with fries, to put boxed fries into a bag for an order. Employee did not wash hands prior to touching fries and had been performing other tasks in front of house.",
+     "serious": true
+    }
+   ]
+  }
+ ]
+}

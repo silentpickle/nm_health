@@ -35,6 +35,7 @@ QUERY_DATE = "%m/%d/%Y"
 PRINTED_DATE = "%d %B, %Y"
 NAME_CHARS = 16
 FOOD = "[fld_Program] CONTAINS kw_Food"
+UNIT = re.compile(r"(\S)(Unit \S)")  # the site prints "1 Main StUnit 2"
 FOUND = re.compile(r"(\d+) documents? found")
 PLACE_LINK = "RestrictToCategory="
 INSPECTION_LINK = "pUNID="
@@ -126,7 +127,7 @@ class Site:
             id=row["Inspection"],
             place_id=row["Place"],
             name=place["Name"],
-            address=place["Street"],
+            address=UNIT.sub(r"\1 \2", place["Street"]),
             city=place["City"],
             zip=place["Zip"],
             date=row["Date"],

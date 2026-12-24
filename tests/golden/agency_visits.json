@@ -1,4 +1,105 @@
 {
+ "alabama": [
+  {
+   "id": "sweetland-ice-cream-shop-124-s-eufaula-ave-eufaula/2026-11-17",
+   "place_id": "sweetland-ice-cream-shop-124-s-eufaula-ave-eufaula",
+   "name": "Sweetland Ice Cream Shop",
+   "address": "124 S. Eufaula Ave",
+   "date": "2026-11-17",
+   "result": "Follow-up inspection required within 60 days",
+   "kind": "",
+   "city": "Eufaula",
+   "zip": "36027",
+   "lat": null,
+   "lng": null,
+   "score": "82",
+   "order": "",
+   "link": "https://foodscores.state.al.us/",
+   "findings": []
+  },
+  {
+   "id": "tienda-tikal-restaurant-1703-gault-ave-ne-fort-payne/2026-07-22",
+   "place_id": "tienda-tikal-restaurant-1703-gault-ave-ne-fort-payne",
+   "name": "TIENDA TIKAL RESTAURANT",
+   "address": "1703 Gault Ave NE",
+   "date": "2026-07-22",
+   "result": "Follow-up and reinspection required within 48 hours",
+   "kind": "",
+   "city": "FORT PAYNE",
+   "zip": "35967",
+   "lat": null,
+   "lng": null,
+   "score": "63",
+   "order": "",
+   "link": "https://foodscores.state.al.us/",
+   "findings": []
+  },
+  {
+   "id": "mapco-5155-41425-alabama-hwy-75-227-geraldine/2026-10-16",
+   "place_id": "mapco-5155-41425-alabama-hwy-75-227-geraldine",
+   "name": "MAPCO #5155",
+   "address": "41425 ALABAMA HWY 75 & 227",
+   "date": "2026-10-16",
+   "result": "Satisfactory compliance",
+   "kind": "",
+   "city": "GERALDINE",
+   "zip": "35974",
+   "lat": null,
+   "lng": null,
+   "score": "87",
+   "order": "",
+   "link": "https://foodscores.state.al.us/",
+   "findings": []
+  },
+  {
+   "id": "hawaii-777-mobile-food-unit-211-taylor-road-se-madison/closing/2026-12-18",
+   "place_id": "hawaii-777-mobile-food-unit-211-taylor-road-se-madison",
+   "name": "Hawaii 777 (mobile food unit)",
+   "address": "211 Taylor Road SE",
+   "date": "2026-12-18",
+   "result": "Establishment closing",
+   "kind": "Closing",
+   "city": "Madison",
+   "zip": "35763",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.alabamapublichealth.gov/foodsafety/closings.html",
+   "findings": [
+    {
+     "text": "Purpose: Complete lack of hot water",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "mapco-5155-41425-alabama-hwy-75-227-geraldine/closing/2026-12-18",
+   "place_id": "mapco-5155-41425-alabama-hwy-75-227-geraldine",
+   "name": "MAPCO #5155",
+   "address": "41425 ALABAMA HWY 75 & 227",
+   "date": "2026-12-18",
+   "result": "Establishment closing",
+   "kind": "Closing",
+   "city": "GERALDINE",
+   "zip": "35974",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.alabamapublichealth.gov/foodsafety/closings.html",
+   "findings": [
+    {
+     "text": "Purpose: Sewage backup into the kitchen and outside",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  }
+ ],
  "alameda-county": [
   {
    "id": "FA0309253/2026-02-18/111/Y",
@@ -1588,6 +1689,304 @@
    ]
   }
  ],
+ "kansas-city": [
+  {
+   "id": "677F3532ADCE065C86258ED60071841F",
+   "place_id": "959B941251FFABF28625860E0052681A",
+   "name": "The Ship",
+   "address": "1221 Union",
+   "date": "2026-12-23",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Kansas City",
+   "zip": "64101",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.inspectionsonline.us/mo/usakansascity/inspect.nsf/(ag_dspPubDetail)?OpenAgent&pUNID=677F3532ADCE065C86258ED60071841F",
+   "findings": [
+    {
+     "text": "Using a Handwashing Sink - A handwashing sink is not maintained so that it is accessible at all times for employee use; is being used for purposes other than handwashing or is not being used in accordance with manufacturer's instructions",
+     "code": "5-205.11",
+     "note": "Observed a chemical spray bottle to be stored in handwashing sink not allowing it o be accessible at all times for employee use. Person in charge removed spray bottle from sink at time of inspection.",
+     "serious": true
+    },
+    {
+     "text": "Food is not stored as required by the Food Code",
+     "code": "3-305.11",
+     "note": "Observed 3 boxes of beer to be stored on ground in bar-dry-storage-area. Person in charge placed boxes 6 inches off ground at time of inspection. Observed a crate of dishes to be stored on ground in bar area. Person in charge placed crate 6 inches off of ground at time of inspection.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "clay-county-mo": [
+  {
+   "id": "DBAC948FC9EB30B986258E660070FD20",
+   "place_id": "601F99049A2A1C30862584A4006B4DB9",
+   "name": "HARRAH'S - GORDAN RAMSAY STEAK",
+   "address": "1 RIVERBOAT DR",
+   "date": "2026-09-02",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "NORTH KANSAS CITY",
+   "zip": "64116",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.inspectionsonline.us/mo/clayliberty/inspect.nsf/(ag_dspPubDetail)?OpenAgent&pUNID=DBAC948FC9EB30B986258E660070FD20",
+   "findings": [
+    {
+     "text": "Food Contact Clean to Sight and Touch - Equipment food-contact surfaces and utensils are not clean to sight and touch.",
+     "code": "4-601.11",
+     "note": "Observed ice wands on shelf in meat walk-in cooler. Person in charge placed ice wands in container to prevent from contamination.",
+     "serious": true
+    },
+    {
+     "text": "Manual Warewashing Equipment, Wash Solution Temperature - Manual wash temperature maintained less than 110F, or below the temperature specified on the cleaning agent manufacturer's label instructions.",
+     "code": "4-501.19",
+     "note": "High temperature wash cycle at 122'F. No change in Thermolabel color after 3 times through dish machine. All dishes will be washed at main kitchen dish washer till dish machine wash is reading 160'F. Main dish machine was inspected early in the day and tested properly.",
+     "serious": false
+    },
+    {
+     "text": "Reheating for Hot Holding - Time/temperature control for safety (TCS) food or ready-to-eat commercially processed and packaged food was not reheated for hot holding in accordance with the Food Code.",
+     "code": "3-403.11",
+     "note": "Observed crab cakes (87.5'F) and bacon (80.5'F) reheating in C5 Hot box. Person in charge had employee reheat items in oven.",
+     "serious": true
+    }
+   ]
+  }
+ ],
+ "weber-morgan-ut": [
+  {
+   "id": "030D5FF788D4345087258DE800703C78",
+   "place_id": "8214F345576BEE298625896000589817",
+   "name": "BETO'S MEXICAN FOOD",
+   "address": "2220 N. Hwy 89",
+   "date": "2026-04-29",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Harrisville",
+   "zip": "84404",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.inspectionsonline.us/ut/weberogden/inspect.nsf/(ag_dspPubDetail)?OpenAgent&pUNID=030D5FF788D4345087258DE800703C78",
+   "findings": [
+    {
+     "text": "FOOD shall be protected from cross contamination by (except when combined as ingredients), separating types of raw animal FOODS from each other such as beef, FISH, lamb, pork, and POULTRY during storage, preparation, holding, and display by: (a) Using separate EQUIPMENT for each type, or (b) Arranging each type of FOOD in EQUIPMENT so that cross contamination of one type with another is prevented, and (c) Preparing each type of FOOD at different times or in separate areas.",
+     "code": "3-302.11(A)(2)",
+     "note": "Raw eggs were observed stored on buckets containing lettuce and salsa.",
+     "serious": true
+    },
+    {
+     "text": "EQUIPMENT FOOD-CONTACT SURFACES and UTENSILS shall be clean to sight and touch.",
+     "code": "4-601.11(A)",
+     "note": "Dirty knives, peelers, wire cutter were observed stored on shelves.",
+     "serious": true
+    },
+    {
+     "text": "TIME/TEMPERATURE CONTROL FOR SAFETY FOOD shall be maintained: (1) At 57 C (135 F) or above, except that roasts cooked to a temperature and for a time specified in 3-401.11(B) or reheated as specified in 3-403.11(E) may be held at a temperature of 54 C (130 F) or above.",
+     "code": "3-501.16(A)(1)",
+     "note": "Refried beans were observed outside of warmer at 125 F, hot holding unit for potatoes was turned off and potatoes were at 80 F",
+     "serious": true
+    },
+    {
+     "text": "Eating, Drinking, or Using Tobacco. An EMPLOYEE shall eat, drink, or use any form of tobacco only in designated areas where the contamination of exposed FOOD; clean EQUIPMENT, UTENSILS, and LINENS; unwrapped SINGLE-SERVICE and SINGLE-USE ARTICLES; or other items needing protection can not result.",
+     "code": "2-401.11(A)",
+     "note": "Bowl with spoon that employee was eating from was in food preparation area.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "missoula-county": [
+  {
+   "id": "2C8DE3019A2734E887258ED6006BF0AC",
+   "place_id": "C109DB20298B396987257E0A0057CE2A",
+   "name": "KOBE SEAFOOD AND STEAKHOUSE",
+   "address": "3331 N RESERVE",
+   "date": "2026-12-23",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "MISSOULA",
+   "zip": "59808",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.inspectionsonline.us/mt/missoulamissoula/inspect.nsf/(ag_dspPubDetail)?OpenAgent&pUNID=2C8DE3019A2734E887258ED6006BF0AC",
+   "findings": [
+    {
+     "text": "Premises not maintained clean.",
+     "code": "37.110.363 (1)",
+     "note": "Today the establishment has food debris and grime build up in hard to reach areas (under shelves in dry storage, food debris and grime underneath the grill). Ensure all floors are free of food litter and grease. Correct within 2 weeks by conducting a large deep clean of the establishment. Correct within 2 weeks by re-educating staff on cleaning under all equipment daily. Correct within 2 weeks by adding the cleaning of these spaces onto the regular cleaning schedule.",
+     "serious": false
+    },
+    {
+     "text": "Mops not dried in a position that prevents soiling walls, equipment or supplies.",
+     "code": "6-501.16",
+     "note": "Today the mops were placed in the mop bucket to dry. Ensure mops are hung up to dry to prevent the growth of mold. Correct within 7 days by re-educating staff on hanging mops up to dry and provide hooks to make this possible.",
+     "serious": false
+    },
+    {
+     "text": "Food not protected from contamination.",
+     "code": "37.110.330 (1)",
+     "note": "Today in the walk-in freezer there is a lot of ice build up coming off of the unit. Ice is dripping onto boxes of food. Although there is a pan placed under the unit, the protection is not sufficient. This is a repeat violation from previous inspections. The current method for preventing contamination is not working. Correct within 3 weeks by having this unit serviced and/or replaced to meet the above requirements OR have someone come out continuously to scrape ice and maintain the walk-in freezer free of ice build up.",
+     "serious": true
+    },
+    {
+     "text": "Handwashing not done when required.",
+     "code": "2-301.14",
+     "note": "Today staff was observed rinsing their gloved hands in the prep sink. Ensure staff wash their hands in a designated handwashing sink as required above. Correct today by re-educating staff on washing hands frequently.",
+     "serious": true
+    }
+   ]
+  }
+ ],
+ "gallatin-county": [
+  {
+   "id": "EAB5EB862D3621DA86258E1B006A9EE3",
+   "place_id": "FBD16CEA0E30FC0686258C5A007B4984",
+   "name": "VIP Barber & Whiskey Lounge",
+   "address": "11 W Main St Unit 103",
+   "date": "2026-06-19",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Belgrade",
+   "zip": "59714",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.inspectionsonline.us/mt/gallatinbozeman/inspect.nsf/(ag_dspPubDetail)?OpenAgent&pUNID=EAB5EB862D3621DA86258E1B006A9EE3",
+   "findings": [
+    {
+     "text": "Medicines improperly labeled or stored.",
+     "code": "7-207.11",
+     "note": "Observed medications for sale above food items for sale in the small retail space. Informed the person in charge that medications should not be stored above food items. Provide verification that the shelf has been rearranged to the email in this report within 3-days.",
+     "serious": true
+    }
+   ]
+  }
+ ],
+ "flathead-county": [
+  {
+   "id": "AA5634128AAC646087258ED60072C506",
+   "place_id": "21AE0A9287F33A8286258BB20054D0A3",
+   "name": "New Hokkaido Kalispell Inc - Retail Food",
+   "address": "110 Hutton Ranch Rd Unit 101",
+   "date": "2026-12-23",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Kalispell",
+   "zip": "59901",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.inspectionsonline.us/mt/flatheadkalispell/inspect.nsf/(ag_dspPubDetail)?OpenAgent&pUNID=AA5634128AAC646087258ED60072C506",
+   "findings": [
+    {
+     "text": "(A) Equipment food-contact surfaces not clean to sight or touch.",
+     "code": "4-601.11",
+     "note": "Deli meat slicer is visibly dirty on the blade guard near the blade - slicer not in use",
+     "serious": true
+    },
+    {
+     "text": "(All) Handwashing not done when required.",
+     "code": "2-301.14",
+     "note": "Observed staff handling phones with gloves and then not changing gloves before working with food and dishes",
+     "serious": true
+    },
+    {
+     "text": "(A-E) TCS foods not thawed by approved methods.",
+     "code": "3-501.13",
+     "note": "Fish not removed from vacuum packaging before thawing under refrigeration - vacuum seal mist be broken when thawing in refrigeration;",
+     "serious": false
+    },
+    {
+     "text": "(B & C) Inadequate tracking/marking of PHF/TCS food when using time alone as a safety control.",
+     "code": "3-501.19",
+     "note": "Cooked noodles sitting out on counter without time tracking",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "lewis-and-clark-county": [
+  {
+   "id": "368C29044D6B18B986258ECE008257B1",
+   "place_id": "412AA87741EF551086258B25007752A9",
+   "name": "McDonald's 2111 (Prospect) - McDonald's 1901 Prospect",
+   "address": "1901 Prospect Ave",
+   "date": "2026-12-15",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "Helena",
+   "zip": "59601",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.inspectionsonline.us/mt/lewisandclarkhelena/inspect.nsf/(ag_dspPubDetail)?OpenAgent&pUNID=368C29044D6B18B986258ECE008257B1",
+   "findings": [
+    {
+     "text": "Direct hand contact when handling ready-to-eat foods.",
+     "code": "3-301.11",
+     "note": "Observed an employee bag/box fries using the scoop. Gloves were not worn and it was observed that fries touched the person's hands during scooping. Observed an employee pick up a box of fries and thumb was in contact with fries. Box of fries was placed into a bag for an order. Direct hand contact with ready to eat food is not allowed. Employees must either wash hands and put on gloves to bag/box fries and to put open fry containers into bags or boxes for orders or utensils that do not allow contact between hands and food product must be used. One option is to use single use gloves on a tear away tab which, if used correctly, can be used without a hand wash step and in place of a utensil since there is no hand contact with the glove during installation.",
+     "serious": true
+    },
+    {
+     "text": "Handwashing not done when required.",
+     "code": "2-301.14",
+     "note": "Observed one employee who was working the fryer use a gloved hand to handle either raw chicken or fish to put in fryer basket, then put the basket down with gloved hand, then discarded glove. Hands were not washed. Employee who was working the grill side, and not wearing gloves, came and touched same fryer basket handle in order to shake up the product in the basket, then put on clear gloves to get a tray from the hot cabinet to stage it for beef product, then discarded gloves, then touched tray again to move it to a new position. Product was loaded to this tray and placed into hot hold cabinet. Employees making ready to eat sandwiches were observed touching the same trays in order to pull meats for sandwiches. This is a change in station from the fryer/grill side where raw meats are handled (gloves are discarded after handling raw meat but hands are not washed consistently every time after handling raw chicken, fish, burgers, sausage), after cross contamination of raw meat juice to hand, to a clean surface at the ready to eat station. Hands must be washed when changing stations. Designate the fryer/grill side as a station and implement policy and training that hands must be washed when leaving this station and before touching clean surfaces, equipment, or ready to eat foods. OR Eliminate the crossover between a raw meat handling station and the ready to eat food handling area. This would mean develop a different procedure/equipment to get cooked product to the hot holding cabinet that is in the RTE station, rather than having employee who handle raw meats without subsequent hand washing sharing hand contact surfaces with employees who are assembling ready to eat food. Also observed an employee working fryer/grill cross to RTE station to pull trays out on hot cabinet (probably to inventory cooked product). At another time an employee went from the fryer/grill side to stock buns on the RTE side. Hands were not washed either time. Observed employees working fryer/grill side handle raw burgers and chicken, discard gloves, but not wash hands. Sometimes hands were washed and multiple employees were observed washing hands during inspection. At times observed employees who were working the fryer/grill to wash hands upon leaving their station and going to other parts of the store. At other times same employees did not wash hands upon going to other parts of the store. One employee was observed to stock buns and no hand wash was observed when leaving the station. Another time and employee was observed to be either loading trays of hot product or checking inventory of hot product on the far side of sandwich assembly line, no hand wash observed. Employees must either wash hands immediately after handling raw meats, every time, or employees working the fryer and grill stations must not leave their stations without an immediately hand wash and there must be no shared hand contact surfaces (ie trays) between employees working in a station where raw meat is handled and any other area of the store, particularly area where ready to eat food is handled. Observed several different employees put gloves on and bag/box French fries. Fries often contact hands during packaging and fries coming in contact with gloved hands was observed. Also observed an employee pick up a box of fries, with thumb in contact with fries, to put boxed fries into a bag for an order. Employee did not wash hands prior to touching fries and had been performing other tasks in front of house.",
+     "serious": true
+    }
+   ]
+  }
+ ],
+ "eastern-idaho": [
+  {
+   "id": "C2CF436D10289D8386258E37005388E5",
+   "place_id": "75D9F8E1423FD22886257785006746F3",
+   "name": "DESTINATIONS INN",
+   "address": "295 W BROADWAY STREET",
+   "date": "2026-07-17",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "IDAHO FALLS",
+   "zip": "83402",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.inspectionsonline.us/id/bonnevilleidahofalls/inspect.nsf/(ag_dspPubDetail)?OpenAgent&pUNID=C2CF436D10289D8386258E37005388E5",
+   "findings": []
+  }
+ ],
+ "southeastern-idaho": [
+  {
+   "id": "B7E640647EE9420D86258ED6005A7011",
+   "place_id": "B1BE24A664CC5D4E86257C1C004EE8A0",
+   "name": "THE COLLEGE MARKET",
+   "address": "604 S. 8TH ST",
+   "date": "2026-12-23",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "POCATELLO",
+   "zip": "83201",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://www.inspectionsonline.us/id/bannockpocatello/inspect.nsf/(ag_dspPubDetail)?OpenAgent&pUNID=B7E640647EE9420D86258ED6005A7011",
+   "findings": []
+  }
+ ],
  "kentucky": [
   {
    "id": "1-china-buffet-125-e-reynolds-road-ste-120-lexington/2026-09-01/LAST INSPECTION",
@@ -2524,6 +2923,68 @@
    "order": "1993968",
    "link": "https://services1.arcgis.com/79kfd2K6fskCAkyg/arcgis/rest/services/FoodServiceData/FeatureServer/0/query?where=InspectionID=1993968&outFields=*&f=html",
    "findings": []
+  }
+ ],
+ "maricopa-county": [
+  {
+   "id": "FD-00003-INSP-110463-2026",
+   "place_id": "FD-00003",
+   "name": "Phoenix Silvercrest",
+   "address": "613 N 4TH AVE PHOENIX",
+   "date": "2026-09-18",
+   "result": "Not Participating",
+   "kind": "Food Routine Inspection",
+   "city": "",
+   "zip": "85003",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://envapp.maricopa.gov/Inspection/FD-00003/INSP-110463-2026",
+   "findings": [
+    {
+     "text": "Food-Contact Surfaces: Cleaned and Sanitized",
+     "code": "16",
+     "note": "PRIORITY VIOLATION-4-501.114 (A-E) - Priority: Manual and Mechanical Warewashing Equipment, Chemical Sanitization- Temperature, pH, Concentration and Hardness. For a permanent fix to this violation, check out these simple tools in our Active Managerial Control Toolbox, made especially for you. https://www.maricopa.gov/4574/AMC-Toolbox---Food-Contact-Surfaces. Addl Notes: Chlorine sanitizer concentration at in-use mechanical dishwasher was measured at 0ppm. Chlorine sanitizer solutions for food contact surfaces must be maintained at 50-100ppm. Person in charge (PIC) moved recently cleaned items to 3-compartment sink for manual warewashing and contacted chemical provider during the inspection. Corrective Action: Corrected at time of inspection.",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "FD-73659-INSP-080702-2026",
+   "place_id": "FD-73659",
+   "name": "Pita Jungle",
+   "address": "1001 N 3RD AVE PHOENIX",
+   "date": "2026-08-25",
+   "result": "C",
+   "kind": "Food Routine Inspection",
+   "city": "",
+   "zip": "85003",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://envapp.maricopa.gov/Inspection/FD-73659/INSP-080702-2026",
+   "findings": [
+    {
+     "text": "Food-Contact Surfaces: Cleaned and Sanitized",
+     "code": "16",
+     "note": "PRIORITY VIOLATION-4-501.114 (A-E) - Priority: Manual and Mechanical Warewashing Equipment, Chemical Sanitization- Temperature, pH, Concentration and Hardness. For a permanent fix to this violation, check out these simple tools in our Active Managerial Control Toolbox, made especially for you. https://www.maricopa.gov/4574/AMC-Toolbox---Food-Contact-Surfaces. Addl Notes: Observed ware washing machine sanitizer levels measured 0ppm. PIC scheduled service and will discontinue use of ware washing machine until sanitizer concentrations are within appropriate range. Ware washing relocated to 3 compartment sink with appropriate sanitizer concentration. Food-contact surfaces must be properly sanitized after washing and rinsing. Discussed the importance of proper sanitizer levels and proper monitoring of sanitizer levels. Corrective Action: Corrected at time of inspection.",
+     "serious": true
+    },
+    {
+     "text": "Proper Cold Holding Temperatures",
+     "code": "22",
+     "note": "PRIORITY VIOLATION-3-501.16(A)(2) and (B) - Priority: Time/Temperature Control for Safety Food, Cold Holding. For a permanent fix to this violation, check out these simple tools in our Active Managerial Control Toolbox, made especially for you.https://www.maricopa.gov/4576/AMC-Toolbox---Cold-Holding. Addl Notes: Observed cut tomatoes, cooked peppers, raw beef, raw salmon, and cream sauces measured at 55-60F in prep cooler across from fryer and grill. Ambient temperature in prep cooler measured at minimum 60F. PIC reported all items measured under 41F during temperature check. All TCS foods improperly cold held were relocated to alternative functioning refrigeration unit to rapidly cool to 41°F at time of inspection. Except during preparation, cooking, cooling or when time is used as a control all TCS foods must be maintained at 41°F or below. Corrective Action: Corrected at time of inspection. Repeat violation: 2nd",
+     "serious": true
+    },
+    {
+     "text": "Proper Cooling Methods Used; Adequate Equipment for Temperature Control",
+     "code": "33",
+     "note": "4-301.11 - Priority Foundation: Cooling, Heating, and Holding Capacities-Equipment. For a permanent fix to this violation, check out these simple tools in our Active Managerial Control Toolbox, made especially for you. https://www.maricopa.gov/4617/AMC-Toolbox---Cooling. Addl Notes: Observed prep table across from fryer and grill holding minimum ambient temperature of 56F at time of inspection. PIC will discontinue use for TCS items until maintaining 41F or below. Cold holding equipment must have the capacity to maintain TCS foods at 41°F or below. Must repair cold holding equipment such that it maintains TCS foods at 41°F or below. Corrective Action: Correct prior to re-inspection.",
+     "serious": false
+    }
+   ]
   }
  ],
  "marin-county": [
@@ -4498,6 +4959,32 @@
    ]
   }
  ],
+ "montgomery-county-pa": [
+  {
+   "id": "1",
+   "place_id": "MQ==",
+   "name": "TEST CAFE",
+   "address": "1 MAIN ST",
+   "date": "2026-12-09",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "AMBLER",
+   "zip": "19002",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://pa.healthinspections.us/_templates/629/inspection/_report_full.cfm?inspectionID=1&parentTableName=tblInspection&dsn=DHD_629&domainid=629&public=1",
+   "findings": [
+    {
+     "text": "Food & non-food contact surfaces cleanable, properly designed, constructed & used",
+     "code": "47",
+     "note": "Cutting board has deep grooves.",
+     "serious": false
+    }
+   ]
+  }
+ ],
  "sacramento-county": [
   {
    "id": "001F64FF-ACBE-4636-9F64-A2FBBBA0EA1A",
@@ -5948,6 +6435,500 @@
      "text": "Plumbing system maintained in good repair",
      "code": "8-23(a)(ii)",
      "note": "Observation: The drain under the 3-compartment sink is leaking. This needs to be repaired by 1/20/26.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "tulsa": [
+  {
+   "id": "11549337",
+   "place_id": "496",
+   "name": "BELL ELEMENTARY SCHOOL",
+   "address": "6304 E ADMIRAL BLVD",
+   "date": "2026-12-07",
+   "result": "Compliant",
+   "kind": "Routine",
+   "city": "TULSA",
+   "zip": "74115",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "11549337",
+   "link": "https://ok.healthinspections.us/tulsa/facility.cfm?YWN0aW9uPWRvVmlld0luc3BlY3Rpb24maW5zcGVjdGlvbklEPTExNTQ5MzM3JmZhY2lsaXR5SUQ9NDk2",
+   "findings": [
+    {
+     "text": "Date marking and disposition",
+     "code": "22",
+     "note": "Lettuce stored in refrigerator observed expired. **CDI: Discarded.//",
+     "serious": false
+    },
+    {
+     "text": "Food & non-food contact surfaces cleanable, design",
+     "code": "45",
+     "note": "Seal on eye wash station sink near 3-vat sink observed in poor repair, not properly sealed.// Manufacturing sticker observed on exterior of prep table near 3-vat sink, not smooth and easily cleanable.//",
+     "serious": false
+    },
+    {
+     "text": "Floors, walls, ceilings (physical facilities): design, maintained, good repair; Outer openings protected",
+     "code": "53",
+     "note": "Penetration holes observed in wall above prep table near 3-vat sink, not smooth and easily cleanable.//",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "11549371",
+   "place_id": "2269268",
+   "name": "AFGHAN HALAL MARKET TULSA",
+   "address": "4955 S MEMORIAL DR #ABC",
+   "date": "2026-12-08",
+   "result": "Compliant",
+   "kind": "Routine",
+   "city": "TULSA",
+   "zip": "74145-6928",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "11549371",
+   "link": "https://ok.healthinspections.us/tulsa/facility.cfm?YWN0aW9uPWRvVmlld0luc3BlY3Rpb24maW5zcGVjdGlvbklEPTExNTQ5MzcxJmZhY2lsaXR5SUQ9MjI2OTI2OA==",
+   "findings": [
+    {
+     "text": "Contamination prevented during food preparation, storage & display; Washing fruits/vegetables",
+     "code": "39",
+     "note": "Observed raw chicken stored above raw beef in the reach-in cooler, creating a potential cross-contamination risk. CDI: Manager corrected the storage arrangement by moving the chicken to the bottom shelf and placing the beef on the shelf above.",
+     "serious": false
+    },
+    {
+     "text": "In-use utensils proper storage, cleaning frequency; Utensils, equip & linens: properly stored, dried, handled; Linens clean",
+     "code": "43",
+     "note": "Observed scooper handle submerged in the almonds container. CDI: Manager repositioned the scooper so the handle remained outside of the food product.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "philadelphia": [
+  {
+   "id": "74DAB5D7-EF22-AAF2-0C14D186683CC36D",
+   "place_id": "12A15CC9-D61B-8DA5-BA7B62635F456D40",
+   "name": "Cottman Hot Foods",
+   "address": "2031 Cottman Ave",
+   "date": "2026-12-23",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "PHILADELPHIA",
+   "zip": "19149",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://philadelphia-pa.healthinspections.us/philadelphia/estab.cfm?facilityID=12A15CC9-D61B-8DA5-BA7B62635F456D40",
+   "findings": [
+    {
+     "text": "Proper date marking & disposition",
+     "code": "21",
+     "note": "Cooked chicken was not date marked when it was prepared. Note: The person in charge date marked the chicken.",
+     "serious": true
+    },
+    {
+     "text": "Wiping cloths: properly used & stored",
+     "code": "39",
+     "note": "Moist wiping cloths observed lying on sinks and not stored in sanitizing solution.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "18EF9291-0EB1-7E6A-450F094507CAC0AC",
+   "place_id": "12A15CC9-D61B-8DA5-BA7B62635F456D40",
+   "name": "Cottman Hot Foods",
+   "address": "2031 Cottman Ave",
+   "date": "2025-08-01",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "PHILADELPHIA",
+   "zip": "19149",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://philadelphia-pa.healthinspections.us/philadelphia/estab.cfm?facilityID=12A15CC9-D61B-8DA5-BA7B62635F456D40",
+   "findings": [
+    {
+     "text": "Food-contact surfaces: cleaned & sanitized",
+     "code": "14",
+     "note": "Mold was observed in the ice machine. Note: The person in charge was instructed to clean and discard the ice.",
+     "serious": true
+    },
+    {
+     "text": "Insects, rodents & animals not present; no unauthorized persons",
+     "code": "36",
+     "note": "The rear door was kept ajar without a proper netting or barrier.",
+     "serious": false
+    },
+    {
+     "text": "Food & non-food contact surfaces cleanable, properly designed, constructed, & used",
+     "code": "45",
+     "note": "Raw wood shelving was observed in the basement.",
+     "serious": false
+    },
+    {
+     "text": "Non-food contact surfaces clean",
+     "code": "47",
+     "note": "Unclean surfaces by the used cloth area in the basement.",
+     "serious": false
+    },
+    {
+     "text": "Garbage & refuse properly disposed; facilities maintained",
+     "code": "52",
+     "note": "The trash can in the basement did not have a lid or cover.",
+     "serious": false
+    },
+    {
+     "text": "Physical facilities installed, maintained, & clean",
+     "code": "53",
+     "note": "Debris was observed at the corner of the preparation area in the rear.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "A3DD0B99-B438-FCDC-811278ECF3FB12E5",
+   "place_id": "12A15CC9-D61B-8DA5-BA7B62635F456D40",
+   "name": "Cottman Hot Foods",
+   "address": "2031 Cottman Ave",
+   "date": "2024-03-15",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "PHILADELPHIA",
+   "zip": "19149",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://philadelphia-pa.healthinspections.us/philadelphia/estab.cfm?facilityID=12A15CC9-D61B-8DA5-BA7B62635F456D40",
+   "findings": [
+    {
+     "text": "Food-contact surfaces: cleaned & sanitized",
+     "code": "14",
+     "note": "The sanitizer solution in the three-compartment sink was at 0 ppm. Note: The person in charge added 200-400 ppm QAT sanitizer.",
+     "serious": true
+    },
+    {
+     "text": "Toxic substances properly identified, stored & used",
+     "code": "26",
+     "note": "Non-EPA-approved Noble Chemical Terminate pesticide was observed in the basement. Note: The person in charge was instructed to remove the pesticide or provide an EPA number. No product with the name above was observed on the EPA website.",
+     "serious": true
+    },
+    {
+     "text": "Food & non-food contact surfaces cleanable, properly designed, constructed, & used",
+     "code": "45",
+     "note": "Cardboard is used as a liner in the food preparation area.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "7061601A-D78B-0541-0A13680C8F8D57F5",
+   "place_id": "1839E9C3-D9F8-1994-96FA70A65E72B147",
+   "name": "Apollo Deli Breakfast & Lunch",
+   "address": "522 S 05th St",
+   "date": "2026-12-23",
+   "result": "No overall result given",
+   "kind": "",
+   "city": "PHILADELPHIA",
+   "zip": "19147",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://philadelphia-pa.healthinspections.us/philadelphia/estab.cfm?facilityID=1839E9C3-D9F8-1994-96FA70A65E72B147",
+   "findings": [
+    {
+     "text": "Food & non-food contact surfaces cleanable, properly designed, constructed, & used",
+     "code": "45",
+     "note": "Domestic blender observed in the coffee prep area.",
+     "serious": false
+    },
+    {
+     "text": "Food & non-food contact surfaces cleanable, properly designed, constructed, & used",
+     "code": "45",
+     "note": "Cutting boards observed with deep scratches and scoring not allowing for effective cleaning and sanitizing.",
+     "serious": false
+    },
+    {
+     "text": "Toilet facilities: properly constructed, supplied, & cleaned",
+     "code": "51",
+     "note": "Employee restroom door observed not self-closing.",
+     "serious": false
+    },
+    {
+     "text": "Adequate ventilation & lighting; designated areas used",
+     "code": "54",
+     "note": "Hood filters have an accumulation of static dust and grease.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "camden-county": [
+  {
+   "id": "448351",
+   "place_id": "1901",
+   "name": "DOMINO'S PIZZA",
+   "address": "4903 WESTFIELD AVE",
+   "date": "2025-04-05",
+   "result": "Satisfactory",
+   "kind": "",
+   "city": "PENNSAUKEN",
+   "zip": "08110",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://camden-nj.healthinspections.us/camden/estab.cfm?permitID=1901",
+   "findings": []
+  },
+  {
+   "id": "459362",
+   "place_id": "1901",
+   "name": "DOMINO'S PIZZA",
+   "address": "4903 WESTFIELD AVE",
+   "date": "2026-11-18",
+   "result": "Conditionally Satisfactory",
+   "kind": "",
+   "city": "PENNSAUKEN",
+   "zip": "08110",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://camden-nj.healthinspections.us/camden/estab.cfm?permitID=1901",
+   "findings": [
+    {
+     "text": "Handwashing facilities provided with warm water; soap & acceptable hand-drying method",
+     "code": "8:24-6.7(e)",
+     "note": "Toilet room handwashing sink has hot water supplied at 66°F. A handwashing sink shall be equipped to provide water at a temperature range of between 90°F and 110°F through a mixing valve or combination faucet.",
+     "serious": false
+    },
+    {
+     "text": "Wiping cloths properly used & stored",
+     "code": "8:24-4.1(e)",
+     "note": "Observed sponge at 3-compartment sink. Sponges shall not be used in contact with cleaned and sanitized or in-use food contact surfaces.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "459386",
+   "place_id": "1901",
+   "name": "DOMINO'S PIZZA",
+   "address": "4903 WESTFIELD AVE",
+   "date": "2026-11-20",
+   "result": "Unsatisfactory",
+   "kind": "",
+   "city": "PENNSAUKEN",
+   "zip": "08110",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://camden-nj.healthinspections.us/camden/estab.cfm?permitID=1901",
+   "findings": []
+  },
+  {
+   "id": "450456",
+   "place_id": "207594",
+   "name": "LARA'S MINI MARKET",
+   "address": "900 N 4TH ST",
+   "date": "2025-11-05",
+   "result": "Conditionally Satisfactory",
+   "kind": "",
+   "city": "CAMDEN",
+   "zip": "08102",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://camden-nj.healthinspections.us/camden/estab.cfm?permitID=207594",
+   "findings": [
+    {
+     "text": "PIC demonstrates knowledge of food safety principles pertaining to this operation",
+     "code": "8:24-2.1 (b)",
+     "note": "The Person in Charge did not demonstrate adequate knowledge of the NJ Food Code. Specifically: Cold holding of TCS foods, hand washing.",
+     "serious": false
+    },
+    {
+     "text": "Handwashing facilities provided with warm water; soap & acceptable hand-drying method",
+     "code": "8:24-6.7(i)",
+     "note": "Soap was not provided at the hand sink in employee restroom.",
+     "serious": false
+    },
+    {
+     "text": "COLD HOLDING: PHFs maintained at 41°F",
+     "code": "17",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food temperature measuring devices provided & calibrated",
+     "code": "8:24-4.2(c)1",
+     "note": "Facility did not have a stem thermometer to monitor food temperatures.",
+     "serious": false
+    },
+    {
+     "text": "Equipment temperature measuring devices provided (refrigeration units, etc)",
+     "code": "8:24-4.2(c)5",
+     "note": "Bain marie was not equipped with a thermometer.",
+     "serious": false
+    },
+    {
+     "text": "Proper warewashing facilities installed, maintained, cleaned, used; sanitizer test strips available, used",
+     "code": "8:24-4.8(k)",
+     "note": "Food facility lacks sanitizer test strips to monitor sanitizer concentration of QAC sanitizer.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "fargo": [
+  {
+   "id": "576910",
+   "place_id": "1153",
+   "name": "ONE ON ONE PROFESSIONAL CATERING (Garden Pavilion)",
+   "address": "1421 7TH N AVE",
+   "date": "2026-12-23",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "FARGO",
+   "zip": "58102",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://fargo-nd.healthinspections.us/fargo/estab.cfm?permitID=1153",
+   "findings": [
+    {
+     "text": "Food in good condition, safe, and unadulterated",
+     "code": "3-202.15",
+     "note": "2 cans of food product had a dent and or rust on top seal. PIC discarded cans. Corrected on site. Food packages shall be received in good condition and protect the integrity of the contents so that the food is not exposed to adulteration or potential contamination. COS",
+     "serious": true
+    },
+    {
+     "text": "Food contact surfaces: cleaned and sanitized",
+     "code": "4-501.112",
+     "note": "Mechanical dishwasher temped at 141 degrees F. PIC adjusted temperature control and achieved water temp of 168 degrees F. Corrected on site. Hot water mechanical operations shall achieve a utensil surface temperature of 160°F; Chemical manual or mechanical operations shall use a sanitizing solution prepared to the proper concentration. COS,Repeat",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "576886",
+   "place_id": "128",
+   "name": "WENDY'S",
+   "address": "4430 18TH S AVE",
+   "date": "2026-12-21",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "FARGO",
+   "zip": "58103",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://fargo-nd.healthinspections.us/fargo/estab.cfm?permitID=128",
+   "findings": [
+    {
+     "text": "Non-food contact surfaces clean",
+     "code": "4-602.13",
+     "note": "Nonfood-contact surfaces of equipment shall be cleaned at a frequency necessary to preclude accumulation of soil residues.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "washington-dc": [
+  {
+   "id": "1185945",
+   "place_id": "307522",
+   "name": "MARET SCHOOL",
+   "address": "3000 CATHEDRAL AVE NW WASHINGTON, DC 20008",
+   "date": "2026-12-07",
+   "result": "License restored",
+   "kind": "Restoration",
+   "city": "",
+   "zip": "20008",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1185945",
+   "link": "https://dc.healthinspections.us/?a=inspections&permitID=307522",
+   "findings": [
+    {
+     "text": "Inspector Comments",
+     "code": "",
+     "note": "The School Cafeteria has been restored.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "1185908",
+   "place_id": "307522",
+   "name": "MARET SCHOOL",
+   "address": "3000 CATHEDRAL AVE NW WASHINGTON, DC 20008",
+   "date": "2026-12-04",
+   "result": "Summary suspension",
+   "kind": "Follow-up",
+   "city": "",
+   "zip": "20008",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1185908",
+   "link": "https://dc.healthinspections.us/?a=inspections&permitID=307522",
+   "findings": [
+    {
+     "text": "Adequate handwashing sinks properly supplied and accessible",
+     "code": "2402.1",
+     "note": "Hot water of at least 100 degrees F was not available at the handwashing sinks. at the time of inspection, the hot water temperatures were range from 68 to 74 degrees F.",
+     "serious": false
+    },
+    {
+     "text": "Inspector Comments",
+     "code": "",
+     "note": "SUMMARY SUSPENSION Operating a food establishment with no hot water in violation of § 2305 [25-A DCMR 4408.1(k)(8)] Your School Cafeteria Unit has been closed for a violation or several violations of the District of Columbia Municipal Regulations (Title 25, Subsection A of the DCMR).",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "1186328",
+   "place_id": "1813",
+   "name": "STARBUCKS COFFEE",
+   "address": "1429 P ST NW WASHINGTON, DC 20005",
+   "date": "2026-12-22",
+   "result": "No overall result given",
+   "kind": "Routine",
+   "city": "",
+   "zip": "20005",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1186328",
+   "link": "https://dc.healthinspections.us/?a=inspections&permitID=1813",
+   "findings": [
+    {
+     "text": "Garbage and refuse properly disposed; facilities maintained",
+     "code": "2706.3",
+     "note": "There is no waste (trash) receptacle at the handwashing sink.(CORRECT VIOLATION WITHIN 14 CALENDAR DAYS)",
+     "serious": false
+    },
+    {
+     "text": "All licenses, Certificate of Occupancy, and current inspection reports shall be conspicuously posted within the food establishment.",
+     "code": "4306.3",
+     "note": "No Inspection Report posted next to Business License.(CORRECT VIOLATION WITHIN 14 CALENDAR DAYS)",
      "serious": false
     }
    ]

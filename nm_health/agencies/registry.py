@@ -2,6 +2,7 @@
 """Every agency we can load. To add one: write its module, then list it here."""
 
 from nm_health.agencies import (
+    alabama,
     alameda_county,
     albuquerque,
     allegheny_county,
@@ -18,10 +19,12 @@ from nm_health.agencies import (
     detroit,
     fairfax_county,
     florida,
+    inspectionsonline,
     kentucky,
     king_county,
     los_angeles_county,
     louisville,
+    maricopa_county,
     marin_county,
     mckinney,
     michigan_counties,
@@ -44,13 +47,17 @@ from nm_health.agencies import (
     southwest_idaho,
     st_louis,
     state_searches,
+    tulsa,
+    tyler_facilities,
     tyler_portal,
+    washington_dc,
 )
 from nm_health.agencies.record import Agency
 
 AGENCIES: dict[str, Agency] = {
     agency.id: agency
     for agency in (
+        alabama.AGENCY,
         alameda_county.AGENCY,
         albuquerque.AGENCY,
         allegheny_county.AGENCY,
@@ -66,10 +73,12 @@ AGENCIES: dict[str, Agency] = {
         detroit.AGENCY,
         fairfax_county.AGENCY,
         florida.AGENCY,
+        *inspectionsonline.AGENCIES,
         kentucky.AGENCY,
         king_county.AGENCY,
         los_angeles_county.AGENCY,
         louisville.AGENCY,
+        maricopa_county.AGENCY,
         marin_county.AGENCY,
         mckinney.AGENCY,
         *cdp_counties.AGENCIES,
@@ -83,7 +92,7 @@ AGENCIES: dict[str, Agency] = {
         north_carolina.AGENCY,
         omaha.AGENCY,
         pima_county.AGENCY,
-        tyler_portal.AGENCIES[0],
+        *tyler_portal.AGENCIES,
         sacramento_county.AGENCY,
         salt_lake_county.AGENCY,
         san_francisco.AGENCY,
@@ -94,5 +103,8 @@ AGENCIES: dict[str, Agency] = {
         southwest_idaho.AGENCY,
         st_louis.AGENCY,
         *state_searches.AGENCIES,
+        tulsa.AGENCY,
+        *tyler_facilities.AGENCIES,
+        washington_dc.AGENCY,
     )
 }

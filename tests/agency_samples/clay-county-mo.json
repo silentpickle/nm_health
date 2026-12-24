@@ -1,0 +1,44 @@
+{
+ "places.json": {
+  "started": "20261224T030000",
+  "since": "2025-12-24",
+  "places": {
+   "601F99049A2A1C30862584A4006B4DB9": {
+    "Place": "601F99049A2A1C30862584A4006B4DB9",
+    "Name": "HARRAH'S - GORDAN RAMSAY STEAK",
+    "Street": "1 RIVERBOAT DR",
+    "City": "NORTH KANSAS CITY",
+    "Zip": "64116",
+    "Stamp": "20261224T030000"
+   }
+  }
+ },
+ "inspection-DBAC948FC9EB30B986258E660070FD20.json": [
+  {
+   "Inspection": "DBAC948FC9EB30B986258E660070FD20",
+   "Kind": "Routine",
+   "Date": "2026-09-02",
+   "Place": "601F99049A2A1C30862584A4006B4DB9",
+   "Findings": [
+    {
+     "text": "Food Contact Clean to Sight and Touch - Equipment food-contact surfaces and utensils are not clean to sight and touch.",
+     "code": "4-601.11",
+     "note": "Observed ice wands on shelf in meat walk-in cooler. Person in charge placed ice wands in container to prevent from contamination.",
+     "serious": true
+    },
+    {
+     "text": "Manual Warewashing Equipment, Wash Solution Temperature - Manual wash temperature maintained less than 110F, or below the temperature specified on the cleaning agent manufacturer's label instructions.",
+     "code": "4-501.19",
+     "note": "High temperature wash cycle at 122'F. No change in Thermolabel color after 3 times through dish machine. All dishes will be washed at main kitchen dish washer till dish machine wash is reading 160'F. Main dish machine was inspected early in the day and tested properly.",
+     "serious": false
+    },
+    {
+     "text": "Reheating for Hot Holding - Time/temperature control for safety (TCS) food or ready-to-eat commercially processed and packaged food was not reheated for hot holding in accordance with the Food Code.",
+     "code": "3-403.11",
+     "note": "Observed crab cakes (87.5'F) and bacon (80.5'F) reheating in C5 Hot box. Person in charge had employee reheat items in oven.",
+     "serious": true
+    }
+   ]
+  }
+ ]
+}

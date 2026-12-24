@@ -1,0 +1,50 @@
+{
+ "places.json": {
+  "started": "20261224T030000",
+  "since": "2025-12-24",
+  "places": {
+   "21AE0A9287F33A8286258BB20054D0A3": {
+    "Place": "21AE0A9287F33A8286258BB20054D0A3",
+    "Name": "New Hokkaido Kalispell Inc - Retail Food",
+    "Street": "110 Hutton Ranch RdUnit 101",
+    "City": "Kalispell",
+    "Zip": "59901",
+    "Stamp": "20261224T030000"
+   }
+  }
+ },
+ "inspection-AA5634128AAC646087258ED60072C506.json": [
+  {
+   "Inspection": "AA5634128AAC646087258ED60072C506",
+   "Kind": "Routine",
+   "Date": "2026-12-23",
+   "Place": "21AE0A9287F33A8286258BB20054D0A3",
+   "Findings": [
+    {
+     "text": "(A) Equipment food-contact surfaces not clean to sight or touch.",
+     "code": "4-601.11",
+     "note": "Deli meat slicer is visibly dirty on the blade guard near the blade - slicer not in use",
+     "serious": true
+    },
+    {
+     "text": "(All) Handwashing not done when required.",
+     "code": "2-301.14",
+     "note": "Observed staff handling phones with gloves and then not changing gloves before working with food and dishes",
+     "serious": true
+    },
+    {
+     "text": "(A-E) TCS foods not thawed by approved methods.",
+     "code": "3-501.13",
+     "note": "Fish not removed from vacuum packaging before thawing under refrigeration - vacuum seal mist be broken when thawing in refrigeration;",
+     "serious": false
+    },
+    {
+     "text": "(B & C) Inadequate tracking/marking of PHF/TCS food when using time alone as a safety control.",
+     "code": "3-501.19",
+     "note": "Cooked noodles sitting out on counter without time tracking",
+     "serious": false
+    }
+   ]
+  }
+ ]
+}

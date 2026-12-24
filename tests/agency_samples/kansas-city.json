@@ -1,0 +1,38 @@
+{
+ "places.json": {
+  "started": "20261224T030000",
+  "since": "2025-12-24",
+  "places": {
+   "959B941251FFABF28625860E0052681A": {
+    "Place": "959B941251FFABF28625860E0052681A",
+    "Name": "The Ship",
+    "Street": "1221 Union",
+    "City": "Kansas City",
+    "Zip": "64101",
+    "Stamp": "20261224T030000"
+   }
+  }
+ },
+ "inspection-677F3532ADCE065C86258ED60071841F.json": [
+  {
+   "Inspection": "677F3532ADCE065C86258ED60071841F",
+   "Kind": "Routine",
+   "Date": "2026-12-23",
+   "Place": "959B941251FFABF28625860E0052681A",
+   "Findings": [
+    {
+     "text": "Using a Handwashing Sink - A handwashing sink is not maintained so that it is accessible at all times for employee use; is being used for purposes other than handwashing or is not being used in accordance with manufacturer's instructions",
+     "code": "5-205.11",
+     "note": "Observed a chemical spray bottle to be stored in handwashing sink not allowing it o be accessible at all times for employee use. Person in charge removed spray bottle from sink at time of inspection.",
+     "serious": true
+    },
+    {
+     "text": "Food is not stored as required by the Food Code",
+     "code": "3-305.11",
+     "note": "Observed 3 boxes of beer to be stored on ground in bar-dry-storage-area. Person in charge placed boxes 6 inches off ground at time of inspection. Observed a crate of dishes to be stored on ground in bar area. Person in charge placed crate 6 inches off of ground at time of inspection.",
+     "serious": false
+    }
+   ]
+  }
+ ]
+}

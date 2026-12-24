@@ -1,0 +1,74 @@
+{
+ "day-2026-12-08-asked-2026-12-24.json": [
+  {
+   "Place": "2269268",
+   "Name": "AFGHAN HALAL MARKET TULSA",
+   "Street": "4955 S MEMORIAL DR #ABC",
+   "City": "TULSA",
+   "Zip": "74145-6928",
+   "Type": "Retail"
+  },
+  {
+   "Place": "496",
+   "Name": "BELL ELEMENTARY SCHOOL",
+   "Street": "6304 E ADMIRAL BLVD",
+   "City": "TULSA",
+   "Zip": "74115",
+   "Type": "E3-School"
+  }
+ ],
+ "inspection-11549371.json": [
+  {
+   "Inspection": "11549371",
+   "Place": "2269268",
+   "Date": "2026-12-08",
+   "Purpose": "Routine",
+   "Result": "Compliant",
+   "Actions": "None",
+   "Findings": [
+    {
+     "Code": "39",
+     "Text": "Contamination prevented during food preparation, storage & display; Washing fruits/vegetables",
+     "Note": "Observed raw chicken stored above raw beef in the reach-in cooler, creating a potential cross-contamination risk. CDI: Manager corrected the storage arrangement by moving the chicken to the bottom shelf and placing the beef on the shelf above.",
+     "Serious": false
+    },
+    {
+     "Code": "43",
+     "Text": "In-use utensils proper storage, cleaning frequency; Utensils, equip & linens: properly stored, dried, handled; Linens clean",
+     "Note": "Observed scooper handle submerged in the almonds container. CDI: Manager repositioned the scooper so the handle remained outside of the food product.",
+     "Serious": false
+    }
+   ]
+  }
+ ],
+ "inspection-11549337.json": [
+  {
+   "Inspection": "11549337",
+   "Place": "496",
+   "Date": "2026-12-07",
+   "Purpose": "Routine",
+   "Result": "Compliant",
+   "Actions": "None",
+   "Findings": [
+    {
+     "Code": "22",
+     "Text": "Date marking and disposition",
+     "Note": "Lettuce stored in refrigerator observed expired. **CDI: Discarded.//",
+     "Serious": false
+    },
+    {
+     "Code": "45",
+     "Text": "Food & non-food contact surfaces cleanable, design",
+     "Note": "Seal on eye wash station sink near 3-vat sink observed in poor repair, not properly sealed.// Manufacturing sticker observed on exterior of prep table near 3-vat sink, not smooth and easily cleanable.//",
+     "Serious": false
+    },
+    {
+     "Code": "53",
+     "Text": "Floors, walls, ceilings (physical facilities): design, maintained, good repair; Outer openings protected",
+     "Note": "Penetration holes observed in wall above prep table near 3-vat sink, not smooth and easily cleanable.//",
+     "Serious": false
+    }
+   ]
+  }
+ ]
+}
