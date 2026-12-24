@@ -219,10 +219,13 @@ def _fetch_place(session: Session, place: str, day: date, since: date) -> None:
     url = _address("doViewAll", facilityID=place)
 
     def ask() -> list[Row]:
-        page = session.ask(url, None, lambda shown: _expect_place(shown, place, day))
-        return _history(page)
+        return _history(session.ask(url, None, lambda shown: _expect_place(shown, place)))
 
-    for listed in forms.once(session.saver, f"{PLACES}-{place}-{day}.json", url, ask):
+    def shown(rows: list[Row]) -> bool:
+        return day.isoformat() in {row["Date"] for row in rows}
+
+    name = f"{PLACES}-{place}-{day}.json"
+    for listed in forms.once_shown(session.saver, name, url, ask, shown):
         if listed["Date"] >= since.isoformat():
             _fetch_inspection(session, place, listed)
 
@@ -242,12 +245,10 @@ def _past(link: HtmlElement) -> Row:
     return {"Inspection": asked["inspectionID"], "Place": asked["facilityID"], "Date": us_day({"Date": day}, "Date")}
 
 
-def _expect_place(page: Page, place: str, day: date) -> None:
-    listed = _history(page)
-    if not listed:
-        return
-    if {row["Place"] for row in listed} != {place} or day.isoformat() not in {row["Date"] for row in listed}:
-        msg = f"asked for place {place}, inspected {day}, and was shown another page"
+def _expect_place(page: Page, place: str) -> None:
+    shown = {row["Place"] for row in _history(page)}
+    if shown - {place}:
+        msg = f"asked for place {place} and was shown {shown}"
         raise WrongPageError(msg)
 
 
@@ -357,7 +358,8 @@ AGENCY = Agency(
     fetch=fetch,
     read=read,
     caution=(
-        "A compliant inspection may still list violations, and closures aren't marked. Only places typed as food are "
+        "Inspections appear about two weeks after they are made. A compliant one may still list violations, and "
+        "closures aren't marked. Only places typed as food are "
         "kept, so hotels, pools, child and elder care, and cannabis and CBD businesses are left out."
     ),
 )

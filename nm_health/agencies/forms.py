@@ -14,6 +14,7 @@ import lxml.html
 from lxml.html import HtmlElement
 
 from nm_health.agencies.collect import TRUST, Row, Saver, SourceError, patiently
+from nm_health.feed import today_utc
 
 LINE_BREAK = "\u2028"
 Form = Mapping[str, str]
@@ -93,6 +94,20 @@ def once(saver: Saver, name: str, source: str, ask: Callable[[], list[Row]]) -> 
         body = json.dumps(ask()).encode()
         saver.keep(body, name, source)
     return list(json.loads(body))
+
+
+def once_shown(
+    saver: Saver, name: str, source: str, ask: Callable[[], list[Row]], shown: Callable[[list[Row]], bool]
+) -> list[Row]:
+    """`once`, for a page that may lag behind the list that led to it: until it shows what was listed, ask daily."""
+    lagging = f"{name.removesuffix('.json')}-not-yet-{today_utc().date()}.json"
+    for saved in (name, lagging):
+        body = saver.reuse(source, saved)
+        if body is not None:
+            return list(json.loads(body))
+    rows = ask()
+    saver.keep(json.dumps(rows).encode(), name if shown(rows) else lagging, source)
+    return rows
 
 
 def expect_all(where: str, got: int, total: int) -> None:

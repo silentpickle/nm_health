@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 
 from lxml.html import HtmlElement
 
-from nm_health.agencies import forms
+from nm_health.agencies import forms, philadelphia_form
 from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, text, us_day
 from nm_health.agencies.forms import Page, WrongPageError, words
 from nm_health.agencies.record import Agency, Finding, Visit
@@ -116,13 +116,10 @@ def _box_date(box: HtmlElement, label: str) -> str:
     return _iso(_after(box, label))
 
 
-def _expect_place(page: Page, entry: Row, label: str) -> None:
+def _expect_place(page: Page, entry: Row) -> None:
     heading = [words(found) for found in page.tree.xpath(HEADING)]
     if heading != [entry["Name"]]:
         msg = f"asked for {entry['Name']!r} and was shown {heading}"
-        raise WrongPageError(msg)
-    if entry["Day"] not in [_box_date(box, label) for box in _boxes(page, label)]:
-        msg = f"{entry['Name']!r}: its page has no inspection on {entry['Day']}, when the search found one"
         raise WrongPageError(msg)
 
 
@@ -154,7 +151,8 @@ def _philadelphia_finding(printed: str) -> Finding:
     number, _, note = printed.partition(" ")
     if not number.isdigit():
         return Finding("Note", note=redact(printed))
-    return Finding(f"Item {number}", number, redact(note))
+    named = philadelphia_form.ITEMS.get(number, f"Item {number}")
+    return Finding(named, number, redact(note), int(number) <= philadelphia_form.RISK_ITEMS)
 
 
 def _philadelphia_row(box: HtmlElement) -> Row | None:
@@ -194,10 +192,11 @@ def _camden_finding(block: HtmlElement) -> Finding:
 
 def _camden_row(box: HtmlElement) -> Row:
     [content] = box.xpath("div[b[normalize-space()='Date:']]")
-    cited = content.xpath("div[b[normalize-space()='Violation Code:']]")
     numbered = [b for b in content.findall("b") if words(b).isdigit()]
-    if len(cited) != len(numbered):
-        msg = f"{words(box)[:80]!r}: {len(numbered)} items cited and {len(cited)} shown with their rule"
+    cited = [block for b in numbered for block in b.xpath("following-sibling::*[1][self::div]")]  # may be empty
+    ruled = content.xpath("div[b[normalize-space()='Violation Code:']]")
+    if len(cited) != len(numbered) or not set(ruled) <= set(cited):
+        msg = f"{words(box)[:80]!r}: {len(numbered)} items cited, {len(cited)} with their details, {len(ruled)} rules"
         raise SourceError(msg)
     findings = dict.fromkeys(map(_camden_finding, cited))  # the site prints some twice
     result = _after(box, "Inspection Rating:") or NO_RESULT
@@ -399,13 +398,19 @@ class Site:
     def _place(self, session: Session, entry: Row, since: date) -> None:
         url = self._place_url(entry)
         name = f"{PLACES}-{entry['Place']}-{entry['Day']}.json"
-        rows = forms.once(session.saver, name, url, lambda: self._inspections(session, url, entry, since))
+        rows = forms.once_shown(
+            session.saver,
+            name,
+            url,
+            lambda: self._inspections(session, url, entry, since),
+            lambda found: entry["Day"] in {row["Date"] for row in found},
+        )
         if self.reports:
             for row in rows:
                 _carry_report(session.saver, url, row)
 
     def _inspections(self, session: Session, url: str, entry: Row, since: date) -> list[Row]:
-        page = session.ask(url, check=lambda shown: _expect_place(shown, entry, self.label))
+        page = session.ask(url, check=lambda shown: _expect_place(shown, entry))
         rows: list[Row] = []
         for box in _boxes(page, self.label):
             found = self.row(box)
@@ -517,8 +522,8 @@ AGENCIES = (
         "Philadelphia",
         "Philadelphia Department of Public Health",
         PHILADELPHIA,
-        "The city publishes the inspector's notes by item number, with no overall result, no rule text and no sign "
-        "of which violations are serious. It doesn't mark closures.",
+        "The city publishes the inspector's notes for each item of its report form, with no overall result. It doesn't "
+        "mark closures.",
     ),
     _agency(
         "camden-county",

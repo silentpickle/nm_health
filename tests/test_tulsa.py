@@ -177,6 +177,23 @@ def test_stopped_fetch_asks_once(saver: collect.Saver, monkeypatch: pytest.Monke
     assert [visit.id for visit in tulsa.read(again.folder)] == ["81"]
 
 
+def test_page_behind_the_search_asked_daily(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """An inspection listed before the place's page shows it is picked up on a later day, and asked once a day."""
+    listed, behind = [_search(_entry("7", "TEST CAFE"))], {**_visit_pages(), "7": _history("7", ("70", EARLIER))}
+    folder = saver.folder.with_name("agency")
+    _site(monkeypatch, listed, behind)
+    tulsa.fetch(saver, DAY)
+    assert list(tulsa.read(saver.folder)) == []
+    same_day = collect.start(folder, "archiver/1", 1, 0)
+    sent = _site(monkeypatch, listed, _visit_pages())
+    tulsa.fetch(same_day, DAY)
+    assert "doViewAll" not in {asked.get("action") for asked in sent}
+    monkeypatch.setattr(forms, "today_utc", lambda: datetime(DAY.year + 1, 1, 1, tzinfo=UTC))
+    later = collect.start(folder, "archiver/1", 1, 0)
+    tulsa.fetch(later, DAY)
+    assert [visit.id for visit in tulsa.read(later.folder)] == ["71"]
+
+
 @pytest.mark.parametrize(
     ("shown", "error"),
     [
@@ -201,7 +218,6 @@ def test_bad_search_stops(
     ("number", "shown", "error"),
     [
         ("7", _history("6", ("61", DAY)), WrongPageError),
-        ("7", _history("7", ("70", EARLIER)), WrongPageError),
         ("7", "<div id='searchResults'>Sorry</div>", collect.SourceError),
         ("71", _inspection("72"), WrongPageError),
         ("71", _inspection("71", day=EARLIER), WrongPageError),
@@ -212,7 +228,6 @@ def test_bad_search_stops(
     ],
     ids=[
         "other_place",
-        "day_missing",
         "no_history",
         "other_inspection",
         "other_date",

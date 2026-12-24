@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from nm_health.agencies import collect, forms
+from nm_health.agencies import collect, forms, philadelphia_form
 from nm_health.agencies import tyler_facilities as tyler
 from nm_health.agencies.forms import Page, WrongPageError
 
@@ -152,25 +152,45 @@ def test_page_that_did_not_turn_stops(saver: collect.Saver, monkeypatch: pytest.
         tyler.CAMDEN.fetch(saver, DAY)
 
 
-@pytest.mark.parametrize(
-    "shown",
-    [_place("OTHER CAFE"), _place("TEST CAFE", _camden_box("TEST CAFE", EARLIER, 80, "Satisfactory"))],
-    ids=["other_place", "day_missing"],
-)
-def test_wrong_place_stops(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch, shown: str) -> None:
-    """Another place's page, or one without the inspection the search found, is never taken."""
+def test_page_behind_the_search_kept(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A place's page may not show the inspection the search found yet: what it shows is kept, to be asked again."""
+    listed = _results(_listed("permitID", "1", "TEST CAFE"), total=1)
+    shown = _place("TEST CAFE", _camden_box("TEST CAFE", EARLIER, 80, "Satisfactory"))
+    _serve(monkeypatch, lambda file, _query: listed if file == "search.cfm" else shown)
+    tyler.CAMDEN.fetch(saver, DAY)
+    assert [visit.id for visit in tyler.CAMDEN.read(saver.folder)] == ["80"]
+    assert list(saver.folder.glob("place-1-*-not-yet-*"))
+
+
+def test_wrong_place_stops(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Another place's page is never taken."""
+    shown = _place("OTHER CAFE")
     listed = _results(_listed("permitID", "1", "TEST CAFE"), total=1)
     _serve(monkeypatch, lambda file, _query: listed if file == "search.cfm" else shown)
     with pytest.raises(WrongPageError):
         tyler.CAMDEN.fetch(saver, DAY)
 
 
-def test_item_without_rule_stops(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_item_without_details_kept(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """An item cited with an empty box where its rule belongs is listed by its own words."""
+    listed = _results(_listed("permitID", "1", "TEST CAFE"), total=1)
+    cited = "<b>17</b>. Cold holding<div> </div><br>" + _violation("51", "Grease.")
+    shown = _place("TEST CAFE", _camden_box("TEST CAFE", ON, 91, "Satisfactory", cited))
+    _serve(monkeypatch, lambda file, _query: listed if file == "search.cfm" else shown)
+    tyler.CAMDEN.fetch(saver, DAY)
+    [visit] = tyler.CAMDEN.read(saver.folder)
+    assert [(f.code, f.text, f.note) for f in visit.findings] == [
+        ("17", "Cold holding", ""),
+        ("8:24-1.1", "Surfaces clean", "Grease."),
+    ]
+
+
+def test_item_without_a_box_stops(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """A cited item we can't read can't pass for a clean inspection."""
     listed = _results(_listed("permitID", "1", "TEST CAFE"), total=1)
     shown = _place("TEST CAFE", _camden_box("TEST CAFE", ON, 91, "Satisfactory", "<b>9</b>. Food"))
     _serve(monkeypatch, lambda file, _query: listed if file == "search.cfm" else shown)
-    with pytest.raises(collect.SourceError, match="1 items cited and 0"):
+    with pytest.raises(collect.SourceError, match="1 items cited, 0 with"):
         tyler.CAMDEN.fetch(saver, DAY)
 
 
@@ -191,7 +211,9 @@ def _philadelphia_site(types: dict[str, list[str]]) -> Reply:
             return _results(*entries, total=len(found))
         if file == "estab.cfm":
             number = query["facilityID"]
-            box = _philadelphia_box(int(number), "RetailFood", "45 Dirty machine.", "No number here.")
+            box = _philadelphia_box(
+                int(number), "RetailFood", "26 Loose bait.", "45 Dirty machine.", "74 Other.", "No number here."
+            )
             return _place(f"CAFE {number}", box, _philadelphia_box(0, "EE", ""))
         options = "".join(f"<option value='{kind}'>x</option>" for kind in ["Any", *types])
         return f"<select name='facType'>{options}</select>"
@@ -208,9 +230,11 @@ def test_full_day_split_by_type(saver: collect.Saver, monkeypatch: pytest.Monkey
     SMALL.fetch(saver, DAY)
     visits = list(SMALL.read(saver.folder))
     assert [visit.place_id for visit in visits] == ["1", "2", "3"]
-    assert [(f.code, f.text, f.note) for f in visits[0].findings] == [
-        ("45", "Item 45", "Dirty machine."),
-        ("", "Note", "No number here."),
+    assert [(f.code, f.text, f.note, f.serious) for f in visits[0].findings] == [
+        ("26", "Toxic substances properly identified, stored & used", "Loose bait.", True),
+        ("45", philadelphia_form.ITEMS["45"], "Dirty machine.", False),
+        ("74", "Item 74", "Other.", False),
+        ("", "Note", "No number here.", False),
     ]
     assert "userID" not in _saved_text(saver.folder)
 
