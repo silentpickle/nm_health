@@ -44,6 +44,12 @@ One reader often serves many places. Build by method, not by state.
 bots to stay out, HealthSpace refuses our requests, and Accela showed a "verify you are not a bot" page. Asking each
 vendor once could open more places than building any single reader.
 
+**Accela, checked again 2026-12-24.** The bot check was on Boise's inspection pages. The food lookups of San Joaquin
+County CA and Tacoma, a different part of the site, showed none on about 40 pages each. They refuse a form that doesn't
+say which page it came from. They give each inspection's date, type and result but no violations, and the server takes 10
+to 20 seconds a place, so a county takes about a day. A tested reader is on the local branch `accela-reader-waits`; no
+county was downloaded. Tacoma is on the same server as Boise. Whether to go on without asking is David's choice.
+
 ## State by state
 
 | State | Go after | Now | How, and what to watch |
@@ -200,6 +206,23 @@ Nothing here has been sent. Each needs your yes, and most need your name on it.
   county about the leak first and wait. Telling them first is the safer choice.
 - **Disclaimers.** El Paso TX and Jefferson County CO want a visitor to click "accept" first. A person may; a script
   should not.
+
+**Ten more county sites, checked 2026-12-24:**
+
+| Site | People | Finding |
+|---|---|---|
+| Brazos County, Texas | 249,000 | Readable: a list, histories, and a PDF per inspection. Reader being written |
+| Pearland, Texas | 130,000 | Latest letter only, nothing newer than September, and one request a minute allowed. Not worth it |
+| Williamson County, Texas | 753,000 | Its data is on Quickbase, whose `robots.txt` names and refuses Claude's crawler but allows others. David's choice |
+| Tulare County, California | 485,000 | The same: its `robots.txt` refuses AI crawlers by name. David's choice |
+| San Mateo County, California | 744,000 | `robots.txt` allows it. A Salesforce page whose data we couldn't read yet; much work |
+| Washoe County (Reno), Nevada | 509,000 | Reports are attachments on Accela |
+| Kent County, Michigan | 675,000 | Its security certificate leads to a root this Mac doesn't trust, so nothing was read |
+| Ottawa County, Michigan | 308,000 | A list of places without inspections; the reports' viewer answered with an error |
+| Jefferson County, Colorado | 580,000 | Uses reCAPTCHA. Ask |
+| Stanislaus County, California | 558,000 | The server drops our connection. Ask |
+| Solano County, California | 455,000 | Its lookup finds nothing, and the county's own site tells bots to stay out. Ask |
+| Davis County, Utah | 381,000 | Using the page means accepting its terms. Ask |
 
 ## Rules for every target
 
