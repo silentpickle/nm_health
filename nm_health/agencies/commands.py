@@ -1,5 +1,5 @@
 # Copyright (c) 2026 nm_health contributors
-"""``nm-health agencies fetch|load|quiet|serve|backup|restore``: collect each agency, load it, and keep a copy."""
+"""``nm-health agencies fetch|load|quiet|told|serve|backup|restore``: collect each agency, load it, and keep a copy."""
 
 import argparse
 import re
@@ -11,7 +11,7 @@ from contextlib import closing
 from datetime import date, datetime
 
 from nm_health import settings as settings_module
-from nm_health.agencies import backup, collect, history, queries, store, web
+from nm_health.agencies import backup, collect, history, queries, store, told_in_notes, web
 from nm_health.agencies.record import Agency, Visit
 from nm_health.agencies.registry import AGENCIES
 from nm_health.commands import window_start
@@ -148,6 +148,15 @@ def cmd_quiet(_args: argparse.Namespace) -> None:
         _say(line)
 
 
+def cmd_told(_args: argparse.Namespace) -> None:
+    """List closings told only in notes, one line each, tab-separated for a spreadsheet."""
+    settings = settings_module.load()
+    with closing(queries.open_read_only(settings.agencies_db)) as conn:
+        for told in told_in_notes.told(conn):
+            newest = "latest" if told.newest else "earlier"
+            _say(f"{told.agency}\t{told.day}\t{told.name}\t{told.result}\t{newest}\t{told.words}\t{told.link}")
+
+
 def cmd_serve(_args: argparse.Namespace) -> None:
     """Serve the pages on this computer."""
     settings = settings_module.load()
@@ -170,5 +179,7 @@ def add_commands(subparsers: "argparse._SubParsersAction[argparse.ArgumentParser
         command.set_defaults(func=run)
     p_quiet = commands.add_parser("quiet", help="Name the agencies whose data has stopped moving")
     p_quiet.set_defaults(func=cmd_quiet)
+    p_told = commands.add_parser("told", help="List closings told only in inspectors' notes, for a person to check")
+    p_told.set_defaults(func=cmd_told)
     p_serve = commands.add_parser("serve", help="Serve the pages on this computer")
     p_serve.set_defaults(func=cmd_serve)
