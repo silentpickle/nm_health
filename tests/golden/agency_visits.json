@@ -1540,6 +1540,91 @@
    ]
   }
  ],
+ "snohomish-county": [
+  {
+   "id": "PR0000578-085cce9f-d25f-442f-b150-b507008937a6",
+   "place_id": "PR0000578",
+   "name": "THE CHANNEL MARKER PUB & GRILL",
+   "address": "120 W DAYTON ST D1 STE",
+   "date": "2026-11-19",
+   "result": "No overall result given",
+   "kind": "Routine inspection",
+   "city": "Edmonds",
+   "zip": "98020-4181",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://snohomishonline.envisionconnect.com/#/pa1/detail/FA0001262/PR0000578",
+   "findings": [
+    {
+     "text": "Hands washed as required",
+     "code": "04",
+     "note": "Observed an employee handle a raw beef patty with gloved hands then continue to prepare orders and in use utensils without removing the gloves or washing their hands.\r\n\r\n(WAC 246-215-02310.7) Food employees shall clean their hands and exposed portions of their arms immediately when switching between working with raw food and working with ready to eat food.\r\n\r\nThe employee was instructed to remove the gloves and wash their hands.",
+     "serious": true
+    },
+    {
+     "text": "Proper disposition of returned, unsafe, or contaminated; proper date marking high risk for Listeria",
+     "code": "11",
+     "note": "Observed hot dogs stored in the 2 door upright refrigerator without a date label indicating when the commercial seal had been broken.  Observed an opened half and half in the 3 door glass face bar refrigerator on the right without a date label indicating when the commercial seal had been broken.\r\n\r\n(WAC 246-215-03527.1) Refrigerated, ready-to-eat, time/temperature control for safety food prepared and held in a food establishment and open, refrigerated, ready-to-eat, time/temperature control for safety food prepared and packaged by a food processing plant held at a temperature of 41°F (5°C) or less for a maximum of seven days must be discarded unless it is cooked or reheated to 165°F (74°C) prior to service, if it:  \n\n(a) Exceeds a maximum of seven days held at a temperature of 41°F (5°C) or less, except time that the product is frozen;  \n(b) Is in a container or package that does not bear a date or day and no ability to validate the opening date; or  \n(c) Is inappropriately marked with a date or day that exceeds a temperature and time combination as specified in 03526(1).  \n\nThe day of preparation or opening date must be counted as day one.\r\n\r\nThe half and half was voluntarily discarded and an accurate date label was added to the hot dogs.\r\n\r\nThis is the second inspection in a row that 11 was cited as a violation. A risk control plan will be required if 11 is cited again during the next inspection.",
+     "serious": true
+    },
+    {
+     "text": "Warewashing facilities properly installed, maint, used; sanitizer conc; test strips available/used",
+     "code": "41",
+     "note": "Observed the dishwasher in the bar measured 157 F after 3 cycles.  The unit did not reach the required 165 F for sanitizing dishes.  Observed the chemical dish machine located behind the kitchen measured at 0 ppm chlorine.  The unit did not give any sanitizer after being primed and ran several times.\r\n\r\n(WAC 246-215-04555) In a mechanical operation, the temperature of the fresh hot water sanitizing rinse as it enters the manifold may not be more than 194°F (90°C) or less than: (a) For a stationary rack, single temperature machine, 165°F (74°C); or (b) For all other machines, 180°F (82°C). These maximum temperatures do not apply to the high pressure and temperature systems with wand-type, hand-held, spraying devices used for the in-place cleaning and sanitizing of equipment such as meat saws.\r\n\r\n(WAC 246-215-04565.1) A chlorine sanitizer solution must have a concentration between 50-200 ppm chlorine.\r\n\r\nA work order was placed for these units.  Until serviced dishes will be washed, rinsed, and sanitized at the 3 compartment sink.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "PR0000578-e8d8076f-3803-4eb6-bdfa-b44100887598",
+   "place_id": "PR0000578",
+   "name": "THE CHANNEL MARKER PUB & GRILL",
+   "address": "120 W DAYTON ST D1 STE",
+   "date": "2026-05-05",
+   "result": "No overall result given",
+   "kind": "Routine inspection",
+   "city": "Edmonds",
+   "zip": "98020-4181",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://snohomishonline.envisionconnect.com/#/pa1/detail/FA0001262/PR0000578",
+   "findings": [
+    {
+     "text": "Proper disposition of returned, unsafe, or contaminated; proper date marking high risk for Listeria",
+     "code": "11",
+     "note": "Observed the 2 door prep top on the left holding deli ham and roast beef that had been thawed the day prior without a date label indicating when the products were thawed.  Observed the bar 3 door glass face refrigerator holding an opened half and half without a date label indicating when the commercial seal had been broken.\r\n\r\n(WAC 246-215-03527.1) Refrigerated, ready-to-eat, time/temperature control for safety food prepared and held in a food establishment and open, refrigerated, ready-to-eat, time/temperature control for safety food prepared and packaged by a food processing plant held at a temperature of 41°F (5°C) or less for a maximum of seven days must be discarded unless it is cooked or reheated to 165°F (74°C) prior to service, if it:  \n\n(a) Exceeds a maximum of seven days held at a temperature of 41°F (5°C) or less, except time that the product is frozen;  \n(b) Is in a container or package that does not bear a date or day and no ability to validate the opening date; or  \n(c) Is inappropriately marked with a date or day that exceeds a temperature and time combination as specified in 03526(1).  \n\nThe day of preparation or opening date must be counted as day one.\r\n\r\nThe deli meats were labeled with an accurate date label.  The half and half was removed from retail use.",
+     "serious": true
+    },
+    {
+     "text": "Proper hot holding temperatures (5 points if 130F to 134F)",
+     "code": "17",
+     "note": "Observed the steam well holding taco beef measured at 113 F and stroganoff 115 F and the grill hot holding a large portion of taco beef measured between 108-137 F.  All other hot holding products were measured over 135 F.\r\n\r\n(WAC 246-215-03525.1a) Time/temperature control for safety food must be hot held at 135°F or above. \r\n\r\nThe products were all placed on the stove top burners to heat over 165 F.",
+     "serious": true
+    }
+   ]
+  },
+  {
+   "id": "PR0000663-9d5f6fea-18aa-4a25-b83a-b46300cd033b",
+   "place_id": "PR0000663",
+   "name": "7-ELEVEN #34585B (Grocery)",
+   "address": "851 N BROADWAY 103 STE",
+   "date": "2026-06-08",
+   "result": "No overall result given",
+   "kind": "Routine inspection",
+   "city": "Everett",
+   "zip": "98201-1261",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "",
+   "link": "https://snohomishonline.envisionconnect.com/#/pa1/detail/FA0000777/PR0000663",
+   "findings": []
+  }
+ ],
  "evansville": [
   {
    "id": "ape-aquaponics-111-se-third-st/2026-12-04",
@@ -6066,6 +6151,246 @@
    "order": "~",
    "link": "https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx",
    "findings": []
+  }
+ ],
+ "san-diego-county": [
+  {
+   "id": "8025091",
+   "place_id": "211943846586",
+   "name": "SAYA BRASSERIE CAFE",
+   "address": "411 BROADWAY",
+   "date": "2026-05-23",
+   "result": "Approved to Reopen",
+   "kind": "Re-inspection",
+   "city": "San Diego",
+   "zip": "92101",
+   "lat": 32.7154694,
+   "lng": -117.1607787,
+   "score": "",
+   "order": "4",
+   "link": "https://www.sdfoodinfo.org/restaurants/restaurant_detail.htm?business_id=211943846586",
+   "findings": []
+  },
+  {
+   "id": "8025088",
+   "place_id": "211943846586",
+   "name": "SAYA BRASSERIE CAFE",
+   "address": "411 BROADWAY",
+   "date": "2026-05-23",
+   "result": "A",
+   "kind": "Routine",
+   "city": "San Diego",
+   "zip": "92101",
+   "lat": 32.7154694,
+   "lng": -117.1607787,
+   "score": "99",
+   "order": "1",
+   "link": "https://www.sdfoodinfo.org/restaurants/restaurant_detail.htm?business_id=211943846586",
+   "findings": [
+    {
+     "text": "Plumbing -proper backflow devices",
+     "code": "41",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "8025014",
+   "place_id": "211943846586",
+   "name": "SAYA BRASSERIE CAFE",
+   "address": "411 BROADWAY",
+   "date": "2026-05-22",
+   "result": "Ordered Closed",
+   "kind": "Routine",
+   "city": "San Diego",
+   "zip": "92101",
+   "lat": 32.7154694,
+   "lng": -117.1607787,
+   "score": "",
+   "order": "3",
+   "link": "https://www.sdfoodinfo.org/restaurants/restaurant_detail.htm?business_id=211943846586",
+   "findings": [
+    {
+     "text": "Adequate handwashing facilities supplied & accessible",
+     "code": "6",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Proper hot & cold holding temperatures",
+     "code": "7",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Compliance with:",
+     "code": "18",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "No rodents, insects, birds or animals",
+     "code": "23",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Warewashing facilities -installed, maintained, used; Test strips available",
+     "code": "34",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Equipment / Utensils -approved, installed, good repair, capacity",
+     "code": "35",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Plumbing -proper backflow devices",
+     "code": "41",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "8032160",
+   "place_id": "211898282824",
+   "name": "PIZZA ON FIFTH",
+   "address": "734 05TH AVE",
+   "date": "2026-06-04",
+   "result": "Complete",
+   "kind": "Re-inspection",
+   "city": "San Diego",
+   "zip": "92101",
+   "lat": 32.7130445,
+   "lng": -117.1604508,
+   "score": "",
+   "order": "0",
+   "link": "https://www.sdfoodinfo.org/restaurants/restaurant_detail.htm?business_id=211898282824",
+   "findings": []
+  },
+  {
+   "id": "8032159",
+   "place_id": "211898282824",
+   "name": "PIZZA ON FIFTH",
+   "address": "734 05TH AVE",
+   "date": "2026-06-04",
+   "result": "A",
+   "kind": "Routine",
+   "city": "San Diego",
+   "zip": "92101",
+   "lat": 32.7130445,
+   "lng": -117.1604508,
+   "score": "97",
+   "order": "1",
+   "link": "https://www.sdfoodinfo.org/restaurants/restaurant_detail.htm?business_id=211898282824",
+   "findings": [
+    {
+     "text": "Approved thawing methods used, frozen food",
+     "code": "26",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Equipment / Utensils -approved, installed, good repair, capacity",
+     "code": "35",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Floor, walls and ceilings - built, maintained, clean",
+     "code": "45",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "7740042",
+   "place_id": "211898282824",
+   "name": "PIZZA ON FIFTH",
+   "address": "734 05TH AVE",
+   "date": "2026-06-03",
+   "result": "B",
+   "kind": "Routine",
+   "city": "San Diego",
+   "zip": "92101",
+   "lat": 32.7130445,
+   "lng": -117.1604508,
+   "score": "85",
+   "order": "1",
+   "link": "https://www.sdfoodinfo.org/restaurants/restaurant_detail.htm?business_id=211898282824",
+   "findings": [
+    {
+     "text": "Food Handler Training",
+     "code": "1b",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Adequate handwashing facilities supplied & accessible",
+     "code": "6",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Time as a public health control - procedures & records",
+     "code": "8",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food contact surfaces clean & sanitized",
+     "code": "14",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Personal cleanliness & hair restraints",
+     "code": "25",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food separated and protected",
+     "code": "27",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Nonfood contact surfaces clean",
+     "code": "33",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Equipment / Utensils -approved, installed, good repair, capacity",
+     "code": "35",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Thermometers -provided, accurate",
+     "code": "39",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Premises, personal / cleaning items, vermin-proofing",
+     "code": "44",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Floor, walls and ceilings - built, maintained, clean",
+     "code": "45",
+     "note": "",
+     "serious": false
+    }
+   ]
   }
  ],
  "san-francisco": [
