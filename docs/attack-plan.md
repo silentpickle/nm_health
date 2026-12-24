@@ -105,8 +105,8 @@ vendor once could open more places than building any single reader.
 | **Missouri** | St. Louis | Loaded | A |
 |  | [Kansas City and Clay County](https://www.inspectionsonline.us/mo/usakansascity/inspect.nsf/Search?OpenForm) | Reader written, downloading | G |
 |  | [Springfield](https://www1.springfieldmo.gov/foodpermits/Default.aspx) | Build | H. Shows the last seven days only, so run it daily and build history from now. |
-| **Montana** | [Missoula, Bozeman, Kalispell and Helena](https://www.inspectionsonline.us/mt/missoulamissoula/inspect.nsf/Search?OpenForm) | Helena and Missoula loaded, the rest downloading | G. Their grades are hidden in the page, so they aren't read. |
-|  | [Bozeman (Gallatin County) and Kalispell (Flathead County)](https://www.inspectionsonline.us/mt/gallatinbozeman/inspect.nsf/Search?OpenForm) | Build | G |
+| **Montana** | [Missoula and Helena](https://www.inspectionsonline.us/mt/missoulamissoula/inspect.nsf/Search?OpenForm) | Loaded | G. Their grades are hidden in the page, so they aren't read. |
+|  | [Bozeman (Gallatin County) and Kalispell (Flathead County)](https://www.inspectionsonline.us/mt/gallatinbozeman/inspect.nsf/Search?OpenForm) | Bozeman loaded, Kalispell downloading | G |
 |  | [Billings](https://myhealthdepartment.com/montana/dashboard) | Ask | MyHealthDepartment |
 | **Nebraska** | [Omaha (Douglas County)](https://www.douglascountyfoodinspections.com/) | Loaded | A. Use the letter. The "Score" column is how well the address matched the map, not an inspection score. |
 |  | [Rest of the state except Lincoln](https://nda.nebraska.gov/records) | Ask | Its terms forbid bots and republishing without written permission. |
@@ -135,7 +135,7 @@ vendor once could open more places than building any single reader.
 |  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Reader written, downloading | H. Current to November 2026. One search per county, then every place opened: there is no search by date. |
 | **Oregon** | [Whole state, including Portland](https://inspections.myhealthdepartment.com/oregon) | Ask | MyHealthDepartment |
 | **Pennsylvania** | [Whole state except places with their own program](https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 47,448 inspections in 12 months, each In or Out of compliance. |
-|  | [Philadelphia; Montgomery County](https://philadelphia-pa.healthinspections.us/philadelphia/) | Reader written, downloading | F. Bucks County's site has nothing since March 2026: ask the county where it went. |
+|  | [Philadelphia; Montgomery County](https://philadelphia-pa.healthinspections.us/philadelphia/) | Montgomery County loaded, Philadelphia downloading | F. Bucks County's site has nothing since March 2026: ask the county where it went. |
 |  | Delaware County | Loaded | E |
 |  | Pittsburgh | Loaded | A |
 | **Rhode Island** | [Whole state](https://ri.healthinspections.us/) | Loaded | H. An open feed, newest first, five places a call. Gives violations but no pass or fail, so none is shown. |
@@ -154,7 +154,7 @@ vendor once could open more places than building any single reader.
 | **Virginia** | Fairfax County | Loaded | A |
 |  | [Rest of the state](https://inspections.myhealthdepartment.com/virginia) | Ask | MyHealthDepartment. Ask the state for its file. |
 | **Washington** | Seattle (King County) | Loaded | A |
-|  | [Everett (Snohomish County)](https://snohomishonline.envisionconnect.com/#/pa1/search) | Reader written, downloading | H. Its search shows 50 places at most, so it is split by zip and name. Ventura County CA seems to use the same software. |
+|  | [Everett (Snohomish County)](https://snohomishonline.envisionconnect.com/#/pa1/search) | Loaded | H. Its search shows 50 places at most, so it is split by zip and name. Ventura County CA seems to use the same software. |
 |  | [Tacoma; Spokane](https://aca-prod.accela.com/TPCHD/GeneralProperty/PropertyLookUp.aspx?isFoodFacility=Y&TabName=APO) | Ask | Tacoma is on Accela. Spokane posts one PDF, but its server tells bots to stay out. |
 | **West Virginia** | [Charleston, Huntington and Morgantown](https://kchd.wv.gov/environmental/Food/Pages/default.aspx) | Ask | MyHealthDepartment. If it says no, anyone may file a request; 5 business days. |
 | **Wisconsin** | [Madison (Dane County)](https://publichealthmdc.com/HealthInspections/) | Reader written, downloading | H. Searching "%" lists every place; then open each. |

@@ -3,7 +3,7 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-23.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 66 agencies in 36 states are loaded on David's Mac: 718,657 inspections of 463,093 places in the last
+**Where we are:** 69 agencies in 36 states are loaded on David's Mac: 732,657 inspections of 471,429 places in the last
 12 months. Only Albuquerque is on the public site.
 
 | Part | What it does | Steps | Now |
@@ -21,13 +21,13 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | 1 | Rhode Island, Omaha, Tucson, southwest Idaho, Detroit's suburbs | 6.1M | **Done** 2026-12-22 |
 | 2 | North Carolina, Kentucky, Salt Lake County, seven Illinois counties, Delaware County PA | 11.5M | **Downloading.** Loaded: North Carolina, Kentucky, Lee, Sangamon, St. Clair, Peoria, McLean, Madison and Delaware counties. Left: Salt Lake County |
 | 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | 6.8M | **Done** 2026-12-23 |
-| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Downloading,** one after another. Bucks County PA is out: nothing on its site since March 2026 |
+| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Downloading,** one after another. Loaded: Montgomery County. Bucks County PA is out: nothing on its site since March 2026 |
 | 5 | Alabama | 2.1M | **Done** 2026-12-23 |
 | 6 | Phoenix | 4.7M | **Downloading**, about a day and a half |
-| 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: Helena and Missoula |
+| 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: Helena, Missoula and Bozeman |
 | 8 | Iowa | 1.3M | Waiting for David: do its terms allow this? |
 | 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | Farmington Valley, Evansville, Monmouth, Youngstown and Greene County are loaded. **Dayton and Madison are downloading.** Nebraska and Porter County IN moved to the asks: their terms forbid it |
-| 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | **Checked,** all but Iowa. San Diego and Baltimore's closures are loaded. Oklahoma outside Tulsa, San Bernardino, Fresno and Everett are downloading. Dallas, Indianapolis and Naugatuck Valley are out. Harris County waits for David |
+| 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | **Checked,** all but Iowa. San Diego, Everett and Baltimore's closures are loaded. Oklahoma outside Tulsa, San Bernardino and Fresno are downloading. Dallas, Indianapolis and Naugatuck Valley are out. Harris County waits for David |
 
 **Each step goes the same way:** read the site's rules, save a sample, write down what each result word means, build the
 reader with tests, download 12 months, load it, compare with the source, back it up to R2, update this page.
@@ -43,7 +43,7 @@ The live Albuquerque site stays where it is until step 14 matches it page for pa
 | 13 | Make the site's code work for any agency, with no change to Albuquerque's pages | Not started |
 | 14 | Host the database and site with Albuquerque only, and compare with the live site | Not started |
 | 15 | Add South Carolina, then Florida, which tests the size. Say plainly what we don't have ([no-results.md](no-results.md)) | Not started |
-| 16 | Add the other agencies in groups. A person compares some pages of each with the source, and every closure in them | Not started |
+| 16 | Add the other agencies in groups. A person compares some pages of each with the source, and every closure in them, including those told only in an inspector's notes | Not started |
 | 17 | Update every agency daily, asking only for what is new; keep inspections a source has since dropped; back up each download; warn when a source goes quiet | Backups work, by hand. The rest is not started |
 
 ## Part 3: Ask
