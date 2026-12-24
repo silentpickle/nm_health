@@ -7,11 +7,14 @@ from pathlib import Path
 
 from nm_health.agencies.collect import Row, Saver, groups, saved_csv, text, us_day
 from nm_health.agencies.record import Agency, Finding, Visit
-from nm_health.statuses import GOOD, Doors, Meaning, State, status_table
+from nm_health.statuses import CLOSED, GOOD, Doors, Meaning, State, status_table
 
 ITEM = "https://www.arcgis.com/sharing/rest/content/items/{}/data"
 INSPECTIONS, VIOLATIONS = "inspections.csv", "violations.csv"
 BELOW_C = "Score below 70"
+# Item 52 is marked when a permit was suspended or revoked over a danger to health or repeated violations, or a place was
+# closed for having no permit: publichealth.lacounty.gov/eh/inspection/retail-food-inspection-guide.htm
+SUSPENDED = "Permit suspended, revoked, or modified"
 # publichealth.lacounty.gov/eh/inspection/grading-posting-requirements-retail-food-facilities.htm
 STATUSES = status_table(
     {
@@ -19,6 +22,7 @@ STATUSES = status_table(
         "B": Meaning(State.FIXES_OWED, Doors.UNKNOWN),
         "C": Meaning(State.FIXES_OWED, Doors.UNKNOWN),
         BELOW_C: Meaning(State.FAILING, Doors.UNKNOWN),  # a score card is posted instead of a grade
+        SUSPENDED: CLOSED,
     }
 )
 LOWEST_C = 70
@@ -40,6 +44,9 @@ def read(folder: Path) -> Iterator[Visit]:
 def _visit(row: Row, cited: list[Row]) -> Visit:
     serial, score = text(row, "SERIAL NUMBER"), text(row, "SCORE")
     below = score != "" and float(score) < LOWEST_C
+    grade, kind = text(row, "GRADE"), text(row, "SERVICE DESCRIPTION").capitalize()
+    findings = tuple(_finding(r) for r in cited)
+    suspended = any(finding.text.casefold() == SUSPENDED.casefold() for finding in findings)
     return Visit(
         id=serial,
         place_id=text(row, "RECORD ID"),
@@ -49,11 +56,11 @@ def _visit(row: Row, cited: list[Row]) -> Visit:
         zip=text(row, "FACILITY ZIP"),
         date=us_day(row, "ACTIVITY DATE"),
         order=serial,
-        kind=text(row, "SERVICE DESCRIPTION").capitalize(),
-        result=text(row, "GRADE") or (BELOW_C if below else ""),
+        kind=f"{kind}, graded {grade}" if suspended and grade else kind,
+        result=SUSPENDED if suspended else grade or (BELOW_C if below else ""),
         score=score,
         link=AGENCY.page_url,
-        findings=tuple(_finding(r) for r in cited),
+        findings=findings,
     )
 
 
@@ -71,7 +78,8 @@ AGENCY = Agency(
     fetch=fetch,
     read=read,
     caution=(
-        "Published every three months. Closures aren't marked: an inspection that cites \"Permit suspended, revoked, or "
-        "modified\" may have closed the place, whatever its grade. The county's own site lists closures."
+        "Published every three months. An inspection that found the permit suspended or revoked, or no permit at all, is "
+        "shown closed that day, whatever its grade. Visits that reopen a place aren't in this data, so it may have "
+        "reopened soon after. The county's own site lists closures and reopenings."
     ),
 )

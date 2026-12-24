@@ -3227,7 +3227,7 @@
    "name": "7-ELEVEN STORE 19133F",
    "address": "1611 W OLIVE AVE",
    "date": "2026-02-25",
-   "result": "Score below 70",
+   "result": "Permit suspended, revoked, or modified",
    "kind": "Routine inspection",
    "city": "Burbank",
    "zip": "91506",
@@ -3389,6 +3389,84 @@
    "findings": [
     {
      "text": "PLAN REVIEW",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "DA5692726",
+   "place_id": "PR0016550",
+   "name": "LA RAMADA RESTAURANT",
+   "address": "6330 SANTA FE AVE",
+   "date": "2026-01-09",
+   "result": "Permit suspended, revoked, or modified",
+   "kind": "Routine inspection, graded C",
+   "city": "Huntington Park",
+   "zip": "90255",
+   "lat": null,
+   "lng": null,
+   "score": "76",
+   "order": "DA5692726",
+   "link": "http://publichealth.lacounty.gov/eh/i-want-to/view-inspection-results.htm",
+   "findings": [
+    {
+     "text": "ADEQUATE HANDWASHING FACILITIES; SUPPLIED & ACCESSIBLE",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "NON-FOOD CONTACT SURFACES CLEAN",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "HOT AND COLD WATER AVAILABLE",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "EQUIPMENT/UTENSILS APPROVED: INSTALLED; GOOD REPAIR; CAPACITY",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PLUMBING: FIXTURES, BACKFLOW DEVICE, DRAINAGE",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "FOOD CONTACT SURFACES: CLEAN AND SANITIZED",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "FLOORS, WALLS AND CEILINGS PROPERLY BUILT, MAINTAINED AND CLEAN",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "PERMIT SUSPENDED, REVOKED, OR MODIFIED",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "NO INSECTS, RODENTS, BIRDS OR ANIMALS PRESENT",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "TOILET FACILITIES: PROPERLY CONSTRUCTED, SUPPLIED, CLEANED",
      "code": "",
      "note": "",
      "serious": false
