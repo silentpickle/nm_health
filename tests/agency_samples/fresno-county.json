@@ -1,0 +1,64 @@
+{
+ "documents-FA00000487.json": [
+  {
+   "Document": "4951907",
+   "Date": "2026-08-05",
+   "Title": "FOOD Facility Routine Reinspection",
+   "Place": "FA00000487",
+   "Name": "SUPER SAVE MARKET",
+   "Address": "1302 11TH",
+   "City": "REEDLEY",
+   "Zip": "93654"
+  }
+ ],
+ "report-4951907.json": [
+  {
+   "Document": "4951907",
+   "Date": "2026-08-04",
+   "Closed": true,
+   "Findings": [
+    {
+     "Code": "23",
+     "Text": "No rodents, insects, birds, or animals observed",
+     "Note": ""
+    },
+    {
+     "Code": "51",
+     "Text": "No imminent health hazard",
+     "Note": "**Facility was ordered closed due to a rodent infestation. Facility is to stay closed until written authorization to reopen is given from our office. **"
+    }
+   ]
+  }
+ ],
+ "documents-FA00276289.json": [
+  {
+   "Document": "5012888",
+   "Date": "2026-11-03",
+   "Title": "FOOD Facility Routine Inspection",
+   "Place": "FA00276289",
+   "Name": "KFC #208",
+   "Address": "7152 N BLACKSTONE",
+   "City": "FRESNO",
+   "Zip": "93650"
+  }
+ ],
+ "report-5012888.json": [
+  {
+   "Document": "5012888",
+   "Date": "2026-11-03",
+   "Closed": false,
+   "Findings": [
+    {
+     "Code": "33",
+     "Text": "Nonfood contact surfaces clean; cooking equipment is clean",
+     "Note": "Wheels on the fryer were observed to be greasy. -Maintain routine cleaning of the wheels to prevent attraction of vermin."
+    },
+    {
+     "Code": "45",
+     "Text": "Floor, walls, and ceilings properly built, maintained and clean",
+     "Note": "1) Observed trash and debris around the ice machine. -Clean floor around the ice machine routinely to remove trash and debris. 2) Observed the vent covers above the preparation line to be dirty/have dust accumulation. -Clean the covers to prevent contamination of foods."
+    }
+   ]
+  }
+ ]
+}
