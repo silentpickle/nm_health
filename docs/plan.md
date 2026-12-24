@@ -3,7 +3,7 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-23.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 72 agencies in 38 states are loaded on David's Mac: 743,989 inspections of 479,542 places in the last
+**Where we are:** 72 agencies in 38 states are loaded on David's Mac: 743,835 inspections of 479,406 places in the last
 12 months. Only Albuquerque is on the public site.
 
 | Part | What it does | Steps | Now |

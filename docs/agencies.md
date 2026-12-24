@@ -73,7 +73,7 @@ Every agency's page shows its own caution. These matter most:
 | Mahoning County (Youngstown), Ohio | Its site shows only about the last six months, though it says since 2019. A closure is told only in the inspector's notes ("the operator voluntarily closed"), so it is shown there and not as a result |
 | Madison, Wisconsin | Says only whether the department will come back. "No Reinspection Required" isn't defined and can come with an uncorrected violation, so it isn't shown as a pass. "Immediate Suspension" is shown closed: the department says a place with a suspended license must stop at once. Three inspections that ordered a place closed say so only in the notes, under "Reinspection Required" |
 | Alabama, Farmington Valley, Evansville, Monmouth and Mahoning counties | Their sites drop or replace older inspections. A new download replaces ours, so older ones survive only in the backups until step 17 of the [plan](plan.md) keeps them |
-| Los Angeles County | 732 graded inspections, 11 of them with an A, cite "Permit suspended, revoked, or modified". That probably means most were closed, but the county's guide to the words is offline. Ask what it means, or compare with the closures on its own site, before publishing |
+| Los Angeles County | More than 700 inspections, 11 of them with an A, cite "Permit suspended, revoked, or modified". That probably means most were closed, but the county's guide to the words is offline. Ask what it means, or compare with the closures on its own site, before publishing |
 | Minneapolis | Seven inspections cite the rule on closing a place at once. The file doesn't say whether the place closed |
 | St. Louis, Los Angeles County, Clark County | No link to the single inspection, only to the dataset or lookup |
 
