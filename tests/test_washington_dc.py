@@ -272,6 +272,15 @@ def test_miscounted_report_that_agrees_with_its_checklist(
     assert len(visit.findings) == len(written.cited)
 
 
+def test_violation_numbered_past_the_checklist_is_kept(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """An expired license is written up as item 62, which the checklist lacks and the count leaves out."""
+    written = Written(cited=((2, Priority), (62, Foundation)), counts=(1, 0, 0))
+    _site(monkeypatch, _search(_place("TEST CAFE", _link(11))), lambda _: _report(written))
+    washington_dc.fetch(saver, DAY)
+    [visit] = washington_dc.read(saver.folder)
+    assert [finding.text for finding in visit.findings][1:] == [Foundation]
+
+
 def test_miscounted_report_with_another_item_marked_stops(
     saver: collect.Saver, monkeypatch: pytest.MonkeyPatch
 ) -> None:

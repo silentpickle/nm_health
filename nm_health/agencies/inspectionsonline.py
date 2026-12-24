@@ -314,22 +314,16 @@ def _undescribed(page: Page) -> int:
     return int(_said(page).get(RISK, "0")) if says_none else 0
 
 
-def _expect_at_least(what: str, listed: int, counted: int) -> None:
-    """A report listing more than it counts has a slip in its count; one listing fewer may hide a violation from us."""
-    if listed < counted:
-        forms.expect_all(what, listed, counted)
-
-
 def _expect_counts(page: Page, violations: int, serious: int) -> None:
     said = _said(page)
     if RISK in said:
-        _expect_at_least(f"{page.url} risk factors", serious, int(said[RISK]))
+        forms.expect_at_least(f"{page.url} risk factors", serious, int(said[RISK]))
         return
     if CRITICAL not in said or NON_CRITICAL not in said:
         msg = f"{page.url}: the report prints no count of violations"
         raise SourceError(msg)
-    _expect_at_least(f"{page.url} critical", serious, int(said[CRITICAL]))
-    _expect_at_least(page.url, violations, int(said[CRITICAL]) + int(said[NON_CRITICAL]))
+    forms.expect_at_least(f"{page.url} critical", serious, int(said[CRITICAL]))
+    forms.expect_at_least(page.url, violations, int(said[CRITICAL]) + int(said[NON_CRITICAL]))
 
 
 def _finding(line: HtmlElement) -> Row:

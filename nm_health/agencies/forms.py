@@ -117,3 +117,9 @@ def expect_all(where: str, got: int, total: int) -> None:
     if got != total:
         msg = f"{where}: got {got} rows and the site says {total}"
         raise SourceError(msg)
+
+
+def expect_at_least(what: str, listed: int, counted: int) -> None:
+    """A report listing more than it counts has a slip in its count; one listing fewer may hide a violation from us."""
+    if listed < counted:
+        expect_all(what, listed, counted)

@@ -219,10 +219,10 @@ def _report(page: Page, number: str) -> Row:
 
 
 def _expect_all_seen(number: str, items: dict[str, Row], seen: list[tuple[str, str, str, str]], counted: int) -> None:
-    """The count can be an inspector's slip; then the items marked OUT must be the ones written up."""
+    """A report writing up fewer than it counts must at least write up every item marked OUT."""
     out = {key for key, item in items.items() if item["Out"]}
     if not seen or {observation[0] for observation in seen} != out:
-        forms.expect_all(f"DC inspection {number}", len(seen), counted)
+        forms.expect_at_least(f"DC inspection {number}", len(seen), counted)
 
 
 def _items(tree: HtmlElement) -> dict[str, Row]:
