@@ -52,6 +52,7 @@ FOOD_QUERY, NAME_KEYWORD = 204, 163
 INSPECTION = "Inspections - FOOD"
 SCANNED = "Image"
 PAUSE_SECONDS = 3.0
+SEARCH_TIMEOUT_SECONDS = 240  # a common first letter lists tens of thousands of documents
 NOT_FOUND = 404
 STARTS = string.ascii_uppercase + string.digits + "\"'#$&(+-.@![{_~`¡"
 LONGEST_START = 4  # a search still cut short at this many characters stops the fetch
@@ -125,7 +126,8 @@ def _search(saver: Saver, start: str, since: date) -> Row:
 
 
 def _answer(saver: Saver, question: bytes) -> Row:
-    body = download(SEARCH_URL, saver.user_agent, saver.timeout_seconds, TRUST, question)
+    wait = max(saver.timeout_seconds, SEARCH_TIMEOUT_SECONDS)
+    body = download(SEARCH_URL, saver.user_agent, wait, TRUST, question)
     if not body.lstrip().startswith(b'{"'):
         msg = f"{SEARCH_URL}: not the data asked for"
         raise WrongPageError(msg)
