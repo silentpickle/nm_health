@@ -1,0 +1,54 @@
+{
+ "town-325-2026-12-23.json": [
+  {
+   "Report": "2850",
+   "Name": "Local 130 Seafood",
+   "Address": "1305 Memorial Dr",
+   "Town": "Asbury Park",
+   "Result": "Satisfactory",
+   "Date": "3/10/2026"
+  },
+  {
+   "Report": "2850",
+   "Name": "Local 130 Seafood",
+   "Address": "1305 Memorial Dr",
+   "Town": "Asbury Park",
+   "Result": "Satisfactory",
+   "Date": "3/10/2026"
+  },
+  {
+   "Report": "2850",
+   "Name": "Local 130 Seafood",
+   "Address": "1305 Memorial Dr",
+   "Town": "Asbury Park",
+   "Result": "Satisfactory",
+   "Date": "3/10/2026"
+  },
+  {
+   "Report": "2850",
+   "Name": "Local 130 Seafood",
+   "Address": "1305 Memorial Dr",
+   "Town": "Asbury Park",
+   "Result": "Satisfactory",
+   "Date": "3/10/2026"
+  }
+ ],
+ "town-360-2026-12-23.json": [
+  {
+   "Report": "4002",
+   "Name": "Annie's Cafe At Atlantic Club",
+   "Address": "325 Maple Ave",
+   "Town": "Red Bank",
+   "Result": "Incomplete",
+   "Date": "5/20/2026"
+  },
+  {
+   "Report": "4295",
+   "Name": "Hot Bagels Brooklyns Finest",
+   "Address": "368 Broad St",
+   "Town": "Red Bank",
+   "Result": "Conditionally Satisfactory",
+   "Date": "5/13/2026"
+  }
+ ]
+}
