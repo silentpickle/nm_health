@@ -227,7 +227,7 @@ Nothing here has been sent. Each needs your yes, and most need your name on it.
 | Stanislaus County, California | 558,000 | The server drops our connection. Ask |
 | Solano County, California | 455,000 | Its lookup finds nothing, and the county's own site tells bots to stay out. Ask |
 | Davis County, Utah | 381,000 | Using the page means accepting its terms. Ask |
-| Sonoma County, California | 486,000 | Readable: typed reports with a green, yellow or red placard. Reader being written |
+| Sonoma County, California | 486,000 | Readable: typed reports with a green, yellow or red placard. Reader written, downloading |
 | Erie County, Pennsylvania | 266,000 | Bots allowed, but both its searches answer "An error occurred while trying to retrieve data". Try again in January |
 | Pasadena, California | 136,000 | No `robots.txt`, but its page asks search engines not to list it. Not tried further |
 | El Dorado County, California | 192,000 | The server refuses scripts. Ask |
