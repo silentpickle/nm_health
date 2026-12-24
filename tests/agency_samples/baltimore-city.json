@@ -1,0 +1,54 @@
+{
+ "closures-2025-2026-12-24.json": [
+  {
+   "Year": 2025,
+   "Source": "https://s3.amazonaws.com/baltimorecity.gov.if-us-east-1/s3fs-public/2026-02/2025%20Closures.pdf",
+   "Since": "2025-12-23",
+   "Asked": "2026-12-24",
+   "Rows": [
+    {
+     "Name": "1769 Tres Ventures LLC",
+     "Address": "1769 Washington Blvd.",
+     "Zip": "21230",
+     "Reason": "Operating without a valid license",
+     "Closed": "12/30/2025",
+     "Reopened": "1/5/2026"
+    }
+   ]
+  }
+ ],
+ "closures-2026-2026-12-24.json": [
+  {
+   "Year": 2026,
+   "Source": "https://www.baltimorecity.gov/health/our-work/permits-regulations/public-health/recent-food-establishment-closures",
+   "Since": "2025-12-23",
+   "Asked": "2026-12-24",
+   "Rows": [
+    {
+     "Name": "Los Primos Grocery & Carryout",
+     "Address": "157 N. Lakewood Ave.",
+     "Zip": "21224",
+     "Reason": "Operating without a valid license",
+     "Closed": "1/2/2026",
+     "Reopened": "1/2/2026"
+    },
+    {
+     "Name": "La Cuchara",
+     "Address": "3600 Clipper Mill Rd.",
+     "Zip": "21211",
+     "Reason": "Fire",
+     "Closed": "1/5/2026",
+     "Reopened": ""
+    },
+    {
+     "Name": "A Day in June",
+     "Address": "2007 Fleet St.",
+     "Zip": "21231",
+     "Reason": "Operating without a valid license",
+     "Closed": "10/1/2026",
+     "Reopened": "OOB"
+    }
+   ]
+  }
+ ]
+}
