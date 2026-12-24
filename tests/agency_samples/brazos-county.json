@@ -1,0 +1,155 @@
+{
+ "history-RF-001098-2026-12-24.json": [
+  {
+   "Permit": "RF-001098",
+   "Name": "VARIEDADES VICTORIAS",
+   "Address": "1100 HARVEY RD",
+   "Id": "6275",
+   "Date": "2026-11-16",
+   "Purpose": "Routine",
+   "Key": "kNyiUiM1uv3dkUzJ7qS0-Q"
+  }
+ ],
+ "report-6275.json": [
+  {
+   "Id": "6275",
+   "Score": "81",
+   "FollowUp": true,
+   "Address": "1100 HARVEY RD",
+   "City": "College Station",
+   "Zip": "77845",
+   "Findings": [
+    {
+     "Code": "7",
+     "Text": "Food and ice obtained from approved source; Food in good condition, safe, and unadulterated; parasite destruction",
+     "Note": "",
+     "Points": 3
+    },
+    {
+     "Code": "10",
+     "Text": "Food contact surfaces and Returnables ; Cleaned and Sanitized at___ppm/temperature",
+     "Note": "",
+     "Points": 3
+    },
+    {
+     "Code": "21",
+     "Text": "Person in charge present, demonstration of knowledge, and perform duties/ Certified Food Manager (CFM)",
+     "Note": "",
+     "Points": 2
+    },
+    {
+     "Code": "29",
+     "Text": "Thermometers provided, accurate, and calibrated; Chemical/ Thermal test strips",
+     "Note": "",
+     "Points": 2
+    },
+    {
+     "Code": "31",
+     "Text": "Adequate handwashing facilities: Accessible and properly supplied, used",
+     "Note": "",
+     "Points": 2
+    },
+    {
+     "Code": "33",
+     "Text": "Warewashing Facilities; installed, maintained, used/Service sink or curb cleaning facility provided",
+     "Note": "",
+     "Points": 2
+    },
+    {
+     "Code": "34",
+     "Text": "No Evidence of Insect contamination, rodent/other animals",
+     "Note": "",
+     "Points": 1
+    },
+    {
+     "Code": "37",
+     "Text": "Environmental contamination",
+     "Note": "",
+     "Points": 1
+    },
+    {
+     "Code": "39",
+     "Text": "Utensils, equipment, & linens; properly used, stored, dried, & handled/ In use utensils; properly used",
+     "Note": "",
+     "Points": 1
+    },
+    {
+     "Code": "46",
+     "Text": "Toilet Facilities; properly constructed, supplied, and clean",
+     "Note": "",
+     "Points": 1
+    },
+    {
+     "Code": "47",
+     "Text": "Other Violations",
+     "Note": "",
+     "Points": 1
+    }
+   ]
+  }
+ ],
+ "history-MF-001283-2026-12-24.json": [
+  {
+   "Permit": "MF-001283",
+   "Name": "TAQUERIA LOS DRAGONCITOS",
+   "Address": "1522 S TEXAS AVE",
+   "Id": "4014",
+   "Date": "2026-04-26",
+   "Purpose": "Routine",
+   "Key": "bCV52UdH-iUgtQYlqP7Qsw"
+  }
+ ],
+ "report-4014.json": [
+  {
+   "Id": "4014",
+   "Score": "99",
+   "FollowUp": false,
+   "Address": "1522 S TEXAS AVE",
+   "City": "Bryan",
+   "Zip": "77803",
+   "Findings": [
+    {
+     "Code": "39",
+     "Text": "Utensils, equipment, & linens; properly used, stored, dried, & handled/ In use utensils; properly used",
+     "Note": "",
+     "Points": 1
+    }
+   ]
+  }
+ ],
+ "history-RF-000130-2026-12-24.json": [
+  {
+   "Permit": "RF-000130",
+   "Name": "DAIRY QUEEN # 3",
+   "Address": "413 VILLA MARIA",
+   "Id": "3952",
+   "Date": "2026-04-21",
+   "Purpose": "Routine",
+   "Key": "v1rA-_KwBu4hIjQp2gSxPw"
+  }
+ ],
+ "report-3952.json": [
+  {
+   "Id": "3952",
+   "Score": "PS",
+   "FollowUp": true,
+   "Address": "413 VILLA MARIA",
+   "City": "Bryan",
+   "Zip": "77802",
+   "Findings": [
+    {
+     "Code": "20",
+     "Text": "Approved Sewage/Wastewater Disposal System, proper disposal",
+     "Note": "",
+     "Points": 3
+    },
+    {
+     "Code": "37",
+     "Text": "Environmental contamination",
+     "Note": "",
+     "Points": 1
+    }
+   ]
+  }
+ ]
+}
