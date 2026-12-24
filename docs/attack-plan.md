@@ -76,7 +76,7 @@ vendor once could open more places than building any single reader.
 |  | [Idaho Falls and Pocatello](https://www.inspectionsonline.us/foodsafety/idbonnevilleidahofalls/search.htm) | Reader written, downloading | G |
 |  | [Boise (Central District)](https://aca-prod.accela.com/CDH/Default.aspx) | Ask | Accela |
 | **Illinois** | Chicago | Loaded | A |
-|  | [Springfield, Peoria, Madison and St. Clair counties](https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=sJRNEgWYzzs%3d) | Build | E. Springfield alone has 24,623 rows, newest 12-21. |
+|  | [Springfield, Peoria, Madison and St. Clair counties](https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=sJRNEgWYzzs%3d) | Loaded | E. Springfield alone has 24,623 rows, newest 12-21. |
 |  | [Lake County; Will County](https://willcountyhealth.org/food-establishment-safety-inspections/) | Ask | Lake blocks scripts. Will has nothing online and needs a records request. |
 | **Indiana** | [Evansville (Vanderburgh County)](https://vanderburghhealth.org/food-inspection-report/) | Loaded | H. Weekly PDFs in pairs, since July 2026, usable from September. |
 |  | [Porter County](https://www.in.gov/localhealth/portercounty/food-service-division/food-service-inspections) | Ask | H. One PDF table a month, easy to read, but in.gov's terms allow personal use only, except as the public records law allows. |
@@ -129,13 +129,14 @@ vendor once could open more places than building any single reader.
 | **North Dakota** | [Whole state except cities with their own program](https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 4,987 inspections in 12 months. The state promises only the two newest reports per place, but a year-old day still listed 26. |
 |  | [Fargo](https://fargo-nd.healthinspections.us/fargo/) | Reader written, downloading | F |
 | **Ohio** | Cincinnati | Loaded | A |
-|  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Youngstown loaded, the rest downloading | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site. |
+|  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Youngstown and Greene County loaded, Dayton downloading | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site. |
 |  | [Cleveland, Toledo and most other big counties](https://inspections.myhealthdepartment.com/ccbh) | Ask | MyHealthDepartment. Columbus has open data, but only a current status with no date. |
 | **Oklahoma** | [Tulsa](https://ok.healthinspections.us/tulsa/) | Reader written, downloading | F |
 |  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Reader written, downloading | H. Current to November 2026. One search per county, then every place opened: there is no search by date. |
 | **Oregon** | [Whole state, including Portland](https://inspections.myhealthdepartment.com/oregon) | Ask | MyHealthDepartment |
 | **Pennsylvania** | [Whole state except places with their own program](https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 47,448 inspections in 12 months, each In or Out of compliance. |
 |  | [Philadelphia; Montgomery County](https://philadelphia-pa.healthinspections.us/philadelphia/) | Reader written, downloading | F. Bucks County's site has nothing since March 2026: ask the county where it went. |
+|  | Delaware County | Loaded | E |
 |  | Pittsburgh | Loaded | A |
 | **Rhode Island** | [Whole state](https://ri.healthinspections.us/) | Loaded | H. An open feed, newest first, five places a call. Gives violations but no pass or fail, so none is shown. |
 | **South Carolina** | Whole state | Loaded | A |
@@ -146,7 +147,7 @@ vendor once could open more places than building any single reader.
 | **Texas** | Austin, McKinney and Beaumont | Loaded | A |
 |  | [Harris County (around Houston); Dallas](https://secureweb.hcphtx.org/fspportal/home) | Decide | H. Harris is current and marks closures, but its service sends every owner's phone, email and an ID number: see the choices below. Dallas: skip, its site doesn't answer and its open data stopped in February 2024. |
 |  | [San Antonio, Fort Worth, El Paso](https://foodscores.elpasotexas.gov/) | Ask | The first two block scripts; El Paso wants a disclaimer accepted. |
-| **Utah** | [Salt Lake County](https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx) | Build | E. Has a list of closures with closed and reopened dates. |
+| **Utah** | [Salt Lake County](https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx) | Reader written, downloading | E. Has a list of closures with closed and reopened dates. |
 |  | [Ogden (Weber-Morgan)](https://www.inspectionsonline.us/ut/weberogden/inspect.nsf/Search?OpenForm) | Reader written, downloading | G |
 |  | [Provo; Davis County](https://inspections.myhealthdepartment.com/utah-utahcounty) | Ask | MyHealthDepartment; Accela. |
 | **Vermont** | [Whole state](https://vtdoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 3,563 inspections in 12 months. Scores out of 100; violations only in PDF reports. |
