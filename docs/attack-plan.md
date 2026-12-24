@@ -7,9 +7,9 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **32 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
+- **33 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
   Rhode Island, South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
-- **8 more, counting DC, can be built today** with nobody's permission: Connecticut, DC, Indiana, Montana,
+- **7 more, counting DC, can be built today** with nobody's permission: DC, Indiana, Montana,
   New Jersey, Oklahoma, Utah and Wisconsin.
 - **Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
@@ -64,7 +64,7 @@ vendor once could open more places than building any single reader.
 | **Colorado** | Boulder | Loaded | A. The state data set it comes from runs months behind. |
 |  | [Denver](https://aca-prod.accela.com/DENVER/) | Ask | Accela. Its older site stops in September 2024. |
 |  | [Colorado Springs, Arapahoe, Larimer, Weld](https://inspections.myhealthdepartment.com/epcph) | Ask | MyHealthDepartment |
-| **Connecticut** | [Farmington Valley (10 towns)](https://fvhd.org/environmental-health/food/food-ratings/simsbury/) | Reader written, downloading | H. One page per town, letter grades with dates since January 2025. No violations. |
+| **Connecticut** | [Farmington Valley (10 towns)](https://fvhd.org/environmental-health/food/food-ratings/simsbury/) | Loaded | H. One page per town, letter grades with dates since January 2025. No violations. |
 |  | [Naugatuck Valley (6 towns)](https://www.nvhd.org/ratings-by-town/?city=Shelton) | Test | H. The reports are scanned pictures. Check that text recognition reads them. |
 |  | Hartford, New Haven, Bridgeport, Stamford | Request | Nothing found online. Anyone may ask; no answer in 4 business days counts as a no. |
 | **Delaware** | Whole state | Loaded | A |
