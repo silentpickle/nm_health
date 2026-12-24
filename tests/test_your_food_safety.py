@@ -183,7 +183,7 @@ def test_rule_without_a_letter(saver: collect.Saver, monkeypatch: pytest.MonkeyP
 
 
 def test_longer_rule_number_is_another_rule(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
-    """ "04.5.A" isn't the rule 3717-1-104.5(A)."""
+    """A listed "04.5.A" isn't the rule 3717-1-104.5(A)."""
     comments = f"{DASH}<br>3717-1-104.5(A)<br>Another rule.<br>{DASH}<br>"
     page = _detail("DIRTY CAFE", "03/02/2026", "04.5.A", (1, 0), comments)
     _site(monkeypatch, lambda form: page if form.get("pcInspectionGUID") == "D-1" else _county(form))
