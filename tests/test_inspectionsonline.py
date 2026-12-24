@@ -228,17 +228,37 @@ def test_counted_violation_not_described(tmp_path: Path, monkeypatch: pytest.Mon
     [
         ((inspectionsonline.RISK, 2),),
         ((inspectionsonline.CRITICAL, 1), (inspectionsonline.NON_CRITICAL, 1)),
-        ((inspectionsonline.CRITICAL, 0), (inspectionsonline.NON_CRITICAL, 1)),
+        ((inspectionsonline.CRITICAL, 2), (inspectionsonline.NON_CRITICAL, 0)),
         (),
     ],
 )
 def test_violation_counts_that_differ(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, counts: tuple[tuple[str, int], ...]
 ) -> None:
-    """A report whose printed counts aren't what was read, or has none, stops the fetch."""
+    """A report that counts more than was read, or prints no count, stops the fetch."""
     _serve(monkeypatch, [_cafe("P1", Report("I1", flags=("CRITICAL",), counts=counts))])
     with pytest.raises(SourceError):
         _fetch(tmp_path / "a")
+
+
+@pytest.mark.parametrize(
+    "counts",
+    [
+        ((inspectionsonline.RISK, 1),),
+        ((inspectionsonline.CRITICAL, 2), (inspectionsonline.NON_CRITICAL, 0)),
+        ((inspectionsonline.CRITICAL, 1), (inspectionsonline.NON_CRITICAL, 1)),
+    ],
+    ids=["risk_short", "other_short", "critical_short"],
+)
+def test_count_short_of_the_list_accepted(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, counts: tuple[tuple[str, int], ...]
+) -> None:
+    """A report that lists more violations than it counts is shown with all it lists."""
+    flags = ("CRITICAL", "CRITICAL", "")
+    _serve(monkeypatch, [_cafe("P1", Report("I1", flags=flags, counts=counts))])
+    _fetch(tmp_path / "a")
+    [visit] = SITE.read(tmp_path / "a")
+    assert len(visit.findings) == len(flags)
 
 
 def test_nothing_found(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

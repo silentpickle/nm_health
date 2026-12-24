@@ -225,6 +225,9 @@ computer. Nothing in it touches the live site or its daily job.
   SUSPENSION" does; anything else about closing is quoted without a result.
 - **Alabama's places are known by name, street and town,** since the state prints no number. A closing joins a scored
   place only when name, street and zip agree.
+- **An inspector's miscount doesn't lose a report.** DC, Kansas City and Clay County each print a count one short of
+  the violations listed. Listing more than counted is accepted; listing fewer stops the download, since one may be
+  missing.
 - **A report that contradicts itself isn't shown as clean.** One Helena report counts a risk factor violation and then
   says "No Violations". It is kept, with a line saying a violation was counted and not described.
 - **Dayton is searched day by day.** Its search lists a place once, whatever the range, so a long range hides older
