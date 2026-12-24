@@ -70,5 +70,8 @@ AGENCY = Agency(
     statuses=STATUSES,
     fetch=fetch,
     read=read,
-    caution="Published every three months, and without closures: those are only on the county's own site.",
+    caution=(
+        "Published every three months. Closures aren't marked: an inspection that cites \"Permit suspended, revoked, or "
+        "modified\" may have closed the place, whatever its grade. The county's own site lists closures."
+    ),
 )
