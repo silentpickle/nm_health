@@ -130,7 +130,7 @@ vendor once could open more places than building any single reader.
 | **North Dakota** | [Whole state except cities with their own program](https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 4,987 inspections in 12 months. The state promises only the two newest reports per place, but a year-old day still listed 26. |
 |  | [Fargo](https://fargo-nd.healthinspections.us/fargo/) | Reader written, downloading | F |
 | **Ohio** | Cincinnati | Loaded | A |
-|  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Build | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site and are downloading. |
+|  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Reader written, downloading | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site. |
 |  | [Cleveland, Toledo and most other big counties](https://inspections.myhealthdepartment.com/ccbh) | Ask | MyHealthDepartment. Columbus has open data, but only a current status with no date. |
 | **Oklahoma** | [Tulsa](https://ok.healthinspections.us/tulsa/) | Reader written, downloading | F |
 |  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Test | H. The newest inspection seen was from March 2026. Check that it is still kept up. |

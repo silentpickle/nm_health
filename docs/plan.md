@@ -26,7 +26,7 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | 6 | Phoenix | 4.7M | **Downloading**, about a day and a half |
 | 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading**, about a day |
 | 8 | Iowa | 1.3M | Waiting for David: do its terms allow this? |
-| 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | Farmington Valley is loaded. **The rest are downloading,** except Dayton, whose reader is being written. Nebraska and Porter County IN moved to the asks: their terms forbid it |
+| 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | Farmington Valley is loaded. **The rest are downloading.** Nebraska and Porter County IN moved to the asks: their terms forbid it |
 | 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | Not started. One check each, then it joins a step or the asks |
 
 **Each step goes the same way:** read the site's rules, save a sample, write down what each result word means, build the

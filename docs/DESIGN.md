@@ -227,6 +227,12 @@ computer. Nothing in it touches the live site or its daily job.
   place only when name, street and zip agree.
 - **A report that contradicts itself isn't shown as clean.** One Helena report counts a risk factor violation and then
   says "No Violations". It is kept, with a line saying a violation was counted and not described.
+- **Dayton is searched day by day.** Its search lists a place once, whatever the range, so a long range hides older
+  reports. A second report on the same day still wouldn't show; finding those takes a lookup per place and day, about 17
+  hours more at the 10 seconds the site asks for, and none was seen.
+- **Dayton's PDFs are read by their drawn boxes and ruled tables.** The items marked OUT must be the items written up,
+  and the date, place and inspection numbers must match, or the report is set aside. `ohio_form.py` reads the state's
+  form, which other Ohio counties may use too.
 - **Never half a week that looks clean.** Evansville publishes clean inspections and violations in separate PDFs. A week
   where the two can't be joined is left out, because its clean half alone would say nobody had violations.
 - **Kentucky lists some buildings twice** (a school and its kitchen, a hotel and its pool) without saying which is
