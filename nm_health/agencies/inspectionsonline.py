@@ -43,7 +43,6 @@ STATE, INSPECTION = "places.json", "inspection"
 CRITICAL, NON_CRITICAL = "Critical Violations", "Non-critical Violations"
 RISK = "Risk Factor/Intervention (RFI) Violations"
 NONE_LISTED = "No Violations"
-UNDESCRIBED = "{} violations the report counts but doesn't describe: {}"
 SERIOUS = frozenset(("CRITICAL", "RISK FACTOR/INTERVENTION"))
 TALLIES = ((RISK, "Risk factor", True), (CRITICAL, "Critical", True), (NON_CRITICAL, "Non-critical", False))
 NOTE_HEADING = "OBSERVATIONS & CORRECTIVE ACTIONS:"
@@ -315,7 +314,7 @@ def _undescribed(page: Page) -> list[Row]:
         return []
     said = _said(page)
     return [
-        {"text": UNDESCRIBED.format(kind, said[label]), "code": "", "note": "", "serious": serious}
+        {"text": forms.UNDESCRIBED.format(kind, said[label]), "code": "", "note": "", "serious": serious}
         for label, kind, serious in TALLIES
         if int(said.get(label, "0"))
     ]

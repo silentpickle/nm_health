@@ -236,7 +236,7 @@ def test_counted_violation_not_described(
     _serve(monkeypatch, [_cafe("P1", Report("I1", counts=counts))])
     _fetch(tmp_path / "a")
     [visit] = SITE.read(tmp_path / "a")
-    expected = [(inspectionsonline.UNDESCRIBED.format(kind, number), serious) for kind, number, serious in shown]
+    expected = [(forms.UNDESCRIBED.format(kind, number), serious) for kind, number, serious in shown]
     assert [(finding.text, finding.serious) for finding in visit.findings] == expected
 
 

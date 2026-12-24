@@ -11,6 +11,12 @@
    "permitType": "Food Establishment - Eating & Drinking",
    "businessName": "Phoenix Silvercrest",
    "businessAddressConcat": "613 N 4TH AVE PHOENIX AZ 85003"
+  },
+  {
+   "permitId": "FD-23-05167",
+   "permitType": "Food Establishment - Retail Food",
+   "businessName": "Dollar Tree",
+   "businessAddressConcat": "3131 E THUNDERBIRD RD PHOENIX AZ 85032"
   }
  ],
  "permit-FD-73659-1.json": [
@@ -42,7 +48,7 @@
      "Rule": "Proper Cold Holding Temperatures",
      "Notes": [
       "PRIORITY VIOLATION-3-501.16(A)(2) and (B) - Priority: Time/Temperature Control for Safety Food, Cold Holding. For a permanent fix to this violation, check out these simple tools in our Active Managerial Control Toolbox, made especially for you.https://www.maricopa.gov/4576/AMC-Toolbox---Cold-Holding.",
-      "Addl Notes: Observed cut tomatoes, cooked peppers, raw beef, raw salmon, and cream sauces measured at 55-60F in prep cooler across from fryer and grill. Ambient temperature in prep cooler measured at minimum 60F. PIC reported all items measured under 41F during temperature check. All TCS foods improperly cold held were relocated to alternative functioning refrigeration unit to rapidly cool to 41°F at time of inspection. Except during preparation, cooking, cooling or when time is used as a control all TCS foods must be maintained at 41°F or below. Corrective Action: Corrected at time of inspection. Repeat violation: 2nd"
+      "Addl Notes: Observed cut tomatoes, cooked peppers, raw beef, raw salmon, and cream sauces measured at 55-60F in prep cooler across from fryer and grill. Ambient temperature in prep cooler measured at minimum 60F. PIC reported all items measured under 41F during temperature check. All TCS foods improperly cold held were relocated to alternative functioning refrigeration unit to rapidly cool to 41\u00b0F at time of inspection. Except during preparation, cooking, cooling or when time is used as a control all TCS foods must be maintained at 41\u00b0F or below. Corrective Action: Corrected at time of inspection. Repeat violation: 2nd"
      ],
      "Priority": true
     },
@@ -50,7 +56,7 @@
      "Code": "33",
      "Rule": "Proper Cooling Methods Used; Adequate Equipment for Temperature Control",
      "Notes": [
-      "4-301.11 - Priority Foundation: Cooling, Heating, and Holding Capacities-Equipment. For a permanent fix to this violation, check out these simple tools in our Active Managerial Control Toolbox, made especially for you. https://www.maricopa.gov/4617/AMC-Toolbox---Cooling. Addl Notes: Observed prep table across from fryer and grill holding minimum ambient temperature of 56F at time of inspection. PIC will discontinue use for TCS items until maintaining 41F or below. Cold holding equipment must have the capacity to maintain TCS foods at 41°F or below. Must repair cold holding equipment such that it maintains TCS foods at 41°F or below. Corrective Action: Correct prior to re-inspection."
+      "4-301.11 - Priority Foundation: Cooling, Heating, and Holding Capacities-Equipment. For a permanent fix to this violation, check out these simple tools in our Active Managerial Control Toolbox, made especially for you. https://www.maricopa.gov/4617/AMC-Toolbox---Cooling. Addl Notes: Observed prep table across from fryer and grill holding minimum ambient temperature of 56F at time of inspection. PIC will discontinue use for TCS items until maintaining 41F or below. Cold holding equipment must have the capacity to maintain TCS foods at 41\u00b0F or below. Must repair cold holding equipment such that it maintains TCS foods at 41\u00b0F or below. Corrective Action: Correct prior to re-inspection."
      ],
      "Priority": false
     }
@@ -81,6 +87,34 @@
       "Addl Notes: Chlorine sanitizer concentration at in-use mechanical dishwasher was measured at 0ppm. Chlorine sanitizer solutions for food contact surfaces must be maintained at 50-100ppm. Person in charge (PIC) moved recently cleaned items to 3-compartment sink for manual warewashing and contacted chemical provider during the inspection. Corrective Action: Corrected at time of inspection."
      ],
      "Priority": true
+    }
+   ],
+   "Said": []
+  }
+ ],
+ "permit-FD-23-05167-1.json": [
+  {
+   "Permit": "FD-23-05167",
+   "Id": "INSP-096403-2026",
+   "On": "5/18/2026",
+   "Purpose": "Food Immediate Suspension",
+   "Grade": "",
+   "Status": "Completed",
+   "Priority": "0"
+  }
+ ],
+ "report-FD-23-05167-INSP-096403-2026.json": [
+  {
+   "Key": "FD-23-05167-INSP-096403-2026",
+   "Cited": [
+    {
+     "Code": "3",
+     "Rule": "No Running Water (ISFD)",
+     "Notes": [
+      "8-404.11 - Priority: Ceasing Operations and Reporting.",
+      "Addl Notes: Observed no running water from the mop sink, handwashing sinks, or toilets at the time of investigation. Corrective Action: Correct at once."
+     ],
+     "Priority": false
     }
    ],
    "Said": []

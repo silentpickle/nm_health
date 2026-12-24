@@ -19,7 +19,7 @@ from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, text
 from nm_health.agencies.forms import Page, WrongPageError, lines, words
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
-from nm_health.statuses import FIXES_OWED, GOOD, NO_GRADE, Doors, Meaning, State, status_table
+from nm_health.statuses import CLOSED, FIXES_OWED, GOOD, NO_GRADE, Doors, Meaning, State, status_table
 from nm_health.viewmodel import redact
 
 SITE = "https://envapp.maricopa.gov"
@@ -50,18 +50,22 @@ CLOSING = re.compile(
     r"|suspen|imminent|health (?:hazard|risk)",
     re.IGNORECASE,
 )
+LIFTED = re.compile(r"suspension (?:(?:has been|was|is) )?lifted", re.IGNORECASE)
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+|(?<=[a-z0-9][.!?])(?=[A-Z])")  # some run together
 NO_RESULT = "No overall result given"
 NOT_GRADED = "R"  # printed in the grade's place at a re-inspection
-LETTERS = ("A+", "A", "B", "C", "D")
-COMPLETED = "completed"
-KNOWN_STATUSES = (COMPLETED, "re-inspection required", "re-inspection completed")
+LETTERS = ("Cutting Edge A+", "A", "B", "C", "D")
+COMPLETED, CORRECTED = "completed", "re-inspection completed"
+KNOWN_STATUSES = (COMPLETED, "re-inspection required", CORRECTED)
+SUSPENSION = "Food Immediate Suspension"  # the purpose of the inspection that suspends a permit
+SUSPENDED_THEN, LIFTED_THEN = "1", "2"  # their turns on one day, after the inspection that led to them
 LOWER_GRADES = ("B", "C", "D")
 # The grades count violations: the county's "Grade Card Information", on every permit and report page. A D also
-# follows legal action, which the county doesn't call a closure. It defines no status.
+# follows legal action, which the county doesn't call a closure. It defines no status. A suspended place's closed sign
+# stays up until the violation is corrected: Environmental Health Code, chapter I, regulation 7.
 STATUSES = status_table(
     {
-        "A+": GOOD,
+        "Cutting Edge A+": GOOD,
         "A": GOOD,
         "B": FIXES_OWED,
         "C": FIXES_OWED,
@@ -71,6 +75,7 @@ STATUSES = status_table(
         "Re-inspection required": Meaning(State.FIXES_OWED, Doors.UNKNOWN),
         "Re-Inspection Completed": NO_GRADE,
         NO_RESULT: NO_GRADE,
+        SUSPENSION: CLOSED,
     }
 )
 
@@ -93,7 +98,7 @@ def fetch(saver: Saver, since: date) -> None:
     saver.pause_seconds = max(saver.pause_seconds, PAUSE_SECONDS)
     walk = Walk(forms.Session(saver, saver.user_agent, Page), since, today_utc().date())
     for permit in _permits(walk):
-        for row in _inspections(walk, permit):
+        for row in _to_report(_inspections(walk, permit)):
             _save_report(walk, row)
 
 
@@ -191,10 +196,19 @@ def _row(line: HtmlElement, permit: str) -> Row:
     return {"Permit": permit, "Id": links[0].rpartition("/")[2], **named}
 
 
+def _to_report(rows: list[Row]) -> list[Row]:
+    """The inspections whose reports are needed: on the day of a suspension all of them, as one may lift it."""
+    suspended = {text(row, "On") for row in rows if text(row, "Purpose") == SUSPENSION}
+    return [row for row in rows if text(row, "On") in suspended or _needs_report(row)]
+
+
 def _needs_report(row: Row) -> bool:
     """A priority violation, a lower grade or a status other than plain Completed; the rest aren't asked for."""
-    priority = text(row, "Priority") not in ("", "0")
-    return priority or text(row, "Grade") in LOWER_GRADES or text(row, "Status").casefold() != COMPLETED
+    return _counts_priority(row) or text(row, "Grade") in LOWER_GRADES or text(row, "Status").casefold() != COMPLETED
+
+
+def _counts_priority(row: Row) -> bool:
+    return text(row, "Priority") not in ("", "0")
 
 
 def _key(row: Row) -> str:
@@ -202,8 +216,6 @@ def _key(row: Row) -> str:
 
 
 def _save_report(walk: Walk, row: Row) -> None:
-    if not _needs_report(row):
-        return
     url = _link(row)
 
     def ask() -> list[Row]:
@@ -235,7 +247,7 @@ def _cited(page: Page, row: Row) -> list[Row]:
     cited: list[Row] = []
     for line in sections[0].iterchildren("p"):
         _read_line(line, cited)
-    if not cited and text(row, "Priority") not in ("", "0"):
+    if not cited and _counts_priority(row) and text(row, "Status").casefold() != CORRECTED:
         msg = f"{page.url}: listed with a priority violation and shows none"
         raise SourceError(msg)
     return cited
@@ -286,6 +298,8 @@ def _split_address(whole: str) -> tuple[str, str]:
 def _result(row: Row) -> str:
     """The county's grade where it gives one, else its status; an unfamiliar status is passed on as it is."""
     grade, status = text(row, "Grade"), text(row, "Status")
+    if text(row, "Purpose") == SUSPENSION:
+        return SUSPENSION
     if status.casefold() not in KNOWN_STATUSES:
         return status
     if grade in LETTERS:
@@ -299,13 +313,26 @@ def _link(row: Row) -> str:
     return f"{SITE}/Inspection/{row['Permit']}/{row['Id']}"
 
 
-def _findings(report: Row) -> tuple[Finding, ...]:
+def _order(row: Row, report: Row) -> str:
+    """Where an inspection comes in its day; the county's own order within a day isn't kept to."""
+    if text(row, "Purpose") == SUSPENSION:
+        return SUSPENDED_THEN
+    lifted = any(LIFTED.search(sentence) for sentence in report.get("Said", []))
+    return LIFTED_THEN if lifted or text(row, "Status").casefold() == CORRECTED else ""
+
+
+def _findings(row: Row, report: Row) -> tuple[Finding, ...]:
     """What a report cited, then what its comments said of closing; nothing for an inspection without one."""
+    if not report:
+        return ()
+    suspends = text(row, "Purpose") == SUSPENSION
     cited = [
-        Finding(found["Rule"], found["Code"], " ".join(found["Notes"]), found["Priority"])
-        for found in report.get("Cited", [])
+        Finding(found["Rule"], found["Code"], " ".join(found["Notes"]), found["Priority"] or suspends)
+        for found in report["Cited"]
     ]
-    return (*cited, *(Finding(SAID_TITLE, note=sentence) for sentence in report.get("Said", [])))
+    if not cited and _counts_priority(row):
+        cited = [Finding(forms.UNDESCRIBED.format("Priority", text(row, "Priority")), serious=True)]
+    return (*cited, *(Finding(SAID_TITLE, note=sentence) for sentence in report["Said"]))
 
 
 def _visit(row: Row, place: Row, report: Row) -> Visit:
@@ -320,7 +347,8 @@ def _visit(row: Row, place: Row, report: Row) -> Visit:
         kind=text(row, "Purpose"),
         result=_result(row),
         link=_link(row),
-        findings=_findings(report),
+        order=_order(row, report),
+        findings=_findings(row, report),
     )
 
 
@@ -335,6 +363,6 @@ AGENCY = Agency(
     caution=(
         "Violations are shown only where the county counts a priority violation, grades B, C or D, or notes a "
         "re-inspection, so other inspections may have had minor ones. Grades are voluntary, a new inspection can take "
-        "a month to appear, and closures aren't marked: comments on closing or legal action are only quoted."
+        "a month to appear. A suspended permit is shown closed; other comments on closing are only quoted."
     ),
 )

@@ -18,6 +18,7 @@ from nm_health.agencies.collect import TRUST, Row, Saver, SourceError, patiently
 from nm_health.feed import today_utc
 
 LINE_BREAK = "\u2028"
+UNDESCRIBED = "{} violations the report counts but doesn't describe: {}"
 CONTROLS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")  # invisible, sometimes pasted into a note; lxml won't write them
 Form = Mapping[str, str]
 

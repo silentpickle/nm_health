@@ -14,7 +14,8 @@ from nm_health.agencies import collect, forms, maricopa_county
 from nm_health.agencies.collect import SourceError
 from nm_health.agencies.forms import Page, WrongPageError
 from nm_health.agencies.record import Visit
-from nm_health.statuses import unlisted
+from nm_health.agencies.store import newest_first
+from nm_health.statuses import CLOSED, meaning, unlisted
 
 TODAY = date(2026, 3, 30)
 SINCE = date(2026, 1, 1)
@@ -265,6 +266,63 @@ def test_missing_violations_stop(saver: collect.Saver, monkeypatch: pytest.Monke
         maricopa_county.fetch(saver, SINCE)
 
 
+def test_corrected_count_not_described(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A completed re-inspection that counts priority violations and lists none isn't shown as clean."""
+    counted: Line = ("3/9/2026", "Re-Inspection", "R", "Re-Inspection Completed", "3", "INSP-3")
+    _site(monkeypatch, _county(counted))
+    [visit] = _visits(saver)
+    assert [(finding.text, finding.serious) for finding in visit.findings] == [
+        (forms.UNDESCRIBED.format("Priority", "3"), True)
+    ]
+
+
+ROUTINE_DONE: Line = ("2/3/2026", "Mobile Food Routine Inspection", "Not Participating", "Completed", "0", "INSP-5")
+CORRECTED: Line = ("2/3/2026", "Re-Inspection", "R", "Re-Inspection Completed", "0", "INSP-1")
+STILL_OWED: Line = ("2/3/2026", "Re-Inspection", "R", "Re-inspection required", "0", "INSP-9")
+
+
+@pytest.mark.parametrize(
+    ("same_day", "latest"),
+    [
+        ((CITED, SIGNED), maricopa_county.SUSPENSION),
+        ((ROUTINE_DONE, SIGNED), maricopa_county.SUSPENSION),
+        ((STILL_OWED, "Call the office to lift suspension."), maricopa_county.SUSPENSION),
+        ((STILL_OWED, "Suspension has been lifted."), "Re-inspection required"),
+        ((ROUTINE_DONE, "Facilities Inspection; Suspension lifted"), "Not Participating"),
+        ((CORRECTED, SIGNED), "Re-Inspection Completed"),
+    ],
+    ids=["what_led_to_it", "says_nothing", "not_lifted_yet", "lifted_with_fixes_owed", "lifted", "corrected"],
+)
+@pytest.mark.parametrize("listed_first", [True, False], ids=["other_listed_first", "suspension_listed_first"])
+def test_suspension_closes_until_lifted(
+    saver: collect.Saver,
+    monkeypatch: pytest.MonkeyPatch,
+    same_day: tuple[Line, str],
+    latest: str,
+    *,
+    listed_first: bool,
+) -> None:
+    """A suspended permit is closed that day unless an inspection the same day lifted it, whichever is listed first."""
+    other, said = same_day
+    suspended: Line = ("2/3/2026", maricopa_county.SUSPENSION, "", "Completed", "0", "INSP-4")
+    lines = (other, suspended) if listed_first else (suspended, other)
+    _site(monkeypatch, _county(*lines, violations=_violations("6"), said=said))
+    visits = newest_first(maricopa_county.AGENCY, _visits(saver))
+    assert visits[0].result == latest
+    [closing] = [visit for visit in visits if visit.kind == maricopa_county.SUSPENSION]
+    assert meaning(maricopa_county.STATUSES, closing.result) == CLOSED
+    assert [finding.serious for finding in closing.findings if finding.code] == [True]
+
+
+def test_suspension_reason_always_serious(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """What a permit is suspended for is serious, though the county marks it no priority violation."""
+    suspended: Line = ("2/3/2026", maricopa_county.SUSPENSION, "", "Completed", "0", "INSP-4")
+    unmarked = _violations("3").replace(maricopa_county.PRIORITY_MARK, "8-404.11 - Priority")
+    _site(monkeypatch, _county(suspended, violations=unmarked))
+    [visit] = _visits(saver)
+    assert [(finding.code, finding.serious) for finding in visit.findings] == [("3", True)]
+
+
 def _read_row(saver: collect.Saver, grade: str, status: str, address: str = ADDRESS) -> Visit:
     """What `read` makes of one saved inspection."""
     place = {"permitId": PERMIT, "businessName": "TEST CAFE", "businessAddressConcat": address}
@@ -279,6 +337,7 @@ def _read_row(saver: collect.Saver, grade: str, status: str, address: str = ADDR
     ("grade", "status", "result"),
     [
         ("D", "Re-inspection required", "D"),
+        ("Cutting Edge A+", "Completed", "Cutting Edge A+"),
         ("R", "Re-Inspection Completed", "Re-Inspection Completed"),
         ("", "Completed", maricopa_county.NO_RESULT),
         ("R", "Completed", maricopa_county.NO_RESULT),

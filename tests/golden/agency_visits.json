@@ -3583,6 +3583,30 @@
    ]
   },
   {
+   "id": "FD-23-05167-INSP-096403-2026",
+   "place_id": "FD-23-05167",
+   "name": "Dollar Tree",
+   "address": "3131 E THUNDERBIRD RD PHOENIX",
+   "date": "2026-05-18",
+   "result": "Food Immediate Suspension",
+   "kind": "Food Immediate Suspension",
+   "city": "",
+   "zip": "85032",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1",
+   "link": "https://envapp.maricopa.gov/Inspection/FD-23-05167/INSP-096403-2026",
+   "findings": [
+    {
+     "text": "No Running Water (ISFD)",
+     "code": "3",
+     "note": "8-404.11 - Priority: Ceasing Operations and Reporting. Addl Notes: Observed no running water from the mop sink, handwashing sinks, or toilets at the time of investigation. Corrective Action: Correct at once.",
+     "serious": true
+    }
+   ]
+  },
+  {
    "id": "FD-73659-INSP-080702-2026",
    "place_id": "FD-73659",
    "name": "Pita Jungle",
