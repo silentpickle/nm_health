@@ -186,6 +186,18 @@ def test_closing_words_are_kept_as_said(saver: collect.Saver, monkeypatch: pytes
         ("Restoration", "Approved for the restoration of the license.", washington_dc.RESTORED),
         ("Restoration", "SUMMARY SUSPENSION of 03/01/2026 was corrected. License restored.", washington_dc.RESTORED),
         ("Restoration", "5 calendar day notices have been corrected.", washington_dc.NO_RESULT),
+        (
+            "Restoration",
+            "Delicatessen license has not been restored. SUMMARY SUSPENSION for no hot water.",
+            washington_dc.STILL_SUSPENDED,
+        ),
+        ("Follow-up", "Food establishment has been restored.", washington_dc.RESTORED),
+        (
+            "Complaint",
+            "SUMMARY SUSPENSION for pests. In order for license to be restored, a fee.",
+            washington_dc.SUSPENDED,
+        ),
+        ("Routine", "Hot water was restored. The license may be suspended.", washington_dc.NO_RESULT),
     ],
     ids=[
         "suspended_first",
@@ -196,6 +208,10 @@ def test_closing_words_are_kept_as_said(saver: collect.Saver, monkeypatch: pytes
         "approved_to_reopen",
         "restored_after_suspension",
         "restoration_unsaid",
+        "restoration_refused",
+        "restored_at_follow_up",
+        "how_to_be_restored",
+        "only_water_restored",
     ],
 )
 def test_closures_and_reopenings(
@@ -217,9 +233,9 @@ def test_private_fields_are_not_saved(saver: collect.Saver, monkeypatch: pytest.
         assert private not in saved
 
 
-def test_vendor_keeps_no_name_or_home(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize("name", ["12-VENDOR-A PERSON", "12 - Vendor- A PERSON", "-12 VENDOR A PERSON"])
+def test_vendor_keeps_no_name_or_home(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch, name: str) -> None:
     """A mobile vendor is known by number: the listed name is a person's and the address a home."""
-    name = "12-VENDOR-A PERSON"
     search = _search(_place(name, _link(11), kind="Mobile Vending"))
     _site(monkeypatch, search, lambda _: _report(Written(name=name)))
     washington_dc.fetch(saver, DAY)

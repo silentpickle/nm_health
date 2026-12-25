@@ -39,7 +39,9 @@ INSPECTIONS, REPORT = "inspections", "report"
 RESULTS, NONE_FOUND = "divInspectionSearchResults", "No Inspection results found"
 REPORT_LINKS = ".//a[contains(@href, '_paper_food_inspection_report')]"
 TYPE_LABEL, VENDING = "Type:", "Mobile Vending"
-VENDOR = re.compile(r"^\s*(\d*)#*-VENDOR-")  # a vendor's name is often a person's, and the address their home
+VENDOR = re.compile(
+    r"^\W*(\d*)\W*VENDOR\b", re.IGNORECASE
+)  # a vendor's name is often a person's, and the address their home
 STATE_AND_ZIP = re.compile(r",? [A-Z]{2} (\d{5}(?:-\d{4})?)$")
 
 ITEMS = 56  # numbered items on the report's checklist
@@ -60,13 +62,26 @@ CODE, RULE, NOTE, SERIOUS = "Code", "Rule", "Note", "Serious"
 FINDINGS, COUNTS, SAID = "Findings", "Counts", "Said"
 
 # The inspector's comments are the only place a closure is told: "SUMMARY SUSPENSION for no hot water ... Your School
-# Cafeteria Unit has been closed". A later "Restoration" inspection gives the license back.
+# Cafeteria Unit has been closed". A later inspection, not always one called "Restoration", gives the license back or
+# says "license has not been restored".
 # "All food service operations must cease immediately": https://dchealth.dc.gov/node/1341026
 SUSPENDING = re.compile(r"^SUMMARY SUSPENSION\b|\bhas been closed\b")
-RESTORING = re.compile(r"\brestored\b|\bapproved for the restoration\b", re.IGNORECASE)
-RESTORATION = "Restoration"  # the kind of inspection
+NOT_RESTORED = re.compile(r"\bnot (?:been |yet been )?restored\b", re.IGNORECASE)
+RESTORING = re.compile(
+    r"^restored\b|\b(?:establishment|restaurant|license|cafeteria|total|facility) (?:(?:has been|is|was) )?restored\b"
+    r"|\bapproved for the restoration\b",
+    re.IGNORECASE,
+)
 NO_RESULT, SUSPENDED, RESTORED = "No overall result given", "Summary suspension", "License restored"
-STATUSES = status_table({NO_RESULT: NO_GRADE, SUSPENDED: CLOSED, RESTORED: Meaning(State.NO_GRADE, Doors.OPEN)})
+STILL_SUSPENDED = "License not restored"
+STATUSES = status_table(
+    {
+        NO_RESULT: NO_GRADE,
+        SUSPENDED: CLOSED,
+        STILL_SUSPENDED: CLOSED,
+        RESTORED: Meaning(State.NO_GRADE, Doors.OPEN),
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -284,11 +299,15 @@ def read(folder: Path) -> Iterator[Visit]:
     yield from (_visit(row, reports[number]) for number, row in rows.items())
 
 
-def _result(kind: str, said: list[str]) -> str:
-    """Whether the inspector's comments suspend or restore the license; most do neither."""
-    if kind == RESTORATION:
-        return RESTORED if any(map(RESTORING.search, said)) else NO_RESULT
-    return SUSPENDED if any(map(SUSPENDING.search, said)) else NO_RESULT
+def _result(said: list[str]) -> str:
+    """Whether the inspector's comments suspend or restore the license; most do neither.
+
+    A refusal comes first, then a restoration, because both may repeat the suspension's words.
+    """
+    for result, told in ((STILL_SUSPENDED, NOT_RESTORED), (RESTORED, RESTORING), (SUSPENDED, SUSPENDING)):
+        if any(map(told.search, said)):
+            return result
+    return NO_RESULT
 
 
 def _visit(row: Row, report: Row) -> Visit:
@@ -305,7 +324,7 @@ def _visit(row: Row, report: Row) -> Visit:
         date=text(row, ON),
         order=text(row, NUMBER),
         kind=text(row, KIND),
-        result=_result(text(row, KIND), report[SAID]),
+        result=_result(report[SAID]),
         link=_place_link(text(row, PLACE)),
         findings=tuple(cited + said),
     )
