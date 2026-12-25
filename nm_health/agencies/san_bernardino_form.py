@@ -24,11 +24,19 @@ from nm_health.viewmodel import redact
 
 SCORED_FORM = "CAL CODE OFFICIAL INSPECTION REPORT"
 VISIT_FORM = "RETAIL FOOD PROTECTION - OFFICIAL INSPECTION REPORT"
-VISIT_FORMS = (VISIT_FORM, "WHOLESALE FOOD - OFFICIAL INSPECTION REPORT")
+VISIT_FORMS = (
+    VISIT_FORM,
+    "WHOLESALE FOOD - OFFICIAL INSPECTION REPORT",
+    "TFF/CFM/SWAP MEET - OFFICIAL INSPECTION REPORT",
+    "MOBILE FOOD FACILITIES AND STREET VENDORS - OFFICIAL INSPECTION REPORT",
+)
 # The same layout for what isn't a food inspection, though the county lists it under a food place.
 OTHER_PROGRAMS = (
     "NATURAL BATHING PLACES & SLIDES - OFFICIAL INSPECTION REPORT",
     "RETAIL FOOD PLAN CHECK - OFFICIAL PLAN REVIEW REPORT",
+    "CAMPS - OFFICIAL INSPECTION REPORT",
+    "HOTELS/MOTELS - OFFICIAL INSPECTION REPORT",
+    "BODY ART - OFFICIAL INSPECTION REPORT",
 )
 FORM_TITLE = re.compile(r"\bOFFICIAL (?:INSPECTION|PLAN REVIEW) REPORT\b")
 BLANK_FORM = "the county posted a blank form"
@@ -48,7 +56,7 @@ FOOTER_START = re.compile(r"^5\d{3}$")  # the form's number opens the footer
 COUNTED = re.compile(r"^(\d+) violations?$")
 COMMENTS = "Comments:"
 VIOLATION_LABEL, NOTE_LABEL = "Violation Description:", "Description:"
-MAJOR = "MAJOR"
+MAJOR = ("MAJOR", "CRITICAL")  # by the form
 
 Obj = dict[str, Any]
 
@@ -178,7 +186,7 @@ def _titled(page: Page, bar: Obj) -> Section:
     inside = page.crop((bar["x0"], bar["top"], bar["x1"], bar["bottom"]))
     printed = inside.filter(lambda thing: "Arial" in thing.get("fontname", "")).extract_text()  # not the icons
     parts = [part for part in printed.split() if part != "!"]
-    major = parts[-1:] == [MAJOR]
+    major = parts[-1] in MAJOR if parts else False
     return Section(" ".join(parts[:-1] if major else parts), major)
 
 

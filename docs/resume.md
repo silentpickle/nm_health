@@ -25,8 +25,8 @@ Load it, look for words it says it left out, compare with the source, back it up
 
 - **Philadelphia:** read every comment about closing or reopening that the reader matches, and those it doesn't.
 - **Phoenix:** compare suspensions with a place's page.
-- **San Bernardino** is loaded. 270 of 18,961 inspections show their result but not their violations, about half of them on a
-  form the reader doesn't know.
+- **San Bernardino** is loaded. 146 of 18,815 inspections show their result but not their violations, and 76 say the county
+  posted a blank report. The next download reads or drops about 80 of the 146: their forms are known now.
 - **Brazos** is loaded. 16 of 2,035 reports show "couldn't be read": the county's own form lacks items its score counts. 65
   print "PS" for a score; ask the county what it means.
 - **Sonoma** is loaded. 46 of 4,913 inspections show their result but not their violations. Look at whether a report ever

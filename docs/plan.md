@@ -3,8 +3,8 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-25.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 89 agencies in 39 states and Washington, DC, are loaded on David's Mac: 857,928 inspections of
-537,242 places in the last 12 months. Only Albuquerque is on the public site.
+**Where we are:** 89 agencies in 39 states and Washington, DC, are loaded on David's Mac: 857,782 inspections of
+537,240 places in the last 12 months. Only Albuquerque is on the public site.
 
 **Downloads are running** again since 2026-12-25, 10:51 am. If they stop: [resume.md](resume.md).
 
