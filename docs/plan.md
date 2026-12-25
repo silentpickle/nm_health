@@ -3,7 +3,7 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-24.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 81 agencies in 39 states are loaded on David's Mac: 801,861 inspections of 514,515 places in the last
+**Where we are:** 83 agencies in 39 states are loaded on David's Mac: 814,555 inspections of 519,483 places in the last
 12 months. Only Albuquerque is on the public site.
 
 **Downloads are running** again since 2026-12-24, 2:47 pm. If they stop: [resume.md](resume.md).
@@ -26,7 +26,7 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Downloading,** one after another. Loaded: Montgomery County, Tulsa and Camden. Bucks County PA is out: nothing on its site since March 2026 |
 | 5 | Alabama | 2.1M | **Done** 2026-12-23 |
 | 6 | Phoenix | 4.7M | **Downloading**, about a day and a half |
-| 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: all of Montana's four, and eastern and southeastern Idaho. Montana's reports with violations are being asked for again, to add "corrected on site" |
+| 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: Kansas City, Clay County, all of Montana's four, and eastern and southeastern Idaho. Montana's reports with violations are being asked for again, to add "corrected on site" |
 | 8 | Iowa | 1.3M | Waiting for David: do its terms allow this? |
 | 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | All but Dayton are loaded. **Dayton is downloading.** Nebraska and Porter County IN moved to the asks: their terms forbid it |
 | 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | **Checked,** all but Iowa. San Diego, Everett, Baltimore's closures, Oklahoma outside Tulsa, Fresno, Long Beach's closures, Sonoma and Brazos (Texas) are loaded. San Bernardino and Ventura counties are downloading. Dallas, Indianapolis and Naugatuck Valley are out. Harris County waits for David, and so do sites on Accela ([why](attack-plan.md#the-methods)) |
