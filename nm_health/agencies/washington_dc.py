@@ -16,7 +16,7 @@ from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, text
 from nm_health.agencies.forms import Page, WrongPageError, lines, words
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
-from nm_health.statuses import CLOSED, GOOD, NO_GRADE, status_table
+from nm_health.statuses import CLOSED, NO_GRADE, Doors, Meaning, State, status_table
 from nm_health.viewmodel import redact
 
 SITE = "https://dc.healthinspections.us"
@@ -66,7 +66,7 @@ SUSPENDING = re.compile(r"^SUMMARY SUSPENSION\b|\bhas been closed\b")
 RESTORING = re.compile(r"\brestored\b|\bapproved for the restoration\b", re.IGNORECASE)
 RESTORATION = "Restoration"  # the kind of inspection
 NO_RESULT, SUSPENDED, RESTORED = "No overall result given", "Summary suspension", "License restored"
-STATUSES = status_table({NO_RESULT: NO_GRADE, SUSPENDED: CLOSED, RESTORED: GOOD})
+STATUSES = status_table({NO_RESULT: NO_GRADE, SUSPENDED: CLOSED, RESTORED: Meaning(State.NO_GRADE, Doors.OPEN)})
 
 
 @dataclass(frozen=True)
