@@ -15,7 +15,6 @@ It goes on where each download stopped, one request at a time per server, and ke
 | Server | Agencies, in this order | Saved by then |
 |---|---|---|
 | healthinspections.us | Washington DC, Philadelphia | DC 2,453 files, Philadelphia 4,737 |
-| inspectionsonline.us | Montana's four | none |
 | Phoenix | Maricopa County | 26,149 files |
 
 ## When one finishes
@@ -24,8 +23,6 @@ Load it, look for words it says it left out, compare with the source, back it up
 ([backups.md](backups.md)), and update [plan.md](plan.md), [attack-plan.md](attack-plan.md) and
 [agencies.md](agencies.md). Besides that:
 
-- **Montana's four** are already loaded. Load and back them up again only after their new fetch finishes. Their older
-  files are in `data/agencies/.work/io-old/` until then.
 - **Washington DC:** list comments about suspension or closing that the reader doesn't match, and count its state as loaded.
 - **Phoenix:** compare suspensions with a place's page.
 - **San Bernardino** is loaded. 270 of 18,961 inspections show their result but not their violations, about half of them on a
