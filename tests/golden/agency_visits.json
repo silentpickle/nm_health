@@ -3200,42 +3200,6 @@
    ]
   },
   {
-   "id": "avid-hotel-1810-bryant-rd-lexington/2026-09-01/LAST INSPECTION",
-   "place_id": "avid-hotel-1810-bryant-rd-lexington",
-   "name": "AVID HOTEL",
-   "address": "1810 BRYANT RD",
-   "date": "2026-09-01",
-   "result": "85 or more",
-   "kind": "Inspection",
-   "city": "Lexington",
-   "zip": "",
-   "lat": null,
-   "lng": null,
-   "score": "92",
-   "order": "0",
-   "link": "https://public.cdpehs.com/KYEnvPBL/VW_PUBLIC_EST_INSP/ShowVW_PUBLIC_EST_INSPTable.aspx?COUNTY=34",
-   "findings": [
-    {
-     "text": "Bedding materials, mattress pads or covers, provided, clean, adequate, good repair",
-     "code": "",
-     "note": "",
-     "serious": false
-    },
-    {
-     "text": "Drapes, furniture, shades, curtains, light fixtures -- clean, good repair",
-     "code": "",
-     "note": "",
-     "serious": false
-    },
-    {
-     "text": "Adequate lighting and ventilation provided in rooms, hallways, stairways, etc.",
-     "code": "",
-     "note": "",
-     "serious": false
-    }
-   ]
-  },
-  {
    "id": "avid-hotel-1810-bryant-rd-lexington-2/2026-10-16/LAST INSPECTION",
    "place_id": "avid-hotel-1810-bryant-rd-lexington-2",
    "name": "AVID HOTEL",

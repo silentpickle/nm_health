@@ -274,6 +274,21 @@ addresses and results are the same in both.
 
 Sources: [agencies](../nm_health/agencies/), [how to add one](agencies.md).
 
+## Only food inspections
+
+Some lists mix in swimming pools, hotels, trailer parks and tattoo studios without saying which is which. The rules
+that tell them apart are in `agencies/not_food.py`.
+
+- **What was cited decides.** Each program has its own form. In Kentucky's 14,563 visits with citations, none mixed
+  the food form's items with another's, so a visit that cites only other items isn't a food inspection.
+- **A name decides only when it's near certain:** tattoo and piercing, mobile home and trailer parks, and names that
+  end in "pool". Of 391 cited places ending in "pool", 3 were food stands. In Kentucky a citation overrules the name.
+- **A hotel with nothing cited stays,** since many serve breakfast. The agency's page says so.
+- **Too many left out stops the load,** because it would mean the state reworded its food form.
+
+Sources: [not_food](../nm_health/agencies/not_food.py), [Kentucky](../nm_health/agencies/kentucky.py),
+[state searches](../nm_health/agencies/state_searches.py).
+
 ## One set of rules for every agency
 
 Each inspection carries what its result means (`Inspection.means`), so the rules for closures, reopenings, failing

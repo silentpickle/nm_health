@@ -6,6 +6,7 @@ Why: docs/DESIGN.md#many-agencies-one-database
 
 import json
 import re
+import sys
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from datetime import date, timedelta
@@ -16,6 +17,7 @@ from lxml.html import HtmlElement
 from nm_health.agencies import forms
 from nm_health.agencies.collect import Row, Saver, SourceError, groups, saved_rows, slugged, text, us_day
 from nm_health.agencies.forms import Page, WrongPageError, words
+from nm_health.agencies.not_food import FOOD_RULE, LODGING_RULES, OTHER_NAMES, POOL_RULES
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
 from nm_health.statuses import GOOD, NO_GRADE, Doors, Meaning, State, StatusTable, status_table
@@ -53,6 +55,7 @@ class Search:
     statuses: StatusTable
     chosen: Mapping[str, str] = field(default_factory=dict)  # what to choose in its form besides the day
     passing: int = 0  # the least score that passes, where the state sets one
+    other_rules: re.Pattern[str] | None = None  # where its list mixes in pools or hotels: what only they are cited for
 
     def fetch(self, saver: Saver, since: date) -> None:
         """Save each day's inspections, and what was cited at those that have violations."""
@@ -101,7 +104,20 @@ class Search:
         """One visit per inspection."""
         cited = groups(saved_rows(folder, CITED), "Key")
         rows = {_key(row): row for row in saved_rows(folder, INSPECTIONS)}
-        yield from (self._visit(row, key, cited.get((key,), [])) for key, row in rows.items())
+        food = {key: row for key, row in rows.items() if self._is_food(row, cited.get((key,), []))}
+        if len(food) < len(rows):
+            sys.stderr.write(
+                f"{self.url}: {len(rows) - len(food)} inspections of pools, hotels and the like left out\n"
+            )
+        yield from (self._visit(row, key, cited.get((key,), [])) for key, row in food.items())
+
+    def _is_food(self, row: Row, cited: list[Row]) -> bool:
+        if self.other_rules is None:
+            return True
+        rules = [text(found, RULE) for found in cited]
+        if any(FOOD_RULE.search(rule) for rule in rules):
+            return True
+        return not (OTHER_NAMES.search(text(row, "Name")) or any(self.other_rules.search(rule) for rule in rules))
 
     def _result(self, row: Row) -> str:
         """The state's own word, or that its score doesn't pass. A passing score alone isn't a pass in Vermont."""
@@ -275,9 +291,9 @@ AGENCIES = (
         "north-dakota",
         "North Dakota, except places inspected by some cities and counties",
         "North Dakota Health and Human Services",
-        Search(f"https://fims.doh.nd.gov/Web/{SEARCH}", UNGRADED),
+        Search(f"https://fims.doh.nd.gov/Web/{SEARCH}", UNGRADED, other_rules=LODGING_RULES),
         "The state publishes what each inspection found, with no overall result, and promises only the two newest "
-        f"inspections of a place. Hotels and campgrounds are listed too. {NO_CLOSURES}",
+        f"inspections of a place. Hotels and campgrounds are listed too; we leave out those we can tell. {NO_CLOSURES}",
     ),
     _agency(
         "pennsylvania",
@@ -307,7 +323,7 @@ AGENCIES = (
         "wyoming",
         "Wyoming, except places inspected by some cities and counties",
         "Wyoming Department of Agriculture",
-        Search(f"https://wda.safefoodinspection.com/{SEARCH}", WYOMING),
+        Search(f"https://wda.safefoodinspection.com/{SEARCH}", WYOMING, other_rules=POOL_RULES),
         "The state doesn't say what puts a place out of compliance, and lists no follow-up visits, so a problem fixed "
         f"since may still show. {NO_CLOSURES}",
     ),

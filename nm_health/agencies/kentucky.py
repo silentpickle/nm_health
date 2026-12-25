@@ -1,6 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
 """Kentucky outside Louisville: each place's latest inspection and its follow-up, county by county."""
 
+import sys
 from collections import Counter
 from collections.abc import Iterator
 from datetime import date
@@ -12,8 +13,9 @@ from lxml.html import HtmlElement
 
 from nm_health.agencies import forms
 from nm_health.agencies.cdp import SITE, Cells, Page, Session
-from nm_health.agencies.collect import Row, Saver, number, saved_rows, slugged, text, us_day
+from nm_health.agencies.collect import Row, Saver, SourceError, number, saved_rows, slugged, text, us_day
 from nm_health.agencies.forms import words
+from nm_health.agencies.not_food import KENTUCKY_FOOD_FORM, OTHER_NAMES
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
 from nm_health.statuses import FIXES_OWED, GOOD, NO_GRADE, Doors, Meaning, State, status_table
@@ -26,6 +28,8 @@ PAGE = 500
 FILE = "places"
 LATEST, FOLLOW_UP = "LAST INSPECTION", "FOLLOW-UP"
 KINDS = {LATEST: "Inspection", FOLLOW_UP: "Follow-up"}
+MOST_OTHER_SHARE = 0.25  # more places left out than this means the food form was reworded
+ENOUGH_TO_JUDGE = 100
 SPILLED = '">'  # a name with quotation marks ends the script early, and its rest lands before the score
 # 902 KAR 45:005: the score is 100 less the points for what was found. From 70 to 84 the lesser items are due in 30
 # days; below 70 the state gives notice that it means to suspend the permit.
@@ -84,13 +88,30 @@ def _cited(cell: HtmlElement) -> list[str]:
 
 
 def read(folder: Path) -> Iterator[Visit]:
-    """The latest inspection of each place, and its follow-up when there was one."""
+    """The latest inspection of each food place, and its follow-up when there was one."""
+    rows = list(saved_rows(folder, FILE))
+    _expect_mostly_food(rows)
     seen: Counter[str] = Counter()
-    for row in saved_rows(folder, FILE):
+    for row in rows:
         place = slugged(text(row, "NAME"), text(row, "ADDRESS"), text(row, "CITY"))
         seen[place] += 1  # a school and its kitchen, or a hotel and its pool, are listed apart under one name
         known = place if seen[place] == 1 else f"{place}-{seen[place]}"
-        yield from (_visit(row, known, which) for which in (LATEST, FOLLOW_UP) if row[f"{which} DATE"])
+        if _is_food(row):
+            yield from (_visit(row, known, which) for which in (LATEST, FOLLOW_UP) if row[f"{which} DATE"])
+
+
+def _is_food(row: Row) -> bool:
+    """What was cited tells which program's form it was; with nothing cited, only some names tell."""
+    cited = {*row[f"{LATEST} CITED"], *row[f"{FOLLOW_UP} CITED"]}
+    return bool(cited & KENTUCKY_FOOD_FORM) if cited else not OTHER_NAMES.search(text(row, "NAME"))
+
+
+def _expect_mostly_food(rows: list[Row]) -> None:
+    others = sum(not _is_food(row) for row in rows)
+    sys.stderr.write(f"kentucky: {others} of {len(rows)} places left out: pools, hotels, tattoo studios and the like\n")
+    if len(rows) >= ENOUGH_TO_JUDGE and others > len(rows) * MOST_OTHER_SHARE:
+        msg = f"kentucky: {others} of {len(rows)} places don't look like food places; has the form changed?"
+        raise SourceError(msg)
 
 
 def _result(score: float | None, letter: str) -> str:
@@ -132,7 +153,7 @@ AGENCY = Agency(
     fetch=fetch,
     read=read,
     caution=(
-        "Only each place's latest inspection and its follow-up. The state's list doesn't show closures, and it mixes "
-        "in pools, hotels and tattoo shops without saying which they are."
+        "Only each place's latest inspection and its follow-up. The state's list doesn't show closures. It mixes in "
+        "pools, hotels and other places without food; we leave out those we can tell, so a hotel here may serve none."
     ),
 )

@@ -189,7 +189,7 @@ KENTUCKY_HEAD = cells(
 
 
 def _popup(name: str, score: int) -> str:
-    return f"""<a onmouseover="show('{name}', '<ul><li>Food at the owner\\'s</li><li>Sinks</li></ul>', true);">{score}</a>"""
+    return f"""<a onmouseover="show('{name}', '<ul><li>Food stored covered</li><li>Food at the owner\\'s</li></ul>', true);">{score}</a>"""
 
 
 @pytest.mark.parametrize("name", ["DINER", 'DINER "EAT"'])
@@ -202,7 +202,7 @@ def test_kentucky_popup_read(saver: collect.Saver, monkeypatch: pytest.MonkeyPat
     kentucky.fetch(saver, SINCE)
     [visit] = kentucky.read(saver.folder)
     assert (visit.score, visit.result) == (str(score), kentucky.HIGH)
-    assert [finding.text for finding in visit.findings] == ["Food at the owner's", "Sinks"]
+    assert [finding.text for finding in visit.findings] == ["Food stored covered", "Food at the owner's"]
 
 
 @pytest.mark.parametrize(
@@ -226,6 +226,32 @@ def test_kentucky_score_bands(saver: collect.Saver, monkeypatch: pytest.MonkeyPa
     site(monkeypatch, lambda _pressed, _form: page(KENTUCKY_HEAD + row, total=1))
     kentucky.fetch(saver, SINCE)
     assert [visit.result for visit in kentucky.read(saver.folder)] == [result]
+
+
+@pytest.mark.parametrize(
+    ("name", "cited", "kept"),
+    [
+        ("INN", ["Beds, mattress, box spring, clean, adequate, good repair"], False),
+        ("INN", ["Food stored covered"], True),
+        ("INN", [], True),
+        ("RED INK TATTOO", [], False),
+        ("INN - POOL", [], False),
+        ("PARK POOL", ["Food stored covered"], True),
+        ("POOL SNACK BAR", [], True),
+    ],
+)
+def test_kentucky_other_programs_left_out(name: str, cited: list[str], *, kept: bool) -> None:
+    """The items cited tell which form it was; a name counts only when nothing was cited."""
+    row = {"NAME": name, "LAST INSPECTION CITED": [], "FOLLOW-UP CITED": cited}
+    assert kentucky._is_food(row) == kept  # noqa: SLF001
+
+
+def test_kentucky_reworded_form_stops() -> None:
+    """If most citations stop matching the food form, nothing is quietly dropped."""
+    row = {"NAME": "DINER", "LAST INSPECTION CITED": ["Food kept covered"], "FOLLOW-UP CITED": []}
+    kentucky._expect_mostly_food([row] * (kentucky.ENOUGH_TO_JUDGE - 1))  # noqa: SLF001 - too few to judge
+    with pytest.raises(collect.SourceError, match="form changed"):
+        kentucky._expect_mostly_food([row] * kentucky.ENOUGH_TO_JUDGE)  # noqa: SLF001
 
 
 def test_kentucky_same_name_stays_two_places(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:

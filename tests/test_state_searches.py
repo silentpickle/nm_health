@@ -10,6 +10,7 @@ import pytest
 
 from nm_health.agencies import collect, forms, state_searches
 from nm_health.agencies.forms import Page, WrongPageError
+from nm_health.agencies.not_food import POOL_RULES
 from nm_health.agencies.state_searches import BELOW_PASSING, IN, NO_RESULT, OUT, PASSING, Search
 
 DAY = date(2026, 3, 2)
@@ -211,3 +212,22 @@ def test_score_below_passing(passing: int, score: str, result: str) -> None:
     """Only a state with a passing score fails anyone by it, and passing the score alone is no pass."""
     search = Search(URL, state_searches.SCORED, passing=passing)
     assert search._result({"Score": score}) == result  # noqa: SLF001
+
+
+@pytest.mark.parametrize(
+    ("name", "rule", "kept"),
+    [
+        ("INN", "Chlorine/Bromine Levels", False),
+        ("INN", "Food storage", True),
+        ("INN", "", True),
+        ("CITY POOL", "Food storage", True),
+        ("CITY POOL", "", False),
+        ("CITY POOL CONCESSION", "", True),
+    ],
+    ids=["pool_rule", "food_rule", "nothing_cited", "food_rule_at_pool", "pool_name", "food_at_pool"],
+)
+def test_pools_left_out(name: str, rule: str, *, kept: bool) -> None:
+    """Seen live in Wyoming: a pool is told by what was cited, or by its name."""
+    row, cited = {"Name": name}, [{"Rule": rule}] if rule else []
+    assert Search(URL, state_searches.WYOMING, other_rules=POOL_RULES)._is_food(row, cited) == kept  # noqa: SLF001
+    assert STATE._is_food(row, cited)  # noqa: SLF001 - a state whose list is all food keeps everything
