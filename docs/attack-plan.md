@@ -7,13 +7,12 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 
 ## In short
 
-- **39 states already have something loaded**, seven of them whole: Arkansas, Delaware, Florida, Mississippi,
-  Rhode Island, South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
-- **1 more can be built today** with nobody's permission: DC.
+- **39 states and Washington, DC, already have something loaded**, seven states whole: Arkansas, Delaware, Florida,
+  Mississippi, Rhode Island, South Carolina and Vermont. New York, North Carolina and Kentucky are nearly whole.
 - **Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
-- **Seven kinds of reader do most of the work.** The rest of [steps 2 to 9](plan.md#part-1-collect) adds about 26 million people to the 92 million loaded.
+- **Seven kinds of reader do most of the work.** Still downloading: Phoenix and Philadelphia.
 
 ## Words used here
 
@@ -75,7 +74,7 @@ county was downloaded. Tacoma is on the same server as Boise. Whether to go on w
 |  | [Naugatuck Valley (6 towns)](https://www.nvhd.org/ratings-by-town/?city=Shelton) | Skip | H. The page gives only a date. The results are in handwritten, scanned forms that text recognition garbles. |
 |  | Hartford, New Haven, Bridgeport, Stamford | Request | Nothing found online. Anyone may ask; no answer in 4 business days counts as a no. |
 | **Delaware** | Whole state | Loaded | A |
-| **District of Columbia** | [Washington](https://dc.healthinspections.us/) | Reader written, downloading | F. About 6,300 inspections a year. Closures are only in the inspector's comments. |
+| **District of Columbia** | [Washington](https://dc.healthinspections.us/) | Loaded | F. About 6,300 inspections a year. Closures are only in the inspector's comments. |
 | **Florida** | Whole state | Loaded | A |
 | **Georgia** | [Whole state](https://ga.healthinspections.us/stateofgeorgia/) | Ask | Readable, but five places at a time. Ask for a file. |
 |  | [Gwinnett, Newton, Rockdale](https://inspections.myhealthdepartment.com/gwinnett-ga) | Ask | MyHealthDepartment |
