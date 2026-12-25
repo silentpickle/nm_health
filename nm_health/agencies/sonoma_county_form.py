@@ -31,12 +31,13 @@ class Layout(NamedTuple):
     record: Box
     day: tuple[int, int, int]
     name: tuple[int, int, int]
+    body: tuple[int, int]  # top and bottom of the text on the pages after the first
 
 
 LAYOUTS = {
-    PERMANENT: Layout((577, 218), (218, 940, 1275), (218, 0, 560)),
-    MOBILE: Layout((597, 258), (212, 1040, 1275), (212, 0, 360)),
-    SHORT: Layout((46, 372), (321, 960, 1275), (230, 140, 720)),
+    PERMANENT: Layout((577, 218), (218, 940, 1275), (218, 0, 560), (300, 1600)),
+    MOBILE: Layout((597, 258), (212, 1040, 1275), (212, 0, 360), (300, 1550)),
+    SHORT: Layout((46, 372), (321, 960, 1275), (230, 140, 720), (600, 1450)),  # every page is signed
 }
 PLACARD_ADDRESS, PLACARD_CITY = (265, 0, 560), (265, 560, 940)
 SHORT_ADDRESS, SHORT_CITY, SHORT_ZIP = (260, 100, 560), (260, 560, 800), (260, 840, 1040)
@@ -48,8 +49,7 @@ FIVE_DIGITS = re.compile(r"\d{5}")
 CITY_ZIP = re.compile(r"(.*?), CA (\d{5})(?:-\d{4})?")
 LABEL_SIZE = 14  # the bold text of this size repeats the pictured form's labels, garbled
 
-# Page windows that leave out the repeated header, the page number and the signatures.
-HEADER_BOTTOM, FOOTER_TOP, SIGNATURES_TOP = 300, 1600, 1450
+SIGNATURES_TOP = 1450  # on the first page
 SUSPENSION = "NOTICE OF TEMPORARY SUSPENSION"
 
 PLACARD_TOP, PLACARD_BOXES = (1370, 1410), {145: GREEN, 376: YELLOW, 714: RED, 1035: NOT_APPLICABLE}
@@ -88,7 +88,8 @@ MOBILE_TOPS = (400, 1450)
 ITEM = re.compile(r"(\d{1,2}[a-z]?)\.\s+(\S.*)")
 SEVERITY = re.compile(r"Status:\s*(MAJ|MIN)")
 FLAGS = {"Corrected On Site": "Corrected on site.", "Repeat": "Repeat violation."}
-COMMENTS, CODE_TEXT, CORRECT_BY = "Inspector Comments:", "Violation Code", "Correct By Date"
+COMMENTS = "Inspector Comments:"
+AFTER_COMMENTS = re.compile(r"Violation Code ?[-:]|Correct By Date")  # may follow on the same line
 
 
 class UnreadableError(Exception):
@@ -113,7 +114,7 @@ def read_report(body: bytes, permit: str) -> Row:
         raise UnreadableError(msg)
     read: Row = {"Date": _day(layout, sheets[0]), "Result": result, **_header(layout, sheets[0])}
     try:
-        findings = _findings(sheets)
+        findings = _findings(layout, sheets)
         _cross_check(layout, sheets[0], findings)
     except UnreadableError as error:
         return {**read, "SetAside": str(error)}
@@ -226,23 +227,24 @@ def _header(layout: str, sheet: Sheet) -> Row:
     return found
 
 
-def _observed(sheets: list[Sheet]) -> list[str]:
+def _observed(layout: str, sheets: list[Sheet]) -> list[str]:
     """The typed lines after "Observations:", across the pages."""
+    low, high = LAYOUTS[layout].body
     lines = [line for top, line in sheets[0].lines if top < SIGNATURES_TOP]
-    lines += [line for sheet in sheets[1:] for top, line in sheet.lines if HEADER_BOTTOM < top < FOOTER_TOP]
+    lines += [line for sheet in sheets[1:] for top, line in sheet.lines if low < top < high]
     if "Observations:" not in lines:
         msg = "no Observations heading"
         raise UnreadableError(msg)
     return lines[lines.index("Observations:") + 1 :]
 
 
-def _findings(sheets: list[Sheet]) -> list[Row]:
-    lines = _observed(sheets)
+def _findings(layout: str, sheets: list[Sheet]) -> list[Row]:
+    lines = _observed(layout, sheets)
     statuses = [at for at, line in enumerate(lines) if line.startswith("Status:")]
     starts = [_title_start(lines, at) for at in statuses]
     ends = [*starts, len(lines)][1:]
     return [
-        _finding(" ".join(lines[start:at]), lines[at:end])
+        _finding(layout, " ".join(lines[start:at]), lines[at:end])
         for start, at, end in zip(starts, statuses, ends, strict=True)
     ]
 
@@ -256,30 +258,30 @@ def _title_start(lines: list[str], status: int) -> int:
     raise UnreadableError(msg)
 
 
-def _finding(heading: str, block: list[str]) -> Row:
+def _finding(layout: str, heading: str, block: list[str]) -> Row:
     """One item: its title, severity, flags and the inspector's comments; the law's text is left out."""
     code, title = heading.split(".", 1)
     severity = SEVERITY.fullmatch(block[0])
     if severity is None:
         msg = f"item {code} reads {block[0]!r}"
         raise UnreadableError(msg)
-    said, flags = _comments(code, block[1:])
+    said, flags = _comments(layout, code, block[1:])
     note = redact(" ".join([said, *flags]).strip())
     return {"Code": code, "Text": title.strip(), "Note": note, "Serious": severity[1] == "MAJ"}
 
 
-def _comments(code: str, block: list[str]) -> tuple[str, list[str]]:
+def _comments(layout: str, code: str, block: list[str]) -> tuple[str, list[str]]:
+    """What the inspector wrote, up to the law's text; the mobile form may leave that out."""
     flags = [flag for line in block if line.startswith("Type:") for word, flag in FLAGS.items() if word in line]
     at = next((n for n, line in enumerate(block) if line.startswith(COMMENTS)), None)
     if at is None:
         return "", flags
-    said = [block[at].removeprefix(COMMENTS)]
-    for line in block[at + 1 :]:
-        if line.startswith((CODE_TEXT, CORRECT_BY)):
-            return " ".join(part.strip() for part in said if part.strip()), flags
-        said.append(line)
-    msg = f"item {code}: no end to the inspector's comments"
-    raise UnreadableError(msg)
+    said = " ".join([block[at].removeprefix(COMMENTS), *block[at + 1 :]])
+    written, *after = AFTER_COMMENTS.split(said, maxsplit=1)
+    if not after and layout != MOBILE:
+        msg = f"item {code}: no end to the inspector's comments"
+        raise UnreadableError(msg)
+    return " ".join(written.split()), flags
 
 
 def _ticks(sheet: Sheet, tops: tuple[int, int]) -> list[Box]:

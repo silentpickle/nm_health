@@ -26,7 +26,7 @@ from nm_health.agencies.sonoma_county_form import (
 PERMIT, OTHER = "PR0000001", "PR0000002"
 TODAY, SINCE = date(2026, 3, 20), date(2026, 3, 1)
 PAGE_WIDTH, PAGE_HEIGHT, FONT_SIZE, BASELINE = 1275, 1650, 20, 16
-LINE_HIGH, PAGE_ONE_TOP, LATER_TOP = 23, 476, 315
+LINE_HIGH, PAGE_ONE_TOP, LATER_TOP, SHORT_TOP = 23, 476, 315, 612
 GREEN_BOX, RED_BOX = (145, 1390, 15, 15), (714, 1389, 14, 14)
 TICK_2_MAJ, TICK_6_MIN = (526, 599, 29, 16), (563, 713, 29, 16)
 TICK_34_MIN = (782, 1003, 26, 15)
@@ -146,6 +146,51 @@ def test_violation_over_page_break() -> None:
     body = _report(MINOR[:1], (GREEN_BOX, TICK_34_MIN), later=MINOR[1:])
     found = read_report(body, PERMIT)["Findings"]
     assert [(f["Code"], f["Note"]) for f in found] == [("34", "No test strips at the sink. Repeat violation.")]
+
+
+RUN_ON = [
+    "34. Warewashing facilities maintained; test strips available",
+    "Status: MIN",
+    "Inspector Comments: No test strips at the sink. Violation",
+    "Code - More law.",
+]
+
+
+def test_law_text_may_follow_on_the_same_line() -> None:
+    """Seen live: 'Violation Code' runs on after the comment, even broken over two lines."""
+    [found] = read_report(_report(RUN_ON, (GREEN_BOX, TICK_34_MIN)), PERMIT)["Findings"]
+    assert found["Note"] == "No test strips at the sink."
+
+
+def test_comment_without_an_end_set_aside() -> None:
+    """A permanent facility's comment that no law text follows may hold more than the comment."""
+    found = read_report(_report([*RUN_ON[:2], "Inspector Comments: No strips."], (GREEN_BOX, TICK_34_MIN)), PERMIT)
+    assert "no end" in found["SetAside"]
+
+
+SIGNED = [(340, 1468, "Pat Inspector"), (340, 1507, "Emailed Sam Operator"), (600, 1558, "2 3")]
+
+
+def test_short_form_leaves_out_header_and_signatures() -> None:
+    """Every page of the short form repeats its header and is signed; neither gets into a comment over pages."""
+    header = [(230, 230, "Test Cafe"), (980, 321, "03/02/2026"), (46, 372, PERMIT), (60, 490, "GREENPass")]
+    texts = [
+        ["Observations:", *RUN_ON[:2]],
+        ["Inspector Comments: No test strips", "at the"],
+        ["sink. Violation Code - Law."],
+    ]
+    pages = [([*header, *_typed(lines, SHORT_TOP), *SIGNED], ()) for lines in texts]
+    found = read_report(_pdf(pages), PERMIT)
+    assert (found["Result"], [f["Note"] for f in found["Findings"]]) == (GREEN, ["No test strips at the sink."])
+
+
+def test_mobile_comment_may_end_with_its_item() -> None:
+    """The mobile form may print no law text after a comment."""
+    first = [(35, 212, "Test Cart"), (1050, 212, "03/02/2026"), (597, 258, PERMIT)]
+    later = _typed(["Observations:", *RUN_ON[:2], "Inspector Comments: No test strips."], SHORT_TOP)
+    body = _pdf([(first, [(600, 700, 29, 16)]), ([*later, (600, 1560, "2 2")], ())])
+    [found] = read_report(body, PERMIT)["Findings"]
+    assert found["Note"] == "No test strips."
 
 
 def test_ticks_against_typing_set_aside() -> None:
