@@ -12,7 +12,7 @@ When a step changes, change it here and nowhere else.
 |---|---|---|---|
 | **1. Collect** | Get each place's inspections into one database | 1 to 10 | All but steps 4, 6 and 8 are done. Steps 4 and 6 are downloading |
 | **2. Publish** | Turn that database into the public site | 11 to 17 | Step 13 is done. The rest needs David's choices |
-| **3. Ask** | Get permission where a site keeps bots out | Alongside | Nothing sent. Needs David's yes |
+| **3. Ask** | Get permission where a site keeps bots out | Alongside | Letters written, nothing sent. Needs David's yes |
 
 ## Part 1: Collect
 
@@ -50,8 +50,9 @@ The live Albuquerque site stays where it is until step 14 matches it page for pa
 
 ## Part 3: Ask
 
-About 16 letters or requests, the biggest to MyHealthDepartment, a vendor whose sites cover about 34 million people.
-Answers take weeks, so these can start any time. The list: [What only David can do](attack-plan.md#what-only-david-can-do).
+22 letters and requests are written, with who gets each: [asks.md](asks.md). The biggest goes to HS GovTech, the vendor
+behind MyHealthDepartment and HealthSpace, whose sites cover about 34 million people. Answers take weeks, so these can
+start any time.
 
 ## What needs David
 
@@ -67,5 +68,6 @@ Answers take weeks, so these can start any time. The list: [What only David can 
 | Each state: what to go after and how | [attack-plan.md](attack-plan.md) |
 | Why this order, hosting and cost | [expansion-plan.md](expansion-plan.md) |
 | What to know about each loaded source, and how to add one | [agencies.md](agencies.md) |
+| The letters to agencies | [asks.md](asks.md) |
 | Backups | [backups.md](backups.md) |
 | Why it is built this way | [DESIGN.md](DESIGN.md) |

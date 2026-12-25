@@ -173,7 +173,8 @@ county was downloaded. Tacoma is on the same server as Boise. Whether to go on w
 
 ## What only David can do
 
-Nothing here has been sent. Each needs your yes, and most need your name on it.
+Nothing here has been sent. Each needs your yes, and most need your name on it. The letters are written, with a contact for
+each: [asks.md](asks.md). One company makes both MyHealthDepartment and HealthSpace, so rows 1 and 11 are one letter.
 
 | # | Who | What it opens | Rule to know |
 |---|---|---|---|
