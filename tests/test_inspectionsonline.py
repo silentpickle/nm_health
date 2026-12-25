@@ -296,7 +296,6 @@ def test_counted_violation_not_described(
     "counts",
     [
         ((inspectionsonline.RISK, 2),),
-        ((inspectionsonline.CRITICAL, 1), (inspectionsonline.NON_CRITICAL, 1)),
         ((inspectionsonline.CRITICAL, 2), (inspectionsonline.NON_CRITICAL, 0)),
         (),
     ],
@@ -304,10 +303,24 @@ def test_counted_violation_not_described(
 def test_violation_counts_that_differ(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, counts: tuple[tuple[str, int], ...]
 ) -> None:
-    """A report that counts more than was read, or prints no count, stops the fetch."""
+    """A report that counts more serious violations than were read, or prints no count, stops the fetch."""
     _serve(monkeypatch, [_cafe("P1", Report("I1", flags=("CRITICAL",), counts=counts))])
     with pytest.raises(SourceError):
         _fetch(tmp_path / "a")
+
+
+def test_more_counted_than_listed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Seen in Ogden: the rest is said to be undescribed; a rule on the page that wasn't read stops the fetch."""
+    counts = ((inspectionsonline.CRITICAL, 1), (inspectionsonline.NON_CRITICAL, 2))
+    report = Report("I1", counts=counts, cited=_violation("CRITICAL"))
+    _serve(monkeypatch, [_cafe("P1", report)])
+    _fetch(tmp_path / "a")
+    [visit] = SITE.read(tmp_path / "a")
+    assert [f.text for f in visit.findings] == [RULE, forms.UNDESCRIBED.format("Non-critical", 2)]
+    unread = replace(report, cited=f"{report.cited}<TABLE><TR><TD><I>{RULE}</I></TD></TR></TABLE>")
+    _serve(monkeypatch, [_cafe("P1", unread)])
+    with pytest.raises(SourceError, match="wasn't"):
+        _fetch(tmp_path / "b")
 
 
 @pytest.mark.parametrize(

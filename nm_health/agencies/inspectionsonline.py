@@ -307,8 +307,8 @@ def _findings(page: Page) -> list[Row]:
     undescribed = _undescribed(page)
     if undescribed and not found:
         return undescribed
-    _expect_counts(page, len(found), sum(finding["serious"] for finding in found))
-    return found
+    _expect_counts(page, sum(finding["serious"] for finding in found))
+    return found + _short_of(page, found)
 
 
 def _undescribed(page: Page) -> list[Row]:
@@ -317,13 +317,29 @@ def _undescribed(page: Page) -> list[Row]:
         return []
     said = _said(page)
     return [
-        {"text": forms.UNDESCRIBED.format(kind, said[label]), "code": "", "note": "", "serious": serious}
+        _counted_only(kind, said[label], serious=serious)
         for label, kind, serious in TALLIES
         if int(said.get(label, "0"))
     ]
 
 
-def _expect_counts(page: Page, violations: int, serious: int) -> None:
+def _counted_only(kind: str, number: str, *, serious: bool) -> Row:
+    return {"text": forms.UNDESCRIBED.format(kind, number), "code": "", "note": "", "serious": serious}
+
+
+def _short_of(page: Page, found: list[Row]) -> list[Row]:
+    """The non-critical violations counted beyond those listed (seen in Ogden), unless the page prints a rule we didn't read."""
+    said = _said(page)
+    missing = int(said.get(CRITICAL, "0")) + int(said.get(NON_CRITICAL, "0")) - len(found)
+    if missing <= 0:
+        return []
+    if any(words(rule) for rule in page.tree.xpath("//i[not(ancestor::tr[td/table])]")):
+        msg = f"{page.url}: counts {missing} more violations than were read, and prints a rule that wasn't"
+        raise SourceError(msg)
+    return [_counted_only("Non-critical", str(missing), serious=False)]
+
+
+def _expect_counts(page: Page, serious: int) -> None:
     said = _said(page)
     if RISK in said:
         forms.expect_at_least(f"{page.url} risk factors", serious, int(said[RISK]))
@@ -332,7 +348,6 @@ def _expect_counts(page: Page, violations: int, serious: int) -> None:
         msg = f"{page.url}: the report prints no count of violations"
         raise SourceError(msg)
     forms.expect_at_least(f"{page.url} critical", serious, int(said[CRITICAL]))
-    forms.expect_at_least(page.url, violations, int(said[CRITICAL]) + int(said[NON_CRITICAL]))
 
 
 def _finding(line: HtmlElement) -> Row:
