@@ -35,8 +35,10 @@ Load it, look for words it says it left out, compare with the source, back it up
 - **Phoenix:** compare suspensions with a place's page.
 - **San Bernardino:** count the reports set aside.
 - **Ventura:** its log names places a search could have hidden. Compare its closures with the county's own lists.
-- **Brazos:** about 1 report in 45 was set aside for an unmarked item; see whether a form is missing.
-- **Sonoma:** see whether a report ticks "Permit suspension; facility closure required" without the red placard.
+- **Brazos** is loaded. 32 of 2,035 reports show "couldn't be read". 65 print "PS" for a score; ask the county what it means.
+- **Sonoma** is loaded. 309 of 4,897 inspections show their result but not their violations, mostly because the reader
+  finds no end to an inspector's comment. Mend that, raise `READER_VERSION`, and fetch again. Look at more of its 71 red
+  placards, and at whether a report ticks "Permit suspension; facility closure required" without one.
 
 ## Also kept
 

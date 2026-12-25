@@ -3,7 +3,7 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-24.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 78 agencies in 39 states are loaded on David's Mac: 791,777 inspections of 507,964 places in the last
+**Where we are:** 81 agencies in 39 states are loaded on David's Mac: 801,861 inspections of 514,515 places in the last
 12 months. Only Albuquerque is on the public site.
 
 **Downloads are running** again since 2026-12-24, 2:47 pm. If they stop: [resume.md](resume.md).
@@ -23,13 +23,13 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | 1 | Rhode Island, Omaha, Tucson, southwest Idaho, Detroit's suburbs | 6.1M | **Done** 2026-12-22 |
 | 2 | North Carolina, Kentucky, Salt Lake County, seven Illinois counties, Delaware County PA | 11.5M | **Done** 2026-12-24 |
 | 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | 6.8M | **Done** 2026-12-23 |
-| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Downloading,** one after another. Loaded: Montgomery County and Tulsa. Bucks County PA is out: nothing on its site since March 2026 |
+| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Downloading,** one after another. Loaded: Montgomery County, Tulsa and Camden. Bucks County PA is out: nothing on its site since March 2026 |
 | 5 | Alabama | 2.1M | **Done** 2026-12-23 |
 | 6 | Phoenix | 4.7M | **Downloading**, about a day and a half |
 | 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: all of Montana's four, and eastern and southeastern Idaho. Montana's reports with violations are being asked for again, to add "corrected on site" |
 | 8 | Iowa | 1.3M | Waiting for David: do its terms allow this? |
 | 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | All but Dayton are loaded. **Dayton is downloading.** Nebraska and Porter County IN moved to the asks: their terms forbid it |
-| 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | **Checked,** all but Iowa. San Diego, Everett, Baltimore's closures, Oklahoma outside Tulsa, Fresno and Long Beach's closures are loaded. San Bernardino, Ventura, Sonoma and Brazos (Texas) counties are downloading. Dallas, Indianapolis and Naugatuck Valley are out. Harris County waits for David, and so do sites on Accela ([why](attack-plan.md#the-methods)) |
+| 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | **Checked,** all but Iowa. San Diego, Everett, Baltimore's closures, Oklahoma outside Tulsa, Fresno, Long Beach's closures, Sonoma and Brazos (Texas) are loaded. San Bernardino and Ventura counties are downloading. Dallas, Indianapolis and Naugatuck Valley are out. Harris County waits for David, and so do sites on Accela ([why](attack-plan.md#the-methods)) |
 
 **Each step goes the same way:** read the site's rules, save a sample, write down what each result word means, build the
 reader with tests, download 12 months, load it, compare with the source, back it up to R2, update this page.

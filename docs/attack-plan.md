@@ -126,7 +126,7 @@ county was downloaded. Tacoma is on the same server as Boise. Whether to go on w
 |  | [Manchester](https://www.manchesternh.gov/Departments/Health/Inspections) | Request | Reports on request, through the City Clerk. |
 |  | [Nashua](https://inspections.myhealthdepartment.com/nashua-nh) | Ask | MyHealthDepartment |
 | **New Jersey** | [Monmouth County](https://mcapps.co.monmouth.nj.us/HealthDept/RestaurantInspection.aspx) | Loaded | H. One search per town, then a PDF whose answers are in form fields, in three layouts. Each place's latest inspection only. |
-|  | [Camden County](https://camden-nj.healthinspections.us/camden/) | Reader written, downloading | F |
+|  | [Camden County](https://camden-nj.healthinspections.us/camden/) | Loaded | F |
 |  | [Newark and Jersey City](https://www.jerseycitynj.gov/cityhall/Clerk/oprarequests) | Request | Newark blocks scripts; nothing found for Jersey City. 7 business days. |
 | **New Mexico** | Albuquerque | Loaded | The live site |
 |  | [Rio Rancho, Santa Fe, Las Cruces and the rest of the state](https://www.env.nm.gov/public-record-request/) | Request | One request covers all three. Ask for a spreadsheet, repeated monthly. |
@@ -215,7 +215,7 @@ Nothing here has been sent. Each needs your yes, and most need your name on it.
 
 | Site | People | Finding |
 |---|---|---|
-| Brazos County, Texas | 249,000 | Readable: a list, histories, and a PDF per inspection. Reader written, downloading |
+| Brazos County, Texas | 249,000 | Readable: a list, histories, and a PDF per inspection. Loaded |
 | Pearland, Texas | 130,000 | Latest letter only, nothing newer than September, and one request a minute allowed. Not worth it |
 | Williamson County, Texas | 753,000 | Its data is on Quickbase, whose `robots.txt` names and refuses Claude's crawler but allows others. David's choice |
 | Tulare County, California | 485,000 | The same: its `robots.txt` refuses AI crawlers by name. David's choice |
@@ -227,7 +227,7 @@ Nothing here has been sent. Each needs your yes, and most need your name on it.
 | Stanislaus County, California | 558,000 | The server drops our connection. Ask |
 | Solano County, California | 455,000 | Its lookup finds nothing, and the county's own site tells bots to stay out. Ask |
 | Davis County, Utah | 381,000 | Using the page means accepting its terms. Ask |
-| Sonoma County, California | 486,000 | Readable: typed reports with a green, yellow or red placard. Reader written, downloading |
+| Sonoma County, California | 486,000 | Readable: typed reports with a green, yellow or red placard. Loaded |
 | Erie County, Pennsylvania | 266,000 | Bots allowed, but both its searches answer "An error occurred while trying to retrieve data". Try again in January |
 | Pasadena, California | 136,000 | No `robots.txt`, but its page asks search engines not to list it. Not tried further |
 | El Dorado County, California | 192,000 | The server refuses scripts. Ask |
