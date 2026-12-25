@@ -15,13 +15,15 @@ from pathlib import Path
 from lxml.html import HtmlElement
 
 from nm_health.agencies import forms
-from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, text, us_day
+from nm_health.agencies.collect import MOST_FAILED, Row, Saver, SourceError, saved_rows, text, us_day
 from nm_health.agencies.forms import Page, WrongPageError, lines, words
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
 from nm_health.statuses import CLOSED, FIXES_OWED, GOOD, NO_GRADE, Doors, Meaning, State, status_table
 from nm_health.viewmodel import redact
 
+SILENT = "silent"  # in the name of a saved report that counts priority violations and describes none
+MOST_SILENT_SHARE = 0.01  # the county leaves a few out; more would be our mistake
 SITE = "https://envapp.maricopa.gov"
 SEARCH_PAGE = f"{SITE}/EnvironmentalHealth/FoodInspections"
 PLACES, PERMITS, REPORTS = "places", "permit", "report"
@@ -217,20 +219,34 @@ def _key(row: Row) -> str:
 
 
 def _save_report(walk: Walk, row: Row) -> None:
-    """Save what the report says; one the county can't show now isn't saved, so the next fetch asks again."""
-    url, name, saver = _link(row), f"{REPORTS}-{_key(row)}.json", walk.session.saver
-    if saver.reuse(url, name) is not None:
+    """Save what the report says; one the county can't show now isn't saved, so the next fetch asks again.
+
+    One that leaves out the violations it counts is kept, and asked again when its turn comes round.
+    """
+    url, name, saver = _link(row), f"{REPORTS}-{_key(row)}", walk.session.saver
+    silent = f"{name}-{SILENT}-{walk.turn(_key(row), PERMIT_DAYS)}"
+    if any(saver.reuse(url, f"{known}.json") is not None for known in (name, silent)):
         return
     page = walk.session.ask(url, check=lambda shown: _expect_report(shown, row))
     if _unavailable(page):
         saver.skip(url)
         return
     cited = _cited(page)
-    if not cited and _counts_priority(row) and text(row, "Status").casefold() != CORRECTED:
-        saver.skip(url)  # it counts priority violations and describes none; a few do, and many would be our mistake
-        return
+    is_silent = not cited and _counts_priority(row) and text(row, "Status").casefold() != CORRECTED
     report = [{"Key": _key(row), "Cited": cited, "Said": _said(page)}]
-    saver.keep(json.dumps(report).encode(), name, url)
+    saver.keep(json.dumps(report).encode(), f"{silent if is_silent else name}.json", url)
+    if is_silent:
+        _expect_few_silent(saver)
+
+
+def _expect_few_silent(saver: Saver) -> None:
+    reports = [file["file"] for file in saver.files if file["file"].startswith(REPORTS)]
+    silent = sum(f"-{SILENT}-" in name for name in reports)
+    if silent > MOST_FAILED and silent > len(reports) * MOST_SILENT_SHARE:
+        msg = (
+            f"Maricopa County: {silent} of {len(reports)} reports don't describe what they count; has the page changed?"
+        )
+        raise SourceError(msg)
 
 
 def _unavailable(page: Page) -> bool:

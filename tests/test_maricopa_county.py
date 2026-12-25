@@ -4,6 +4,8 @@
 import gzip
 import json
 from collections.abc import Callable
+from contextlib import nullcontext
+from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import parse_qs
@@ -260,20 +262,38 @@ def test_wrong_page_is_refused(saver: collect.Saver, monkeypatch: pytest.MonkeyP
 
 
 def test_missing_violations_show_their_count(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
-    """A report without the violations its list counted is listed as failed and never shown as clean."""
+    """Seen live: a report counts a priority violation and describes none. It is never shown as clean."""
     _site(monkeypatch, _county(CITED))
     [visit] = _visits(saver)
     assert [finding.serious for finding in visit.findings] == [True]
     assert "doesn't describe" in visit.findings[0].text
-    assert saver.failed == [visit.link]
+    assert saver.failed == []
 
 
-def test_many_missing_violations_stop(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
-    """When it happens often, it is the reader that can't find them."""
-    monkeypatch.setattr(collect, "MOST_FAILED", 0)
-    _site(monkeypatch, _county(CITED))
-    with pytest.raises(SourceError, match="won't give"):
-        maricopa_county.fetch(saver, SINCE)
+def test_missing_violations_asked_again_later(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A stopped fetch doesn't ask again; one a month later does, as the county may have filled it in."""
+    report = f"/Inspection/{PERMIT}/{CITED[-1]}"
+    asked = _site(monkeypatch, _county(CITED))
+    maricopa_county.fetch(saver, SINCE)
+    later = replace(saver, earlier=(saver.folder,), files=[])
+    asked.clear()
+    maricopa_county.fetch(later, SINCE)
+    assert report not in asked
+    month_on = datetime(TODAY.year, TODAY.month, TODAY.day, tzinfo=UTC) + timedelta(days=maricopa_county.PERMIT_DAYS)
+    monkeypatch.setattr(maricopa_county, "today_utc", lambda: month_on)
+    maricopa_county.fetch(later, SINCE)
+    assert report in asked
+
+
+@pytest.mark.parametrize(("described", "stops"), [(99, True), (594, False)], ids=["over_share", "at_share"])
+def test_many_missing_violations_stop(saver: collect.Saver, described: int, *, stops: bool) -> None:
+    """Six reports that describe nothing are too many of 105, and few enough of 600."""
+    names = [f"report-{n}.json.gz" for n in range(described)]
+    names += [f"report-{n}-{maricopa_county.SILENT}-1.json.gz" for n in range(collect.MOST_FAILED + 1)]
+    saver.files += [{"file": name} for name in names]
+    expected = pytest.raises(SourceError, match="page changed") if stops else nullcontext()
+    with expected:
+        maricopa_county._expect_few_silent(saver)  # noqa: SLF001
 
 
 def test_corrected_count_not_described(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
