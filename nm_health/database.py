@@ -120,7 +120,7 @@ def _insert_inspection(conn: sqlite3.Connection, inspection: Inspection, report_
             inspection.status,
             inspection.page,
             has_pests,
-            is_red(inspection.status) or has_pests,
+            is_red(inspection) or has_pests,
             _violation_count(inspection),
         ),
     ).fetchone()

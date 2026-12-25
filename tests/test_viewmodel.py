@@ -420,7 +420,7 @@ def test_month_ticks_whole_row(today: date, row: str) -> None:
 )
 def test_level(status: str, expected: str) -> None:
     """Red is checked first, so 'Conditional' never hides a closure."""
-    assert level(status) == expected
+    assert level(visit("2026-01-05", status=status)) == expected
 
 
 # ---------- Places and the week ----------

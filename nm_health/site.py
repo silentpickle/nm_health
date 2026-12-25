@@ -145,9 +145,10 @@ def places_json(data: SiteData) -> str:
     """
     statuses: dict[str, int] = {}
     rows = [_place_row(data, p, statuses) for p in data.places]
+    levels = {i.status: level(i) for p in data.places for i in p.inspections}
     body = {
         "today": data.today.isoformat(),
-        "statuses": [[status, level(status)] for status in statuses],
+        "statuses": [[status, levels[status]] for status in statuses],
         "inspections": data.total,
         "withNotes": data.with_notes,
         "places": rows,

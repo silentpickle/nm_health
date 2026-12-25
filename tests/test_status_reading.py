@@ -5,6 +5,7 @@ import pytest
 
 from nm_health.signals import is_closed, is_open, is_pass, is_red
 from nm_health.viewmodel import level
+from tests.test_signals import visit
 
 # (closed or failed, passed, doors shut, doors open, placard level)
 Reading = tuple[bool, bool, bool, bool, str]
@@ -36,4 +37,5 @@ READINGS = {
 @pytest.mark.parametrize(("status", "expected"), READINGS.items(), ids=READINGS)
 def test_status_reading(status: str, expected: Reading) -> None:
     """Each word the city has printed reads as it always has."""
-    assert (is_red(status), is_pass(status), is_closed(status), is_open(status), level(status)) == expected
+    seen = visit("2026-01-05", status)
+    assert (is_red(seen), is_pass(seen), is_closed(seen), is_open(seen), level(seen)) == expected

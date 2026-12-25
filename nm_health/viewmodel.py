@@ -29,7 +29,7 @@ from nm_health.signals import (
     is_red,
     standing,
 )
-from nm_health.statuses import ALBUQUERQUE, State, meaning
+from nm_health.statuses import State
 
 WEEKS = DEFAULT_STRIP_WEEKS  # strip span when the caller names none; the site passes settings.strip_weeks
 DAYS_PER_WEEK = 7
@@ -236,9 +236,9 @@ def thousands(count: int) -> str:
 # ---------- Places ----------
 
 
-def level(status: str) -> str:
+def level(inspection: Inspection) -> str:
     """The status's placard level: r (closure), o (unsatisfactory), y (conditional), g (approved), n (other)."""
-    return LEVEL_BY_STATE[meaning(ALBUQUERQUE, status).state]
+    return LEVEL_BY_STATE[inspection.means.state]
 
 
 def has_headline_pest(kinds: tuple[str, ...]) -> bool:
@@ -308,7 +308,7 @@ class Place:
     @property
     def closure_in_force(self) -> bool:
         """Some permit's result in force is a closure."""
-        return any(is_closed(i.status) for i in self.standing)
+        return any(is_closed(i) for i in self.standing)
 
     @property
     def merged_by_permit(self) -> bool:
@@ -370,7 +370,7 @@ def _within(spell: ClosedSpell, episode: Episode) -> bool:
 
 def _closures(inspections: tuple[Inspection, ...], spells: tuple[ClosedSpell, ...]) -> tuple[ClosureRun, ...]:
     def start_status(episode: Episode) -> str:
-        return next(i.status for i in inspections if i.date == episode.start and is_red(i.status))
+        return next(i.status for i in inspections if i.date == episode.start and is_red(i))
 
     def run(episode: Episode) -> ClosureRun:
         return ClosureRun(episode, start_status(episode), tuple(s for s in spells if _within(s, episode)))
@@ -442,7 +442,7 @@ def week_index(today: date, iso: str) -> int:
 
 def _add(cell: Cell, inspection: Inspection) -> Cell:
     """Add an inspection to its week; callers pass a place's inspections newest first, so a day's first is its last."""
-    worst = level(inspection.status)
+    worst = level(inspection)
     newer = inspection.date > cell.last_date
     return Cell(
         level=worst if LEVEL_RANK[worst] > LEVEL_RANK[cell.level] else cell.level,
@@ -697,7 +697,7 @@ def closed_text(spell: ClosedSpell, covered: Coverage) -> str:
 
 def reopened_flag(place: Place, covered: Coverage) -> str:
     """'Closed 6 days, reopened Oct 9': the latest closure, when the reports on file cover every day of it."""
-    if not place.closures or not is_open(place.latest.status) or is_red(place.latest.status):
+    if not place.closures or not is_open(place.latest) or is_red(place.latest):
         return ""
     if place.closure_in_force:
         return ""
@@ -790,17 +790,17 @@ class Period:
     @property
     def red(self) -> list[Visit]:
         """Closure results at places still closed: one reopened since is listed by its reopening, not here."""
-        return [v for v in self.visits if level(v[1].status) == LEVEL_RED and reopening_of(*v) is None]
+        return [v for v in self.visits if level(v[1]) == LEVEL_RED and reopening_of(*v) is None]
 
     @property
     def unsatisfactory(self) -> list[Visit]:
         """Unsatisfactory results: the place stays open."""
-        return [v for v in self.visits if level(v[1].status) == LEVEL_UNSATISFACTORY]
+        return [v for v in self.visits if level(v[1]) == LEVEL_UNSATISFACTORY]
 
     @property
     def other(self) -> list[Visit]:
         """Every other result."""
-        return [v for v in self.visits if level(v[1].status) not in (LEVEL_RED, LEVEL_UNSATISFACTORY)]
+        return [v for v in self.visits if level(v[1]) not in (LEVEL_RED, LEVEL_UNSATISFACTORY)]
 
 
 def select_period(places: list[Place], reports: tuple[Report, ...], span_days: int | None) -> Period | None:
@@ -866,7 +866,7 @@ class Reopening:
     @property
     def still_failing(self) -> bool:
         """Reopened by an Unsatisfactory result: open under a red sticker, not passed."""
-        return is_red(self.reopening.status)
+        return is_red(self.reopening)
 
 
 def _spell_inspection(place: Place, day: str | None, time: str | None, wanted: str | None) -> Inspection | None:
@@ -879,7 +879,7 @@ def _closure_of(place: Place, spell: ClosedSpell) -> Inspection | None:
         (
             i
             for i in reversed(place.inspections)
-            if (i.date, i.time) == (spell.start, spell.start_time) and is_closed(i.status)
+            if (i.date, i.time) == (spell.start, spell.start_time) and is_closed(i)
         ),
         None,
     )
@@ -887,7 +887,7 @@ def _closure_of(place: Place, spell: ClosedSpell) -> Inspection | None:
 
 def _still_closed(place: Place, spell: ClosedSpell) -> bool:
     """Some permit's result in force is a closure from this spell: that permit never reopened (only another did)."""
-    return any(is_closed(i.status) and spell.start <= i.date <= (spell.end or i.date) for i in place.standing)
+    return any(is_closed(i) and spell.start <= i.date <= (spell.end or i.date) for i in place.standing)
 
 
 def _reopening(place: Place, spell: ClosedSpell) -> Reopening | None:
@@ -906,7 +906,7 @@ def reopening_of(place: Place, closure: Inspection) -> Reopening | None:
     """What reopened the place after this closure inspection, if anything has; None while still closed."""
     ordered = chronological(place.inspections)
     later = ordered[ordered.index(closure) + 1 :]
-    reopening = next((i for i in later if is_open(i.status)), None)
+    reopening = next((i for i in later if is_open(i)), None)
     if reopening is None:
         return None
     spell = next((s for s in place.spells if _ends(s, reopening)), None)
@@ -966,13 +966,13 @@ def _days_where(inspections: list[Inspection], wanted: Callable[[Inspection], bo
 def failure_record(place: Place, since: str) -> FailureRecord | None:
     """The place's closures, unsatisfactory results and pest citations from `since` on; None with no failing result."""
     shown = [i for i in place.inspections if i.date >= since]
-    failing = [i.date for i in shown if level(i.status) in (LEVEL_RED, LEVEL_UNSATISFACTORY)]
+    failing = [i.date for i in shown if level(i) in (LEVEL_RED, LEVEL_UNSATISFACTORY)]
     if not failing:
         return None
     return FailureRecord(
         place=place,
-        closed_days=_days_where(shown, lambda i: level(i.status) == LEVEL_RED),
-        unsatisfactory_days=_days_where(shown, lambda i: level(i.status) == LEVEL_UNSATISFACTORY),
+        closed_days=_days_where(shown, lambda i: level(i) == LEVEL_RED),
+        unsatisfactory_days=_days_where(shown, lambda i: level(i) == LEVEL_UNSATISFACTORY),
         pest_days=_days_where(shown, cites_headline_pests),
         last_failed=max(failing),
     )

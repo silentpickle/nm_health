@@ -93,7 +93,7 @@ def _several_on_one_day(place: Place) -> bool:
 
 SAMPLES: tuple[tuple[str, Callable[[Place], bool]], ...] = (
     ("reopened after a closure", lambda p: any(s.end for s in p.spells)),
-    ("latest result is a closure", lambda p: is_closed(p.latest.status)),
+    ("latest result is a closure", lambda p: is_closed(p.latest)),
     ("roaches or rodents cited", lambda p: p.headline_pests),
     ("several results on one day", _several_on_one_day),
     ("no closure or unsatisfactory result", lambda p: not p.closures),

@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from nm_health.model import Inspection
-from nm_health.statuses import ALBUQUERQUE, Doors, State, meaning
+from nm_health.statuses import Doors, State
 
 RED_STATES = (State.CLOSED, State.FAILING)
 PASSING_STATES = (State.GOOD, State.FIXES_OWED)  # both reopen a place
@@ -70,24 +70,24 @@ class PestSighting:
     observation: str
 
 
-def is_red(status: str) -> bool:
+def is_red(inspection: Inspection) -> bool:
     """Closed or failed."""
-    return meaning(ALBUQUERQUE, status).state in RED_STATES
+    return inspection.means.state in RED_STATES
 
 
-def is_pass(status: str) -> bool:
+def is_pass(inspection: Inspection) -> bool:
     """Approved or conditionally approved."""
-    return meaning(ALBUQUERQUE, status).state in PASSING_STATES
+    return inspection.means.state in PASSING_STATES
 
 
-def is_closed(status: str) -> bool:
+def is_closed(inspection: Inspection) -> bool:
     """The place was ordered closed. An unsatisfactory place stays open under its sticker."""
-    return meaning(ALBUQUERQUE, status).doors is Doors.CLOSED
+    return inspection.means.doors is Doors.CLOSED
 
 
-def is_open(status: str) -> bool:
+def is_open(inspection: Inspection) -> bool:
     """A graded result that lets the place operate: approved, conditional or unsatisfactory."""
-    return meaning(ALBUQUERQUE, status).doors is Doors.OPEN
+    return inspection.means.doors is Doors.OPEN
 
 
 def is_follow_up(inspection: Inspection) -> bool:
@@ -106,13 +106,13 @@ def _tie_rank(inspection: Inspection) -> bool:
 
     With no time, a failure sorts first: a same-day re-inspection is what usually follows it.
     """
-    red = is_red(inspection.status)
+    red = is_red(inspection)
     return red if inspection.time else not red
 
 
 def chronological(inspections: tuple[Inspection, ...]) -> list[Inspection]:
-    """Oldest first: by date, then the feed's start time, then `_tie_rank`."""
-    return sorted(inspections, key=lambda i: (i.date, _clock(i), _tie_rank(i), i.inspection_id))
+    """Oldest first: by date, then the agency's own order if it gives one, the feed's start time, and `_tie_rank`."""
+    return sorted(inspections, key=lambda i: (i.date, i.rank, _clock(i), _tie_rank(i), i.inspection_id))
 
 
 def closure_episodes(inspections: tuple[Inspection, ...]) -> list[Episode]:
@@ -120,10 +120,10 @@ def closure_episodes(inspections: tuple[Inspection, ...]) -> list[Episode]:
     episodes: list[Episode] = []
     start, failed = "", 0
     for inspection in chronological(inspections):
-        if is_red(inspection.status):
+        if is_red(inspection):
             start, failed = start or inspection.date, failed + 1
             continue
-        if failed and is_pass(inspection.status):
+        if failed and is_pass(inspection):
             episodes.append(Episode(start, inspection.date, failed, inspection.status))
             start, failed = "", 0
     if failed:
@@ -176,10 +176,10 @@ def closed_spells(inspections: tuple[Inspection, ...]) -> list[ClosedSpell]:
     first: Inspection | None = None
     closures = 0
     for inspection in chronological(inspections):
-        if is_closed(inspection.status):
+        if is_closed(inspection):
             first, closures = first or inspection, closures + 1
             continue
-        if first is not None and is_open(inspection.status):
+        if first is not None and is_open(inspection):
             spells.append(_spell(first, inspection, closures))
             first, closures = None, 0
     if first is not None:
@@ -206,5 +206,5 @@ def pest_sightings(inspections: tuple[Inspection, ...], kinds: tuple[str, ...] =
 
 def cleared_on(inspections: tuple[Inspection, ...], cited: str) -> str | None:
     """First date after `cited` on which the place passed an inspection: the inspector looked again and passed it."""
-    later = (i for i in chronological(inspections) if i.date > cited and is_pass(i.status))
+    later = (i for i in chronological(inspections) if i.date > cited and is_pass(i))
     return next((i.date for i in later), None)

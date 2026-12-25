@@ -3,6 +3,8 @@
 
 from dataclasses import dataclass, field
 
+from nm_health.statuses import ALBUQUERQUE, Meaning, meaning
+
 
 @dataclass(frozen=True)
 class Violation:
@@ -63,6 +65,15 @@ class Inspection:
     # Set when no city report on file prints this inspection and a newspaper's summary of that report does
     # (nm_health.news_fold): report_file is then "" and has_details False.
     news: NewsSource | None = None
+    # What another agency's own table says its status word means; None for Albuquerque's (`means`).
+    stated: Meaning | None = None
+    # Its place among one day's inspections, oldest first, where the agency's records say; 0 when they don't.
+    rank: int = 0
+
+    @property
+    def means(self) -> Meaning:
+        """What the status says about the place and its doors, in the inspecting agency's own terms."""
+        return self.stated or meaning(ALBUQUERQUE, self.status)
 
 
 @dataclass(frozen=True)
