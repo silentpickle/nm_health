@@ -30,7 +30,7 @@ Load it, look for words it says it left out, compare with the source, back it up
 - **Phoenix:** compare suspensions with a place's page.
 - **San Bernardino** is loaded. 270 of 18,961 inspections show their result but not their violations, about half of them on a
   form the reader doesn't know.
-- **Brazos** is loaded, and is being asked again for the 32 reports it set aside: load and back it up once more. 65 reports
+- **Brazos** is loaded. 16 of 2,035 reports show "couldn't be read": the county's own form lacks items its score counts. 65
   print "PS" for a score; ask the county what it means.
 - **Sonoma** is loaded. 46 of 4,913 inspections show their result but not their violations. Look at whether a report ever
   ticks "Permit suspension; facility closure required" without a red placard. Its short form can leave the result empty
