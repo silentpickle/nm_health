@@ -14,10 +14,12 @@ from wsgiref.types import StartResponse, WSGIApplication, WSGIEnvironment
 
 from nm_health.agencies import pages, queries
 from nm_health.agencies.registry import AGENCIES
+from nm_health.feed import today_utc
 from nm_health.settings import Settings
 
 HTML = "text/html; charset=utf-8"
-STYLE = Path(__file__).resolve().parent.parent / "site_static" / "style.css"
+HERE = Path(__file__).resolve().parent
+STYLES = {"/style.css": HERE.parent / "site_static" / "style.css", "/agencies.css": HERE / "agencies.css"}
 MAX_PAGE = 100_000
 
 
@@ -28,6 +30,12 @@ class Request:
     conn: sqlite3.Connection
     text: str
     page: int
+    span: pages.Span
+
+    def listing(self, action: str, places: queries.Rows) -> pages.Listing:
+        """The places found, with their histories."""
+        shown = places[: queries.PAGE_SIZE]
+        return pages.Listing(places, queries.histories(self.conn, shown), action, self.text, self.page)
 
 
 @dataclass(frozen=True)
@@ -44,7 +52,7 @@ def _home(request: Request) -> Answer:
 
 def _search(request: Request) -> Answer:
     found = queries.find_places(request.conn, request.text, "", request.page) if request.text else []
-    return Answer("Search", pages.search(found, request.text, request.page))
+    return Answer("Search", pages.search(request.listing("/search", found), request.span))
 
 
 def _agency(request: Request, agency_id: str) -> Answer | None:
@@ -54,7 +62,7 @@ def _agency(request: Request, agency_id: str) -> Answer | None:
     about = AGENCIES[agency_id]
     found = queries.find_places(request.conn, request.text, agency_id, request.page)
     listing = pages.search_form(f"/{agency_id}/", request.text, f"Search {about.area}") + pages.results(
-        found, f"/{agency_id}/", request.text, request.page
+        request.listing(f"/{agency_id}/", found), request.span
     )
     counts, closures = queries.result_counts(request.conn, agency_id), queries.recent_closures(request.conn, agency_id)
     return Answer(about.area, pages.agency(about, row, counts, closures, listing))
@@ -64,7 +72,7 @@ def _place(request: Request, agency_id: str, slug: str) -> Answer | None:
     record = queries.place_record(request.conn, agency_id, slug)
     if record is None or agency_id not in AGENCIES:
         return None
-    return Answer(record.place["name"], pages.place(AGENCIES[agency_id], record))
+    return Answer(record.place["name"], pages.place(AGENCIES[agency_id], record, request.span))
 
 
 ROUTES: tuple[tuple[re.Pattern[str], Callable[..., Answer | None]], ...] = (
@@ -92,13 +100,14 @@ def app(settings: Settings) -> WSGIApplication:
 
     def respond(environ: WSGIEnvironment, start: StartResponse) -> Iterable[bytes]:
         path = environ.get("PATH_INFO", "/")
-        if path == "/style.css":
+        if path in STYLES:
             start("200 OK", [("Content-Type", "text/css; charset=utf-8")])
-            return [STYLE.read_bytes()]
+            return [STYLES[path].read_bytes()]
         query = parse_qs(environ.get("QUERY_STRING", ""))
         text, number = query.get("q", [""])[0].strip(), _page_number(query.get("page", ["0"])[0])
+        span = pages.Span(today_utc().date(), settings.strip_weeks)
         with closing(queries.open_read_only(settings.agencies_db)) as conn:
-            answer = _answer(path, Request(conn, text, number))
+            answer = _answer(path, Request(conn, text, number, span))
         status = HTTPStatus.OK if answer else HTTPStatus.NOT_FOUND
         shown = answer or Answer("Not found", '<h1 class="view">Nothing here</h1><p><a href="/">All areas</a></p>')
         start(f"{status.value} {status.phrase}", [("Content-Type", HTML)])

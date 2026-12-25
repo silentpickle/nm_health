@@ -73,12 +73,28 @@ def find_places(conn: sqlite3.Connection, text: str, agency_id: str, page: int) 
     where = ["p.search LIKE ? ESCAPE '\\'"] * len(words) + ["p.agency = ?"] * bool(agency_id)
     values = [_like(word) for word in words] + [agency_id] * bool(agency_id)
     clause = f"WHERE {' AND '.join(where)}" if where else ""
-    sql = (
-        "SELECT p.*, i.state, a.area FROM places p JOIN agencies a ON a.id = p.agency "  # noqa: S608 - only our own text
-        "JOIN inspections i ON i.agency = p.agency AND i.place_id = p.id AND i.position = 0 "
-        f"{clause} ORDER BY p.latest_day DESC, p.name, p.slug LIMIT ? OFFSET ?"
+    order = "ORDER BY p.latest_day DESC, p.name, p.slug"
+    chosen = f"SELECT * FROM places p {clause} {order} LIMIT ? OFFSET ?"  # noqa: S608 - only our own text
+    sql = (  # the page's places first, then what belongs to them: joining every place first is slow
+        f"SELECT p.*, i.state, a.area FROM ({chosen}) p JOIN agencies a ON a.id = p.agency "  # noqa: S608
+        f"JOIN inspections i ON i.agency = p.agency AND i.place_id = p.id AND i.position = 0 {order}"
     )
     return conn.execute(sql, [*values, PAGE_SIZE + 1, page * PAGE_SIZE]).fetchall()
+
+
+def histories(conn: sqlite3.Connection, places: Rows) -> dict[tuple[str, str], Rows]:
+    """The inspections of the listed places, newest first, by agency and place."""
+    found: dict[tuple[str, str], Rows] = {(place["agency"], place["id"]): [] for place in places}
+    if not found:
+        return found
+    marks = ", ".join(["(?, ?)"] * len(found))
+    sql = (
+        "SELECT agency, place_id, id, position, day, kind, result FROM inspections "  # noqa: S608 - only marks
+        f"WHERE (agency, place_id) IN (VALUES {marks}) ORDER BY position"
+    )
+    for row in conn.execute(sql, [value for key in found for value in key]):
+        found[row["agency"], row["place_id"]].append(row)
+    return found
 
 
 def place_record(conn: sqlite3.Connection, agency_id: str, slug: str) -> PlaceRecord | None:

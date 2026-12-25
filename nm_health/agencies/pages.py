@@ -2,11 +2,28 @@
 """HTML for the pages that cover every agency, in the site's own styles."""
 
 import sqlite3
+from dataclasses import dataclass
+from datetime import date
 from urllib.parse import quote, urlencode
 
+from nm_health.agencies import shown
 from nm_health.agencies.queries import PAGE_SIZE, PlaceRecord, Rows
 from nm_health.agencies.record import Agency
-from nm_health.site_html import EN_DASH, FONTS_URL, NOINDEX, esc, heading
+from nm_health.agencies.registry import AGENCIES
+from nm_health.model import Inspection
+from nm_health.signals import closed_spells
+from nm_health.site_html import (
+    EN_DASH,
+    FONTS_URL,
+    NOINDEX,
+    esc,
+    heading,
+    legend_html,
+    months_html,
+    rows_axis_html,
+    strip_axis_html,
+    strip_html,
+)
 from nm_health.statuses import State
 from nm_health.viewmodel import LEVEL_BY_STATE, nice_date, plural
 
@@ -14,7 +31,27 @@ FOOTER = (
     "Results are each agency's own words, from its published data, with email addresses and phone numbers removed. "
     "A result says what an inspector found that day, not how the place is now. Not affiliated with any agency."
 )
+CLOSURES = "Closures on file"
 OUTSIDE = 'target="_blank" rel="noopener noreferrer"'
+
+
+@dataclass(frozen=True)
+class Span:
+    """What a strip covers: the weeks up to today."""
+
+    today: date
+    weeks: int
+
+
+@dataclass(frozen=True)
+class Listing:
+    """One page of places found, their histories, and how to ask for the pages beside it."""
+
+    places: Rows  # one more than a page holds means there are more
+    histories: dict[tuple[str, str], Rows]
+    action: str
+    text: str
+    number: int
 
 
 def page(site_name: str, title: str, body: str) -> str:
@@ -28,6 +65,7 @@ def page(site_name: str, title: str, body: str) -> str:
 <title>{esc(title)} {EN_DASH} {esc(site_name)}</title>
 <link rel="stylesheet" href="{FONTS_URL}">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/agencies.css">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -83,33 +121,44 @@ def home(agencies: Rows) -> str:
     )
 
 
-def _place_row(row: sqlite3.Row, *, with_area: bool) -> str:
+def _place_row(row: sqlite3.Row, history: tuple[Inspection, ...], span: Span, *, with_area: bool) -> str:
     area = f"<span>{esc(row['area'])}</span>" if with_area else ""
     return (
         f'<li><a class="row" href="{_place_url(row["agency"], row["slug"])}"><div class="info">'
         f'<div class="nm">{esc(row["name"])}</div><div class="meta"><span class="data">{esc(_where(row))}</span>'
         f"{chip(row['latest_result'], row['state'])}<span>{esc(nice_date(row['latest_day']))}</span>{area}"
-        f"<span>{esc(plural(row['inspections'], 'inspection', 'inspections'))}</span></div></div></a></li>"
+        f"<span>{esc(plural(row['inspections'], 'inspection', 'inspections'))}</span></div></div>"
+        f"{strip_html(history, span.today, span.weeks)}</a></li>"
     )
 
 
-def results(places: Rows, action: str, text: str, number: int) -> str:
+def results(found: Listing, span: Span) -> str:
     """One page of places, with links to the pages beside it."""
-    if not places:
+    if not found.places:
         return '<p class="quiet">No places found.</p>'
-    rows = "".join(_place_row(row, with_area=action == "/search") for row in places[:PAGE_SIZE])
-    links = [("Newer", number - 1)] * (number > 0) + [("Older", number + 1)] * (len(places) > PAGE_SIZE)
-    paging = " ".join(
-        f'<a href="{esc(action)}?{esc(urlencode({"q": text, "page": n}))}">{label}</a>' for label, n in links
+    rows = "".join(
+        _place_row(row, _history(row, found.histories), span, with_area=found.action == "/search")
+        for row in found.places[:PAGE_SIZE]
     )
-    return f'<ul class="rows">{rows}</ul><p class="more">{paging}</p>'
+    number = found.number
+    links = [("Newer", number - 1)] * (number > 0) + [("Older", number + 1)] * (len(found.places) > PAGE_SIZE)
+    paging = " ".join(
+        f'<a href="{esc(found.action)}?{esc(urlencode({"q": found.text, "page": n}))}">{label}</a>'
+        for label, n in links
+    )
+    axis = rows_axis_html(span.today, span.weeks)
+    return f'{axis}<ul class="rows">{rows}</ul><p class="more">{paging}</p>'
 
 
-def search(places: Rows, text: str, number: int) -> str:
+def _history(row: sqlite3.Row, histories: dict[tuple[str, str], Rows]) -> tuple[Inspection, ...]:
+    return shown.inspections(AGENCIES[row["agency"]], histories[row["agency"], row["id"]])
+
+
+def search(found: Listing, span: Span) -> str:
     """Search over every agency."""
     return (
         '<h1 class="view">Search every area</h1>'
-        f"{search_form('/search', text, 'Name, street, city or zip')}{results(places, '/search', text, number)}"
+        f"{search_form('/search', found.text, 'Name, street, city or zip')}{results(found, span)}"
     )
 
 
@@ -161,7 +210,20 @@ def _inspection(row: sqlite3.Row, found: Rows) -> str:
     )
 
 
-def place(about: Agency, record: PlaceRecord) -> str:
+def _record(about: Agency, history: tuple[Inspection, ...], span: Span) -> str:
+    """The year at a glance, and each closure with what opened the place again."""
+    spells = reversed(closed_spells(history))
+    closures = "".join(f'<div class="closed">{esc(shown.closure_text(spell))}</div>' for spell in spells)
+    note = f'<div class="quiet">{shown.SOONER}</div>'
+    facts = f'<dl class="fact"><dt>{CLOSURES}</dt><dd>{closures}{note}</dd></dl>' if closures else ""
+    return (
+        f'<section class="record" aria-label="The year at a glance">{strip_axis_html(span.today, span.weeks)}'
+        f"{strip_html(history, span.today, span.weeks, big=True)}{months_html(span.today, span.weeks)}"
+        f"{legend_html(shown.legend(about))}{facts}</section>"
+    )
+
+
+def place(about: Agency, record: PlaceRecord, span: Span) -> str:
     """One place's history, newest first."""
     row = record.place
     where = ", ".join(part for part in (_where(row), row["zip"]) if part)
@@ -169,6 +231,7 @@ def place(about: Agency, record: PlaceRecord) -> str:
     return (
         f'<div class="place-head"><a href="/{quote(about.id)}/">{esc(about.area)}</a>'
         f'<h1 class="view">{esc(row["name"])}</h1><p class="addr">{esc(where)}</p></div>'
+        f"{_record(about, shown.inspections(about, record.inspections), span)}"
         f"{heading('Inspections in the last 12 months', len(record.inspections))}"
         f'<ol class="timeline">{items}</ol>'
     )

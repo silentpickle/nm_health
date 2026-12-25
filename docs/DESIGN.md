@@ -274,6 +274,26 @@ addresses and results are the same in both.
 
 Sources: [agencies](../nm_health/agencies/), [how to add one](agencies.md).
 
+## One set of rules for every agency
+
+Each inspection carries what its result means (`Inspection.means`), so the rules for closures, reopenings, failing
+results and the year strip (`signals.py`, `viewmodel.py`) never ask which agency it came from. `agencies/shown.py`
+turns database rows into those inspections, and the pages for every agency draw with the same code as the live site.
+
+- **Albuquerque's words are the default,** because its reader and tests predate the others. Another agency's rows always
+  bring their own meaning, so its "Approved" is never read by Albuquerque's table.
+- **An agency's own order within a day wins** over the rule that a failure came before the pass (`Inspection.rank`).
+- **No closure length for other agencies.** Albuquerque states one only when every day between is in a report on file.
+  Other sources may not list every visit, so the page gives both dates and says the place may have opened sooner.
+- **Only a result that lets a place operate ends a closure.** A follow-up with no grade doesn't.
+- **An empty week reads "No inspection on file",** since some agencies show only closures or only the latest score.
+- **No roaches-or-rodents marks for other agencies yet.** The reading was tuned on Albuquerque's notes, and a wrong one
+  would accuse a place.
+- **Albuquerque's pages stay as built.** They rest on weekly PDFs, page numbers and newspaper summaries no other agency
+  has. The hosted app will serve that build beside the pages it draws, rather than draw it again from the database.
+
+Sources: [shown](../nm_health/agencies/shown.py), [signals](../nm_health/signals.py), [pages](../nm_health/agencies/pages.py).
+
 ## Ventura's search finds letters anywhere in a name
 
 Its answers stop at 50 places, and a full zip can't be split by how names start, as Everett's can: "A" also finds "3

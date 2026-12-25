@@ -1,0 +1,6 @@
+/* What only the pages of every agency need, over the site's own style.css. */
+
+/* Many agencies give no grade at all: a band across the week, so an inspection never looks like an empty week. */
+.strip i.n2 {
+  background: linear-gradient(var(--empty-cell) 30%, var(--muted) 30% 70%, var(--empty-cell) 70%);
+}

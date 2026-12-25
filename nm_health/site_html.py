@@ -278,12 +278,14 @@ def _cell(code: str, *, passed_last: bool = False) -> str:
     return f'<i class="{classes}"></i>' if classes else "<i></i>"
 
 
-def strip_html(place: Place, today: date, weeks: int, covered: Coverage, *, big: bool = False) -> str:
+def strip_html(
+    inspections: tuple[Inspection, ...], today: date, weeks: int, covered: Coverage | None = None, *, big: bool = False
+) -> str:
     """The week strip, shape-coded, with every dated status in its accessible name; weeks with nothing on file marked."""
-    found = strip_cells(place.inspections, today, weeks, covered)
+    found = strip_cells(inspections, today, weeks, covered)
     cells = "".join(_cell(cell_code(c), passed_last=c.passed_last) for c in found)
     size = " big" if big else ""
-    label = esc(strip_label(place.inspections, weeks))
+    label = esc(strip_label(inspections, weeks))
     return f'<div class="strip{size}" role="img" aria-label="{label}">{cells}</div>'
 
 
@@ -317,19 +319,22 @@ def _key(classes: str, label: str) -> str:
     return f'<span><span class="k"><span class="strip">{cell}</span></span>{esc(label)}</span>'
 
 
-def legend_html() -> str:
+# A strip cell's classes, and what the shape means on Albuquerque's pages.
+LEGEND = (
+    ("g", "Approved"),
+    ("y", "Conditional approved"),
+    ("r", CLOSED_GROUP),
+    ("o", UNSATISFACTORY_GROUP),
+    ("g so", "Status only (no inspector notes on file)"),
+    ("", "No inspection"),
+    ("nf", "No report on file"),
+    ("y tp", "Passed later that week"),
+    ("g p", "Roaches or rodents cited"),
+)
+
+
+def legend_html(keys: tuple[tuple[str, str], ...] = LEGEND) -> str:
     """What each strip shape means."""
-    keys = (
-        ("g", "Approved"),
-        ("y", "Conditional approved"),
-        ("r", CLOSED_GROUP),
-        ("o", UNSATISFACTORY_GROUP),
-        ("g so", "Status only (no inspector notes on file)"),
-        ("", "No inspection"),
-        ("nf", "No report on file"),
-        ("y tp", "Passed later that week"),
-        ("g p", "Roaches or rodents cited"),
-    )
     return f'<div class="legend">{"".join(_key(c, label) for c, label in keys)}</div>'
 
 
@@ -366,7 +371,7 @@ def row_html(place: Place, today: date, covered: Coverage, weeks: int, counts: s
         f'<li><a class="row" href="{place_href(place)}"><div class="info"><div class="nm">{esc(place.name)}</div>'
         f'<div class="meta">{meta}</div>{extra}'
         f'<div class="recent">{esc(recent_text(place.inspections))}</div></div>'
-        f"{strip_html(place, today, weeks, covered)}</a></li>"
+        f"{strip_html(place.inspections, today, weeks, covered)}</a></li>"
     )
 
 

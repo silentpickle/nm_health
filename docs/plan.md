@@ -1,17 +1,17 @@
 # The plan, on one page
 
-Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-24.
+Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-25.
 When a step changes, change it here and nowhere else.
 
 **Where we are:** 88 agencies in 39 states are loaded on David's Mac: 856,246 inspections of 537,912 places in the last
 12 months. Only Albuquerque is on the public site.
 
-**Downloads are running** again since 2026-12-24, 2:47 pm. If they stop: [resume.md](resume.md).
+**Downloads are running** again since 2026-12-25, 10:51 am. If they stop: [resume.md](resume.md).
 
 | Part | What it does | Steps | Now |
 |---|---|---|---|
-| **1. Collect** | Get each place's inspections into one database | 1 to 10 | Steps 1, 2, 3 and 5 are done. Steps 4, 6, 7, 9 and 10 are downloading |
-| **2. Publish** | Turn that database into the public site | 11 to 17 | Not started. Needs David's choices |
+| **1. Collect** | Get each place's inspections into one database | 1 to 10 | All but steps 4, 6 and 8 are done. Steps 4 and 6 are downloading |
+| **2. Publish** | Turn that database into the public site | 11 to 17 | Step 13 is done. The rest needs David's choices |
 | **3. Ask** | Get permission where a site keeps bots out | Alongside | Nothing sent. Needs David's yes |
 
 ## Part 1: Collect
@@ -42,7 +42,7 @@ The live Albuquerque site stays where it is until step 14 matches it page for pa
 |---|---|---|
 | 11 | Put this work on GitHub and merge it | Waiting for David's OK. It is only on this Mac so far |
 | 12 | Choose the hosting (recommended: Render for the database and site, R2 for files), and whether data with no page per inspection may be published | Waiting for David |
-| 13 | Make the site's code work for any agency, with no change to Albuquerque's pages | Not started |
+| 13 | Make the site's code work for any agency, with no change to Albuquerque's pages | **Done** 2026-12-25. Every agency's places show a year strip and their closures, by the live site's own rules. Albuquerque's 1,418 files came out identical ([how](DESIGN.md#one-set-of-rules-for-every-agency)). To see them: `nm-health agencies serve` |
 | 14 | Host the database and site with Albuquerque only, and compare with the live site | Not started |
 | 15 | Add South Carolina, then Florida, which tests the size. Say plainly what we don't have ([no-results.md](no-results.md)) | Not started |
 | 16 | Add the other agencies in groups. A person compares some pages of each with the source, and every closure in them, including those told only in an inspector's notes (`nm-health agencies told` lists them) | Not started |
