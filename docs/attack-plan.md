@@ -111,7 +111,7 @@ county was downloaded. Tacoma is on the same server as Boise. Whether to go on w
 |  | [St. Paul and the rest of the state](https://www.health.state.mn.us/data/datapractices) | Request | Nothing online. First confirm who inspects St. Paul. |
 | **Mississippi** | Whole state | Loaded | H |
 | **Missouri** | St. Louis | Loaded | A |
-|  | [Kansas City and Clay County](https://www.inspectionsonline.us/mo/usakansascity/inspect.nsf/Search?OpenForm) | Reader written, downloading | G |
+|  | [Kansas City and Clay County](https://www.inspectionsonline.us/mo/usakansascity/inspect.nsf/Search?OpenForm) | Loaded | G |
 |  | [Springfield](https://www1.springfieldmo.gov/foodpermits/Default.aspx) | Build | H. Shows the last seven days only, so run it daily and build history from now. |
 | **Montana** | [Missoula and Helena](https://www.inspectionsonline.us/mt/missoulamissoula/inspect.nsf/Search?OpenForm) | Loaded | G. Their grades are hidden in the page, so they aren't read. |
 |  | [Bozeman (Gallatin County) and Kalispell (Flathead County)](https://www.inspectionsonline.us/mt/gallatinbozeman/inspect.nsf/Search?OpenForm) | Loaded | G |
