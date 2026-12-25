@@ -17,8 +17,6 @@ It goes on where each download stopped, one request at a time per server, and ke
 | healthinspections.us | Washington DC, Philadelphia | DC 2,453 files, Philadelphia 4,737 |
 | inspectionsonline.us | Montana's four | none |
 | Phoenix | Maricopa County | 26,149 files |
-| San Bernardino County | | 21,131 files |
-| Ventura County | | 15,111 files |
 
 ## When one finishes
 
@@ -30,8 +28,8 @@ Load it, look for words it says it left out, compare with the source, back it up
   files are in `data/agencies/.work/io-old/` until then.
 - **Washington DC:** list comments about suspension or closing that the reader doesn't match, and count its state as loaded.
 - **Phoenix:** compare suspensions with a place's page.
-- **San Bernardino:** count the reports set aside.
-- **Ventura:** its log names places a search could have hidden. Compare its closures with the county's own lists.
+- **San Bernardino** is loaded. 270 of 18,961 inspections show their result but not their violations, about half of them on a
+  form the reader doesn't know.
 - **Brazos** is loaded, and is being asked again for the 32 reports it set aside: load and back it up once more. 65 reports
   print "PS" for a score; ask the county what it means.
 - **Sonoma** is loaded. 46 of 4,913 inspections show their result but not their violations. Look at whether a report ever

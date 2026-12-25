@@ -3,7 +3,7 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-24.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 86 agencies in 39 states are loaded on David's Mac: 825,163 inspections of 524,452 places in the last
+**Where we are:** 88 agencies in 39 states are loaded on David's Mac: 856,249 inspections of 537,914 places in the last
 12 months. Only Albuquerque is on the public site.
 
 **Downloads are running** again since 2026-12-24, 2:47 pm. If they stop: [resume.md](resume.md).
@@ -29,7 +29,7 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: Kansas City, Clay County, Ogden, all of Montana's four, and eastern and southeastern Idaho. Montana's reports with violations are being asked for again, to add "corrected on site" |
 | 8 | Iowa | 1.3M | Waiting for David: do its terms allow this? |
 | 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | **Done** 2026-12-25. Nebraska and Porter County IN moved to the asks: their terms forbid it |
-| 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | **Checked,** all but Iowa. San Diego, Everett, Baltimore's closures, Oklahoma outside Tulsa, Fresno, Long Beach's closures, Sonoma and Brazos (Texas) are loaded. San Bernardino and Ventura counties are downloading. Dallas, Indianapolis and Naugatuck Valley are out. Harris County waits for David, and so do sites on Accela ([why](attack-plan.md#the-methods)) |
+| 10 | Everything marked Test in the [state list](attack-plan.md#state-by-state) | | **Checked,** all but Iowa. San Diego, Everett, Baltimore's closures, Oklahoma outside Tulsa, Fresno, Long Beach's closures, Sonoma, San Bernardino, Ventura and Brazos (Texas) are loaded. Dallas, Indianapolis and Naugatuck Valley are out. Harris County waits for David, and so do sites on Accela ([why](attack-plan.md#the-methods)) |
 
 **Each step goes the same way:** read the site's rules, save a sample, write down what each result word means, build the
 reader with tests, download 12 months, load it, compare with the source, back it up to R2, update this page.
