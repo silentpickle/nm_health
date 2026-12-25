@@ -205,13 +205,23 @@ def test_item_without_details_kept(saver: collect.Saver, monkeypatch: pytest.Mon
     ]
 
 
-def test_item_without_a_box_stops(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
-    """A cited item we can't read can't pass for a clean inspection."""
+@pytest.mark.parametrize(
+    ("cited", "texts"), [("<b>9</b>. Food Protection.<br>", ["Food Protection."]), ("<b>9</b>. <br>", None)]
+)
+def test_item_without_a_box(
+    saver: collect.Saver, monkeypatch: pytest.MonkeyPatch, cited: str, texts: list[str] | None
+) -> None:
+    """An item with nothing written under it is still shown; one without even its text can't pass for a clean visit."""
     listed = _results(_listed("permitID", "1", "TEST CAFE"), total=1)
-    shown = _place("TEST CAFE", _camden_box("TEST CAFE", ON, 91, "Satisfactory", "<b>9</b>. Food"))
+    shown = _place("TEST CAFE", _camden_box("TEST CAFE", ON, 91, "Unsatisfactory", cited))
     _serve(monkeypatch, lambda file, _query: listed if file == "search.cfm" else shown)
-    with pytest.raises(collect.SourceError, match="1 items cited, 0 with"):
-        tyler.CAMDEN.fetch(saver, DAY)
+    if texts is None:
+        with pytest.raises(collect.SourceError, match="1 items cited, 0 with"):
+            tyler.CAMDEN.fetch(saver, DAY)
+        return
+    tyler.CAMDEN.fetch(saver, DAY)
+    [visit] = tyler.CAMDEN.read(saver.folder)
+    assert [(finding.code, finding.text, finding.note) for finding in visit.findings] == [("9", texts[0], "")]
 
 
 def _philadelphia_box(number: int, template: str, *notes: str) -> str:

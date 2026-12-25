@@ -225,7 +225,11 @@ def _save_report(walk: Walk, row: Row) -> None:
     if _unavailable(page):
         saver.skip(url)
         return
-    report = [{"Key": _key(row), "Cited": _cited(page, row), "Said": _said(page)}]
+    cited = _cited(page)
+    if not cited and _counts_priority(row) and text(row, "Status").casefold() != CORRECTED:
+        saver.skip(url)  # it counts priority violations and describes none; a few do, and many would be our mistake
+        return
+    report = [{"Key": _key(row), "Cited": cited, "Said": _said(page)}]
     saver.keep(json.dumps(report).encode(), name, url)
 
 
@@ -246,7 +250,7 @@ def _expect_report(page: Page, row: Row) -> None:
         raise WrongPageError(msg)
 
 
-def _cited(page: Page, row: Row) -> list[Row]:
+def _cited(page: Page) -> list[Row]:
     """Each violation: its item number, the item in words and every comment under it."""
     sections = page.tree.xpath("//div[@id='Violations']")
     if not sections:
@@ -255,9 +259,6 @@ def _cited(page: Page, row: Row) -> list[Row]:
     cited: list[Row] = []
     for line in sections[0].iterchildren("p"):
         _read_line(line, cited)
-    if not cited and _counts_priority(row) and text(row, "Status").casefold() != CORRECTED:
-        msg = f"{page.url}: listed with a priority violation and shows none"
-        raise SourceError(msg)
     return cited
 
 

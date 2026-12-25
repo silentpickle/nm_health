@@ -199,9 +199,13 @@ def _observed_text(block: HtmlElement) -> str:
     return redact(" ".join(" ".join(parts).split()))
 
 
-def _camden_finding(block: HtmlElement) -> Finding:
-    number = block.xpath("preceding-sibling::b[1]")[0]
+def _camden_finding(number: HtmlElement) -> Finding:
+    """One item; now and then the inspector wrote nothing under it."""
     item = " ".join((number.tail or "").lstrip(". ").split())
+    details = number.xpath("following-sibling::*[1][self::div]")
+    if not details:
+        return Finding(item, words(number))
+    [block] = details
     described = block.xpath(".//b[contains(., 'Description:')]")
     code = words(described[0]).removesuffix("Description:").strip() if described else words(number)
     return Finding(item, code, _observed_text(block))
@@ -210,12 +214,12 @@ def _camden_finding(block: HtmlElement) -> Finding:
 def _camden_row(box: HtmlElement) -> Row:
     [content] = box.xpath("div[b[normalize-space()='Date:']]")
     numbered = [b for b in content.findall("b") if words(b).isdigit()]
-    cited = [block for b in numbered for block in b.xpath("following-sibling::*[1][self::div]")]  # may be empty
+    cited = [block for b in numbered for block in b.xpath("following-sibling::*[1][self::div]")]
     ruled = content.xpath("div[b[normalize-space()='Violation Code:']]")
-    if len(cited) != len(numbered) or not set(ruled) <= set(cited):
+    if not all((b.tail or "").strip(". \n") for b in numbered) or not set(ruled) <= set(cited):
         msg = f"{words(box)[:80]!r}: {len(numbered)} items cited, {len(cited)} with their details, {len(ruled)} rules"
         raise SourceError(msg)
-    findings = dict.fromkeys(map(_camden_finding, cited))  # the site prints some twice
+    findings = dict.fromkeys(map(_camden_finding, numbered))  # the site prints some twice
     result = _after(box, "Inspection Rating:") or NO_RESULT
     return {"Id": _report_id(box), "Result": result, "Findings": [asdict(f) for f in findings]}
 

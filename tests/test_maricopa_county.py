@@ -259,10 +259,20 @@ def test_wrong_page_is_refused(saver: collect.Saver, monkeypatch: pytest.MonkeyP
         maricopa_county.fetch(saver, SINCE)
 
 
-def test_missing_violations_stop(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
-    """A report without the violations its list counted stops the fetch."""
+def test_missing_violations_show_their_count(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A report without the violations its list counted is listed as failed and never shown as clean."""
     _site(monkeypatch, _county(CITED))
-    with pytest.raises(SourceError, match="shows none"):
+    [visit] = _visits(saver)
+    assert [finding.serious for finding in visit.findings] == [True]
+    assert "doesn't describe" in visit.findings[0].text
+    assert saver.failed == [visit.link]
+
+
+def test_many_missing_violations_stop(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """When it happens often, it is the reader that can't find them."""
+    monkeypatch.setattr(collect, "MOST_FAILED", 0)
+    _site(monkeypatch, _county(CITED))
+    with pytest.raises(SourceError, match="won't give"):
         maricopa_county.fetch(saver, SINCE)
 
 
