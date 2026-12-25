@@ -139,7 +139,7 @@ county was downloaded. Tacoma is on the same server as Boise. Whether to go on w
 | **Ohio** | Cincinnati | Loaded | A |
 |  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Youngstown and Greene County loaded, Dayton downloading | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site. |
 |  | [Cleveland, Toledo and most other big counties](https://inspections.myhealthdepartment.com/ccbh) | Ask | MyHealthDepartment. Columbus has open data, but only a current status with no date. |
-| **Oklahoma** | [Tulsa](https://ok.healthinspections.us/tulsa/) | Reader written, downloading | F |
+| **Oklahoma** | [Tulsa](https://ok.healthinspections.us/tulsa/) | Loaded | F |
 |  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Loaded | H. One search per county, then every place opened: there is no search by date. |
 | **Oregon** | [Whole state, including Portland](https://inspections.myhealthdepartment.com/oregon) | Ask | MyHealthDepartment |
 | **Pennsylvania** | [Whole state except places with their own program](https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 47,448 inspections in 12 months, each In or Out of compliance. |

@@ -17,7 +17,7 @@ from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, text
 from nm_health.agencies.forms import WrongPageError, lines, words
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
-from nm_health.statuses import GOOD, NO_GRADE, Doors, Meaning, State, status_table
+from nm_health.statuses import CLOSED, GOOD, NO_GRADE, Doors, Meaning, State, status_table
 from nm_health.viewmodel import redact
 
 SITE = "https://ok.healthinspections.us/tulsa"
@@ -32,7 +32,12 @@ NO_RESULT = "No overall result given"
 # Both words are mapped without the department's definition. A "Compliance" visit follows a "Non-Compliant" one within
 # weeks, and nothing says the place closed in between.
 STATUSES = status_table(
-    {"Compliant": GOOD, "Non-Compliant": Meaning(State.FAILING, Doors.UNKNOWN), NO_RESULT: NO_GRADE}
+    {
+        "Compliant": GOOD,
+        "Non-Compliant": Meaning(State.FAILING, Doors.UNKNOWN),
+        NO_RESULT: NO_GRADE,
+        "Voluntary Closure": CLOSED,
+    }
 )
 FOOD_TYPES = frozenset(
     {
@@ -71,6 +76,7 @@ NONE_LISTED = "No inspections exist for this establishment"
 SERIOUS_GROUP = "CDC Risk Factor"
 GROUPS = 3
 NOTE_HEADING = "Inspector Comments"
+ACTION = re.compile(r"\bAction: ([^;]+)")  # recorded beside a result that may still be "Compliant"
 
 
 class Page(forms.Page):
@@ -332,6 +338,12 @@ def _violation(item: HtmlElement) -> Row:
     return {"Code": item.get("value", ""), "Text": words(rule), "Note": redact(" ".join(note.split()))}
 
 
+def _result(row: Row) -> str:
+    """The action the department took, as when a place closed; otherwise its result."""
+    action = ACTION.search(row["Actions"])
+    return action[1].strip() if action else text(row, "Result") or NO_RESULT
+
+
 def _visit(row: Row, place: Row) -> Visit:
     return Visit(
         id=row["Inspection"],
@@ -343,7 +355,7 @@ def _visit(row: Row, place: Row) -> Visit:
         date=row["Date"],
         order=row["Inspection"],
         kind=text(row, "Purpose"),
-        result=text(row, "Result") or NO_RESULT,
+        result=_result(row),
         link=_address("doViewInspection", inspectionID=row["Inspection"], facilityID=row["Place"]),
         findings=tuple(
             Finding(finding["Text"], finding["Code"], finding["Note"], finding["Serious"])
@@ -361,8 +373,8 @@ AGENCY = Agency(
     fetch=fetch,
     read=read,
     caution=(
-        "Inspections appear about two weeks after they are made. A compliant one may still list violations, and "
-        "closures aren't marked. Only places typed as food are "
+        "Inspections appear about two weeks after they are made. A compliant one may still list violations. A place is "
+        "shown closed when the department recorded a voluntary closure; it may have reopened soon after. Only places typed as food are "
         "kept, so hotels, pools, child and elder care, and cannabis and CBD businesses are left out."
     ),
 )

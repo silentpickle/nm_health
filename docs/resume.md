@@ -32,7 +32,6 @@ Load it, look for words it says it left out, compare with the source, back it up
 - **Montana's four** are already loaded. Load and back them up again only after their new fetch finishes. Their older
   files are in `data/agencies/.work/io-old/` until then.
 - **Washington DC:** list comments about suspension or closing that the reader doesn't match, and count its state as loaded.
-- **Tulsa:** check its "Actions" for closures.
 - **Phoenix:** compare suspensions with a place's page.
 - **San Bernardino:** count the reports set aside.
 - **Ventura:** its log names places a search could have hidden. Compare its closures with the county's own lists.

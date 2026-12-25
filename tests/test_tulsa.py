@@ -246,3 +246,17 @@ def test_bad_detail_stops(
         tulsa.fetch(saver, DAY)
     saved = json.dumps([list(collect.saved_rows(saver.folder, "inspection"))])
     assert saved == "[[]]"
+
+
+@pytest.mark.parametrize(
+    ("actions", "result"),
+    [
+        ("Action: Voluntary Closure; Warnings Issued: 4", "Voluntary Closure"),
+        ("Follow-Up Notice Issued: Yes", "Compliant"),
+        ("None", "Compliant"),
+    ],
+)
+def test_recorded_closure_outranks_the_result(actions: str, result: str) -> None:
+    """The department can call a visit compliant and still record that the place closed."""
+    row = {"Inspection": "1", "Place": "2", "Date": "2026-06-10", "Result": "Compliant", "Actions": actions}
+    assert tulsa._visit({**row, "Purpose": "Routine", "Findings": []}, {}).result == result  # noqa: SLF001 - the one rule

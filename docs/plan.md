@@ -3,7 +3,7 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-24.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 77 agencies in 39 states are loaded on David's Mac: 787,612 inspections of 504,781 places in the last
+**Where we are:** 78 agencies in 39 states are loaded on David's Mac: 791,777 inspections of 507,964 places in the last
 12 months. Only Albuquerque is on the public site.
 
 **Downloads are running** again since 2026-12-24, 2:47 pm. If they stop: [resume.md](resume.md).
@@ -23,7 +23,7 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | 1 | Rhode Island, Omaha, Tucson, southwest Idaho, Detroit's suburbs | 6.1M | **Done** 2026-12-22 |
 | 2 | North Carolina, Kentucky, Salt Lake County, seven Illinois counties, Delaware County PA | 11.5M | **Done** 2026-12-24 |
 | 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | 6.8M | **Done** 2026-12-23 |
-| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Downloading,** one after another. Loaded: Montgomery County. Bucks County PA is out: nothing on its site since March 2026 |
+| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Downloading,** one after another. Loaded: Montgomery County and Tulsa. Bucks County PA is out: nothing on its site since March 2026 |
 | 5 | Alabama | 2.1M | **Done** 2026-12-23 |
 | 6 | Phoenix | 4.7M | **Downloading**, about a day and a half |
 | 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Downloading.** Loaded: all of Montana's four, and eastern and southeastern Idaho. Montana's reports with violations are being asked for again, to add "corrected on site" |
