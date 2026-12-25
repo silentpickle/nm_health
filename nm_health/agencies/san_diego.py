@@ -44,7 +44,7 @@ STATUSES = status_table(
         "B": Meaning(State.FIXES_OWED, Doors.UNKNOWN),  # "needs improvement"
         "C": Meaning(State.FAILING, Doors.UNKNOWN),  # "a failing grade", which isn't said to close the place
         SHUT: CLOSED,
-        REOPENED: GOOD,
+        REOPENED: Meaning(State.NO_GRADE, Doors.OPEN),  # what closed it is fixed; not a pass
         SELF_SHUT: Meaning(State.NO_GRADE, Doors.CLOSED),  # shut by its own choice when the inspector came
         NO_ACCESS: NO_GRADE,
         COMPLETE: NO_GRADE,

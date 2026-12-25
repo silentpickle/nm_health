@@ -50,9 +50,10 @@ DECIDING = (
     (SUSPENDED, "PERMIT SUSPENDED", "1"),
     (OWNER_CLOSED, "OWNER INITIATED CLOSURE", "1"),
 )
-# Repeated violations (kept as findings), and the three below that cite nothing.
-REPEATED, RELEASED, NONE_SEEN, CORRECTED = "9996", "9991", "9995", "9997"
-CITES_NOTHING = (RELEASED, NONE_SEEN, CORRECTED)
+# Repeated violations (kept as findings), and the four below that cite nothing.
+REPEATED, NONE_SEEN, CORRECTED = "9996", "9995", "9997"
+RELEASED = ("9991", "9992")  # impounded equipment, and impounded food
+CITES_NOTHING = (*RELEASED, NONE_SEEN, CORRECTED)
 KNOWN_RECORDS = (REINSTATED, SUSPENDED, OWNER_CLOSED, REPEATED, *CITES_NOTHING)
 VENTURA_STATUSES = status_table(
     {

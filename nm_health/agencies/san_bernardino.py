@@ -76,7 +76,7 @@ STATUSES = status_table(
         CLOSED_BY: CLOSED,
         STILL_CLOSED: CLOSED,
         SUSPENDED: CLOSED,
-        REOPENED_BY: GOOD,
+        REOPENED_BY: Meaning(State.NO_GRADE, Doors.OPEN),  # what closed it is fixed; not a pass
         NO_RESULT: NO_GRADE,
     }
 )

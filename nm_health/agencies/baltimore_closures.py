@@ -25,7 +25,7 @@ from nm_health.agencies.collect import Row, Saver, SourceError, saved_rows, slug
 from nm_health.agencies.forms import Page, WrongPageError, words
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.feed import today_utc
-from nm_health.statuses import CLOSED, GOOD, status_table
+from nm_health.statuses import CLOSED, Doors, Meaning, State, status_table
 
 URL = (
     "https://www.baltimorecity.gov/health/our-work/permits-regulations/public-health/recent-food-establishment-closures"
@@ -43,7 +43,7 @@ PDF_HEADINGS = ["Trade Name", "St #", "Dir", "Street Name", "Zip", "Reason for C
 PDF_HEADINGS += ["Approved to Re-open"]
 MOST_UNDATED = 5  # closings of one list without a believable date before the list is doubted
 CLOSING, REOPENING = "Closed", "Approved to re-open"
-STATUSES = status_table({CLOSING: CLOSED, REOPENING: GOOD})
+STATUSES = status_table({CLOSING: CLOSED, REOPENING: Meaning(State.NO_GRADE, Doors.OPEN)})
 REOPEN_COLUMN = "Date Approved to Re-open"
 Session = forms.Session[Page]
 

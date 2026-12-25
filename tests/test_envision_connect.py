@@ -277,7 +277,7 @@ def test_ventura_nothing_cited(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     """Records that nothing was seen, was corrected or was released from impound aren't violations."""
     county = _serve(monkeypatch, County(_place("FA1", "TEST CAFE")))
     county.programs["FA1"] = [_permit("PR1", "RESTAURANT")]
-    records = (_record(code, "Said") for code in ("9991", "9995", "9997"))
+    records = (_record(code, "Said") for code in ("9991", "9992", "9995", "9997"))
     county.inspections["PR1"] = [_inspection("a", "2026-03-02", *records)]
     [visit] = _fetched(tmp_path, VENTURA)
     assert visit.findings == ()
