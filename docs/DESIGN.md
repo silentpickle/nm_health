@@ -289,6 +289,24 @@ that tell them apart are in `agencies/not_food.py`.
 Sources: [not_food](../nm_health/agencies/not_food.py), [Kentucky](../nm_health/agencies/kentucky.py),
 [state searches](../nm_health/agencies/state_searches.py).
 
+## The update run
+
+`nm-health agencies update` fetches and loads every agency not asked in the last hours (`update_hours`). It is one
+command with no schedule of its own, so a Mac, a server or a person can run it.
+
+- **Many servers side by side, one agency at a time on each.** Agencies share a line when their last downloads came
+  from the same domain, since "vtdoh" and "sddoh" addresses can be one machine. Grouping too much only costs time.
+- **Each agency runs as a process of its own.** Whatever breaks there breaks alone. It is tried once more, going on from
+  what it saved, after the server's others; then the run names it and ends with an error.
+- **Longest ago first,** and those just fetched are passed over, so a stopped run goes on where it was.
+- **A sudden loss is refused.** A broken source can answer politely with almost nothing. A load that would leave less
+  than `least_share` of an agency's inspections stops, the old ones stay, and a person decides (`load --anyway`).
+- **One download per agency at a time,** held by a file lock: a second would move the first one's files away.
+
+Rejected: threads in one process, because PDF readers would compete for one core and a crash would end the run.
+
+Sources: [update](../nm_health/agencies/update.py), [commands](../nm_health/agencies/commands.py).
+
 ## One set of rules for every agency
 
 Each inspection carries what its result means (`Inspection.means`), so the rules for closures, reopenings, failing

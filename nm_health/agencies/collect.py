@@ -5,6 +5,7 @@ Why: docs/DESIGN.md#many-agencies-one-database
 """
 
 import csv
+import fcntl
 import gzip
 import hashlib
 import io
@@ -16,6 +17,7 @@ import time
 import urllib.parse
 import zipfile
 from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from http.client import HTTPException
@@ -33,6 +35,7 @@ SERVER_ERROR = 500  # HTTP statuses from here up are the server's trouble and wo
 MOST_FAILED = 5  # addresses a source may fail on before the fetch stops
 MANIFEST = "manifest.json"  # written last: a folder without one is an unfinished fetch
 PARTIAL_SUFFIX = ".partial"
+LOCK_SUFFIX = ".lock"
 UNFINISHED_SUFFIX = ".unfinished"  # what a stopped fetch had saved, for the next one to reuse
 SOCRATA_PAGE = 25_000
 ARCGIS_PAGE = 2_000
@@ -126,6 +129,19 @@ def patiently[T](ask: Callable[[], T]) -> T:
 def _raise_refusal(error: Exception) -> None:
     if isinstance(error, HTTPError) and error.code < SERVER_ERROR:
         raise error
+
+
+@contextmanager
+def alone(folder: Path) -> Iterator[None]:
+    """Hold the folder's download for this process; a second one would move the first one's files away."""
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    with folder.with_name(folder.name + LOCK_SUFFIX).open("w") as held:
+        try:
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            msg = f"{folder.name}: another download of it is running"
+            raise SourceError(msg) from error
+        yield
 
 
 def start(folder: Path, user_agent: str, timeout_seconds: int, pause_seconds: float) -> Saver:

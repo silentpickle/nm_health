@@ -96,6 +96,12 @@ pause_seconds = 0.5
 port = 8795
 # `nm-health agencies quiet` names an agency whose newest inspection was older than this when we asked.
 quiet_days = 30
+# `nm-health agencies update` passes over an agency fetched within this many hours, so a stopped run can start again.
+update_hours = 20
+# How many servers it asks at the same time; each server gets one request at a time.
+update_servers = 8
+# A load that would leave less than this share of an agency's inspections is refused, unless told --anyway.
+least_share = 0.7
 # The Cloudflare R2 bucket that keeps a copy of every download (docs/backups.md). This project's alone, and locked:
 # nothing in it can be changed or deleted.
 bucket = "nm-health-archive"
