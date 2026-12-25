@@ -33,7 +33,7 @@ from nm_health.agencies.collect import (
 )
 from nm_health.agencies.forms import WrongPageError, words
 from nm_health.agencies.record import Agency, Finding, Visit
-from nm_health.agencies.san_bernardino_form import Expected, UnreadableError, read_report
+from nm_health.agencies.san_bernardino_form import BLANK_FORM, Expected, OtherProgramError, UnreadableError, read_report
 from nm_health.archive import download, is_pdf
 from nm_health.feed import today_utc
 from nm_health.statuses import CLOSED, FAILING, FIXES_OWED, GOOD, NO_GRADE, Doors, Meaning, State, status_table
@@ -48,7 +48,7 @@ PAUSE_SECONDS = 2.0
 FOOD_PERMITS = "16"  # the list's filter for food places
 PAGE_ROWS = 50
 NOT_FOUND = 404
-READER_VERSION = 1  # raise after mending the reader, so reports it set aside are asked for again
+READER_VERSION = 2  # raise after mending the reader, so reports it set aside are asked for again
 MOST_ASIDE_SHARE = 0.1  # more reports set aside than this means a form changed
 ENOUGH_TO_JUDGE = 20
 FULL_SCORE = 100
@@ -57,7 +57,8 @@ DIGEST_CHARS = 8
 LIST, HISTORY, REPORTS, ASIDE = "list", "history", "report", "aside"
 HISTORY_COLUMNS = ("InspectionDate", "SerialNumber", "Service", "Result", "Action", "Score", "Report", "RecordID")
 # A place's permits that aren't about food safety.
-NOT_FOOD = re.compile(r"\bpool\b|\bspa\b|spray ground|edible food", re.IGNORECASE)
+NOT_FOOD = re.compile(r"\bpool\b|\bspa\b|spray ground|edible food|waterslide|bathing", re.IGNORECASE)
+PLAN_CHECK = re.compile(r"\bPlan Check\b", re.IGNORECASE)  # a review of building plans, not an inspection
 ATTEMPTED = "008 "  # the service code of a visit that found nobody to inspect
 NOTHING_CITED = "0 violations"
 CLOSED_BY = "13 Permit Suspended / Facility Closed"
@@ -82,6 +83,7 @@ STATUSES = status_table(
 )
 DAY_ORDER = {CLOSED_BY: "1", STILL_CLOSED: "1", SUSPENDED: "1", REOPENED_BY: "2"}  # on one day, over any other visit
 NOT_POSTED = "The county hasn't posted the report of this inspection yet"
+BLANK = "The report the county posted for this inspection is blank"
 NOT_READ = "The violations couldn't be read with certainty; see the county's report"
 
 
@@ -102,11 +104,19 @@ def read(folder: Path) -> Iterator[Visit]:
     for row in aside:
         sys.stderr.write(f"san-bernardino: set aside {row['Serial']}: {row['SetAside']}\n")
     rows = list({row["Serial"]: row for row in saved_rows(folder, HISTORY)}.values())
-    inspected = [row for row in rows if not row["Service"].startswith(ATTEMPTED)]
-    if len(inspected) < len(rows):
-        sys.stderr.write(f"san-bernardino: {len(rows) - len(inspected)} attempted visit(s) left out\n")
+    tried = [row for row in rows if not row["Service"].startswith(ATTEMPTED)]
+    if len(tried) < len(rows):
+        sys.stderr.write(f"san-bernardino: {len(rows) - len(tried)} attempted visit(s) left out\n")
+    inspected = [row for row in tried if _is_food_inspection(row, reports.get(row["Serial"], {}))]
+    if len(inspected) < len(tried):
+        sys.stderr.write(f"san-bernardino: {len(tried) - len(inspected)} plan checks and bathing places left out\n")
+    blank = {row["Serial"] for row in aside if row["SetAside"] == BLANK_FORM}
     for row in inspected:
-        yield _visit(row, reports.get(row["Serial"]))
+        yield _visit(row, reports.get(row["Serial"]), is_blank=row["Serial"] in blank)
+
+
+def _is_food_inspection(row: Row, report: Row) -> bool:
+    return "Other" not in report and not PLAN_CHECK.search(row["Service"])
 
 
 def _expect_mostly_read(read_count: int, aside_count: int) -> None:
@@ -282,6 +292,8 @@ def _save_report(saver: Saver, row: Row) -> None:
     expected = Expected(serial, date.fromisoformat(row["Date"]), row["Place"], row["Score"])
     try:
         saved: Row = {"Serial": serial, "Findings": read_report(body, expected)}
+    except OtherProgramError as error:
+        saved = {"Serial": serial, "Other": str(error)}
     except UnreadableError as error:
         kept, saved = set_aside, {"Serial": serial, "SetAside": str(error)}
     saver.keep(json.dumps([saved]).encode(), kept, url)
@@ -325,20 +337,22 @@ def _result(row: Row, report: Row | None) -> str:
     return next((grade for lowest, grade in grades if score >= lowest), BELOW_C)
 
 
-def _missing(row: Row) -> tuple[Finding, ...]:
+def _missing(row: Row, *, is_blank: bool) -> tuple[Finding, ...]:
     """Why an inspection with something to cite shows no violations."""
+    if is_blank:
+        return (Finding(BLANK),)
     if row["Score"] == NOTHING_CITED or _score(row) == FULL_SCORE:
         return ()
     return (Finding(NOT_READ if row["Posted"] else NOT_POSTED),)
 
 
-def _findings(row: Row, report: Row | None) -> tuple[Finding, ...]:
+def _findings(row: Row, report: Row | None, *, is_blank: bool) -> tuple[Finding, ...]:
     if report is None:
-        return _missing(row)
+        return _missing(row, is_blank=is_blank)
     return tuple(Finding(f["Text"], f["Code"], f["Note"], f["Serious"]) for f in report["Findings"])
 
 
-def _visit(row: Row, report: Row | None) -> Visit:
+def _visit(row: Row, report: Row | None, *, is_blank: bool = False) -> Visit:
     score, result = _score(row), _result(row, report)
     return Visit(
         id=row["Serial"],
@@ -353,7 +367,7 @@ def _visit(row: Row, report: Row | None) -> Visit:
         zip=text(row, "Zip"),
         score=f"{score:g}" if score else "",
         link=_report_url(row["Serial"]) if row["Posted"] else f"{SITE}/Facility/{row['Place']}",
-        findings=_findings(row, report),
+        findings=_findings(row, report, is_blank=is_blank),
     )
 
 

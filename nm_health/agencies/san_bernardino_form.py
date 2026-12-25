@@ -24,6 +24,14 @@ from nm_health.viewmodel import redact
 
 SCORED_FORM = "CAL CODE OFFICIAL INSPECTION REPORT"
 VISIT_FORM = "RETAIL FOOD PROTECTION - OFFICIAL INSPECTION REPORT"
+VISIT_FORMS = (VISIT_FORM, "WHOLESALE FOOD - OFFICIAL INSPECTION REPORT")
+# The same layout for what isn't a food inspection, though the county lists it under a food place.
+OTHER_PROGRAMS = (
+    "NATURAL BATHING PLACES & SLIDES - OFFICIAL INSPECTION REPORT",
+    "RETAIL FOOD PLAN CHECK - OFFICIAL PLAN REVIEW REPORT",
+)
+FORM_TITLE = re.compile(r"\bOFFICIAL (?:INSPECTION|PLAN REVIEW) REPORT\b")
+BLANK_FORM = "the county posted a blank form"
 FULL_SCORE = 100
 BAR_WIDTH, BAR_HEIGHT = 500, 10  # a section's filled title bar is wider and taller than this, in points
 MARK_FONT, CROSS = "Wingdings2", "X"
@@ -35,7 +43,7 @@ FOOTER_LEFT = 60
 NEAR = 2  # words this close above a label are on its line
 ITEM_NUMBER = re.compile(r"^(\d{1,2})\. ")
 SCORED_BAR = re.compile(r"^(\d{1,2})\. (.+)$")
-VISIT_BAR = re.compile(r"^(16[A-Z]\d{3}) (.+)$")
+VISIT_BAR = re.compile(r"^(1\d[A-Z]\d{3}) (.+)$")
 FOOTER_START = re.compile(r"^5\d{3}$")  # the form's number opens the footer
 COUNTED = re.compile(r"^(\d+) violations?$")
 COMMENTS = "Comments:"
@@ -47,6 +55,10 @@ Obj = dict[str, Any]
 
 class UnreadableError(Exception):
     """The report can't be read with certainty; the message says why."""
+
+
+class OtherProgramError(Exception):
+    """The report isn't of a food inspection; the message is its title."""
 
 
 @dataclass(frozen=True)
@@ -89,12 +101,14 @@ def _words(page: Page) -> list[Obj]:
 
 def _expect_this_report(pages: list[Page], expected: Expected) -> None:
     """Every page is here, each footer names this report, and page one has its date and facility."""
+    header = _header(pages[0])
+    if not header.get("DATE") and not header.get("FACILITY NAME"):
+        raise UnreadableError(BLANK_FORM)
     for number, page in enumerate(pages, 1):
         printed = page.extract_text()
         if expected.serial not in printed or f"Page {number} of {len(pages)}" not in printed:
             msg = f"page {number} of {len(pages)} isn't this report's"
             raise UnreadableError(msg)
-    header = _header(pages[0])
     if header.get("DATE") != f"{expected.day.month}/{expected.day.day}/{expected.day.year}":
         msg = f"dated {header.get('DATE')!r}, listed as {expected.day}"
         raise UnreadableError(msg)
@@ -116,8 +130,12 @@ def _header(page: Page) -> dict[str, str]:
 
 def _is_scored_form(page: Page) -> bool:
     titles = {line["text"] for line in page.extract_text_lines()}
-    if not titles & {SCORED_FORM, VISIT_FORM}:
-        msg = "a form we don't know"
+    other = titles & set(OTHER_PROGRAMS)
+    if other:
+        raise OtherProgramError(other.pop())
+    if not titles & {SCORED_FORM, *VISIT_FORMS}:
+        named = [title for title in titles if FORM_TITLE.search(title)]
+        msg = f"a form we don't know: {named}"
         raise UnreadableError(msg)
     return SCORED_FORM in titles
 
@@ -228,17 +246,19 @@ def _scored(first: Page, sections: list[Section], expected: Expected) -> list[Ro
 def _expect_marked_items(first: Page, items: list[tuple[str, str, Section]]) -> None:
     """The items crossed on page one are the items written up.
 
-    Which column is crossed isn't compared: a report can cross "out" for an item it writes up as major.
+    An item the checklist doesn't have, such as "94. REINSPECTION", takes no points and has no cross. Which column is crossed isn't compared: a report can cross "out" for an item it writes up as major.
     """
-    marked = _marked(first)
-    written = sorted(int(code) for code, _, _ in items)
+    checklist = _checklist(first)
+    marked = sorted(number for number, crossed in checklist if crossed)
+    listed = {number for number, _ in checklist}
+    written = sorted(int(code) for code, _, found in items if int(code) in listed or found.points != [0])
     if marked != written:
         msg = f"marked {marked}, written up {written}"
         raise UnreadableError(msg)
 
 
-def _marked(page: Page) -> list[int]:
-    """The item numbers of the checklist rows with a red cross."""
+def _checklist(page: Page) -> list[tuple[int, bool]]:
+    """Each checklist row's item number, and whether it has a red cross."""
     crosses = [
         ((char["x0"] + char["x1"]) / 2, (char["top"] + char["bottom"]) / 2)
         for char in page.chars
@@ -249,11 +269,11 @@ def _marked(page: Page) -> list[int]:
         for table in page.find_tables()[1:]
         for row, cells in zip(table.rows, table.extract(), strict=True)
     )
-    return sorted(
-        int(number)
+    return [
+        (int(number), any(x0 <= x <= x1 and top <= y <= bottom for x, y in crosses))
         for (x0, top, x1, bottom), cells in rows
-        if (number := _numbered(cells)) and any(x0 <= x <= x1 and top <= y <= bottom for x, y in crosses)
-    )
+        if (number := _numbered(cells))
+    ]
 
 
 def _numbered(cells: list[str | None]) -> str:

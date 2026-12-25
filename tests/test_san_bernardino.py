@@ -4,7 +4,7 @@
 import gzip
 import json
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 from io import BytesIO
 from pathlib import Path
@@ -102,9 +102,11 @@ def _pdf(sheets: Sequence[Sheet]) -> bytes:
     return body.getvalue()
 
 
-def _head(sheet: Sheet, form: str, page: int, pages: int) -> None:
+def _head(sheet: Sheet, form: str, page: int, *, blank: bool = False) -> None:
+    pages = 2
     sheet.write(150, 20, form)
-    for x0, width, label, value in ((30, 270, "DATE", "3/2/2026"), (300, 280, "FACILITY ID", PLACE)):
+    cells = ("", "Not Specified") if blank else ("3/2/2026", PLACE)
+    for x0, width, label, value in ((30, 270, "DATE", cells[0]), (300, 280, "FACILITY ID", cells[1])):
         sheet.box(x0, 40, width, 30)
         sheet.write(x0 + 4, 43, label)
         sheet.write(x0 + 4, 57, value)
@@ -134,13 +136,18 @@ def _checklist(sheet: Sheet, ticked: Sequence[str]) -> None:
 
 
 def report(
-    items: Sequence[Item] = (), *, scored: bool = True, score: int | None = None, crossed: Sequence[str] | None = None
+    items: Sequence[Item] = (),
+    *,
+    scored: bool = True,
+    score: int | None = None,
+    crossed: Sequence[str] | None = None,
+    form: str = "",
 ) -> bytes:
     """A made-up report: page one with the checklist, then the write-ups."""
-    form = san_bernardino_form.SCORED_FORM if scored else san_bernardino_form.VISIT_FORM
+    form = form or (san_bernardino_form.SCORED_FORM if scored else san_bernardino_form.VISIT_FORM)
     first, second = Sheet(), Sheet()
-    _head(first, form, 1, 2)
-    _head(second, form, 2, 2)
+    _head(first, form, 1)
+    _head(second, form, 2)
     printed = san_bernardino_form.FULL_SCORE - sum(item.points for item in items) if score is None else score
     if scored:
         first.write(30, 90, f"SCORE {printed}")
@@ -186,6 +193,47 @@ def test_unscored_visit_counts_only_violations() -> None:
     ]
     found = read_report(report(items, scored=False), expected("1 violation"))
     assert [row["Code"] for row in found] == ["16C021"]
+
+
+def test_reinspection_item_is_not_on_the_checklist() -> None:
+    """Seen live: "94. REINSPECTION" takes no points and has no cross; an unknown item with points is refused."""
+    again = Item("94", "REINSPECTION", 0, major=False)
+    first, second = Sheet(), Sheet()
+    for number, sheet in enumerate((first, second), 1):
+        _head(sheet, san_bernardino_form.SCORED_FORM, number)
+    first.write(30, 90, "SCORE 100")
+    _checklist(first, [])
+    _write_up(second, again, 90, scored=True)
+    second.write(100, 114, "0", POINTS)
+    assert [row["Code"] for row in read_report(_pdf([first, second]), expected("100.00"))] == ["94"]
+    with pytest.raises(UnreadableError, match="written up"):
+        read_report(report([replace(again, points=4)], crossed=[]), expected())
+
+
+def test_wholesale_form_reads_like_the_visit_form() -> None:
+    """Its items have their own codes."""
+    body = report([Item("18K140", "HOLDING", 0, major=False)], scored=False, form=san_bernardino_form.VISIT_FORMS[1])
+    assert [row["Code"] for row in read_report(body, expected("1 violation"))] == ["18K140"]
+
+
+@pytest.mark.parametrize("title", san_bernardino_form.OTHER_PROGRAMS)
+def test_other_programs_left_out(
+    quiet: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], title: str
+) -> None:
+    """Seen live: a camp's waterslide and a kitchen's building plans, listed under a food place."""
+    _fetch(monkeypatch, quiet, _one_place(_inspection(), reports={SERIAL: report(scored=False, form=title)}))
+    assert list(san_bernardino.read(quiet)) == []
+    assert "1 plan checks and bathing places left out" in capsys.readouterr().err
+
+
+def test_blank_report_says_so(quiet: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Seen live: the county posted the empty form."""
+    sheets = Sheet(), Sheet()
+    for number, sheet in enumerate(sheets, 1):
+        _head(sheet, san_bernardino_form.SCORED_FORM, number, blank=True)
+    _fetch(monkeypatch, quiet, _one_place(_inspection(), reports={SERIAL: _pdf(sheets)}))
+    (visit,) = san_bernardino.read(quiet)
+    assert [finding.text for finding in visit.findings] == [san_bernardino.BLANK]
 
 
 @pytest.mark.parametrize(
