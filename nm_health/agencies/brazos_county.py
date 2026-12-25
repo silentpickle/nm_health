@@ -31,7 +31,7 @@ PAUSE_SECONDS = 3.0
 NOT_FOUND = 404
 # Permit checklists on other forms, with pass or fail and no score: not food inspections.
 PERMIT_CHECKS = ("Opening Inspection", "Walk Through")
-READER_VERSION = 1  # raise after mending the reader, so reports it set aside are asked for again
+READER_VERSION = 2  # raise after mending the reader, so reports it set aside are asked for again
 MOST_ASIDE_SHARE = 0.1  # more reports set aside than this means the form changed
 ENOUGH_TO_JUDGE = 20
 PLACES, HISTORY, REPORTS, ASIDE = "places", "history", "report", "aside"

@@ -61,6 +61,8 @@ class Made:
     numbers: tuple[str, str] = (INSPECTION, PLACE)
     pages_printed: int = 2
     twice: tuple[int, str] | None = None
+    later_name: str = "TEST CAFE"
+    joined: bool = False  # the table is headed again after a row, and touches the signature boxes
 
 
 class Sheet:
@@ -158,11 +160,17 @@ def report(made: Made | None = None, **changes: Any) -> bytes:  # noqa: ANN401 -
     first.labelled(26, 300, 72, "License Holder", "PAT DOE LLC")
     _checklist(first, made, FIRST_PAGE_ITEMS, 110)
     first.write(540, 770, f"pg 1 of {made.pages_printed}")
-    second.labelled(26, 300, 20, "Name of Facility", "TEST CAFE")
+    second.labelled(26, 300, 20, "Name of Facility", made.later_name)
     second.labelled(300, 500, 20, "Type of Inspection", made.kind)
     second.labelled(500, 582, 20, "Date", printed_day)
     top = _checklist(second, made, SECOND_PAGE_ITEMS, 60)
-    top = _observations(second, made.rows, top + 8) + 10
+    first_rows = made.rows[:1] if made.joined else made.rows
+    top = _observations(second, first_rows, top + 8)
+    if made.joined:
+        top = _observations(second, made.rows[1:], top)
+        second.labelled(COLUMN_EDGES[0], COLUMN_EDGES[-1], top, "Person in Charge:", "JANE ROE")
+        top += 26
+    top += 10
     for note in made.notes:
         second.write(27, top, note, BLUE)
         top += ROW_HIGH
@@ -222,8 +230,23 @@ def test_only_closing_sentences_are_kept() -> None:
 
 
 def test_control_point_out_needs_no_row() -> None:
-    """The control point item is written up in the notes."""
-    assert _row(report(ticks=_marked(ohio_form.CONTROL_POINT_ITEM)))["Findings"] == []
+    """The control point, process review and variance items are written up in the notes."""
+    assert _row(report(ticks=_marked(*ohio_form.REVIEW_ITEMS)))["Findings"] == []
+
+
+def test_table_run_together_with_its_neighbours() -> None:
+    """Seen live: a table headed again after a row, and drawn against the signature boxes."""
+    rows = [Cited(item="56"), Cited(item="23", level="C", note="Raw over ready.")]
+    read = _row(report(ticks=_marked(56, 23), rows=rows, joined=True))
+    assert [f["Note"] for f in read["Findings"]] == ["Observed dust on a shelf.", "Raw over ready."]
+    assert "JANE" not in str(read)
+
+
+def test_name_cut_short_on_later_pages() -> None:
+    """Seen live: the first page has the whole name; another name altogether is refused."""
+    assert _row(report(later_name="TEST"))["Name"] == "TEST CAFE"
+    with pytest.raises(ohio_form.UnreadableError, match="different values"):
+        _row(report(later_name="OTHER"))
 
 
 def test_attempt_is_not_an_inspection() -> None:

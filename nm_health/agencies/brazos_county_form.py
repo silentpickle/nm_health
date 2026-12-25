@@ -28,6 +28,7 @@ FOLLOW_UP = re.compile(r"Follow-Up:\s*(✓?)\s*Yes\s*(✓?)\s*No")
 STREET_CITY_ZIP = re.compile(r"(.*?),\s*TX,\s*(.*?),?\s*(\d{5})(?:-\d{4})?")
 
 Cells = list[str | None]
+Item = tuple[int, str, list[str], str]  # number, text, marks, repeat column
 
 
 class UnreadableError(Exception):
@@ -48,8 +49,10 @@ def read_report(body: bytes, expected: Expected) -> Row:
         msg = "not the county's inspection report"
         raise UnreadableError(msg)
     _expect_header(rows, expected)
-    findings = _findings(rows)
+    items = sorted(item for row in rows for item in _items(row))
     score = _score(rows)
+    _expect_answers(items, score)
+    findings = [finding for finding in (_finding(*item) for item in items) if finding]
     _expect_points(score, findings)
     return {"Score": score, "FollowUp": _follow_up(rows), **_where(rows), "Findings": findings}
 
@@ -90,17 +93,19 @@ def _expect_header(rows: list[Cells], expected: Expected) -> None:
         raise UnreadableError(msg)
 
 
-def _findings(rows: list[Cells]) -> list[Row]:
-    """Every item marked out of compliance, after checking that all 47 are here once."""
-    items = [item for row in rows for item in _items(row)]
-    if sorted(number for number, _, _, _ in items) != list(ITEMS):
-        msg = f"found {len(items)} numbered items, not each of {len(ITEMS)} once"
+def _expect_answers(items: list[Item], score: str) -> None:
+    """All 47 items answered, once each; some may be missing or blank if a score tells what is marked out."""
+    numbers = [number for number, _, _, _ in items]
+    answered = [number for number, _, marks, _ in items if any(marks)]
+    if len(set(numbers)) != len(numbers) or not set(numbers) <= set(ITEMS):
+        msg = f"items numbered {numbers}"
         raise UnreadableError(msg)
-    found = (_finding(*item) for item in sorted(items))
-    return [finding for finding in found if finding]
+    if answered != list(ITEMS) and not score.isdigit():
+        msg = f"{len(answered)} items answered, not {len(ITEMS)}, and no score to check them by"
+        raise UnreadableError(msg)
 
 
-def _items(row: Cells) -> list[tuple[int, str, list[str], str]]:
+def _items(row: Cells) -> list[Item]:
     """Each numbered item on the row: its number, text, marks and repeat column."""
     found = []
     for at, cell in enumerate(row):
@@ -119,10 +124,10 @@ def _points(number: int) -> int:
 
 
 def _finding(number: int, printed: str, marks: list[str], repeat: str) -> Row | None:
-    """The item as a violation; None when it is marked any other way."""
+    """The item as a violation; None when it is marked any other way, or not at all."""
     out, *others, corrected = marks
     answers = [out, *others]
-    if sum(map(bool, answers)) != 1 or any(mark not in ("", TICK) for mark in (*others, corrected)):
+    if sum(map(bool, answers)) > 1 or any(mark not in ("", TICK) for mark in (*others, corrected)):
         msg = f"item {number} isn't marked one way: {marks}"
         raise UnreadableError(msg)
     if repeat not in ("", REPEAT, TICK):

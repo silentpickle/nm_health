@@ -25,6 +25,7 @@ OUT, IN, CORRECTED = 0, 1, 4  # which mark cell
 ITEM_COUNT = 47
 TWO_ITEMS = {2: "3", 34: "1"}  # item: the points written in its OUT box
 TWO_ITEMS_SCORE = 96
+BLANK = "blank"  # in place of points: the item is not marked at all
 TICK_CODE = "!"  # the second font prints this as a check mark
 FONTS = "<< /Font << /F1 3 0 R /F2 4 0 R >> >>"
 CMAP = (
@@ -89,6 +90,8 @@ def _pdf(sheet: Sheet) -> bytes:
 
 def _marks(points: str) -> list[str]:
     marks = [""] * 5
+    if points == BLANK:
+        return marks
     if points:
         marks[OUT], marks[CORRECTED] = points, "✓"
     else:
@@ -96,14 +99,21 @@ def _marks(points: str) -> list[str]:
     return marks
 
 
-def _report(score: str, out: dict[int, str], *, follow_up: bool = False, title: str = TITLES[0]) -> bytes:
+def _report(
+    score: str,
+    out: dict[int, str],
+    *,
+    follow_up: bool = False,
+    title: str = TITLES[0],
+    items: int = ITEM_COUNT,
+) -> bytes:
     sheet = Sheet()
     sheet.write(30, TOP - ROW_HIGH * 2, title)
     sheet.row(TOP, (105, 300, 520), (f"Date: {DAY:%m/%d/%Y}", f"License/Permit#: {PERMIT}"))
     boxes = "✓Yes No" if follow_up else "Yes ✓ No"
     where = "Physical Address: 1 MAIN ST, TX, BRYAN, 77803"
     sheet.row(TOP + ROW_HIGH, (105, 360, 450, 520), (where, f"Follow-Up: {boxes}", score))
-    for number in range(1, ITEM_COUNT + 1):
+    for number in range(1, items + 1):
         cells = [*_marks(out.get(number, "")), f"{number}. Rule number {number}", ""]
         sheet.row(TOP + ROW_HIGH * (number + 1), ITEM_CELLS, cells)
     return _pdf(sheet)
@@ -138,6 +148,17 @@ def test_contradicting_report_is_refused(score: str, out: dict[int, str], why: s
     """A score or a number of points that disagrees with the form."""
     with pytest.raises(UnreadableError, match=why):
         _read(_report(score, out))
+
+
+def test_blank_item_needs_a_score_that_agrees() -> None:
+    """Seen live: items left blank or missing. The score shows nothing is hidden; without one it can't."""
+    for out, items in ((TWO_ITEMS | {25: BLANK}, ITEM_COUNT), (TWO_ITEMS, 43)):
+        found = _read(_report(str(TWO_ITEMS_SCORE), out, items=items))
+        assert [f["Code"] for f in found["Findings"]] == ["2", "34"]
+        with pytest.raises(UnreadableError, match="points are marked"):
+            _read(_report("93", out, items=items))
+        with pytest.raises(UnreadableError, match="no score to check"):
+            _read(_report("PS", out, items=items))
 
 
 def test_wrong_page_is_refused() -> None:

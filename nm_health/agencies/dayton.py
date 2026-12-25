@@ -35,7 +35,7 @@ REPORTS_URL = f"{SITE}/data/ir_pdfs"
 PAUSE_SECONDS = 10.0  # the site's robots.txt asks for this between requests
 PAGE_ROWS = 15
 SETTLE_DAYS = 30  # a day older than this gets no more reports, so its list is asked for once
-READER_VERSION = 2  # raise after mending the reader, so reports it set aside are asked for again
+READER_VERSION = 3  # raise after mending the reader, so reports it set aside are asked for again
 UNMARKED = "The report marks no item of its checklist, so it doesn't say what was checked"
 MOST_ASIDE_SHARE = 0.25  # more reports set aside than this means the form changed
 ENOUGH_TO_JUDGE = 20
@@ -237,6 +237,7 @@ AGENCY = Agency(
     read=read,
     caution=(
         "Public Health gives no grade or pass/fail word, so none is shown. A report that couldn't be read with "
-        "certainty is left out, as may be a place's second report on one day."
+        "certainty is left out, as may be a place's second report on one day. What a review of critical control points, "
+        "processes or variances found is told only in the report itself."
     ),
 )

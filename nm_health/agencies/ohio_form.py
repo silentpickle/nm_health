@@ -21,7 +21,7 @@ from nm_health.agencies.collect import Row
 from nm_health.viewmodel import redact
 
 ITEMS = frozenset(range(1, 67))  # the form's numbered items
-CONTROL_POINT_ITEM = 35  # "Critical Control Point Inspection": written up in the notes, not as a row
+REVIEW_ITEMS = {35, 36, 37}  # control points, process review and variance: written up in the notes, not as rows
 ANSWERS = ("IN", "OUT", "N/A", "N/O")
 BOX_MOST = 12  # a check box is narrower and lower than this, in points
 ANSWER_WIDTH = 16  # an answer's letters start within this far right of its box, in points
@@ -31,6 +31,8 @@ BLUE = (0.0, 0.0, 1.0)  # what the inspector typed
 COLUMNS = ["Item No.", "Code Section", "Priority Level", "Comment", "COS", "R"]
 LEVELS = {"C": True, "NC": False}  # critical, non-critical
 COMMENT_COLUMN = 3
+HEADING = "Observations and Corrective Actions"  # repeated inside the table when it runs over pages
+SIGNATURES = "Person in Charge:"  # a table drawn against the signature boxes runs on into them
 FOOTER_WORD = "Saved"
 ATTEMPT_WORD = "attempt"
 STANDARD = "Standard"
@@ -75,7 +77,7 @@ def read_report(body: bytes, pdf_date: date, numbers: Sequence[str]) -> Row:
         return {"Attempt": True}
     _expect_marked(marks, rows)
     return {
-        "Name": _one_value(sheets, "name of facility"),
+        "Name": _name(sheets),
         **_where(sheets),
         "Kind": kind,
         "Unmarked": blank and STANDARD in kind,  # a complaint or follow-up need not mark any
@@ -175,7 +177,10 @@ def _rows(page: Page, table: Table) -> Iterable[list[str]]:
         return
     columns = [n for n, cell in enumerate(texts[titles]) if cell]
     for row, cells in zip(table.rows[titles + 1 :], texts[titles + 1 :], strict=True):
-        if not any(cells):
+        first = cells[0] or ""
+        if first.startswith(SIGNATURES):
+            return
+        if not any(cells) or first.startswith(HEADING) or [cell for cell in cells if cell] == COLUMNS:
             continue
         item, code, level, _, corrected, repeat = (" ".join((cells[n] or "").split()) for n in columns)
         comment = row.cells[columns[COMMENT_COLUMN]]
@@ -230,6 +235,15 @@ def _one_value(sheets: list[Sheet], label: str) -> str:
     return values.pop()
 
 
+def _name(sheets: list[Sheet]) -> str:
+    """The place's name as the first page has it; the later pages may cut it short."""
+    label = "name of facility"
+    name = _one_value(sheets[:1], label)
+    if not all(name.startswith(value) for value in _values(sheets, label)):
+        return _one_value(sheets, label)
+    return name
+
+
 def _expect_date(sheets: list[Sheet], pdf_date: date) -> None:
     printed = _one_value(sheets, "date")
     if printed != f"{pdf_date:%m/%d/%Y}":
@@ -259,7 +273,7 @@ def _expect_marked(marks: list[tuple[int, str, bool]], rows: list[list[str]]) ->
             msg = f"a row lacks its item, code, level or rule (item {item!r})"
             raise UnreadableError(msg)
     written = {int(row[0]) for row in rows}
-    if written - out or out - written - {CONTROL_POINT_ITEM}:
+    if written - out or out - written - REVIEW_ITEMS:
         msg = f"marked out: {sorted(out)}; written up: {sorted(written)}"
         raise UnreadableError(msg)
 
