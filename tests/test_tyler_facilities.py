@@ -3,6 +3,7 @@
 
 import gzip
 from collections.abc import Callable
+from contextlib import nullcontext
 from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -358,6 +359,22 @@ def test_reports_read_and_sign_in_not_saved(saver: collect.Saver, monkeypatch: p
     assert visit.findings[0].note.startswith("Warm cooler")
     everything = _saved_text(saver.folder) + str(saver.files)
     assert not any(private in everything for private in ("wguid", "sysact", PHONE))
+
+
+@pytest.mark.parametrize(
+    ("offered", "stops"), [("", False), ("<a href='x_paper_y?inspectionID='>View Full Report</a>", True)]
+)
+def test_inspection_with_no_report_offered(
+    saver: collect.Saver, monkeypatch: pytest.MonkeyPatch, offered: str, *, stops: bool
+) -> None:
+    """Seen live: a stall's check before opening has no report, and is left out; a report without a number stops."""
+    content = f"<b>Inspection Type:</b> Preoperational<br>{offered}"
+    bare = _box("TEST CAFE", f"<b>Date:</b> {ON}", "<div><b>Permit Type:</b> Temporary Food</div>", content)
+    site = _fargo_site({})
+    _serve(monkeypatch, lambda file, query: _place("TEST CAFE", bare) if file == "estab.cfm" else site(file, query))
+    with pytest.raises(collect.SourceError, match="without its report's number") if stops else nullcontext():
+        tyler.FARGO.fetch(saver, SINCE)
+    assert not list(tyler.FARGO.read(saver.folder))
 
 
 def test_second_fetch_asks_no_page_again(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:

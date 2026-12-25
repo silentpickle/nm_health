@@ -2,6 +2,7 @@
 """Philadelphia, Camden County and Fargo: a search lists places, and one page per place holds its inspections."""
 
 import re
+import sys
 from collections.abc import Callable, Iterator
 from dataclasses import asdict, dataclass, replace
 from datetime import date, timedelta
@@ -21,6 +22,7 @@ from nm_health.viewmodel import redact
 PAUSE_SECONDS = 2.0  # the shared server answers 503 when asked too fast
 US_DATE = "%m/%d/%Y"
 PHILADELPHIA_MOST = 100  # its search stops here without saying so
+FARGO_REPORT = "View Full Report"  # what the link to a report says
 RISK_ITEMS = 29  # Fargo's report form: items up to here are foodborne illness risk factors
 CHECKLIST_CELLS = 8  # number, IN, OUT, N/A, N/O, item, COS, R
 RETAIL_CELLS = 5  # number, X when out, item, COS, R
@@ -224,8 +226,11 @@ def _camden_row(box: HtmlElement) -> Row:
     return {"Id": _report_id(box), "Result": result, "Findings": [asdict(f) for f in findings]}
 
 
-def _fargo_row(box: HtmlElement) -> Row:
-    """The list of violations is on the report's own page."""
+def _fargo_row(box: HtmlElement) -> Row | None:
+    """The list of violations is on the report's own page; an inspection offered without a report is left out."""
+    if FARGO_REPORT not in words(box):
+        sys.stderr.write(f"fargo: {words(box)!r} has no report; left out\n")
+        return None
     return {"Id": _report_id(box), "Result": NO_RESULT, "Kind": _after(box, "Inspection Type:")}
 
 
