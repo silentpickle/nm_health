@@ -14,11 +14,10 @@ It goes on where each download stopped, one request at a time per server, and ke
 
 | Server | Agencies, in this order | Saved by then |
 |---|---|---|
-| healthinspections.us | Fargo, Washington DC, Philadelphia | Fargo 1,507 files, DC 2,453, Philadelphia 4,737 |
-| inspectionsonline.us | Ogden, then Montana's four | Ogden 492 files |
+| healthinspections.us | Washington DC, Philadelphia | DC 2,453 files, Philadelphia 4,737 |
+| inspectionsonline.us | Montana's four | none |
 | Phoenix | Maricopa County | 26,149 files |
 | San Bernardino County | | 21,131 files |
-| Dayton | | 6,938 files |
 | Ventura County | | 15,111 files |
 
 ## When one finishes
@@ -33,10 +32,11 @@ Load it, look for words it says it left out, compare with the source, back it up
 - **Phoenix:** compare suspensions with a place's page.
 - **San Bernardino:** count the reports set aside.
 - **Ventura:** its log names places a search could have hidden. Compare its closures with the county's own lists.
-- **Brazos** is loaded. 32 of 2,035 reports show "couldn't be read". 65 print "PS" for a score; ask the county what it means.
-- **Sonoma** is loaded. 309 of 4,897 inspections show their result but not their violations, mostly because the reader
-  finds no end to an inspector's comment. Mend that, raise `READER_VERSION`, and fetch again. Look at more of its 71 red
-  placards, and at whether a report ticks "Permit suspension; facility closure required" without one.
+- **Brazos** is loaded, and is being asked again for the 32 reports it set aside: load and back it up once more. 65 reports
+  print "PS" for a score; ask the county what it means.
+- **Sonoma** is loaded. 46 of 4,913 inspections show their result but not their violations. Look at whether a report ever
+  ticks "Permit suspension; facility closure required" without a red placard. Its short form can leave the result empty
+  and tell of a closure only in a comment (Pho Sonoma, 2026-09-28).
 
 ## Also kept
 

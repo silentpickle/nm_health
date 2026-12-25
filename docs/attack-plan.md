@@ -135,9 +135,9 @@ county was downloaded. Tacoma is on the same server as Boise. Whether to go on w
 |  | [Suffolk County](https://www.suffolkcountyny.gov) | Ask | Blocks scripts |
 | **North Carolina** | [Whole state, county by county](https://public.cdpehs.com/NCENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx?ESTTST_CTY=60) | Loaded | E. 77,940 food inspections in 12 months, with scores and letter grades. Buncombe (Asheville), Union, Halifax, Swain and Alexander counties have nothing there. |
 | **North Dakota** | [Whole state except cities with their own program](https://fims.doh.nd.gov/Web/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 4,987 inspections in 12 months. The state promises only the two newest reports per place, but a year-old day still listed 26. |
-|  | [Fargo](https://fargo-nd.healthinspections.us/fargo/) | Reader written, downloading | F |
+|  | [Fargo](https://fargo-nd.healthinspections.us/fargo/) | Loaded | F |
 | **Ohio** | Cincinnati | Loaded | A |
-|  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Youngstown and Greene County loaded, Dayton downloading | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site. |
+|  | [Dayton; Youngstown and Greene County](https://inspections.phdmc.org/find/router/restaurant) | Loaded | H. Two readers. Dayton asks for 10 seconds between requests, so about 26 hours. Youngstown and Greene share one site. |
 |  | [Cleveland, Toledo and most other big counties](https://inspections.myhealthdepartment.com/ccbh) | Ask | MyHealthDepartment. Columbus has open data, but only a current status with no date. |
 | **Oklahoma** | [Tulsa](https://ok.healthinspections.us/tulsa/) | Loaded | F |
 |  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Loaded | H. One search per county, then every place opened: there is no search by date. |
@@ -156,7 +156,7 @@ county was downloaded. Tacoma is on the same server as Boise. Whether to go on w
 |  | [Harris County (around Houston); Dallas](https://secureweb.hcphtx.org/fspportal/home) | Decide | H. Harris is current and marks closures, but its service sends every owner's phone, email and an ID number: see the choices below. Dallas: skip, its site doesn't answer and its open data stopped in February 2024. |
 |  | [San Antonio, Fort Worth, El Paso](https://foodscores.elpasotexas.gov/) | Ask | The first two block scripts; El Paso wants a disclaimer accepted. |
 | **Utah** | [Salt Lake County](https://public.cdpehs.com/UTEnvPbl/VW_EST_PUBLIC/ShowVW_EST_PUBLICTablePage.aspx) | Loaded | E. Has a list of closures with closed and reopened dates. |
-|  | [Ogden (Weber-Morgan)](https://www.inspectionsonline.us/ut/weberogden/inspect.nsf/Search?OpenForm) | Reader written, downloading | G |
+|  | [Ogden (Weber-Morgan)](https://www.inspectionsonline.us/ut/weberogden/inspect.nsf/Search?OpenForm) | Loaded | G |
 |  | [Provo; Davis County](https://inspections.myhealthdepartment.com/utah-utahcounty) | Ask | MyHealthDepartment; Accela. |
 | **Vermont** | [Whole state](https://vtdoh.safefoodinspection.com/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 3,563 inspections in 12 months. Scores out of 100; violations only in PDF reports. |
 | **Virginia** | Fairfax County | Loaded | A |
