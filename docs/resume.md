@@ -1,6 +1,6 @@
 # Picking up the downloads
 
-The downloads were paused on 2026-12-25 at 6:40 pm. Nothing is running.
+The downloads were started again on 2026-12-26 at 2:09 pm.
 Delete this page, and `scripts/resume_downloads.sh`, once all of these are loaded.
 
 ## Start again
@@ -23,8 +23,9 @@ Load it, look for words it says it left out, compare with the source, back it up
 ([backups.md](backups.md)), and update [plan.md](plan.md), [attack-plan.md](attack-plan.md) and
 [agencies.md](agencies.md). Besides that:
 
-- **Philadelphia:** read every comment about closing or reopening that the reader matches, and those it doesn't.
-- **Phoenix:** compare suspensions with a place's page, and count the reports that describe none of the violations they
+- **Philadelphia:** the notes about closing were read on 2026-12-26 for the 6,700 files saved by then: only notes, no
+  result to show. Look at what came after, and at cart names that are only a person's.
+- **Phoenix:** on 2026-12-26, 14 places (7 suspended) matched the county's pages. Compare a few of the newest, and count the reports that describe none of the violations they
   count (`-silent-` in the file name; 2 so far).
 - **San Bernardino** is loaded. 146 of 18,815 inspections show their result but not their violations, and 76 say the county
   posted a blank report. The next download reads or drops about 80 of the 146: their forms are known now.

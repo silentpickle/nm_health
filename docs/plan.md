@@ -1,12 +1,12 @@
 # The plan, on one page
 
-Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-25.
+Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-26.
 When a step changes, change it here and nowhere else.
 
 **Where we are:** 89 agencies in 39 states and Washington, DC, are loaded on David's Mac: 857,782 inspections of
 537,240 places in the last 12 months. Only Albuquerque is on the public site.
 
-**Downloads are running** again since 2026-12-25, 10:51 am. If they stop: [resume.md](resume.md).
+**Downloads are running** again since 2026-12-26, 2:09 pm. If they stop: [resume.md](resume.md).
 
 | Part | What it does | Steps | Now |
 |---|---|---|---|
