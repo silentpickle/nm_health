@@ -22,6 +22,8 @@ FETCHED = "2026-12-20T00:00:00+00:00"
         (ORDERED, True),
         ("The operator VOLUNTARILY CLOSED the FSO.", True),
         ("The license has been suspended.", True),
+        ("The store must close until approval is given.", True),
+        ("A cease operation order was issued.", True),
         ("Facility must cease operations immediately.", True),
         ("Establishment is closed until hot water is restored.", True),
         ("Keep the lid closed. Doors must close tightly.", False),

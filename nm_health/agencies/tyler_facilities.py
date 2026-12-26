@@ -27,9 +27,12 @@ RISK_ITEMS = 29  # Fargo's report form: items up to here are foodborne illness r
 CHECKLIST_CELLS = 8  # number, IN, OUT, N/A, N/O, item, COS, R
 RETAIL_CELLS = 5  # number, X when out, item, COS, R
 # Philadelphia lists food carts as owner / business / vendor number.
-VENDOR = re.compile(r"[V#]\W*\d{4,5}\b", re.IGNORECASE)
-NUMBER_ONLY = re.compile(r"\W*(?:ID)?\W*V?\W*\d{4,5}\W*", re.IGNORECASE)
-PERSON = re.compile(r"(?!.*\b(?:inc|llc|corp|ltd|co)\b)[^,&\d]+,[^,&\d]+", re.IGNORECASE)  # "Last, First"
+VENDOR = re.compile(r"[V#]\W*\d{4,6}\b", re.IGNORECASE)
+NUMBER_ONLY = re.compile(r"\W*(?:ID)?\W*V?\W*\d{4,6}\W*", re.IGNORECASE)
+_NO_FIRM = r"(?!.*\b(?:inc|llc|corp|ltd|co)\b)"
+PERSON = re.compile(rf"{_NO_FIRM}[^,&\d]+,\s*[^\W\d][^,&\d]*", re.IGNORECASE)  # "Last, First"
+PEOPLE = re.compile(rf"{_NO_FIRM}[^,\d]+(?:,\s*[^\W\d][^,\d]*)+", re.IGNORECASE)  # "Last, First & First"
+UNNAMED_CART = "Food cart"
 OBSERVED_CELLS = 4  # number, code, observation, corrected by
 PLACES, REPORTS, DAYS = "place", "report", "day"
 MATCHED = re.compile(r"([\d,]+)\s+Facilities matched")
@@ -122,9 +125,9 @@ def _box_date(box: HtmlElement, label: str) -> str:
     return _iso(_after(box, label))
 
 
-def _expect_place(page: Page, entry: Row) -> None:
+def _expect_place(page: Page, entry: Row, called: Callable[[str], str]) -> None:
     """The place listed: by its name, or by the inspection listed, as Philadelphia lists some under another name."""
-    heading = [words(found) for found in page.tree.xpath(HEADING)]
+    heading = [called(words(found)) for found in page.tree.xpath(HEADING)]
     inspections = {_query(str(link), "inspectionID") for link in page.tree.xpath(REPORT_LINK)}
     if heading != [entry["Name"]] and not (len(heading) == 1 and entry["Inspection"] in inspections):
         msg = f"asked for {entry['Name']!r} and was shown {heading}"
@@ -158,11 +161,23 @@ def without_owner(listed: str) -> str:
     """The business's own name, from a listing that may put its owner's before it."""
     parts = [part.strip() for part in listed.split("/") if part.strip()]
     named = [part for part in parts if not NUMBER_ONLY.fullmatch(part)]
-    owner = next((part for part in named if PERSON.fullmatch(part)), named[0] if VENDOR.search(listed) else None)
-    if owner is None or len(named) == 1:
+    numbered = VENDOR.search(listed) or len(named) < len(parts)
+    if len(named) <= 1:
+        return _without_person(listed) if numbered else listed
+    listed_first = named[0] if numbered or PEOPLE.fullmatch(named[0]) else None
+    owner = next((part for part in named if PERSON.fullmatch(part)), listed_first)
+    if owner is None:
         return listed
     parts.remove(owner)
     return " / ".join(parts)
+
+
+def _without_person(listed: str) -> str:
+    """A cart listed under a person alone is shown by its number."""
+    name = VENDOR.sub("", listed.partition("/")[0]).strip(" #-")
+    if not PERSON.fullmatch(name):
+        return listed
+    return f"{UNNAMED_CART} {listed.replace(name, '').strip(' /')}"
 
 
 def _philadelphia_finding(printed: str) -> Finding:
@@ -170,7 +185,7 @@ def _philadelphia_finding(printed: str) -> Finding:
     number, _, note = printed.partition(" ")
     if not number.isdigit():
         return Finding("Note", note=redact(printed))
-    named = philadelphia_form.ITEMS.get(number, f"Item {number}")
+    named = philadelphia_form.item_name(number)
     return Finding(named, number, redact(note), int(number) <= philadelphia_form.RISK_ITEMS)
 
 
@@ -342,7 +357,7 @@ class Site:
     most: int = 0  # the search finds no more than this and doesn't say when there were more
     typed: bool = False  # the list names each place's kind of permit, which may not be food
     reports: bool = False  # violations are on a separate report page
-    called: Callable[[str], str] = str  # the name to show for a place, from the one listed
+    called: Callable[[str], str] = str  # the name to keep for a place, from the one listed
     by_inspection: bool = False  # the place page's address also names an inspection
 
     def fetch(self, saver: Saver, since: date) -> None:
@@ -364,7 +379,7 @@ class Site:
         total, rows = self._search(session, day, {})
         if self.most and total >= self.most:
             rows = self._by_type(session, day)
-        return [row for row in rows if self._is_food(row)]
+        return [{**row, "Name": self.called(row["Name"])} for row in rows if self._is_food(row)]
 
     def _is_food(self, row: Row) -> bool:
         if not self.typed:
@@ -437,14 +452,15 @@ class Site:
                 _carry_report(session.saver, url, row)
 
     def _inspections(self, session: Session, url: str, entry: Row, since: date) -> list[Row]:
-        page = session.ask(url, check=lambda shown: _expect_place(shown, entry))
+        page = session.ask(url, check=lambda shown: _expect_place(shown, entry, self.called))
         rows: list[Row] = []
         for box in _boxes(page, self.label):
             found = self.row(box)
             if found is None:
                 continue
             about = {"Place": entry["Place"], "Date": _box_date(box, self.label), "Link": url}
-            row = {**about, **_about(box), **found}
+            place = _about(box)
+            row = {**about, **place, "Name": self.called(place["Name"]), **found}
             rows.append(row)
             if self.reports and row["Date"] >= since.isoformat():
                 self._report(session, url, box, row)
@@ -467,7 +483,7 @@ class Site:
         for number, row in rows.items():
             cited = reports.get(number) if self.reports else row["Findings"]
             if cited is not None:
-                yield replace(_visit(row, cited), name=self.called(text(row, "Name")))
+                yield _visit(row, cited)
 
 
 def _carry_report(saver: Saver, url: str, row: Row) -> None:
@@ -551,7 +567,7 @@ AGENCIES = (
         "Philadelphia Department of Public Health",
         PHILADELPHIA,
         "The city publishes the inspector's notes for each item of its report form, with no overall result. It doesn't "
-        "mark closures.",
+        "mark closures: a note may tell of one, often of part of a place.",
     ),
     _agency(
         "camden-county",

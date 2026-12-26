@@ -243,7 +243,13 @@ def _philadelphia_site(types: dict[str, list[str]]) -> Reply:
         if file == "estab.cfm":
             number = query["facilityID"]
             box = _philadelphia_box(
-                int(number), "RetailFood", "26 Loose bait.", "45 Dirty machine.", "74 Other.", "No number here."
+                int(number),
+                "RetailFood",
+                "26 Loose bait.",
+                "45 Dirty machine.",
+                "55 Odd.",
+                "74 Other.",
+                "No number here.",
             )
             return _place(f"CAFE {number}", box, _philadelphia_box(0, "EE", ""))
         options = "".join(f"<option value='{kind}'>x</option>" for kind in ["Any", *types])
@@ -264,7 +270,8 @@ def test_full_day_split_by_type(saver: collect.Saver, monkeypatch: pytest.Monkey
     assert [(f.code, f.text, f.note, f.serious) for f in visits[0].findings] == [
         ("26", "Toxic substances properly identified, stored & used", "Loose bait.", True),
         ("45", philadelphia_form.ITEMS["45"], "Dirty machine.", False),
-        ("74", "Item 74", "Other.", False),
+        ("55", "Item 55", "Odd.", False),
+        ("74", "Philadelphia Ordinances", "Other.", False),
         ("", "Note", "No number here.", False),
     ]
     assert "userID" not in _saved_text(saver.folder)
@@ -282,6 +289,18 @@ def test_unsplittable_day_stops(
     _serve(monkeypatch, _philadelphia_site(types))
     with pytest.raises(collect.SourceError, match=message):
         SMALL.fetch(saver, DAY)
+
+
+def test_cart_owner_is_never_saved(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The owner's name in a listing is dropped before anything is kept, and the cart's page is still recognised."""
+    listed = "DOE, JANE/TEST CART/V05104"
+    found = _results(_listed("facilityID", "1", listed, ""), total=1)
+    box = _philadelphia_box(1, "RetailFood", "45 Dirty machine.").replace("TEST CAFE", listed)
+    _serve(monkeypatch, lambda file, _query: found if file == "search.cfm" else _place(listed, box))
+    tyler.PHILADELPHIA.fetch(saver, DAY)
+    [visit] = tyler.PHILADELPHIA.read(saver.folder)
+    assert visit.name == "TEST CART / V05104"
+    assert "DOE" not in _saved_text(saver.folder)
 
 
 def test_unknown_report_kind_stops(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -416,6 +435,16 @@ def test_bad_report_stops(
         ("Jane Doe/Test Truck, #03247", "Test Truck, #03247"),
         ("Doe, Jane/Fruit Truck, V03233", "Fruit Truck, V03233"),
         ("Doe, Jane/Test Kitchen", "Test Kitchen"),
+        ("Doe, Jane & Jo / Test Cart / V000839", "Test Cart / V000839"),
+        ("Doe,Jane,Jo/Test Fudge/Permanent Vendor", "Test Fudge / Permanent Vendor"),
+        ("Jane Doe / Test Food Cart/00849", "Test Food Cart / 00849"),
+        ("Test Cart/ V03224/Doe,Jane", "Test Cart / V03224"),
+        ("Doe,Jane/V05482", "Food cart V05482"),
+        ("Doe, Jane Lunch Cart #V00818", "Food cart #V00818"),
+        ("Test-Mart, #60135", "Test-Mart, #60135"),
+        ("V05482", "V05482"),
+        ("Test Partners / Soup, Salad, Bread / Vendor", "Test Partners / Soup, Salad, Bread / Vendor"),
+        ("Test School, East Campus", "Test School, East Campus"),
         ("Test Cart/ V08197", "Test Cart/ V08197"),
         ("Test Deli, Inc.", "Test Deli, Inc."),
         ("Test Deli, Inc/Kitchen", "Test Deli, Inc/Kitchen"),

@@ -16,7 +16,7 @@ AROUND = 100  # letters shown on each side of the words found
 _PERMIT = r"(?:permit|license|licence) (?:is |was |has been |hereby |immediately )*suspended"
 _PLACE = r"(?:facility|establishment|restaurant|business|unit|fso)"
 TOLD = re.compile(
-    rf"ordered (?:to be |to )?(?:remain )?clos|order(?:ed)? to close\b|voluntar\w+ clos|{_PERMIT}|cease (?:all )?(?:food )?operations"
+    rf"ordered (?:to be |to )?(?:remain )?clos|order(?:ed)? to close\b|voluntar\w+ clos|{_PERMIT}|cease (?:all )?(?:food )?operations?\b|must close until"
     rf"|{_PLACE} (?:is |was |has been |must |shall |to |hereby )*(?:be |remain )?closed (?:until|due|by the)",
     re.IGNORECASE,
 )

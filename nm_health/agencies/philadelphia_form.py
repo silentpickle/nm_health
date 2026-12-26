@@ -1,10 +1,12 @@
 # Copyright (c) 2026 nm_health contributors
 """The items on Philadelphia's food inspection report, by number: its place pages print only the numbers.
 
-As printed on the reports its place pages link to, December 2026. Inspectors also use a few numbers the form lacks.
+As printed on the reports its place pages link to, December 2026. Numbers past the last item are under one heading there.
 """
 
 RISK_ITEMS = 27  # up to here the form says "Foodborne illness risk factors and public health interventions"
+LAST_ITEM = 56
+ORDINANCES = "Philadelphia Ordinances"  # printed beside "56+": tobacco, plan review, nutrition and litter rules
 ITEMS = {
     "1": "Certification by accredited program, compliance with Code, or correct responses",
     "2": "Management awareness; policy present",
@@ -62,3 +64,8 @@ ITEMS = {
     "54": "Adequate ventilation & lighting; designated areas used",
     "56": 'Person in Control of premises has not posted "No Smoking" signs.',
 }
+
+
+def item_name(number: str) -> str:
+    """What the form calls an item; a number it lacks is shown as the number."""
+    return ORDINANCES if int(number) > LAST_ITEM else ITEMS.get(number, f"Item {number}")
