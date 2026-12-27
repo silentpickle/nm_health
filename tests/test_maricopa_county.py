@@ -17,7 +17,7 @@ from nm_health.agencies.collect import SourceError
 from nm_health.agencies.forms import Page, WrongPageError
 from nm_health.agencies.record import Visit
 from nm_health.agencies.store import newest_first
-from nm_health.statuses import CLOSED, meaning, unlisted
+from nm_health.statuses import CLOSED, Doors, State, meaning, unlisted
 
 TODAY = date(2026, 3, 30)
 SINCE = date(2026, 1, 1)
@@ -190,6 +190,26 @@ def test_suspension_sentence_kept_alone(saver: collect.Saver, monkeypatch: pytes
         assert private not in _saved(saver)
 
 
+def test_name_of_manager_is_never_saved(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A person named after their job is dropped from a violation's note and from the comments on closing."""
+    met = "Permit suspended: talked with the manager, Pat. Sewage on the floor."
+    noted = _violations("1").replace("Milk at 50F.", met)
+    _site(monkeypatch, _county(CITED, violations=noted, said=met))
+    [visit] = _visits(saver)
+    assert "Pat" not in _saved(saver)
+    assert [finding.note for finding in visit.findings] == [
+        "PRIORITY VIOLATION-3-501.16 - Priority: Cold Holding. " + met.replace(", Pat", ""),
+        "Permit suspended: talked with the manager.",
+    ]
+
+
+def test_training_is_no_inspection(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A class for the staff doesn't hide the grade of the inspection before it."""
+    training: Line = ("3/9/2026", maricopa_county.TRAINING, "", "Completed", "0", "INSP-3")
+    _site(monkeypatch, _county(CLEAN, training))
+    assert [visit.kind for visit in _visits(saver)] == [CLEAN[1]]
+
+
 def test_silent_report_with_nothing_cited(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
     """A report with no violations and nothing said is still saved as read."""
     line: Line = ("3/9/2026", "Re-Inspection", "R", "Re-Inspection Completed", "0", "INSP-3")
@@ -345,6 +365,7 @@ def test_many_unavailable_reports_stop(saver: collect.Saver, monkeypatch: pytest
 
 
 ROUTINE_DONE: Line = ("2/3/2026", "Mobile Food Routine Inspection", "Not Participating", "Completed", "0", "INSP-5")
+GRADED: Line = ("2/3/2026", "Food Routine Inspection", "B", "Completed", "0", "INSP-6")
 CORRECTED: Line = ("2/3/2026", "Re-Inspection", "R", "Re-Inspection Completed", "0", "INSP-1")
 STILL_OWED: Line = ("2/3/2026", "Re-Inspection", "R", "Re-inspection required", "0", "INSP-9")
 
@@ -355,11 +376,26 @@ STILL_OWED: Line = ("2/3/2026", "Re-Inspection", "R", "Re-inspection required", 
         ((CITED, SIGNED), maricopa_county.SUSPENSION),
         ((ROUTINE_DONE, SIGNED), maricopa_county.SUSPENSION),
         ((STILL_OWED, "Call the office to lift suspension."), maricopa_county.SUSPENSION),
-        ((STILL_OWED, "Suspension has been lifted."), "Re-inspection required"),
-        ((ROUTINE_DONE, "Facilities Inspection; Suspension lifted"), "Not Participating"),
+        ((STILL_OWED, "Suspension has been lifted."), maricopa_county.OPEN_AND_OWED),
+        ((ROUTINE_DONE, "Facilities Inspection; Suspension lifted"), maricopa_county.OPEN_AGAIN),
+        ((CORRECTED, "Suspension has meen lifted."), maricopa_county.OPEN_AGAIN),
+        ((ROUTINE_DONE, "Lifting Immediate Suspension"), maricopa_county.OPEN_AGAIN),
+        ((ROUTINE_DONE, "Suspension has not lifted."), maricopa_county.SUSPENSION),
+        ((GRADED, "Suspension lifted."), "B"),
         ((CORRECTED, SIGNED), "Re-Inspection Completed"),
     ],
-    ids=["what_led_to_it", "says_nothing", "not_lifted_yet", "lifted_with_fixes_owed", "lifted", "corrected"],
+    ids=[
+        "what_led_to_it",
+        "says_nothing",
+        "not_lifted_yet",
+        "lifted_with_fixes_owed",
+        "lifted",
+        "lifted_misspelled",
+        "lifting_now",
+        "said_not_lifted",
+        "lifted_and_graded",
+        "corrected",
+    ],
 )
 @pytest.mark.parametrize("listed_first", [True, False], ids=["other_listed_first", "suspension_listed_first"])
 def test_suspension_closes_until_lifted(
@@ -380,6 +416,14 @@ def test_suspension_closes_until_lifted(
     [closing] = [visit for visit in visits if visit.kind == maricopa_county.SUSPENSION]
     assert meaning(maricopa_county.STATUSES, closing.result) == CLOSED
     assert [finding.serious for finding in closing.findings if finding.code] == [True]
+
+
+@pytest.mark.parametrize("result", [maricopa_county.OPEN_AGAIN, maricopa_county.OPEN_AND_OWED])
+def test_lifted_suspension_opens_doors(result: str) -> None:
+    """Both results that say a suspension was lifted let the place open, and neither is a pass."""
+    means = meaning(maricopa_county.STATUSES, result)
+    assert means.doors is Doors.OPEN
+    assert means.state is not State.GOOD
 
 
 def test_suspension_reason_always_serious(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:

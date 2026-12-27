@@ -52,15 +52,22 @@ CLOSING = re.compile(
     r"|suspen|imminent|health (?:hazard|risk)",
     re.IGNORECASE,
 )
-LIFTED = re.compile(r"suspension (?:(?:has been|was|is) )?lifted", re.IGNORECASE)
+# "Suspension has been lifted" with its misspellings, and one "Lifting Immediate Suspension".
+LIFTED = re.compile(
+    r"suspension (?:(?:has (?!not )\w+|was|is) )?lifted|^lifting (?:immediate )?suspension", re.IGNORECASE
+)
+# "talked with the manager, Pat." -> "talked with the manager."
+NAMED = re.compile(r"\b((?i:manager|owner|operator|person in charge|pic|chef)), [A-Z][a-z]+(?=[.,;])")
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+|(?<=[a-z0-9][.!?])(?=[A-Z])")  # some run together
 NO_RESULT = "No overall result given"
 NOT_GRADED = "R"  # printed in the grade's place at a re-inspection
 LETTERS = ("Cutting Edge A+", "A", "B", "C", "D")
-COMPLETED, CORRECTED = "completed", "re-inspection completed"
-KNOWN_STATUSES = (COMPLETED, "re-inspection required", CORRECTED)
+COMPLETED, STILL_OWED, CORRECTED = "completed", "re-inspection required", "re-inspection completed"
+KNOWN_STATUSES = (COMPLETED, STILL_OWED, CORRECTED)
 UNAVAILABLE = "Data Not Currently Available"  # what a report's page says when the county can't load it
 SUSPENSION = "Food Immediate Suspension"  # the purpose of the inspection that suspends a permit
+OPEN_AGAIN, OPEN_AND_OWED = "Suspension lifted", "Suspension lifted; re-inspection required"  # by a report's comments
+TRAINING = "Food AMC Trainings"  # a class for the staff: the county lists it among the inspections
 SUSPENDED_THEN, LIFTED_THEN = "1", "2"  # their turns on one day, after the inspection that led to them
 LOWER_GRADES = ("B", "C", "D")
 # The grades count violations: the county's "Grade Card Information", on every permit and report page. A D also
@@ -79,6 +86,8 @@ STATUSES = status_table(
         "Re-Inspection Completed": NO_GRADE,
         NO_RESULT: NO_GRADE,
         SUSPENSION: CLOSED,
+        OPEN_AGAIN: Meaning(State.NO_GRADE, Doors.OPEN),  # what closed it is fixed; not a pass
+        OPEN_AND_OWED: FIXES_OWED,
     }
 )
 
@@ -292,8 +301,13 @@ def _read_line(line: HtmlElement, cited: list[Row]) -> None:
     if printed.startswith(CITED_RULE):
         cited[-1]["Rule"] = printed.removeprefix(CITED_RULE).strip()
         return
-    cited[-1]["Notes"].append(printed)
+    cited[-1]["Notes"].append(_unnamed(printed))
     cited[-1]["Priority"] |= printed.startswith(PRIORITY_MARK)
+
+
+def _unnamed(note: str) -> str:
+    """The note without the name of a person it met."""
+    return NAMED.sub(r"\1", note)
 
 
 def _said(page: Page) -> list[str]:
@@ -303,15 +317,16 @@ def _said(page: Page) -> list[str]:
         msg = f"{page.url}: no place for comments"
         raise SourceError(msg)
     sentences = (sentence for line in lines(boxes[0]) for sentence in SENTENCE_END.split(line))
-    return [redact(sentence) for sentence in sentences if CLOSING.search(ROUTINE.sub("", sentence))]
+    return [redact(_unnamed(sentence)) for sentence in sentences if CLOSING.search(ROUTINE.sub("", sentence))]
 
 
 def read(folder: Path) -> Iterator[Visit]:
-    """One visit per inspection of each listed permit."""
+    """One visit per inspection of each listed permit; a training isn't one."""
     places = {text(row, "permitId"): row for row in saved_rows(folder, PLACES)}
     reports = {report["Key"]: report for report in saved_rows(folder, REPORTS)}
     for row in saved_rows(folder, PERMITS):
-        yield _visit(row, places[row["Permit"]], reports.get(_key(row), {}))
+        if text(row, "Purpose") != TRAINING:
+            yield _visit(row, places[row["Permit"]], reports.get(_key(row), {}))
 
 
 def _split_address(whole: str) -> tuple[str, str]:
@@ -320,8 +335,15 @@ def _split_address(whole: str) -> tuple[str, str]:
     return (head.strip(), tail.strip()[: len("85003")]) if state else (tail.strip(), "")
 
 
-def _result(row: Row) -> str:
-    """The county's grade where it gives one, else its status; an unfamiliar status is passed on as it is."""
+def _lifts(report: Row) -> bool:
+    return any(LIFTED.search(sentence) for sentence in report.get("Said", []))
+
+
+def _result(row: Row, report: Row) -> str:
+    """The county's grade where it gives one, else a suspension lifted, else its status.
+
+    An unfamiliar status is passed on as it is.
+    """
     grade, status = text(row, "Grade"), text(row, "Status")
     if text(row, "Purpose") == SUSPENSION:
         return SUSPENSION
@@ -329,6 +351,8 @@ def _result(row: Row) -> str:
         return status
     if grade in LETTERS:
         return grade
+    if _lifts(report):
+        return OPEN_AND_OWED if status.casefold() == STILL_OWED else OPEN_AGAIN
     if status.casefold() != COMPLETED:
         return status
     return NO_RESULT if grade in ("", NOT_GRADED) else grade
@@ -342,8 +366,7 @@ def _order(row: Row, report: Row) -> str:
     """Where an inspection comes in its day; the county's own order within a day isn't kept to."""
     if text(row, "Purpose") == SUSPENSION:
         return SUSPENDED_THEN
-    lifted = any(LIFTED.search(sentence) for sentence in report.get("Said", []))
-    return LIFTED_THEN if lifted or text(row, "Status").casefold() == CORRECTED else ""
+    return LIFTED_THEN if _lifts(report) or text(row, "Status").casefold() == CORRECTED else ""
 
 
 def _findings(row: Row, report: Row) -> tuple[Finding, ...]:
@@ -368,7 +391,7 @@ def _visit(row: Row, place: Row, report: Row) -> Visit:
         zip=zip_code,
         date=us_day(row, "On"),
         kind=text(row, "Purpose"),
-        result=_result(row),
+        result=_result(row, report),
         link=_link(row),
         order=_order(row, report),
         findings=_findings(row, report),
@@ -385,7 +408,8 @@ AGENCY = Agency(
     read=read,
     caution=(
         "Violations are shown only where the county counts a priority violation, grades B, C or D, or notes a "
-        "re-inspection, so other inspections may have had minor ones. Grades are voluntary, a new inspection can take "
-        "a month to appear. A suspended permit is shown closed; other comments on closing are only quoted."
+        "re-inspection, so other inspections may have had minor ones. Grades are voluntary. A new inspection can take "
+        "a month to appear. A suspended permit is shown closed, and open again where a report says so; "
+        "other comments on closing are only quoted."
     ),
 )
