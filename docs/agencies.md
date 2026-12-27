@@ -116,3 +116,18 @@ them before publishing.
 5. Compare the count and a few inspections with the source.
 6. Add a few real rows to `tests/agency_samples/<id>.json`, run `uv run python -m tests.test_agency_readers`, and read
    the new part of `tests/golden/agency_visits.json`.
+
+## Loose ends
+
+What is still unread or unclear in downloads already loaded, as of 2026-12-26:
+
+- **Phoenix:** 2 reports describe none of the violations they count, and the county couldn't show 5. The next download
+  asks for those again.
+- **San Bernardino:** 146 of 18,815 inspections show their result but not their violations, and 76 say the county posted a
+  blank report. The next download reads or drops about 80 of the 146: their forms are known now.
+- **Brazos:** 16 of 2,035 reports show "couldn't be read": the county's own form lacks items its score counts. 65 print
+  "PS" for a score; ask the county what it means.
+- **Sonoma:** 46 of 4,913 inspections show their result but not their violations. Look at whether a report ever ticks
+  "Permit suspension; facility closure required" without a red placard. Its short form can leave the result empty and tell
+  of a closure only in a comment (Pho Sonoma, 2026-09-28).
+- **Accela:** the local branch `accela-reader-waits` holds the reader for San Joaquin and Tacoma, which waits for David.

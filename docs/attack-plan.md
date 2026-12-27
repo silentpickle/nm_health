@@ -12,7 +12,7 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 - **Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
-- **Seven kinds of reader do most of the work.** Still downloading: Philadelphia.
+- **Seven kinds of reader do most of the work.**
 
 ## Words used here
 
@@ -142,7 +142,7 @@ county was downloaded. Tacoma is on the same server as Boise. Whether to go on w
 |  | [Rest of the state](https://www.phin.state.ok.us/inspections/) | Loaded | H. One search per county, then every place opened: there is no search by date. |
 | **Oregon** | [Whole state, including Portland](https://inspections.myhealthdepartment.com/oregon) | Ask | MyHealthDepartment |
 | **Pennsylvania** | [Whole state except places with their own program](https://www.pafoodsafety.pa.gov/Web/Inspection/PublicInspectionSearch.aspx) | Loaded | D. 47,448 inspections in 12 months, each In or Out of compliance. |
-|  | [Philadelphia; Montgomery County](https://philadelphia-pa.healthinspections.us/philadelphia/) | Montgomery County loaded, Philadelphia downloading | F. Bucks County's site has nothing since March 2026: ask the county where it went. |
+|  | [Philadelphia; Montgomery County](https://philadelphia-pa.healthinspections.us/philadelphia/) | Loaded | F. Philadelphia: 14,333 inspections. Bucks County's site has nothing since March 2026: ask the county where it went. |
 |  | Delaware County | Loaded | E |
 |  | Pittsburgh | Loaded | A |
 | **Rhode Island** | [Whole state](https://ri.healthinspections.us/) | Loaded | H. An open feed, newest first, five places a call. Gives violations but no pass or fail, so none is shown. |

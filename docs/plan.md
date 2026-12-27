@@ -3,14 +3,15 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-26.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 90 agencies in 39 states and Washington, DC, are loaded on David's Mac: 919,495 inspections of
-562,466 places in the last 12 months. Only Albuquerque is on the public site.
+**Where we are:** 91 agencies in 39 states and Washington, DC, are loaded on David's Mac: 933,828 inspections of
+571,780 places in the last 12 months. Only Albuquerque is on the public site.
 
-**One download is still running:** Philadelphia. If it stops: [resume.md](resume.md).
+**No download is running.** Everything loaded is backed up. What is still unread or unclear in a few of them:
+[loose ends](agencies.md#loose-ends).
 
 | Part | What it does | Steps | Now |
 |---|---|---|---|
-| **1. Collect** | Get each place's inspections into one database | 1 to 10 | All but steps 4 and 8 are done. Step 4 is downloading |
+| **1. Collect** | Get each place's inspections into one database | 1 to 10 | **Done,** all but step 8 (Iowa), which waits for David |
 | **2. Publish** | Turn that database into the public site | 11 to 17 | Step 13 is done. The rest needs David's choices |
 | **3. Ask** | Get permission where a site keeps bots out | Alongside | Letters written, nothing sent. Needs David's yes |
 
@@ -23,7 +24,7 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | 1 | Rhode Island, Omaha, Tucson, southwest Idaho, Detroit's suburbs | 6.1M | **Done** 2026-12-22 |
 | 2 | North Carolina, Kentucky, Salt Lake County, seven Illinois counties, Delaware County PA | 11.5M | **Done** 2026-12-24 |
 | 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | 6.8M | **Done** 2026-12-23 |
-| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Downloading,** one after another. Only Philadelphia is left. Loaded: DC, Montgomery County, Tulsa, Camden and Fargo. Bucks County PA is out: nothing on its site since March 2026 |
+| 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Done** 2026-12-26. Bucks County PA is out: nothing on its site since March 2026 |
 | 5 | Alabama | 2.1M | **Done** 2026-12-23 |
 | 6 | Phoenix | 4.7M | **Done** 2026-12-26 |
 | 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Done** 2026-12-25 |
