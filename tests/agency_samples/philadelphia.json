@@ -1,0 +1,148 @@
+{
+ "place-12A15CC9-D61B-8DA5-BA7B62635F456D40-2026-12-23.json": [
+  {
+   "Place": "12A15CC9-D61B-8DA5-BA7B62635F456D40",
+   "Date": "2026-12-23",
+   "Link": "https://philadelphia-pa.healthinspections.us/philadelphia/estab.cfm?facilityID=12A15CC9-D61B-8DA5-BA7B62635F456D40",
+   "Name": "Cottman Hot Foods",
+   "Address": "2031 Cottman Ave",
+   "City": "PHILADELPHIA",
+   "Zip": "19149",
+   "Id": "74DAB5D7-EF22-AAF2-0C14D186683CC36D",
+   "Result": "No overall result given",
+   "Findings": [
+    {
+     "text": "Proper date marking & disposition",
+     "code": "21",
+     "note": "Cooked chicken was not date marked when it was prepared. Note: The person in charge date marked the chicken.",
+     "serious": true
+    },
+    {
+     "text": "Wiping cloths: properly used & stored",
+     "code": "39",
+     "note": "Moist wiping cloths observed lying on sinks and not stored in sanitizing solution.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "Place": "12A15CC9-D61B-8DA5-BA7B62635F456D40",
+   "Date": "2025-08-01",
+   "Link": "https://philadelphia-pa.healthinspections.us/philadelphia/estab.cfm?facilityID=12A15CC9-D61B-8DA5-BA7B62635F456D40",
+   "Name": "Cottman Hot Foods",
+   "Address": "2031 Cottman Ave",
+   "City": "PHILADELPHIA",
+   "Zip": "19149",
+   "Id": "18EF9291-0EB1-7E6A-450F094507CAC0AC",
+   "Result": "No overall result given",
+   "Findings": [
+    {
+     "text": "Food-contact surfaces: cleaned & sanitized",
+     "code": "14",
+     "note": "Mold was observed in the ice machine. Note: The person in charge was instructed to clean and discard the ice.",
+     "serious": true
+    },
+    {
+     "text": "Insects, rodents & animals not present; no unauthorized persons",
+     "code": "36",
+     "note": "The rear door was kept ajar without a proper netting or barrier.",
+     "serious": false
+    },
+    {
+     "text": "Food & non-food contact surfaces cleanable, properly designed, constructed, & used",
+     "code": "45",
+     "note": "Raw wood shelving was observed in the basement.",
+     "serious": false
+    },
+    {
+     "text": "Non-food contact surfaces clean",
+     "code": "47",
+     "note": "Unclean surfaces by the used cloth area in the basement.",
+     "serious": false
+    },
+    {
+     "text": "Garbage & refuse properly disposed; facilities maintained",
+     "code": "52",
+     "note": "The trash can in the basement did not have a lid or cover.",
+     "serious": false
+    },
+    {
+     "text": "Physical facilities installed, maintained, & clean",
+     "code": "53",
+     "note": "Debris was observed at the corner of the preparation area in the rear.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "Place": "12A15CC9-D61B-8DA5-BA7B62635F456D40",
+   "Date": "2024-03-15",
+   "Link": "https://philadelphia-pa.healthinspections.us/philadelphia/estab.cfm?facilityID=12A15CC9-D61B-8DA5-BA7B62635F456D40",
+   "Name": "Cottman Hot Foods",
+   "Address": "2031 Cottman Ave",
+   "City": "PHILADELPHIA",
+   "Zip": "19149",
+   "Id": "A3DD0B99-B438-FCDC-811278ECF3FB12E5",
+   "Result": "No overall result given",
+   "Findings": [
+    {
+     "text": "Food-contact surfaces: cleaned & sanitized",
+     "code": "14",
+     "note": "The sanitizer solution in the three-compartment sink was at 0 ppm. Note: The person in charge added 200-400 ppm QAT sanitizer.",
+     "serious": true
+    },
+    {
+     "text": "Toxic substances properly identified, stored & used",
+     "code": "26",
+     "note": "Non-EPA-approved Noble Chemical Terminate pesticide was observed in the basement. Note: The person in charge was instructed to remove the pesticide or provide an EPA number. No product with the name above was observed on the EPA website.",
+     "serious": true
+    },
+    {
+     "text": "Food & non-food contact surfaces cleanable, properly designed, constructed, & used",
+     "code": "45",
+     "note": "Cardboard is used as a liner in the food preparation area.",
+     "serious": false
+    }
+   ]
+  }
+ ],
+ "place-1839E9C3-D9F8-1994-96FA70A65E72B147-2026-12-23.json": [
+  {
+   "Place": "1839E9C3-D9F8-1994-96FA70A65E72B147",
+   "Date": "2026-12-23",
+   "Link": "https://philadelphia-pa.healthinspections.us/philadelphia/estab.cfm?facilityID=1839E9C3-D9F8-1994-96FA70A65E72B147",
+   "Name": "Apollo Deli Breakfast & Lunch",
+   "Address": "522 S 05th St",
+   "City": "PHILADELPHIA",
+   "Zip": "19147",
+   "Id": "7061601A-D78B-0541-0A13680C8F8D57F5",
+   "Result": "No overall result given",
+   "Findings": [
+    {
+     "text": "Food & non-food contact surfaces cleanable, properly designed, constructed, & used",
+     "code": "45",
+     "note": "Domestic blender observed in the coffee prep area.",
+     "serious": false
+    },
+    {
+     "text": "Food & non-food contact surfaces cleanable, properly designed, constructed, & used",
+     "code": "45",
+     "note": "Cutting boards observed with deep scratches and scoring not allowing for effective cleaning and sanitizing.",
+     "serious": false
+    },
+    {
+     "text": "Toilet facilities: properly constructed, supplied, & cleaned",
+     "code": "51",
+     "note": "Employee restroom door observed not self-closing.",
+     "serious": false
+    },
+    {
+     "text": "Adequate ventilation & lighting; designated areas used",
+     "code": "54",
+     "note": "Hood filters have an accumulation of static dust and grease.",
+     "serious": false
+    }
+   ]
+  }
+ ]
+}

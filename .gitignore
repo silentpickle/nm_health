@@ -1,6 +1,9 @@
 # Secrets never committed
 secrets.env
 
+# Other agencies' downloads (nm-health agencies fetch)
+data/agencies/
+
 # Rebuilt from data/archive on every run
 data/*.db
 data/*.db-*
@@ -8,6 +11,7 @@ data/*.log
 data/archive/latest_incoming.pdf
 data/unreadable_reports.txt
 site/
+page_changes.diff
 
 # Python
 __pycache__/

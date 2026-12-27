@@ -121,6 +121,249 @@ the whole site going stale. Before this (Dec 3-5 2026), one unreadable week kept
 Sources: [report rebuild](../nm_health/rebuild.py), [view model](../nm_health/viewmodel.py),
 [site workflow](../.github/workflows/site.yml).
 
+## Only code that passed goes live
+
+A push to `main` runs every check first (`site.yml` calls `ci.yml`) and publishes only if they pass. Before this
+(Dec 17 2026) the checks and the publish ran side by side, so a failing push went live anyway.
+
+- **New data doesn't wait for the checks.** The daily collector publishes at once, built with the last code that passed
+  plus `main`'s newest `data/`. Building it from `main` would put failing code live a day late. The `passed` job
+  records each passing commit as a GitHub deployment named `passed-code`; `scripts/passed_code.sh` reads it. Until one
+  is recorded, `main` is used.
+- **A failing push can also hold data in a new format.** The last good code then reads that data; a report it can't
+  read is left off and flagged like any other.
+- **Every pull request lists the pages it changes.** `scripts/compare_pages.sh` builds the live code and the new code on
+  the same data and names the files that differ. It warns and doesn't block, because many changes are meant to change
+  pages. It fails only when the new code can't build the site.
+- **A new report without a test snapshot isn't a failure.** It is new data, and the page comparison covers it. Snapshot
+  new reports when changing the reader (`UPDATE_GOLDEN=1 uv run pytest tests/test_summary_golden.py`). Failing on them
+  kept the checks red for ordinary weeks, which would have hidden a real failure.
+
+Rejected: requiring checks on the `main` branch itself. The daily collector pushes there directly, so it would need an
+exception.
+
+Sources: [site workflow](../.github/workflows/site.yml), [checks](../.github/workflows/ci.yml),
+[page comparison](../scripts/compare_pages.sh).
+
+## Each agency's words map to shared states
+
+`nm_health/statuses.py` holds one table per agency: each status word it prints, the shared state that means (good
+standing, fixes owed, failing, closed, no grade) and whether the doors are open, closed or unknown. The states come from
+[Status flows](status-flows.md). Everything that asks "is this closed?" goes through the table, and pages still print
+the agency's own word. Albuquerque's table is in that file; every other agency's is in its own module
+([Many agencies, one database](#many-agencies-one-database)).
+
+- **State and doors are separate.** Unsatisfactory is failing but open, and some agencies' words don't say whether a
+  place may operate.
+- **Exact words, not fragments.** This used to look for "closure" or "approved" inside the word, which reads the state's
+  "Permit Suspended" as ungraded, not closed. Only case and spacing are ignored.
+- **A word the table lacks makes its report unreadable** (`rebuild.status_problem`): that week is left off and flagged,
+  as in the section above. Showing the place as ungraded could hide a closure. To fix it, add the word to the table.
+
+Rejected: a settings file for the tables. A word's meaning is reviewed knowledge about an agency, not something to tune,
+and in code the type checker covers it.
+
+Sources: [status tables](../nm_health/statuses.py), [signals](../nm_health/signals.py),
+[report gate](../nm_health/rebuild.py).
+
+## Many agencies, one database
+
+`nm_health/agencies/` loads other agencies' published data into one SQLite file and serves pages from it on this
+computer. Nothing in it touches the live site or its daily job.
+
+- **One module per agency, one shared record.** A module says what to fetch, how to read it into a `Visit`, and what
+  each result word means. Everything agency-specific stays there; the database and pages know only `Visit`.
+- **Save first, then read.** `fetch` writes the download as it came, and replaces the last one only when complete.
+  `load` reads the saved copy, so a reader can be fixed and rerun without asking the agency again.
+- **Sources that answer a little at a time are asked once per record.** Rhode Island, the Hedgehog portals and Sword
+  Solutions need thousands of small requests. Each answer is saved under a name that changes when the record can have
+  changed (a place's last inspection date, or an inspection's own number), and a later fetch copies it instead of
+  asking again. A stopped fetch continues the same way. The cost: an inspection the agency corrects afterwards keeps
+  its first text here until its folder in `data/agencies/` is deleted.
+- **One page a source can't serve doesn't end its fetch.** Rhode Island's server fails on the same few list pages every
+  time. The fetch skips an address that still gives a server error after its retries, records it in the manifest and
+  prints it; past `MOST_FAILED` of them it stops, because that is an outage. A refusal always stops it.
+- **Sword Solutions is asked one day at a time.** Over a longer range its list drops some inspections of places that had
+  more than one, with no sign of it. It also shuffles its order between pages, repeating a row and dropping another, so
+  a day is read again until as many inspections have turned up as it has rows.
+- **CDP's sites are walked like a visitor, and their rows are saved rather than their pages.** Every page is one form
+  that remembers what it showed, so a button only works from the page it is on. The reader (`cdp.py`) uses `lxml`, a
+  common HTML library, instead of patterns. A page is mostly form state, and holds inspectors' numbers and places'
+  phones, so what is saved is the table's rows without those. The fetch stops when it holds another number of rows than
+  the site counts, when a button shows another place or day than its row, or when an inspection counted with
+  violations shows none (Sangamon County names those columns its own way, and read as clean until this check). All
+  these counties and states share one server, so they are fetched one after another, never at once.
+- **A dropped session is picked up again.** Salt Lake's part of the site names the session in every address and may drop
+  it partway through an hours-long fetch. It then answers with an empty search page of a new session. Older pages still
+  work under the new session's name, so the button is pressed again there. Any page that doesn't show the place or day
+  asked for is treated like a lost connection: asked for again, and an error only if it stays wrong.
+- **A lost connection is waited out for about six minutes** (`RETRY_WAITS`) before a fetch gives up.
+- **The shared-site counties are asked a month at a time.** New inspections go on top of the list and push older ones
+  to the next page. A closed month doesn't move while it is read.
+- **Neither those counties nor Salt Lake County shows an inspection's number,** so an inspection is known by all its
+  row shows: place, day, type, score and counts. If the agency changes a count, its violations are asked for again.
+- **Six states share one search, asked a day at a time** (`state_searches.py`). A search never finds more than 500 and
+  doesn't say when there were more; a day that reaches 500 stops the fetch. A day's list has every inspection made that
+  day, not only each place's newest.
+- **Those six sites need a visitor's name that starts with "Mozilla/5.0".** To any other they send a cut-down form whose
+  search always fails. We send `Mozilla/5.0 (compatible; inspection-archiver/1.0)`, the form crawlers use, so the
+  states still see who is asking.
+- **Two licenses at one address are kept apart by order.** A hotel and its breakfast bar can share a name, address and
+  day, and the list gives no number until a place's second inspection. The second is saved as number 2, with its own
+  violations. North Dakota had 19 such rows in 12 months; dropping them as repeats would have lost their violations.
+- **Their street and town stay one line,** because the page prints them with nothing in between. Search still finds the
+  town. The page's own spacing is saved, should we ever learn to split it.
+- **A search that hides its limit is split until every part is under it.** Philadelphia's stops at 100 places and
+  inspectionsonline.us's at 1,000, neither saying so. A full Philadelphia day is asked again by type of place; a full
+  inspectionsonline.us search by zip, plus one search for every other zip. A part that is still full stops the fetch.
+- **A list can run ahead of the page it leads to.** Tulsa lists an inspection before the place's page shows it. The page
+  is kept as it is under a name that says so (`forms.once_shown`) and asked for again on a later day.
+- **inspectionsonline.us is asked only for places changed since the last fetch,** by the date its record changed. In a
+  check of 24 places not changed since September 2026, none had a later inspection.
+- **Scores an agency hides are not read.** They are in the page's code but not shown to visitors, so they aren't saved.
+- **Closures told only in an inspector's comments count when the words are the agency's fixed ones.** DC's "SUMMARY
+  SUSPENSION" does; anything else about closing is quoted without a result.
+- **Alabama's places are known by name, street and town,** since the state prints no number. A closing joins a scored
+  place only when name, street and zip agree.
+- **An inspector's miscount doesn't lose a report.** DC, Kansas City and Clay County each print a count one short of
+  the violations listed. Listing more than counted is accepted; listing fewer stops the download, since one may be
+  missing.
+- **A report that contradicts itself isn't shown as clean.** One Helena report counts a risk factor violation and then
+  says "No Violations". It is kept, with a line saying a violation was counted and not described.
+- **Dayton is searched day by day.** Its search lists a place once, whatever the range, so a long range hides older
+  reports. A second report on the same day still wouldn't show; finding those takes a lookup per place and day, about 17
+  hours more at the 10 seconds the site asks for, and none was seen.
+- **Dayton's PDFs are read by their drawn boxes and ruled tables.** The items marked OUT must be the items written up,
+  and the date, place and inspection numbers must match, or the report is set aside. `ohio_form.py` reads the state's
+  form, which other Ohio counties may use too.
+- **Fresno's paper forms aren't read.** They are handwritten, titled anything or nothing, and dated the day they were
+  scanned, which can be a year after the visit. Placed by that date, an old one could hide a newer closure. The page
+  says they exist.
+- **Never half a week that looks clean.** Evansville publishes clean inspections and violations in separate PDFs. A week
+  where the two can't be joined is left out, because its clean half alone would say nobody had violations.
+- **Kentucky lists some buildings twice** (a school and its kitchen, a hotel and its pool) without saying which is
+  which. They stay two places: merging them could show the pool's result as the kitchen's.
+- **A place is its agency's number, unless the number is a stand-in.** Four Michigan counties type "PENDING", "555555"
+  or nothing before a license is issued. A license seen with places that differ in both name and address joins
+  nothing; those places are known by name and address, so one may appear twice once its real license arrives.
+- **What vanishes from a source is kept only where the source forgets.** Six sites show only the latest or recent
+  inspections, and Salt Lake County's list of closures drops them. There, `history.py` carries what is gone into the new
+  download, inside its folder so backups hold it too, and the page says the agency no longer lists it. Everywhere else
+  an inspection that vanishes was withdrawn or corrected, so ours goes with it. Each agency says which it is
+  (`rolls_off`).
+- **A source that stops moving is named, not hidden.** `nm-health agencies quiet` lists those whose newest inspection
+  was more than `quiet_days` old when we asked.
+- **Shared software, separate agencies.** Two portals share the Hedgehog reader and four counties the Sword Solutions
+  one, but each has its own id, caution and row, because each decides what its words mean.
+- **An agency loads completely or not at all.** Its rows are replaced in one transaction and no other agency's change.
+- **Left out and counted, never guessed:** a result word its table lacks, and a visit dated after the download (a typing
+  slip). Places an agency made up to try its system are left out by name (`commands.MADE_UP`); three of Fresno's would
+  have shown as closed. A row with too many cells stops the load, except in Las Vegas's file, which breaks on semicolons inside names.
+- **Doors stay "unknown" unless the agency says.** Where a rule closes a place at some score (McKinney, Mobile County)
+  but the data doesn't say it shut, it shows as failing and the page states the rule.
+- **A closure is shown with the next result on file,** never as "closed now".
+- **Private columns are never fetched** where the source lets us choose columns: owners, inspectors, phone numbers.
+  Phone numbers and email addresses inside comments are removed on load.
+- **SQLite now, Postgres later.** The queries are plain SQL that both run. The pages are a standard Python web app
+  (WSGI), so any host can run them.
+- **Certificates come from the `certifi` package** for these downloads. macOS's own list lacks the root that most
+  open-data sites use. Checking is never switched off.
+
+Albuquerque's rows come from the same function that builds the live site (`site_html.site_data`), so its places, web
+addresses and results are the same in both.
+
+Sources: [agencies](../nm_health/agencies/), [how to add one](agencies.md).
+
+## Only food inspections
+
+Some lists mix in swimming pools, hotels, trailer parks and tattoo studios without saying which is which. The rules
+that tell them apart are in `agencies/not_food.py`.
+
+- **What was cited decides.** Each program has its own form. In Kentucky's 14,563 visits with citations, none mixed
+  the food form's items with another's, so a visit that cites only other items isn't a food inspection.
+- **A name decides only when it's near certain:** tattoo and piercing, mobile home and trailer parks, and names that
+  end in "pool". Of 391 cited places ending in "pool", 3 were food stands. In Kentucky a citation overrules the name.
+- **A hotel with nothing cited stays,** since many serve breakfast. The agency's page says so.
+- **Too many left out stops the load,** because it would mean the state reworded its food form.
+
+Sources: [not_food](../nm_health/agencies/not_food.py), [Kentucky](../nm_health/agencies/kentucky.py),
+[state searches](../nm_health/agencies/state_searches.py).
+
+## The update run
+
+`nm-health agencies update` fetches and loads every agency not asked in the last hours (`update_hours`). It is one
+command with no schedule of its own, so a Mac, a server or a person can run it.
+
+- **Many servers side by side, one agency at a time on each.** Agencies share a line when their last downloads came
+  from the same domain, since "vtdoh" and "sddoh" addresses can be one machine. Grouping too much only costs time.
+- **Each agency runs as a process of its own.** Whatever breaks there breaks alone. It is tried once more, going on from
+  what it saved, after the server's others; then the run names it and ends with an error.
+- **Longest ago first,** and those just fetched are passed over, so a stopped run goes on where it was.
+- **A sudden loss is refused.** A broken source can answer politely with almost nothing. A load that would leave less
+  than `least_share` of an agency's inspections stops, the old ones stay, and a person decides (`load --anyway`).
+- **One download per agency at a time,** held by a file lock: a second would move the first one's files away.
+
+Rejected: threads in one process, because PDF readers would compete for one core and a crash would end the run.
+
+Sources: [update](../nm_health/agencies/update.py), [commands](../nm_health/agencies/commands.py).
+
+## One set of rules for every agency
+
+Each inspection carries what its result means (`Inspection.means`), so the rules for closures, reopenings, failing
+results and the year strip (`signals.py`, `viewmodel.py`) never ask which agency it came from. `agencies/shown.py`
+turns database rows into those inspections, and the pages for every agency draw with the same code as the live site.
+
+- **Albuquerque's words are the default,** because its reader and tests predate the others. Another agency's rows always
+  bring their own meaning, so its "Approved" is never read by Albuquerque's table.
+- **An agency's own order within a day wins** over the rule that a failure came before the pass (`Inspection.rank`).
+- **No closure length for other agencies.** Albuquerque states one only when every day between is in a report on file.
+  Other sources may not list every visit, so the page gives both dates and says the place may have opened sooner.
+- **Only a result that lets a place operate ends a closure.** A follow-up with no grade doesn't.
+- **An empty week reads "No inspection on file",** since some agencies show only closures or only the latest score.
+- **No roaches-or-rodents marks for other agencies yet.** The reading was tuned on Albuquerque's notes, and a wrong one
+  would accuse a place.
+- **Albuquerque's pages stay as built.** They rest on weekly PDFs, page numbers and newspaper summaries no other agency
+  has. The hosted app will serve that build beside the pages it draws, rather than draw it again from the database.
+
+Sources: [shown](../nm_health/agencies/shown.py), [signals](../nm_health/signals.py), [pages](../nm_health/agencies/pages.py).
+
+## Ventura's search finds letters anywhere in a name
+
+Its answers stop at 50 places, and a full zip can't be split by how names start, as Everett's can: "A" also finds "3
+AMIGOS". So each letter is asked for; a name with any letter whose answer wasn't full is then found. Names left over hold
+only full letters, so pairs of those are asked for, then three letters made of two full pairs, until nothing is full.
+Rejected: `%` as a wildcard, which the search honours but doesn't offer.
+
+## Ventura's closures are violation codes
+
+Ventura County runs the same Envision Connect pages as Snohomish County, so it uses the same reader. It gives no overall
+result, but records a suspension (9998), an owner's own closure (9990) and a reinstatement (9994) as numbered entries
+among the violations, each with the county's own sentence, and its page highlights them. Those numbers decide the result
+([closures](https://rma.venturacounty.gov/divisions/environmental-health/food-facilities-closures/); the sentences are on
+any detail page). A number starting 999 that we don't know makes a result no status table lists, so loading leaves the
+inspection out by name rather than showing it as open. Rejected: the county's two closure lists, which hold one year and
+give no number to join on except through the permit.
+
+## Downloads are backed up outside Git
+
+Other agencies' downloads are too big for GitHub ([expansion-plan.md](expansion-plan.md#hosting)), so
+`nm-health agencies backup` copies each finished one to Cloudflare R2.
+
+- **One bucket for this project and nobody else.** Other projects share the Cloudflare account, so the bucket is named
+  after the project and our key opens only this bucket. One shared bucket with a folder per project was turned down: one
+  wrong path there writes over another project's files.
+- **Nothing in it can be changed or deleted.** A lock covers the whole bucket, whichever project or key asks. Each
+  download is stored under its own time, so a later one never needs an old name, and an upload also asks R2 to refuse if
+  the name is taken.
+- **One file per agency per download,** a plain tar of files that are already compressed. Thousands of small files would
+  be slow to copy and to bring back.
+- **Checked both ways.** Each file must match the checksum taken when it was downloaded, before it goes in and after it
+  comes back. A locked copy of a damaged file would stay damaged.
+- **The lock means the bucket only grows:** about 0.25 GB each time every agency is downloaded and backed up. The first
+  10 GB are free.
+
+Sources: [backup](../nm_health/agencies/backup.py), [how to use it](backups.md).
+
 ## Preserve sources before interpreting them
 
 Archive every distinct PDF without parsing it: an unreadable report today may be readable with a later parser.
@@ -147,6 +390,11 @@ a PDF automatically retires overlapping news entries without deleting the saved 
 attribution and capture rules live in [News links](news-links.md#the-rule-a-county-report-always-wins).
 The original `news_fold` module comment recorded a comparison of Jan 4–10 and Sep 20–26, 2026: all 113 entry-days
 matched city statuses. That is historical supporting evidence, not a guarantee for future articles.
+
+An agency's report released on a public records request counts as a published source once the site hosts it, labelled as
+released on request (David, 2026-12-21). NMED, which inspects Rio Rancho, posts no results, so the alternative was to
+wait for a newspaper list or a state website. A reader can still check the document itself and request the same one.
+Nothing uses this yet; the plan is in [Status flows](status-flows.md#what-rio-rancho-would-take).
 
 Sources: [feed merge](../nm_health/rebuild.py), [news records](../nm_health/news.py),
 [news folding](../nm_health/news_fold.py).

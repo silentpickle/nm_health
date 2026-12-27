@@ -1,0 +1,25 @@
+{
+ "places.json": {
+  "started": "20261224T030000",
+  "since": "2025-12-24",
+  "places": {
+   "75D9F8E1423FD22886257785006746F3": {
+    "Place": "75D9F8E1423FD22886257785006746F3",
+    "Name": "DESTINATIONS INN",
+    "Street": "295 W BROADWAY STREET",
+    "City": "IDAHO FALLS",
+    "Zip": "83402",
+    "Stamp": "20261224T030000"
+   }
+  }
+ },
+ "inspection-C2CF436D10289D8386258E37005388E5.json": [
+  {
+   "Inspection": "C2CF436D10289D8386258E37005388E5",
+   "Kind": "Routine",
+   "Date": "2026-07-17",
+   "Place": "75D9F8E1423FD22886257785006746F3",
+   "Findings": []
+  }
+ ]
+}

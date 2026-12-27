@@ -1,0 +1,52 @@
+{
+ "violations": [
+  {
+   "OBJECTID": 31420,
+   "Facility_ID": "FA0309253",
+   "Facility_Name": "YORK ALTERNATIVE LEARNING CENTER",
+   "Address": "6901 YORK DR",
+   "City": "DUBLIN",
+   "Zip": "94568",
+   "Activity_Date": "2026-02-18",
+   "Service": "111",
+   "Violation_Description": "Hot and cold water available",
+   "Grade": "Y",
+   "geometry": {
+    "x": -121.9218075000402,
+    "y": 37.70952300009379
+   }
+  },
+  {
+   "OBJECTID": 33959,
+   "Facility_ID": "FA0329251",
+   "Facility_Name": "RIDE BAR",
+   "Address": "4448 PIEDMONT AVE",
+   "City": "OAKLAND",
+   "Zip": "94611",
+   "Activity_Date": "2026-05-04",
+   "Service": "111",
+   "Violation_Description": "Plan Review",
+   "Grade": "G",
+   "geometry": {
+    "x": -122.24613433034386,
+    "y": 37.83108459030764
+   }
+  },
+  {
+   "OBJECTID": 34613,
+   "Facility_ID": "FA0004222",
+   "Facility_Name": "SUNSHINE'S LOUNGE",
+   "Address": "25144 MISSION BLVD",
+   "City": "HAYWARD",
+   "Zip": "94542",
+   "Activity_Date": "2026-03-25",
+   "Service": "131",
+   "Violation_Description": "Permit Suspension",
+   "Grade": "R",
+   "geometry": {
+    "x": -122.07185550044852,
+    "y": 37.6580160001806
+   }
+  }
+ ]
+}

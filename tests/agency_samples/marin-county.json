@@ -1,0 +1,80 @@
+{
+ "violations": [
+  {
+   "business_id": "5856",
+   "business_name": "\"BOCA PIZZERIA\"",
+   "businessaddress": {
+    "latitude": "37.92942",
+    "longitude": "-122.51381",
+    "human_address": "{\"address\": \"1544 REDWOOD HWY\", \"city\": \"CORTE MADERA\", \"state\": \"CA\", \"zip\": \"94925\"}"
+   },
+   "business_city": "\"CORTE MADERA\"",
+   "business_postal_code": "94925",
+   "inspection_id": "71176",
+   "inspection_date": "2026-01-06T13:15:00.000",
+   "inspection_type": "Routine",
+   "placard": "YELLOW",
+   "inspection_description": "\"Violation(s) Found\"",
+   "violation_id": "85253",
+   "violation_code": "\"CHSC 113996\"",
+   "corrected_on_site": "No"
+  },
+  {
+   "business_id": "4641",
+   "business_name": "\"MOLLIE STONE'S MARKET\"",
+   "businessaddress": {
+    "latitude": "37.86725",
+    "longitude": "-122.50037",
+    "human_address": "{\"address\": \"100 HARBOR DR\", \"city\": \"SAUSALITO\", \"state\": \"CA\", \"zip\": \"94965\"}"
+   },
+   "business_city": "\"SAUSALITO\"",
+   "business_postal_code": "94965",
+   "inspection_id": "71089",
+   "inspection_date": "2026-02-04T09:25:00.000",
+   "inspection_type": "Routine",
+   "placard": "GREEN",
+   "inspection_description": "\"Violation(s) Found\"",
+   "violation_id": "85557",
+   "violation_code": "\"CHSC 113996\"",
+   "corrected_on_site": "No"
+  },
+  {
+   "business_id": "4928",
+   "business_name": "\"CVS PHARMACY #9947\"",
+   "businessaddress": {
+    "latitude": "38.11126",
+    "longitude": "-122.59283",
+    "human_address": "{\"address\": \"2035 NOVATO BLVD\", \"city\": \"NOVATO\", \"state\": \"CA\", \"zip\": \"94947\"}"
+   },
+   "business_city": "\"NOVATO\"",
+   "business_postal_code": "94947",
+   "inspection_id": "72765",
+   "inspection_date": "2026-02-12T12:10:00.000",
+   "inspection_type": "Routine",
+   "placard": "NA",
+   "inspection_description": "\"Only Minor Violation(s) Found\"",
+   "violation_id": "85645",
+   "violation_code": "\"CHSC 114271\"",
+   "corrected_on_site": "No"
+  },
+  {
+   "business_id": "4685",
+   "business_name": "\"INTERNATIONAL HOUSE OF PANCAKES\"",
+   "businessaddress": {
+    "latitude": "37.97394",
+    "longitude": "-122.54004",
+    "human_address": "{\"address\": \"1825 4TH ST\", \"city\": \"SAN RAFAEL\", \"state\": \"CA\", \"zip\": \"94901\"}"
+   },
+   "business_city": "\"SAN RAFAEL\"",
+   "business_postal_code": "94901",
+   "inspection_id": "71885",
+   "inspection_date": "2026-01-21T14:15:00.000",
+   "inspection_type": "Routine",
+   "placard": "RED",
+   "inspection_description": "\"Violation(s) Found\"",
+   "violation_id": "85772",
+   "violation_code": "\"CHSC 114197\"",
+   "corrected_on_site": "No"
+  }
+ ]
+}

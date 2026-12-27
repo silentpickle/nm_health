@@ -7,6 +7,7 @@ Why: docs/DESIGN.md#preserve-sources-before-interpreting-them
 import hashlib
 import json
 import re
+import ssl
 import tempfile
 import urllib.request
 from collections.abc import Callable
@@ -46,14 +47,25 @@ class Archived:
     is_new: bool
 
 
-def download(url: str, user_agent: str, timeout_seconds: int) -> bytes:
-    """Fetch url over https. HTTP errors propagate (a failed run is the alert)."""
+def download(
+    url: str,
+    user_agent: str,
+    timeout_seconds: int,
+    trust: ssl.SSLContext | None = None,
+    question: bytes | None = None,
+) -> bytes:
+    """Fetch url over https. HTTP errors propagate (a failed run is the alert).
+
+    `trust`: other than the system's CAs. `question`: JSON to post, for a service that only answers a post.
+    """
     if not url.startswith(ALLOWED_SCHEME):
         msg = f"refusing non-https url: {url}"
         raise ArchiveError(msg)
     headers = {"User-Agent": user_agent, "Accept": "application/pdf,*/*"}
-    request = urllib.request.Request(url, headers=headers)  # noqa: S310 - https checked above
-    with urllib.request.urlopen(request, timeout=timeout_seconds) as response:  # noqa: S310 - https checked above
+    if question is not None:
+        headers["Content-Type"] = "application/json"
+    request = urllib.request.Request(url, data=question, headers=headers)  # noqa: S310 - https checked above
+    with urllib.request.urlopen(request, timeout=timeout_seconds, context=trust) as response:  # noqa: S310 - https checked above
         body: bytes = response.read()
     return body
 

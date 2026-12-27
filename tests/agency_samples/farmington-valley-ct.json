@@ -1,0 +1,54 @@
+{
+ "town-avon-2026-12-23.json": [
+  {
+   "Town": "avon",
+   "Name": "Avon Indian Grill",
+   "Address": "320 W Main St",
+   "Kitchen": "",
+   "Rating": "A",
+   "Date": "2026-12-17"
+  },
+  {
+   "Town": "avon",
+   "Name": "Avon Indian Grill",
+   "Address": "320 W Main St",
+   "Kitchen": "",
+   "Rating": "B",
+   "Date": "2026-07-30"
+  },
+  {
+   "Town": "avon",
+   "Name": "Avon Indian Grill",
+   "Address": "320 W Main St",
+   "Kitchen": "",
+   "Rating": "A",
+   "Date": "2026-01-14"
+  }
+ ],
+ "town-farmington-2026-12-23.json": [
+  {
+   "Town": "farmington",
+   "Name": "Farmington Sports Arena",
+   "Address": "11 Executive Dr",
+   "Kitchen": "Main Kitchen",
+   "Rating": "A",
+   "Date": "2026-06-18"
+  },
+  {
+   "Town": "farmington",
+   "Name": "Farmington Sports Arena",
+   "Address": "11 Executive Dr",
+   "Kitchen": "Outdoor Concession",
+   "Rating": "A",
+   "Date": "2026-06-18"
+  },
+  {
+   "Town": "farmington",
+   "Name": "Farmington Sports Arena",
+   "Address": "11 Executive Dr",
+   "Kitchen": "Skybar",
+   "Rating": "A",
+   "Date": "2026-06-18"
+  }
+ ]
+}

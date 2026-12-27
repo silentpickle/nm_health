@@ -1,0 +1,46 @@
+{
+ "places": [
+  {
+   "ObjectID": 6,
+   "USER_EstablishmentName": "25WON Flavor House",
+   "USER_EstablishmentStreetAddress": "1006 Dauphin Island Parkway",
+   "USER_EstablishmentZip": "36605",
+   "USER_F1": "11/17/2026: Score 95",
+   "USER_F2": null,
+   "USER_F3": null,
+   "USER_F4": null,
+   "geometry": {
+    "x": -88.08962944299998,
+    "y": 30.658955709000054
+   }
+  },
+  {
+   "ObjectID": 25,
+   "USER_EstablishmentName": "A1-Stop",
+   "USER_EstablishmentStreetAddress": "928 Telegraph Road",
+   "USER_EstablishmentZip": "36610",
+   "USER_F1": "7/27/2026: Score 79",
+   "USER_F2": null,
+   "USER_F3": null,
+   "USER_F4": null,
+   "geometry": {
+    "x": -88.06862590299994,
+    "y": 30.74387038200007
+   }
+  },
+  {
+   "ObjectID": 654,
+   "USER_EstablishmentName": "Checkers #6296",
+   "USER_EstablishmentStreetAddress": "312 Schillinger Road North",
+   "USER_EstablishmentZip": "36608",
+   "USER_F1": "6/26/2026: Score 65",
+   "USER_F2": null,
+   "USER_F3": null,
+   "USER_F4": null,
+   "geometry": {
+    "x": -88.22542737099997,
+    "y": 30.697248055000045
+   }
+  }
+ ]
+}

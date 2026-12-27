@@ -1,0 +1,26 @@
+{
+ "violations": [
+  {
+   "OBJECTID": 42839,
+   "HealthFacilityIDNumber": "LIC46845",
+   "BusinessName": "H148 - SOUTH EAST HOMES INC",
+   "FullAddress": "2732 BLOOMINGTON AVE",
+   "ZipCode": "55407",
+   "InspectionType": "Routine",
+   "InspectionResult": "Complete",
+   "DateOfInspection": 1789124400000,
+   "InspectionIDNumber": 4072723,
+   "FoodCodeText": "Have enough handwashing sinks for convenient use by employees.",
+   "InspectorComments": null,
+   "ViolationPriority": "Priority2",
+   "FoodCodeItem": "MN Rule 4626.1070A",
+   "InspectionScore": 98,
+   "Latitude": 44.95257,
+   "Longitude": -93.25286,
+   "geometry": {
+    "x": -93.25285776035243,
+    "y": 44.95256898007167
+   }
+  }
+ ]
+}

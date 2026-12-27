@@ -1,0 +1,88 @@
+{
+ "inspections": [
+  {
+   "Inspection Date": "12/22/2026",
+   "Grade": "A",
+   "Final Score": "96.50",
+   "Premises Name": "WENDY'S #6955",
+   "Premise Address 1": "1044 JIMMIE KERR ROAD",
+   "Premise Address 2": "",
+   "Premise City": "HAW RIVER",
+   "Premise ZIP": "27258",
+   "State ID#": "3001011376",
+   "Type": "1"
+  },
+  {
+   "Inspection Date": "9/14/2026",
+   "Grade": "B",
+   "Final Score": "86.50",
+   "Premises Name": "JUNCTION ON 70",
+   "Premise Address 1": "107 E CENTER ST",
+   "Premise Address 2": "",
+   "Premise City": "MEBANE",
+   "Premise ZIP": "27302",
+   "State ID#": "3001011581",
+   "Type": "1"
+  },
+  {
+   "Inspection Date": "10/15/2026",
+   "Grade": "C",
+   "Final Score": "75.50",
+   "Premises Name": "KEYZER CATERING",
+   "Premise Address 1": "142 SWAMP ROAD",
+   "Premise Address 2": "",
+   "Premise City": "PANTEGO",
+   "Premise ZIP": "27860",
+   "State ID#": "6007010472",
+   "Type": "1"
+  },
+  {
+   "Inspection Date": "5/1/2026",
+   "Grade": "A",
+   "Final Score": "95",
+   "Premises Name": "CUBS SNAK SHAK MFU",
+   "Premise Address 1": "258 MALTBA RD",
+   "Premise Address 2": "",
+   "Premise City": "NEWLAND",
+   "Premise ZIP": "28657",
+   "State ID#": "1006030024",
+   "Type": "3"
+  },
+  {
+   "Inspection Date": "5/1/2026",
+   "Grade": "A",
+   "Final Score": "95",
+   "Premises Name": "CUBS SNAK SHAK MFU",
+   "Premise Address 1": "258 MALTBA RD",
+   "Premise Address 2": "",
+   "Premise City": "NEWLAND",
+   "Premise ZIP": "28657",
+   "State ID#": "1006030024",
+   "Type": "3"
+  },
+  {
+   "Inspection Date": "12/8/2026",
+   "Grade": "N/A",
+   "Final Score": "0",
+   "Premises Name": "SADDLE CLUB VILLA'S INC",
+   "Premise Address 1": "2714 W FRONT ST.",
+   "Premise Address 2": "",
+   "Premise City": "BURLINGTON",
+   "Premise ZIP": "27215",
+   "State ID#": "3001530057",
+   "Type": "53"
+  },
+  {
+   "Inspection Date": "12/7/2026",
+   "Grade": "A",
+   "Final Score": "96.50",
+   "Premises Name": "FRANCO   PIZZERIA",
+   "Premise Address 1": "1939 NC HWY 119 S",
+   "Premise Address 2": ".",
+   "Premise City": "MEBANE",
+   "Premise ZIP": "27302",
+   "State ID#": "3001011416",
+   "Type": "1"
+  }
+ ]
+}

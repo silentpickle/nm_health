@@ -1,0 +1,63 @@
+{
+ "list-2026-12.json": [
+  {
+   "Place": "frf-1150",
+   "Type": "FRF",
+   "Number": "1150",
+   "GUID": "C1832584-8BD5-4DA8-A9E0-2FA72872B5DD",
+   "Name": "1375 NORTH FAIRFIELD, INC./EL TORO",
+   "Street": "1375 N. FAIRFIELD ROAD",
+   "City": "BEAVERCREEK",
+   "Zip": "45432"
+  },
+  {
+   "Place": "fsm-303",
+   "Type": "FSM",
+   "Number": "303",
+   "GUID": "051E4890-6437-4F66-87C2-4D77670B5E2D",
+   "Name": "YOUR AVERAGE WEINER",
+   "Street": "4239 SHAWNEE TRL",
+   "City": "JAMESTOWN",
+   "Zip": "45335"
+  }
+ ],
+ "inspection-248154A5-4A21-4BC0-99D0-01BFB9F45557.json": [
+  {
+   "Inspection": "248154A5-4A21-4BC0-99D0-01BFB9F45557",
+   "Table": "FRFFIN",
+   "Place": "frf-1150",
+   "Date": "2026-08-31",
+   "Kind": "Standard",
+   "Findings": [
+    {
+     "Code": "3717-1-06.2(D)",
+     "Text": "Handwashing aids and devices - use restrictions.",
+     "Note": "Observed the hand sink near the three bay sink was blocked. In order to properly wash your hands when needed, ensure that the hand sink is only used to wash your hands and nothing is stored in the sink or blocking it.",
+     "Serious": false
+    },
+    {
+     "Code": "3717-1-04.5(A)",
+     "Text": "Equipment Food Contact Surfaces and Utensils: Clean to Sight and Touch",
+     "Note": "Observed knives on the wall hanger to have food debris on them. In order to reduce the risk of contamination, ensure that all working utensils are cleaned after using them. PIC took them and washed them.",
+     "Serious": true
+    },
+    {
+     "Code": "3717-1-03.4(G)",
+     "Text": "Ready-to-eat, time/temperature controlled for safety food - date marking.",
+     "Note": "Observed several items in the walk in fridge not properly date marked. In order to reduce the risk of a foodborne illness, ensure that all items are properly date marked. PIC date marked the items.",
+     "Serious": true
+    }
+   ]
+  }
+ ],
+ "inspection-A96935A1-D57C-44C0-BD4D-40FDE6882469.json": [
+  {
+   "Inspection": "A96935A1-D57C-44C0-BD4D-40FDE6882469",
+   "Table": "FSMFIN",
+   "Place": "fsm-303",
+   "Date": "2026-06-17",
+   "Kind": "Standard",
+   "Findings": []
+  }
+ ]
+}

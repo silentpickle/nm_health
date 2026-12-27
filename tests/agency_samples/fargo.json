@@ -1,0 +1,62 @@
+{
+ "place-1153-2026-12-23.json": [
+  {
+   "Place": "1153",
+   "Date": "2026-12-23",
+   "Link": "https://fargo-nd.healthinspections.us/fargo/estab.cfm?permitID=1153",
+   "Name": "ONE ON ONE PROFESSIONAL CATERING (Garden Pavilion)",
+   "Address": "1421 7TH N AVE",
+   "City": "FARGO",
+   "Zip": "58102",
+   "Id": "576910",
+   "Result": "No overall result given",
+   "Kind": "Routine"
+  }
+ ],
+ "report-576910.json": [
+  {
+   "Id": "576910",
+   "Findings": [
+    {
+     "text": "Food in good condition, safe, and unadulterated",
+     "code": "3-202.15",
+     "note": "2 cans of food product had a dent and or rust on top seal. PIC discarded cans. Corrected on site. Food packages shall be received in good condition and protect the integrity of the contents so that the food is not exposed to adulteration or potential contamination. COS",
+     "serious": true
+    },
+    {
+     "text": "Food contact surfaces: cleaned and sanitized",
+     "code": "4-501.112",
+     "note": "Mechanical dishwasher temped at 141 degrees F. PIC adjusted temperature control and achieved water temp of 168 degrees F. Corrected on site. Hot water mechanical operations shall achieve a utensil surface temperature of 160°F; Chemical manual or mechanical operations shall use a sanitizing solution prepared to the proper concentration. COS,Repeat",
+     "serious": true
+    }
+   ]
+  }
+ ],
+ "place-128-2026-12-21.json": [
+  {
+   "Place": "128",
+   "Date": "2026-12-21",
+   "Link": "https://fargo-nd.healthinspections.us/fargo/estab.cfm?permitID=128",
+   "Name": "WENDY'S",
+   "Address": "4430 18TH S AVE",
+   "City": "FARGO",
+   "Zip": "58103",
+   "Id": "576886",
+   "Result": "No overall result given",
+   "Kind": "Routine"
+  }
+ ],
+ "report-576886.json": [
+  {
+   "Id": "576886",
+   "Findings": [
+    {
+     "text": "Non-food contact surfaces clean",
+     "code": "4-602.13",
+     "note": "Nonfood-contact surfaces of equipment shall be cleaned at a frequency necessary to preclude accumulation of soil residues.",
+     "serious": false
+    }
+   ]
+  }
+ ]
+}

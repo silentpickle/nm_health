@@ -1,0 +1,168 @@
+{
+ "inspections.json": {
+  "pdf_base_url": "https://github.com/silentpickle/nm_health/blob/main/data/archive/",
+  "rows": [
+   {
+    "slug": "twin-peaks-restaurant-4441-the-25-way-ne",
+    "inspection_id": "PT0087612",
+    "date": "2025-12-29",
+    "kind": "Routine Food Establishment Inspection",
+    "status": "Closure Re-Inspection Required",
+    "name": "TWIN PEAKS RESTAURANT",
+    "address": "4441 THE 25 WAY NE",
+    "permit_number": "PT0087612",
+    "permit_type": "Food Establishment",
+    "report_file": "2025-12-28_2026-01-03_0e6eeb05fe07.pdf",
+    "page": 35,
+    "violations": [
+     {
+      "category": "Plumbing",
+      "item": "System Maintained in Good Repair, Repaired According to Law",
+      "rule": "Observed water heater is not maintained in good repair or is not repaired by law.",
+      "observation": "Observed water heater found in disrepair by not being in working condition to serve its intended purpose.",
+      "tags": [],
+      "pest_state": null,
+      "details": []
+     },
+     {
+      "category": "Plumbing",
+      "item": "Backflow Prevention, Air Gap",
+      "rule": "During periods of extraordinary demand, drinking water systems may develop negative pressure in portions of the system. If a connection exists between the system and a source of contaminated water during times of negative pressure, contaminated water may be drawn into and foul the entire system. Standing water in sinks, dipper wells, steam kettles, and other equipment may become contaminated with cleaning chemicals or food residue. To prevent the introduction of this liquid into the water supply through back siphonage, various means may be used. The water outlet of a drinking water system must not be installed so that it contacts water in sinks, equipment, or other fixtures that use water. Providing an air gap between the water supply outlet and the flood level rim of a plumbing fixture or equipment prevents contamination that may be caused by backflow. Instructed PIC to contact repair personnel to have an air gap established to prevent backflow.",
+      "observation": "Observed an inadequate air gap at bar floor drains.",
+      "tags": [],
+      "pest_state": null,
+      "details": []
+     },
+     {
+      "category": "Operation and Maintenance",
+      "item": "Using a Handwashing Sink-Operation and Maintenance",
+      "rule": "Handwashing facilities can become sources of contamination if the sinks used for other purposes such as for food preparation and warewashing. Instructed PIC to train food employees that handwashing facilities can be utilized for no other purposes other than handwashing.",
+      "observation": "Observed handwashing sink used for purposes other than handwashing. Location: Hand washing station in bar Manner: Observed mugs being stored inside hand washing sink that prevent the ability to properly wash hands. Using a Handwashing Sink-Operation and Maintenance",
+      "tags": [
+       "handwashing"
+      ],
+      "pest_state": null,
+      "details": [
+       [
+        "Location",
+        "Hand washing station in bar"
+       ],
+       [
+        "Manner",
+        "Observed mugs being stored inside hand washing sink that prevent the ability to properly wash hands. Using a Handwashing Sink-Operation and Maintenance"
+       ]
+      ]
+     }
+    ],
+    "legal_name": null,
+    "has_details": true,
+    "violation_count": null,
+    "lat": 35.14638,
+    "lng": -106.5911,
+    "amended_from": null,
+    "time": null,
+    "operational_status": "Open",
+    "news": null
+   },
+   {
+    "slug": "sergios-bakery-and-cafe-2740-wyoming-ste-8-blvd-ne",
+    "inspection_id": "CAC-Food-090323-2026",
+    "date": "2026-09-22",
+    "kind": "Corrective Action Compliance",
+    "status": "Approved",
+    "name": "SERGIOS BAKERY AND CAFE",
+    "address": "2740 WYOMING STE #8 BLVD NE",
+    "permit_number": "PT0126277",
+    "permit_type": "Food Establishment",
+    "report_file": "2026-09-20_2026-09-26_4526d9bed974.pdf",
+    "page": 38,
+    "violations": [
+     {
+      "category": "Result of a Complaint",
+      "item": "Complaint",
+      "rule": "This inspection is the result of a complaint received by the Department. Time/Temperature Control for Safety Food, Cold Holding PIC removed all food items and placed inside walk-in refrigerator. Ready-To-Eat Time/Temperature Control for Safety Food, Date Marking and Disposition PIC removed food items not date marked.",
+      "observation": "",
+      "tags": [],
+      "pest_state": null,
+      "details": []
+     }
+    ],
+    "legal_name": null,
+    "has_details": true,
+    "violation_count": null,
+    "lat": null,
+    "lng": null,
+    "amended_from": null,
+    "time": null,
+    "operational_status": "Open",
+    "news": null
+   },
+   {
+    "slug": "sonic-drive-in-8-3110-juan-tabo-blvd-ne",
+    "inspection_id": "CAC-Food-090209-2026",
+    "date": "2026-09-22",
+    "kind": "Corrective Action Compliance",
+    "status": "Unsatisfactory Re-Inspection required",
+    "name": "SONIC DRIVE IN 8",
+    "address": "3110 JUAN TABO BLVD NE",
+    "permit_number": "PT0044610",
+    "permit_type": "Food Establishment",
+    "report_file": "2026-09-20_2026-09-26_4526d9bed974.pdf",
+    "page": 41,
+    "violations": [
+     {
+      "category": "Result of a Complaint",
+      "item": "Complaint",
+      "rule": "This inspection is a follow-up as a result of a complaint previously received by the Department that was substantiated. Facility is being reopened under an Unsatisfactory status (Red sticker) due to low score in previous inspection. CHPD inspector instructed PIC to remain closed for the remainder of the day (9/22/2026) to clean and sanitize areas noted. PIC was advised the facility can reopen tomorrow morning (9/23/2026) for normal operations Facility will remain in an Unsatisfactory status for a minimum of five business days. CHPD inspector will re-inspect facility within five business days while facility is in operation to ensure safe food operations. PIC was instructed to send photo documentation of areas noted for cleaning for CHPD inspector review prior to opening. Pest control has been conducted in the facility. PIC has corrected several noted observed violations.",
+      "observation": "",
+      "tags": [],
+      "pest_state": null,
+      "details": []
+     }
+    ],
+    "legal_name": null,
+    "has_details": true,
+    "violation_count": null,
+    "lat": null,
+    "lng": null,
+    "amended_from": null,
+    "time": null,
+    "operational_status": "Open",
+    "news": null
+   },
+   {
+    "slug": "sbarro-inc-unit-160-6600-menaul-ne",
+    "inspection_id": "RT-FOODEST-108702-2026",
+    "date": "2026-11-18",
+    "kind": "Routine Food Establishment Inspection",
+    "status": "Conditional Approved",
+    "name": "SBARRO INC. UNIT # 160",
+    "address": "6600 MENAUL NE",
+    "permit_number": "PT0044336",
+    "permit_type": "Food Establishment",
+    "report_file": "2026-11-15_2026-11-21_4ae8b7bd6b1a.pdf",
+    "page": 24,
+    "violations": [
+     {
+      "category": "Physical Facilities",
+      "item": "Outer Openings, Protected",
+      "rule": "The presence of insects and rodents is minimized by protecting outer openings to the food establishment. Outer openings of a food establishment shall be protected against the entry of insects and rodents by having solid, self-closing, tight-fitting doors. Instructed PIC to repair or replace the doors so that they are solid, self-closing, and tight-fitting. Light should not be seen through the door when closed. Self-closing doors are not required when they are exit doors that are solid and tight-fitting, designated as an emergency exit, or have limited use.",
+      "observation": "Observed doors to the outside that are not tight fitting, light can be seen at the edges of the receiving doors also chemical storage area 12inch by 1 inch hole ceiling corner.",
+      "tags": [],
+      "pest_state": null,
+      "details": []
+     }
+    ],
+    "legal_name": null,
+    "has_details": true,
+    "violation_count": null,
+    "lat": 35.10722,
+    "lng": -106.57476,
+    "amended_from": null,
+    "time": null,
+    "operational_status": "Open",
+    "news": null
+   }
+  ]
+ }
+}

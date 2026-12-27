@@ -1,0 +1,94 @@
+{
+ "inspections": [
+  {
+   "inspection_id": "2629935",
+   "dba_name": "SAZON ZULIANO PA' QUE EL OSO",
+   "license_": "3056751",
+   "address": "2300 S THROOP ST",
+   "zip": "60608",
+   "inspection_date": "2026-01-20T00:00:00.000",
+   "inspection_type": "License",
+   "results": "Fail",
+   "violations": "50. HOT & COLD WATER AVAILABLE; ADEQUATE PRESSURE - Comments: NOHOT WATER ON SITE AT TIME OF INSPECTION INSTRUCTED TO CORRECT AND MAINTAIN WATER HOT",
+   "latitude": "41.85045102427",
+   "longitude": "-87.65879785567869"
+  },
+  {
+   "inspection_id": "2629810",
+   "dba_name": "PERSHING MAGNET SCHOOL",
+   "license_": "26871",
+   "address": "3200 S Calumet (334E)",
+   "zip": "60616",
+   "inspection_date": "2026-01-15T00:00:00.000",
+   "inspection_type": "Canvass",
+   "results": "Pass",
+   "violations": "55. PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN",
+   "latitude": "41.83649004697288",
+   "longitude": "-87.61837372400701"
+  },
+  {
+   "inspection_id": "2636313",
+   "dba_name": "THAT'S A BURGER",
+   "license_": "3025674",
+   "address": "135 N KEDZIE AVE",
+   "zip": "60612",
+   "inspection_date": "2026-05-06T00:00:00.000",
+   "inspection_type": "Non-Inspection",
+   "results": "Business Not Located",
+   "latitude": "41.88390509704504",
+   "longitude": "-87.70605925083947"
+  },
+  {
+   "inspection_id": "2640055",
+   "dba_name": "JERK MAN",
+   "license_": "2840813",
+   "address": "7723 S STATE ST",
+   "zip": "60619",
+   "inspection_date": "2026-07-23T00:00:00.000",
+   "inspection_type": "Short Form Complaint",
+   "results": "Out of Business",
+   "violations": "55. PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN - Comments: NOTED HOLE IN FLOOR COVERED BY BROKEN TILES, INSTRUCTED TO PROPERLY REPAIR OR USE PROPER COVERING FOR ACCESSIBILITY BUT TO PREVENT PEST ENTRY/ HARBORAGE. ALSO NOTED CLUTTER IN KITCHEN OFFICES AND OUTDOOR STORAGE WITH UNUSED EQUIPMENT AND SCRAP MATERIALS. INSTRUCTED MANAGER TO REMOVE ALL UNNECESSARY ARTICLES TO PREVENT PEST HARBORAGE.",
+   "latitude": "41.753882490600866",
+   "longitude": "-87.62448276022418"
+  },
+  {
+   "inspection_id": "2642931",
+   "dba_name": "Randolph Magnet",
+   "license_": "29111",
+   "address": "7316 S Hoyne (2100W)",
+   "zip": "60636",
+   "inspection_date": "2026-09-18T00:00:00.000",
+   "inspection_type": "Canvass",
+   "results": "Pass w/ Conditions",
+   "violations": "40. PERSONAL CLEANLINESS - Comments: Food handler with long fingernails, instructed to trim. Priority foundation violation 7-38-010.",
+   "latitude": "41.76059741181121",
+   "longitude": "-87.67600175472701"
+  },
+  {
+   "inspection_id": "2646211",
+   "dba_name": "TWEETY DEES DAYCARE CENTER",
+   "license_": "2786776",
+   "address": "7322 S DAMEN AVE",
+   "zip": "60636",
+   "inspection_date": "2026-11-02T00:00:00.000",
+   "inspection_type": "Canvass Re-Inspection",
+   "results": "No Entry",
+   "violations": "10. ADEQUATE HANDWASHING SINKS PROPERLY SUPPLIED AND ACCESSIBLE - Comments: : No hot running water provided at kitchen hand wash sink.",
+   "latitude": "41.76044180103881",
+   "longitude": "-87.67356524355161"
+  },
+  {
+   "inspection_id": "2646874",
+   "dba_name": "TOON'S BAR & GRILL",
+   "license_": "17186",
+   "address": "3857 N SOUTHPORT AVE",
+   "zip": "60613",
+   "inspection_date": "2026-11-17T00:00:00.000",
+   "inspection_type": "Short Form Complaint",
+   "results": "Not Ready",
+   "violations": "49. NON-FOOD/FOOD CONTACT SURFACES CLEAN - Comments: 4-602.13 CLEAN THE GREASE BUILDUP INSIDE OF THE DEEP FRYERS. CLEAN THE DUST BUILDUP ON THE WIRE STORAGE SHELVES IN THE FOOD PREP AREA | 55. PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN - Comments: 6-501.12 CLEAN THE GREASE ON THE FLOOR BENEATH THE COOKING EQUIPMENT. | 57. ALL FOOD EMPLOYEES HAVE FOOD HANDLER TRAINING - Comments: 2-102.13 OBSERVED A FOOD HANDLING EMPLOYEE WITHOUT A FOOD HANDLER TRAINING CERTIFICATE. MANAGEMENT INSTRUCTED THAT ALL FOOD HANDLING EMPLOYEES MUST SHOW VALID PROOF OF FOOD HANDLER TRAINING.",
+   "latitude": "41.95240164062764",
+   "longitude": "-87.66401827319031"
+  }
+ ]
+}

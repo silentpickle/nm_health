@@ -1,0 +1,104 @@
+{
+ "place-1901-2026-12-08.json": [
+  {
+   "Place": "1901",
+   "Date": "2025-04-05",
+   "Link": "https://camden-nj.healthinspections.us/camden/estab.cfm?permitID=1901",
+   "Name": "DOMINO'S PIZZA",
+   "Address": "4903 WESTFIELD AVE",
+   "City": "PENNSAUKEN",
+   "Zip": "08110",
+   "Id": "448351",
+   "Result": "Satisfactory",
+   "Findings": []
+  },
+  {
+   "Place": "1901",
+   "Date": "2026-11-18",
+   "Link": "https://camden-nj.healthinspections.us/camden/estab.cfm?permitID=1901",
+   "Name": "DOMINO'S PIZZA",
+   "Address": "4903 WESTFIELD AVE",
+   "City": "PENNSAUKEN",
+   "Zip": "08110",
+   "Id": "459362",
+   "Result": "Conditionally Satisfactory",
+   "Findings": [
+    {
+     "text": "Handwashing facilities provided with warm water; soap & acceptable hand-drying method",
+     "code": "8:24-6.7(e)",
+     "note": "Toilet room handwashing sink has hot water supplied at 66°F. A handwashing sink shall be equipped to provide water at a temperature range of between 90°F and 110°F through a mixing valve or combination faucet.",
+     "serious": false
+    },
+    {
+     "text": "Wiping cloths properly used & stored",
+     "code": "8:24-4.1(e)",
+     "note": "Observed sponge at 3-compartment sink. Sponges shall not be used in contact with cleaned and sanitized or in-use food contact surfaces.",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "Place": "1901",
+   "Date": "2026-11-20",
+   "Link": "https://camden-nj.healthinspections.us/camden/estab.cfm?permitID=1901",
+   "Name": "DOMINO'S PIZZA",
+   "Address": "4903 WESTFIELD AVE",
+   "City": "PENNSAUKEN",
+   "Zip": "08110",
+   "Id": "459386",
+   "Result": "Unsatisfactory",
+   "Findings": []
+  }
+ ],
+ "place-207594-2026-12-08.json": [
+  {
+   "Place": "207594",
+   "Date": "2025-11-05",
+   "Link": "https://camden-nj.healthinspections.us/camden/estab.cfm?permitID=207594",
+   "Name": "LARA'S MINI MARKET",
+   "Address": "900 N 4TH ST",
+   "City": "CAMDEN",
+   "Zip": "08102",
+   "Id": "450456",
+   "Result": "Conditionally Satisfactory",
+   "Findings": [
+    {
+     "text": "PIC demonstrates knowledge of food safety principles pertaining to this operation",
+     "code": "8:24-2.1 (b)",
+     "note": "The Person in Charge did not demonstrate adequate knowledge of the NJ Food Code. Specifically: Cold holding of TCS foods, hand washing.",
+     "serious": false
+    },
+    {
+     "text": "Handwashing facilities provided with warm water; soap & acceptable hand-drying method",
+     "code": "8:24-6.7(i)",
+     "note": "Soap was not provided at the hand sink in employee restroom.",
+     "serious": false
+    },
+    {
+     "text": "COLD HOLDING: PHFs maintained at 41°F",
+     "code": "17",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Food temperature measuring devices provided & calibrated",
+     "code": "8:24-4.2(c)1",
+     "note": "Facility did not have a stem thermometer to monitor food temperatures.",
+     "serious": false
+    },
+    {
+     "text": "Equipment temperature measuring devices provided (refrigeration units, etc)",
+     "code": "8:24-4.2(c)5",
+     "note": "Bain marie was not equipped with a thermometer.",
+     "serious": false
+    },
+    {
+     "text": "Proper warewashing facilities installed, maintained, cleaned, used; sanitizer test strips available, used",
+     "code": "8:24-4.8(k)",
+     "note": "Food facility lacks sanitizer test strips to monitor sanitizer concentration of QAC sanitizer.",
+     "serious": false
+    }
+   ]
+  }
+ ]
+}

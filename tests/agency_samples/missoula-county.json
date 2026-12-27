@@ -1,0 +1,50 @@
+{
+ "places.json": {
+  "started": "20261224T030000",
+  "since": "2025-12-24",
+  "places": {
+   "C109DB20298B396987257E0A0057CE2A": {
+    "Place": "C109DB20298B396987257E0A0057CE2A",
+    "Name": "KOBE SEAFOOD AND STEAKHOUSE",
+    "Street": "3331 N RESERVE",
+    "City": "MISSOULA",
+    "Zip": "59808",
+    "Stamp": "20261224T030000"
+   }
+  }
+ },
+ "inspection-2C8DE3019A2734E887258ED6006BF0AC.json": [
+  {
+   "Inspection": "2C8DE3019A2734E887258ED6006BF0AC",
+   "Kind": "Routine",
+   "Date": "2026-12-23",
+   "Place": "C109DB20298B396987257E0A0057CE2A",
+   "Findings": [
+    {
+     "text": "Premises not maintained clean.",
+     "code": "37.110.363 (1)",
+     "note": "Today the establishment has food debris and grime build up in hard to reach areas (under shelves in dry storage, food debris and grime underneath the grill). Ensure all floors are free of food litter and grease. Correct within 2 weeks by conducting a large deep clean of the establishment. Correct within 2 weeks by re-educating staff on cleaning under all equipment daily. Correct within 2 weeks by adding the cleaning of these spaces onto the regular cleaning schedule.",
+     "serious": false
+    },
+    {
+     "text": "Mops not dried in a position that prevents soiling walls, equipment or supplies.",
+     "code": "6-501.16",
+     "note": "Today the mops were placed in the mop bucket to dry. Ensure mops are hung up to dry to prevent the growth of mold. Correct within 7 days by re-educating staff on hanging mops up to dry and provide hooks to make this possible.",
+     "serious": false
+    },
+    {
+     "text": "Food not protected from contamination.",
+     "code": "37.110.330 (1)",
+     "note": "Today in the walk-in freezer there is a lot of ice build up coming off of the unit. Ice is dripping onto boxes of food. Although there is a pan placed under the unit, the protection is not sufficient. This is a repeat violation from previous inspections. The current method for preventing contamination is not working. Correct within 3 weeks by having this unit serviced and/or replaced to meet the above requirements OR have someone come out continuously to scrape ice and maintain the walk-in freezer free of ice build up.",
+     "serious": true
+    },
+    {
+     "text": "Handwashing not done when required.",
+     "code": "2-301.14",
+     "note": "Today staff was observed rinsing their gloved hands in the prep sink. Ensure staff wash their hands in a designated handwashing sink as required above. Correct today by re-educating staff on washing hands frequently.",
+     "serious": true
+    }
+   ]
+  }
+ ]
+}

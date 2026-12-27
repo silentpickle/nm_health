@@ -1,0 +1,109 @@
+{
+ "window-all.json": [
+  {
+   "Started": "2026-12-23",
+   "Since": "2025-12-23"
+  }
+ ],
+ "place-13-010b1ecda364-1-2026-12-23.json": [
+  {
+   "Name": "SCOOPZ AND MORE ON MAIN",
+   "Address": "611 E MAIN ST",
+   "City": "BOISE CITY",
+   "Zip": "73933",
+   "County": "CIMARRON",
+   "Inspections": [
+    {
+     "Date": "2026-05-22",
+     "Findings": []
+    },
+    {
+     "Date": "2026-05-19",
+     "Findings": [
+      {
+       "Text": "Warewash,sanitize equipment:Design,supplies, operated; Test strips; Temp guages; Alarms",
+       "Note": "",
+       "Serious": false
+      },
+      {
+       "Text": "Food & non-food contact surfaces cleanable, design",
+       "Note": "",
+       "Serious": false
+      },
+      {
+       "Text": "Floors,walls,ceilings (physical facilities):design, maintained, good repair, Outer openings protect",
+       "Note": "",
+       "Serious": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "place-13-2fa8d22f4fa4-1-2026-12-23.json": [
+  {
+   "Name": "MOORES FOOD PRIDE",
+   "Address": "201 E. MAIN",
+   "City": "BOISE CITY",
+   "Zip": "73933",
+   "County": "CIMARRON",
+   "Inspections": [
+    {
+     "Date": "2026-04-15",
+     "Findings": [
+      {
+       "Text": "Food seperated/protected; Proper tasting procedures; Self-serve operations; Single service use when required",
+       "Note": "",
+       "Serious": true
+      },
+      {
+       "Text": "Sinks used for intended purposes",
+       "Note": "",
+       "Serious": false
+      },
+      {
+       "Text": "Date marking and disposition",
+       "Note": "",
+       "Serious": false
+      },
+      {
+       "Text": "Food & non-food contact surfaces cleanable, design",
+       "Note": "",
+       "Serious": false
+      },
+      {
+       "Text": "Floors,walls,ceilings (physical facilities):design, maintained, good repair, Outer openings protect",
+       "Note": "",
+       "Serious": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "place-13-570c43d94e9a-1-2026-12-23.json": [
+  {
+   "Name": "FELT PUBLIC SCHOOL",
+   "Address": "101 S LINCOLN ST",
+   "City": "FELT",
+   "Zip": "73937",
+   "County": "CIMARRON",
+   "Inspections": [
+    {
+     "Date": "2026-11-20",
+     "Findings": []
+    },
+    {
+     "Date": "2026-04-15",
+     "Findings": [
+      {
+       "Text": "Adequate hand wash facilities: supplied, accessible; Toilets properly supplied",
+       "Note": "",
+       "Serious": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

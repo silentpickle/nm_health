@@ -260,9 +260,9 @@ def page_html(data: SiteData, page: Page, depth: int = 0) -> str:
 # ---------- Shared pieces ----------
 
 
-def chip(status: str) -> str:
+def chip(inspection: Inspection) -> str:
     """The city's own status words, in placard colour with a shape cue."""
-    return f'<span class="chip {level(status)}">{esc(status)}</span>'
+    return f'<span class="chip {level(inspection)}">{esc(inspection.status)}</span>'
 
 
 def heading(text: str, count: int) -> str:
@@ -278,12 +278,14 @@ def _cell(code: str, *, passed_last: bool = False) -> str:
     return f'<i class="{classes}"></i>' if classes else "<i></i>"
 
 
-def strip_html(place: Place, today: date, weeks: int, covered: Coverage, *, big: bool = False) -> str:
+def strip_html(
+    inspections: tuple[Inspection, ...], today: date, weeks: int, covered: Coverage | None = None, *, big: bool = False
+) -> str:
     """The week strip, shape-coded, with every dated status in its accessible name; weeks with nothing on file marked."""
-    found = strip_cells(place.inspections, today, weeks, covered)
+    found = strip_cells(inspections, today, weeks, covered)
     cells = "".join(_cell(cell_code(c), passed_last=c.passed_last) for c in found)
     size = " big" if big else ""
-    label = esc(strip_label(place.inspections, weeks))
+    label = esc(strip_label(inspections, weeks))
     return f'<div class="strip{size}" role="img" aria-label="{label}">{cells}</div>'
 
 
@@ -317,19 +319,22 @@ def _key(classes: str, label: str) -> str:
     return f'<span><span class="k"><span class="strip">{cell}</span></span>{esc(label)}</span>'
 
 
-def legend_html() -> str:
+# A strip cell's classes, and what the shape means on Albuquerque's pages.
+LEGEND = (
+    ("g", "Approved"),
+    ("y", "Conditional approved"),
+    ("r", CLOSED_GROUP),
+    ("o", UNSATISFACTORY_GROUP),
+    ("g so", "Status only (no inspector notes on file)"),
+    ("", "No inspection"),
+    ("nf", "No report on file"),
+    ("y tp", "Passed later that week"),
+    ("g p", "Roaches or rodents cited"),
+)
+
+
+def legend_html(keys: tuple[tuple[str, str], ...] = LEGEND) -> str:
     """What each strip shape means."""
-    keys = (
-        ("g", "Approved"),
-        ("y", "Conditional approved"),
-        ("r", CLOSED_GROUP),
-        ("o", UNSATISFACTORY_GROUP),
-        ("g so", "Status only (no inspector notes on file)"),
-        ("", "No inspection"),
-        ("nf", "No report on file"),
-        ("y tp", "Passed later that week"),
-        ("g p", "Roaches or rodents cited"),
-    )
     return f'<div class="legend">{"".join(_key(c, label) for c, label in keys)}</div>'
 
 
@@ -345,7 +350,7 @@ def _row_flags(place: Place, covered: Coverage) -> str:
     reopened = reopened_flag(place, covered)
     if reopened:
         flags.append(f'<span class="flag">{esc(reopened)}</span>')
-    elif place.closures and not is_red(place.latest.status):
+    elif place.closures and not is_red(place.latest):
         start = short_date(place.closures[-1].episode.start)
         flags.append(f'<span class="flag">{esc(RED_GROUP)} {start}</span>')
     maybe = maybe_same_text(place)
@@ -359,14 +364,14 @@ def row_html(place: Place, today: date, covered: Coverage, weeks: int, counts: s
     latest = place.latest
     extra = f'<div class="counts">{esc(counts)}</div>' if counts else ""
     meta = (
-        f'<span class="data">{esc(place.address)}</span>{chip(latest.status)}'
+        f'<span class="data">{esc(place.address)}</span>{chip(latest)}'
         f"<span>{nice_date(latest.date)}</span>{_row_flags(place, covered)}"
     )
     return (
         f'<li><a class="row" href="{place_href(place)}"><div class="info"><div class="nm">{esc(place.name)}</div>'
         f'<div class="meta">{meta}</div>{extra}'
         f'<div class="recent">{esc(recent_text(place.inspections))}</div></div>'
-        f"{strip_html(place, today, weeks, covered)}</a></li>"
+        f"{strip_html(place.inspections, today, weeks, covered)}</a></li>"
     )
 
 
@@ -375,7 +380,7 @@ def plain_row_html(place: Place) -> str:
     latest = place.latest
     return (
         f'<li><a class="row" href="{place_href(place)}"><div class="info"><div class="nm">{esc(place.name)}</div>'
-        f'<div class="meta"><span class="data">{esc(place.address)}</span>{chip(latest.status)}'
+        f'<div class="meta"><span class="data">{esc(place.address)}</span>{chip(latest)}'
         f"<span>{nice_date(latest.date)}</span></div></div></a></li>"
     )
 
@@ -389,12 +394,12 @@ def notice_html(place: Place, inspection: Inspection, *, pest: bool) -> str:
     """A This-week card: date, name, address, status, and either the inspector's pest words or the count."""
     quote = notice_quote(place, inspection) if pest else None
     why = f"<q>{esc(quote)}</q>" if quote else f'<span class="quiet">{esc(notice_count_text(inspection))}</span>'
-    kind = (" pest" if pest else "") + (" unsat" if level(inspection.status) == LEVEL_UNSATISFACTORY else "")
+    kind = (" pest" if pest else "") + (" unsat" if level(inspection) == LEVEL_UNSATISFACTORY else "")
     return (
         f'<a class="notice{kind}" href="{place_href(place)}#insp-{place.inspections.index(inspection)}">'
         f'<span class="eyebrow">{nice_date(inspection.date)}</span>'
         f'<span class="nm">{esc(place.name)}</span><span class="data muted">{esc(place.address)}</span>'
-        f"<span>{chip(inspection.status)}</span>{why}</a>"
+        f"<span>{chip(inspection)}</span>{why}</a>"
     )
 
 
@@ -403,7 +408,7 @@ STILL_FAILING = "Open again, still failing:"
 
 def _reopening_status(reopened: Reopening) -> str:
     """The reopening result's chip; an Unsatisfactory one says the place is open but still failing."""
-    status = chip(reopened.reopening.status)
+    status = chip(reopened.reopening)
     return f"{esc(STILL_FAILING)} {status}" if reopened.still_failing else status
 
 

@@ -1,0 +1,229 @@
+{
+ "inspections": [
+  {
+   "OBJECTID": 5881,
+   "Facility_ID": "FA0003259",
+   "Facility_Name": "INDIA VILLAGE FOOD INC",
+   "Facility_Address": "8865 Folsom Blvd, Sacramento 95826-3224",
+   "Inspection_Service": "INSPECTION",
+   "Inspection_Type": "ROUTINE",
+   "Inspection_Result": "IN COMPLIANCE",
+   "Inspection_Date": 1797206400000,
+   "Inspection_Report": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=001F64FF-ACBE-4636-9F64-A2FBBBA0EA1A",
+   "Violation_Description": null,
+   "geometry": null
+  },
+  {
+   "OBJECTID": 12326,
+   "Facility_ID": "FA0005629",
+   "Facility_Name": "DOUBLETREE BY HILTON HOTEL SACRAMENTO",
+   "Facility_Address": "2001 Point West Way, Sacramento 95815-4702",
+   "Inspection_Service": "REINSPECTION",
+   "Inspection_Type": "FOLLOW-UP",
+   "Inspection_Result": "REINSTATEMENT OF PERMIT FOLLOWING SUSPENSION",
+   "Inspection_Date": 1782950400000,
+   "Inspection_Report": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=16DBCCB2-08E7-4C64-9DC2-895319F673AB",
+   "Violation_Description": null,
+   "geometry": null
+  },
+  {
+   "OBJECTID": 12327,
+   "Facility_ID": "FA0005629",
+   "Facility_Name": "DOUBLETREE BY HILTON HOTEL SACRAMENTO",
+   "Facility_Address": "2001 Point West Way, Sacramento 95815-4702",
+   "Inspection_Service": "REINSPECTION",
+   "Inspection_Type": "FOLLOW-UP",
+   "Inspection_Result": "REINSTATEMENT OF PERMIT FOLLOWING SUSPENSION",
+   "Inspection_Date": 1782950400000,
+   "Inspection_Report": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=16DBCCB2-08E7-4C64-9DC2-895319F673AB",
+   "Violation_Description": null,
+   "geometry": null
+  },
+  {
+   "OBJECTID": 20972,
+   "Facility_ID": "FA0018373",
+   "Facility_Name": "SAWASDEE THAI CUISINE",
+   "Facility_Address": "1830 J St, Sacramento 95811-3010",
+   "Inspection_Service": "INSPECTION",
+   "Inspection_Type": "ROUTINE",
+   "Inspection_Result": "PASS",
+   "Inspection_Date": 1787184000000,
+   "Inspection_Report": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=02AF2D7E-6897-4999-A6EB-3F05988E3574",
+   "Violation_Description": "COOLING METHODS",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 24405,
+   "Facility_ID": "FA0031000",
+   "Facility_Name": "COURTYARD SACRAMENTO CAL EXPO",
+   "Facility_Address": "1782 Tribute Rd, Sacramento 95815-4402",
+   "Inspection_Service": "INSPECTION",
+   "Inspection_Type": "ROUTINE",
+   "Inspection_Result": "SUSPENSION OF PERMIT TO OPERATE",
+   "Inspection_Date": 1783987200000,
+   "Inspection_Report": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=2EB39EEC-A8B7-49EF-B261-05FB1E79A9F2",
+   "Violation_Description": null,
+   "geometry": null
+  },
+  {
+   "OBJECTID": 29734,
+   "Facility_ID": "FA0047799",
+   "Facility_Name": "99 PLUS MART",
+   "Facility_Address": "6665 Stockton Blvd Ste 2, Sacramento 95823-1634",
+   "Inspection_Service": "INSPECTION",
+   "Inspection_Type": "ROUTINE",
+   "Inspection_Result": "CLOSED",
+   "Inspection_Date": 1767657600000,
+   "Inspection_Report": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=6B1C4E1D-A16B-43E6-B51A-3DD8FEC8BB49",
+   "Violation_Description": "PERMIT REQUIREMENTS",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 33446,
+   "Facility_ID": "FA0051474",
+   "Facility_Name": "HIDDEN DUMPLING HOUSE",
+   "Facility_Address": "9635 E Stockton Blvd, Elk Grove 95624-2564",
+   "Inspection_Service": "REINSPECTION",
+   "Inspection_Type": "FOLLOW-UP",
+   "Inspection_Result": "CONDITIONAL PASS",
+   "Inspection_Date": 1781222400000,
+   "Inspection_Report": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=4D909757-59C9-4E67-8FE9-A53E9B1A3985",
+   "Violation_Description": "COOLING METHODS",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 35285,
+   "Facility_ID": "FA0053756",
+   "Facility_Name": "REBOUNDERZ SACRAMENTO",
+   "Facility_Address": "2401 Butano Dr, Sacramento 95825-0605",
+   "Inspection_Service": "INSPECTION",
+   "Inspection_Type": "ROUTINE",
+   "Inspection_Result": "NOT APPLICABLE",
+   "Inspection_Date": 1794528000000,
+   "Inspection_Report": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=0D7489E0-2EFB-4EDC-A2D9-8687432E4B6C",
+   "Violation_Description": "HANDWASHING FACILITIES",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 37127,
+   "Facility_ID": "FA0056330",
+   "Facility_Name": "EL SAZON DE LA MICHOACANA",
+   "Facility_Address": "620 S Sacramento St, Lodi 95240",
+   "Inspection_Service": "INSPECTION",
+   "Inspection_Type": "INITIAL/PERMIT (EH)",
+   "Inspection_Result": "CRITICAL VIOLATIONS",
+   "Inspection_Date": 1769558400000,
+   "Inspection_Report": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=CC9E66B5-8528-4F4E-9FA5-B0A10E5A1BC1",
+   "Violation_Description": "COOLING METHODS",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 39813,
+   "Facility_ID": "FA60429",
+   "Facility_Name": "PINATA COMIDA CALLEJERA",
+   "Facility_Address": "8525 Madison Ave #127, Fair Oaks 95628",
+   "Inspection_Service": "INSPECTION",
+   "Inspection_Type": "INITIAL/PERMIT (EH)",
+   "Inspection_Result": "Mobile Food Facility Permit not approved",
+   "Inspection_Date": 1777939200000,
+   "Inspection_Report": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=BC11057C-221C-4A97-9A4A-AD299302F790",
+   "Violation_Description": "HOT AND COLD WATER SUPPLY",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 41067,
+   "Facility_ID": "FA63037",
+   "Facility_Name": "PHAT JERRY'S PHILLIES",
+   "Facility_Address": "7800 Sunrise Blvd, Citrus Heights 95610-1500",
+   "Inspection_Service": "INSPECTION",
+   "Inspection_Type": "INITIAL/PERMIT (EH)",
+   "Inspection_Result": "MINOR VIOLATIONS",
+   "Inspection_Date": 1776988800000,
+   "Inspection_Report": "https://inspections.myhealthdepartment.com/sacramento/print/?task=getPrintable&path=sacramento&pKey=21DB0A79-6012-442C-8FD0-93C7FA8C96B3",
+   "Violation_Description": "HANDWASHING FACILITIES",
+   "geometry": null
+  }
+ ],
+ "places": [
+  {
+   "OBJECTID": 855,
+   "Facility_ID": "FA0003259",
+   "geometry": {
+    "x": -121.37555314909262,
+    "y": 38.55300508650377
+   }
+  },
+  {
+   "OBJECTID": 1793,
+   "Facility_ID": "FA0005629",
+   "geometry": {
+    "x": -121.43171316307048,
+    "y": 38.6004550863045
+   }
+  },
+  {
+   "OBJECTID": 3029,
+   "Facility_ID": "FA0018373",
+   "geometry": {
+    "x": -121.48193316819122,
+    "y": 38.57714508083123
+   }
+  },
+  {
+   "OBJECTID": 3530,
+   "Facility_ID": "FA0031000",
+   "geometry": {
+    "x": -121.4472931655362,
+    "y": 38.5966650846358
+   }
+  },
+  {
+   "OBJECTID": 4379,
+   "Facility_ID": "FA0047799",
+   "geometry": {
+    "x": -121.43331315188318,
+    "y": 38.50630507796594
+   }
+  },
+  {
+   "OBJECTID": 4705,
+   "Facility_ID": "FA0051474",
+   "geometry": {
+    "x": -121.38474313248418,
+    "y": 38.407815073858764
+   }
+  },
+  {
+   "OBJECTID": 4989,
+   "Facility_ID": "FA0053756",
+   "geometry": {
+    "x": -121.38020315671238,
+    "y": 38.609825091431226
+   }
+  },
+  {
+   "OBJECTID": 5288,
+   "Facility_ID": "FA0056330",
+   "geometry": {
+    "x": -121.2724550814577,
+    "y": 38.12595805787634
+   }
+  },
+  {
+   "OBJECTID": 5747,
+   "Facility_ID": "FA60429",
+   "geometry": {
+    "x": -121.18288313152915,
+    "y": 38.65754511035792
+   }
+  },
+  {
+   "OBJECTID": 6045,
+   "Facility_ID": "FA63037",
+   "geometry": {
+    "x": -121.27167315215044,
+    "y": 38.707585107389235
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "inspections": [
+  {
+   "Name": "BANG BANG BAGELS",
+   "Address": "14 Eastern AVE  Saint Johnsbury, VT 05819",
+   "Most Recent Inspection": "12/16/2026",
+   "Inspection Type": "Opening",
+   "Score": "100"
+  },
+  {
+   "Name": "CHINA MOON",
+   "Address": "72 COMMONS DR  Derby, VT 05829",
+   "Place": "180154",
+   "Inspection": "34418",
+   "Most Recent Inspection": "12/16/2026",
+   "Inspection Type": "Routine",
+   "Score": "82"
+  },
+  {
+   "Name": "DAVE'S HOT CHICKEN",
+   "Address": "165 US ROUTE 7  Rutland, VT 05701",
+   "Most Recent Inspection": "12/16/2026",
+   "Inspection Type": "Change of Owner",
+   "Score": "100"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "inspections-2026-12-07.json": [
+  {
+   "Name": "MARET SCHOOL",
+   "Address": "3000 CATHEDRAL AVE NW WASHINGTON, DC 20008",
+   "Place": "307522",
+   "Inspection": "1185945",
+   "Kind": "Restoration",
+   "Date": "2026-12-07"
+  },
+  {
+   "Name": "MARET SCHOOL",
+   "Address": "3000 CATHEDRAL AVE NW WASHINGTON, DC 20008",
+   "Place": "307522",
+   "Inspection": "1185908",
+   "Kind": "Follow-up",
+   "Date": "2026-12-04"
+  }
+ ],
+ "report-1185945.json": [
+  {
+   "Inspection": "1185945",
+   "Findings": [],
+   "Counts": {
+    "Priority": [
+     0,
+     0,
+     0
+    ],
+    "Priority Foundation": [
+     0,
+     0,
+     0
+    ],
+    "Core": [
+     0,
+     0,
+     0
+    ]
+   },
+   "Said": [
+    "The School Cafeteria has been restored."
+   ]
+  }
+ ],
+ "report-1185908.json": [
+  {
+   "Inspection": "1185908",
+   "Findings": [
+    {
+     "Code": "2402.1",
+     "Rule": "Adequate handwashing sinks properly supplied and accessible",
+     "Note": "Hot water of at least 100 degrees F was not available at the handwashing sinks. at the time of inspection, the hot water temperatures were range from 68 to 74 degrees F.",
+     "Serious": false
+    }
+   ],
+   "Counts": {
+    "Priority": [
+     0,
+     0,
+     0
+    ],
+    "Priority Foundation": [
+     1,
+     0,
+     0
+    ],
+    "Core": [
+     0,
+     0,
+     0
+    ]
+   },
+   "Said": [
+    "SUMMARY SUSPENSION Operating a food establishment with no hot water in violation of § 2305 [25-A DCMR 4408.1(k)(8)] Your School Cafeteria Unit has been closed for a violation or several violations of the District of Columbia Municipal Regulations (Title 25, Subsection A of the DCMR)."
+   ]
+  }
+ ],
+ "inspections-2026-12-22.json": [
+  {
+   "Name": "STARBUCKS COFFEE",
+   "Address": "1429 P ST NW WASHINGTON, DC 20005",
+   "Place": "1813",
+   "Inspection": "1186328",
+   "Kind": "Routine",
+   "Date": "2026-12-22"
+  }
+ ],
+ "report-1186328.json": [
+  {
+   "Inspection": "1186328",
+   "Findings": [
+    {
+     "Code": "2706.3",
+     "Rule": "Garbage and refuse properly disposed; facilities maintained",
+     "Note": "There is no waste (trash) receptacle at the handwashing sink.(CORRECT VIOLATION WITHIN 14 CALENDAR DAYS)",
+     "Serious": false
+    },
+    {
+     "Code": "4306.3",
+     "Rule": "All licenses, Certificate of Occupancy, and current inspection reports shall be conspicuously posted within the food establishment.",
+     "Note": "No Inspection Report posted next to Business License.(CORRECT VIOLATION WITHIN 14 CALENDAR DAYS)",
+     "Serious": false
+    }
+   ],
+   "Counts": {
+    "Priority": [
+     0,
+     0,
+     0
+    ],
+    "Priority Foundation": [
+     0,
+     0,
+     0
+    ],
+    "Core": [
+     2,
+     0,
+     0
+    ]
+   },
+   "Said": []
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "violations": [
+  {
+   "nys_health_operation_id": "1001128",
+   "operation_name": "Fei Tian College & Northern Auxiliary Catering",
+   "facility_address": "49 SEWARD AVENUE",
+   "facility_city": "MIDDLETOWN",
+   "facility_postal_zipcode": "10940",
+   "date_of_inspection": "2026-11-19T00:00:00.000",
+   "inspection_type": "Inspection",
+   "violation_item": "14A",
+   "violation_description": "Insects, rodents present",
+   "critical_violation": "Not Critical Violation"
+  }
+ ]
+}

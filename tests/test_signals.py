@@ -5,6 +5,7 @@ from dataclasses import replace
 
 import pytest
 
+from nm_health import statuses
 from nm_health.model import Inspection, Violation
 from nm_health.signals import (
     ClosedSpell,
@@ -21,6 +22,7 @@ from nm_health.signals import (
     pest_sightings,
     standing,
 )
+from nm_health.statuses import Doors, Meaning, State
 
 CLOSED = "Closure Re-Inspection Required"
 FAILED = "Unsatisfactory Re-Inspection required"
@@ -63,7 +65,8 @@ def visit(day: str, status: str, *violations: Violation, number: str = "") -> In
 )
 def test_status_classes(status: str, *, red: bool, passed: bool) -> None:
     """Closed/failed vs passed; anything else is neither."""
-    assert (is_red(status), is_pass(status)) == (red, passed)
+    seen = visit("2026-01-05", status)
+    assert (is_red(seen), is_pass(seen)) == (red, passed)
 
 
 def test_bamboo_2026_episode() -> None:
@@ -138,7 +141,25 @@ def test_cleared_on() -> None:
 )
 def test_closed_and_open(status: str, *, closed: bool, open_: bool) -> None:
     """Only a closure shuts the place: an unsatisfactory place operates under a red sticker."""
-    assert (is_closed(status), is_open(status)) == (closed, open_)
+    seen = visit("2026-01-05", status)
+    assert (is_closed(seen), is_open(seen)) == (closed, open_)
+
+
+def test_another_agencys_words() -> None:
+    """An inspection with its own meaning is read by it: "Approved" may close a place elsewhere, "Red" isn't unknown."""
+    shut = replace(visit("2026-01-05", "Red"), stated=statuses.CLOSED)
+    reopened = replace(visit("2026-01-07", "Reinstated"), stated=Meaning(State.NO_GRADE, Doors.OPEN))
+    assert is_closed(shut)
+    assert not is_closed(visit("2026-01-05", "Red"))
+    [spell] = closed_spells((reopened, shut))
+    assert (spell.start, spell.end, spell.end_status) == ("2026-01-05", "2026-01-07", "Reinstated")
+
+
+def test_the_agencys_own_order_within_a_day() -> None:
+    """A closing the agency lists after a pass on one day still stands."""
+    passed, shut = visit("2026-01-05", APPROVED), replace(visit("2026-01-05", CLOSED), rank=1)
+    assert closed_spells((shut, passed))[0].end is None
+    assert closed_spells((replace(shut, rank=0), passed))[0].end == "2026-01-05"
 
 
 def at(day: str, time: str | None, status: str, number: str, kind: str = "") -> Inspection:

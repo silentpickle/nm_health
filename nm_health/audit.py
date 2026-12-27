@@ -136,7 +136,7 @@ def _reopening_after(place: Place | None, inspection: Inspection) -> Inspection 
     keys = [_key(i) for i in ordered]
     if _key(inspection) not in keys:
         return None
-    return next((i for i in ordered[keys.index(_key(inspection)) + 1 :] if is_open(i.status)), None)
+    return next((i for i in ordered[keys.index(_key(inspection)) + 1 :] if is_open(i)), None)
 
 
 def _status_disagreement(block: PermitBlock, latest: Inspection, place: Place | None) -> str:
@@ -159,7 +159,7 @@ def check_operational_status(data: AuditData) -> CheckResult:
             continue
         latest = chronological(listed)[-1]
         tally[f"latest {latest.status} -> city says {block.state}"] += 1
-        if is_closed(latest.status) != block.closed:
+        if is_closed(latest) != block.closed:
             disagree.append(_status_disagreement(block, latest, places.get(_key(latest))))
     return CheckResult(
         "operational_status",
@@ -221,7 +221,7 @@ def _moments(place: Place) -> list[list[Inspection]]:
     for inspection in place.inspections:
         if inspection.time:
             moments[(inspection.date, inspection.time)].append(inspection)
-    return [group for group in moments.values() if len({is_red(i.status) for i in group}) > 1]
+    return [group for group in moments.values() if len({is_red(i) for i in group}) > 1]
 
 
 def _permit_verdict(group: list[Inspection]) -> str:
@@ -251,7 +251,7 @@ def check_same_minute(data: AuditData) -> CheckResult:
 
 def _guessed_order(group: list[Inspection]) -> bool:
     """A pass and a failure on one day, and a result (not a follow-up) the feed gives no time for."""
-    mixed = len({is_red(i.status) for i in group}) > 1
+    mixed = len({is_red(i) for i in group}) > 1
     return mixed and any(i.time is None and not _is_follow_up(i) for i in group)
 
 

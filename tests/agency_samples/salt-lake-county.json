@@ -1,0 +1,219 @@
+{
+ "places": [
+  {
+   "Click to See Inspections": "Inspections",
+   "Establishment Name": "1800 CONTACTS",
+   "Address": "261 W DATA DR",
+   "City": "DRAPER",
+   "City/State/ZIP": "DRAPER, UT 84020",
+   "Visits": [
+    {
+     "Date": "12/4/2026",
+     "Inspection Type": "01 - Routine",
+     "Score": "13",
+     "Critical Violations": "2",
+     "Non-Critical Violations": "4"
+    },
+    {
+     "Date": "7/23/2026",
+     "Inspection Type": "01 - Routine",
+     "Score": "24",
+     "Critical Violations": "3",
+     "Non-Critical Violations": "6"
+    }
+   ]
+  },
+  {
+   "Click to See Inspections": "Inspections",
+   "Establishment Name": "23 N 900 W SLC",
+   "Address": "23 N 900 W",
+   "City": "SALT LAKE CITY",
+   "City/State/ZIP": "SALT LAKE CITY, UT 84116",
+   "Visits": [
+    {
+     "Date": "12/11/2026",
+     "Inspection Type": "01 - Routine",
+     "Score": "7",
+     "Critical Violations": "1",
+     "Non-Critical Violations": "1"
+    }
+   ]
+  },
+  {
+   "Click to See Inspections": "Inspections",
+   "Establishment Name": "LOS PANCHITOS #US95AG",
+   "Address": "3232 S 400 E",
+   "City": "SOUTH SALT LAKE",
+   "City/State/ZIP": "SOUTH SALT LAKE, UT 84115",
+   "Visits": []
+  }
+ ],
+ "closures": [
+  {
+   "Click to See Inspections": "Inspections",
+   "Establishment Name": "PARKGATE APTS - POOL",
+   "Address": "5491 S JACKIE WY",
+   "Date Closed": "8/6/2026",
+   "Date Reopened": ""
+  },
+  {
+   "Click to See Inspections": "Inspections",
+   "Establishment Name": "LOS PANCHITOS #US95AG",
+   "Address": "3232 S 400 E",
+   "Date Closed": "10/7/2026",
+   "Date Reopened": ""
+  }
+ ],
+ "violations": [
+  {
+   "Code": "4.4.101",
+   "Observed Violations": "Food equipment is not being air dried before being nested together.",
+   "Points": "",
+   "Critical": "No",
+   "Occurrences": "1",
+   "COS": "No",
+   "PHR": "Equipment and Utensils-Air-Drying Required",
+   "Key": "2026-07-23-1800-contacts-261-w-data-dr-01-routine-24-3-6"
+  },
+  {
+   "Code": "4.4.64",
+   "Observed Violations": "A cutting board is scored.",
+   "Points": "",
+   "Critical": "No",
+   "Occurrences": "1",
+   "COS": "No",
+   "PHR": "Cutting Surfaces",
+   "Key": "2026-07-23-1800-contacts-261-w-data-dr-01-routine-24-3-6"
+  },
+  {
+   "Code": "4.4.76*",
+   "Observed Violations": "Sanitizer concentration in wiping cloth container(s) is too low.",
+   "Points": "",
+   "Critical": "Yes",
+   "Occurrences": "1",
+   "COS": "No",
+   "PHR": "Manual and Mechanical Warewashing Equipment-Chemical Sanitization, Temperature, pH, Concentration and Hardness*",
+   "Key": "2026-07-23-1800-contacts-261-w-data-dr-01-routine-24-3-6"
+  },
+  {
+   "Code": "4.4.82*",
+   "Observed Violations": "The underside of the shelf above a preparation table is unclean. Surfaces are unclean around the soda dispenser nozzles.",
+   "Points": "",
+   "Critical": "Yes",
+   "Occurrences": "2",
+   "COS": "No",
+   "PHR": "Equipment, Food-Contact Surfaces, Nonfood-Contact Surfaces, and Utensils-Cleaning*",
+   "Key": "2026-07-23-1800-contacts-261-w-data-dr-01-routine-24-3-6"
+  },
+  {
+   "Code": "4.5.30",
+   "Observed Violations": "The three-compartment sink faucet is leaking. An atmospheric vacuum breaker is broken.",
+   "Points": "",
+   "Critical": "No",
+   "Occurrences": "2",
+   "COS": "No",
+   "PHR": "System Maintained in Good Repair Non-critical",
+   "Key": "2026-07-23-1800-contacts-261-w-data-dr-01-routine-24-3-6"
+  },
+  {
+   "Code": "4.6.47",
+   "Observed Violations": "The three-compartment sink faucet is dirty (hard water buildup).",
+   "Points": "",
+   "Critical": "No",
+   "Occurrences": "1",
+   "COS": "No",
+   "PHR": "Cleaning of Plumbing Fixtures",
+   "Key": "2026-07-23-1800-contacts-261-w-data-dr-01-routine-24-3-6"
+  },
+  {
+   "Code": "4.7.19",
+   "Observed Violations": "Employees’ cell phone is stored on food preparation areas.",
+   "Points": "",
+   "Critical": "No",
+   "Occurrences": "1",
+   "COS": "No",
+   "PHR": "Other Personal Care Items-Storage",
+   "Key": "2026-07-23-1800-contacts-261-w-data-dr-01-routine-24-3-6"
+  },
+  {
+   "Code": "4.2.18**",
+   "Observed Violations": "Employees’ personal beverages are not separated from food preparation areas.",
+   "Points": "",
+   "Critical": "Yes",
+   "Occurrences": "1",
+   "COS": "No",
+   "PHR": "Eating, Drinking, or Using Tobacco**",
+   "Key": "2026-12-04-1800-contacts-261-w-data-dr-01-routine-13-2-4"
+  },
+  {
+   "Code": "4.3.37",
+   "Observed Violations": "Food is being stored on the floor. (Walk-in coolers)",
+   "Points": "",
+   "Critical": "No",
+   "Occurrences": "1",
+   "COS": "No",
+   "PHR": "Food Storage.",
+   "Key": "2026-12-04-1800-contacts-261-w-data-dr-01-routine-13-2-4"
+  },
+  {
+   "Code": "4.3.56",
+   "Observed Violations": "Potentially hazardous food is thawing in standing water. (Chorizo)",
+   "Points": "",
+   "Critical": "No",
+   "Occurrences": "1",
+   "COS": "Yes",
+   "PHR": "Thawing",
+   "Key": "2026-12-04-1800-contacts-261-w-data-dr-01-routine-13-2-4"
+  },
+  {
+   "Code": "4.4.101",
+   "Observed Violations": "Food equipment is not being air dried before being nested together.",
+   "Points": "",
+   "Critical": "No",
+   "Occurrences": "1",
+   "COS": "No",
+   "PHR": "Equipment and Utensils-Air-Drying Required",
+   "Key": "2026-12-04-1800-contacts-261-w-data-dr-01-routine-13-2-4"
+  },
+  {
+   "Code": "4.4.82*",
+   "Observed Violations": "Surfaces are unclean around the juice dispenser nozzles.",
+   "Points": "",
+   "Critical": "Yes",
+   "Occurrences": "1",
+   "COS": "No",
+   "PHR": "Equipment, Food-Contact Surfaces, Nonfood-Contact Surfaces, and Utensils-Cleaning*",
+   "Key": "2026-12-04-1800-contacts-261-w-data-dr-01-routine-13-2-4"
+  },
+  {
+   "Code": "4.4.85",
+   "Observed Violations": "Fan covers in both walk-in coolers are dirty.",
+   "Points": "",
+   "Critical": "No",
+   "Occurrences": "1",
+   "COS": "No",
+   "PHR": "Nonfood-Contact Surfaces-Cleaning",
+   "Key": "2026-12-04-1800-contacts-261-w-data-dr-01-routine-13-2-4"
+  },
+  {
+   "Code": "4.1.4 (i)",
+   "Observed Violations": "There is no certified food safety manager employed at the establishment.",
+   "Points": "",
+   "Critical": "Yes",
+   "Occurrences": "1",
+   "COS": "No",
+   "PHR": "Food Safety Manager Certification",
+   "Key": "2026-12-11-23-n-900-w-slc-23-n-900-w-01-routine-7-1-1"
+  },
+  {
+   "Code": "4.6.45",
+   "Observed Violations": "The mop is not hung to air dry.",
+   "Points": "",
+   "Critical": "No",
+   "Occurrences": "1",
+   "COS": "No",
+   "PHR": "Drying Mops",
+   "Key": "2026-12-11-23-n-900-w-slc-23-n-900-w-01-routine-7-1-1"
+  }
+ ]
+}

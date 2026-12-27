@@ -590,14 +590,14 @@ def _pest_fact(data: SiteData, place: Place, citation: PestCitation) -> str:
 
 def _closure_cited(place: Place, run: ClosureRun) -> list[Inspection]:
     """The inspections a closure entry rests on: the one that started it, each reopening, the one that ended it."""
-    first = _found(place, run.episode.start, lambda i: is_red(i.status))
+    first = _found(place, run.episode.start, is_red)
     reopenings = [
         i
         for spell in run.closed
         for i in place.inspections
         if (i.date, i.time, i.status) == (spell.end, spell.end_time, spell.end_status)
     ]
-    last = _found(place, run.episode.end, lambda i: is_pass(i.status) and i.status == run.episode.end_status)
+    last = _found(place, run.episode.end, lambda i: is_pass(i) and i.status == run.episode.end_status)
     return first + reopenings + last
 
 
@@ -697,9 +697,9 @@ def _timeline_item(data: SiteData, inspection: Inspection, index: int) -> str:
     amended = amended_text(inspection)
     amend = f'<div class="amend">{esc(amended)}</div>' if amended else ""
     return (
-        f'<li class="{level(inspection.status)}" id="insp-{index}">'
+        f'<li class="{level(inspection)}" id="insp-{index}">'
         f'<div class="when"><span class="d">{when_text(inspection.date, inspection.time)}</span>'
-        f"{chip(inspection.status)}</div>"
+        f"{chip(inspection)}</div>"
         f'<div class="src">{esc(kind_line(inspection))}{_source(data, inspection)}</div>'
         f"{amend}{_inspection_body(inspection)}</li>"
     )
@@ -787,7 +787,7 @@ def place_page(data: SiteData, place: Place) -> Page:
     body = (
         f"{_place_head(data, place)}\n"
         '<section class="record" aria-label="What the city\'s records show">'
-        f"{strip_axis_html(data.today, weeks)}{strip_html(place, data.today, weeks, data.covered, big=True)}{months_html(data.today, weeks)}{legend_html()}"
+        f"{strip_axis_html(data.today, weeks)}{strip_html(place.inspections, data.today, weeks, data.covered, big=True)}{months_html(data.today, weeks)}{legend_html()}"
         f'<p class="coverage">{esc(coverage_line(place))}</p>{_facts(data, place)}'
         f'<p class="quiet">{esc(NOT_A_CERTIFICATE)}</p></section>\n'
         f"{heading('Inspections', len(place.inspections))}\n"

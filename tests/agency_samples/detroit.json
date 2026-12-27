@@ -1,0 +1,113 @@
+{
+ "inspections": [
+  {
+   "ObjectId": 9885,
+   "inspection_id": 73670,
+   "establishment_id": 3858,
+   "establishment_name": "Pollos Los Gallos",
+   "inspection_date": "2026-02-06",
+   "inspection_type": "Attempt inspection",
+   "is_in_compliance": "True",
+   "geometry": null
+  },
+  {
+   "ObjectId": 11699,
+   "inspection_id": 74247,
+   "establishment_id": 2319,
+   "establishment_name": "Golightly EEC Elementary",
+   "inspection_date": "2026-03-19",
+   "inspection_type": "Routine Inspection",
+   "is_in_compliance": "False",
+   "geometry": null
+  },
+  {
+   "ObjectId": 12149,
+   "inspection_id": 74677,
+   "establishment_id": 1222,
+   "establishment_name": "Edison Elementary School",
+   "inspection_date": "2026-04-14",
+   "inspection_type": "Routine Inspection",
+   "is_in_compliance": "True",
+   "geometry": null
+  }
+ ],
+ "violations": [
+  {
+   "ObjectId": 23410,
+   "inspection_id": 73670,
+   "violation_code": "3-501.17",
+   "violation_description": "(A)  READY-TO-EAT, POTENTIALLY HAZARDOUS FOOD (TIME/TEMPERATURE CONTROL FOR SAFETY FOOD)  prepared and held refrigerated for more than 24 hours in a FOOD ESTABLISHMENT  shall be clearly marked at the time of preparation to indicate the date or day by which the FOOD shall be consumed. (Pf)\r\n(B)  A container of refrigerated, commercially prepared READY-TO-EAT POTENTIALLY HAZARDOUS FOOD (TIME/TEMPERATURE CONTROL FOR SAFETY FOOD)  shall be clearly marked, at the time the original container is opened in a FOOD ESTABLISHMENT, to indicate the date or day by which the FOOD shall be consumed. (Pf)\r\n\r\nA date marking system that does not exceed 7 days, including date of preparation, or opening is to be used. (Pf)\r\n",
+   "violation_type": "Foundation",
+   "problem_description": "Improperly date marked",
+   "geometry": null
+  },
+  {
+   "ObjectId": 23413,
+   "inspection_id": 73670,
+   "violation_code": "6-501.18",
+   "violation_description": "PLUMBING FIXTURES such as HANDWASHING SINKS, toilets, and urinals shall be cleaned as often as necessary to keep them clean. \n",
+   "violation_type": "Core",
+   "problem_description": null,
+   "geometry": null
+  },
+  {
+   "ObjectId": 23419,
+   "inspection_id": 73670,
+   "violation_code": "6-301.11",
+   "violation_description": "Each HANDWASHING SINK or group of 2 adjacent HANDWASHING SINKS shall be provided with a supply of hand cleaning liquid, powder, or bar soap. (Pf)\r\n",
+   "violation_type": "Foundation",
+   "problem_description": "Not provided",
+   "geometry": null
+  },
+  {
+   "ObjectId": 25750,
+   "inspection_id": 74677,
+   "violation_code": "6-501.11",
+   "violation_description": "PHYSICAL FACILITIES shall be maintained in good repair.\n",
+   "violation_type": "Core",
+   "problem_description": null,
+   "geometry": null
+  },
+  {
+   "ObjectId": 27287,
+   "inspection_id": 74247,
+   "violation_code": "5-205.15",
+   "violation_description": "A PLUMBING SYSTEM shall be:\n(A) Repaired according to LAW; (P) and\n(B) Maintained in good repair.\n",
+   "violation_type": "Core",
+   "problem_description": null,
+   "geometry": null
+  }
+ ],
+ "places": [
+  {
+   "ObjectId": 252,
+   "establishment_id": 3858,
+   "address": "7135 DIX AVE",
+   "zip_code": "48209",
+   "geometry": {
+    "x": -83.12220899999998,
+    "y": 42.316334999999995
+   }
+  },
+  {
+   "ObjectId": 7060,
+   "establishment_id": 2319,
+   "address": "630 E Palmer Ave",
+   "zip_code": "48202",
+   "geometry": {
+    "x": -83.059281013,
+    "y": 42.36540178499999
+   }
+  },
+  {
+   "ObjectId": 7797,
+   "establishment_id": 1222,
+   "address": "17045 GRAND RIVER AVE",
+   "zip_code": "48227",
+   "geometry": {
+    "x": -83.21331690099998,
+    "y": 42.39783865199999
+   }
+  }
+ ]
+}

@@ -82,6 +82,30 @@ command = "agy"
 timeout_seconds = 240
 cache = "data/judgements.json"
 
+[agencies]
+# Other agencies' inspections, for local development (docs/agencies.md): `nm-health agencies fetch`, then `load`.
+# Each agency's last download, as it came. Large, never committed.
+raw_dir = "data/agencies"
+# One SQLite database for every agency; rebuilt from raw_dir, never committed.
+db = "data/inspections.db"
+# Open-data servers take a plain script agent; the city's (above) does not.
+user_agent = "inspection-archiver/1.0"
+# Wait between requests to one agency.
+pause_seconds = 0.5
+# Where `nm-health agencies serve` puts the pages on this computer (http://localhost:<port>).
+port = 8795
+# `nm-health agencies quiet` names an agency whose newest inspection was older than this when we asked.
+quiet_days = 30
+# `nm-health agencies update` passes over an agency fetched within this many hours, so a stopped run can start again.
+update_hours = 20
+# How many servers it asks at the same time; each server gets one request at a time.
+update_servers = 8
+# A load that would leave less than this share of an agency's inspections is refused, unless told --anyway.
+least_share = 0.7
+# The Cloudflare R2 bucket that keeps a copy of every download (docs/backups.md). This project's alone, and locked:
+# nothing in it can be changed or deleted.
+bucket = "nm-health-archive"
+
 [news]
 # News write-ups of the city's weekly reports, saved one article at a time from your own browser with the extension in
 # tools/news-capture, then `uv run nm-health news add` (docs/news-links.md). Only for history the county archive lacks:
@@ -96,4 +120,7 @@ hosts = ["www.abqjournal.com", "abqjournal.com"]
 "abqjournal.com" = "Albuquerque Journal"
 
 [secrets]
-# None. The collector reads only public pages.
+# Only `nm-health agencies backup` and `restore` need these (docs/backups.md). Collecting reads public pages.
+r2_account_id = "R2_ACCOUNT_ID  # which Cloudflare account holds the bucket"
+r2_access_key_id = "R2_ACCESS_KEY_ID  # key for the nm-health-archive bucket only"
+r2_secret_access_key = "R2_SECRET_ACCESS_KEY  # the same key's secret"

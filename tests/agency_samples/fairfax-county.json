@@ -1,0 +1,90 @@
+{
+ "inspections": [
+  {
+   "OBJECTID": 280652,
+   "INSPECTIONID": "3769376",
+   "RECORDID": "HFOOD-000010976",
+   "INSPECTIONDATE": 1767702577000,
+   "INSPECTIONRESULT": "Partial Pass",
+   "WEBSITE_LINK": "https://plus.fairfaxcounty.gov/CitizenAccess/urlrouting.ashx?type=1001&ID1=08HS1&ID2=00000&ID3=000K7&agency=FFX&SeqNo=6257389",
+   "ESTABLISHMENT_NAME": "NORTHERN VIRGINIA ACADEMY",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 280726,
+   "INSPECTIONID": "3954516",
+   "RECORDID": "HFOOD-000023291",
+   "INSPECTIONDATE": 1767902688000,
+   "INSPECTIONRESULT": "Failed - Self Closed",
+   "WEBSITE_LINK": "https://plus.fairfaxcounty.gov/CitizenAccess/urlrouting.ashx?type=1001&ID1=13HS1&ID2=00000&ID3=001H4&agency=FFX&SeqNo=6266430",
+   "ESTABLISHMENT_NAME": "LIVE CRAWFISH & SEAFOOD",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 281056,
+   "INSPECTIONID": "3627655",
+   "RECORDID": "HFOOD-000022859",
+   "INSPECTIONDATE": 1769186925000,
+   "INSPECTIONRESULT": "Passed",
+   "WEBSITE_LINK": "https://plus.fairfaxcounty.gov/CitizenAccess/urlrouting.ashx?type=1001&ID1=12HS1&ID2=00000&ID3=001FY&agency=FFX&SeqNo=6300496",
+   "ESTABLISHMENT_NAME": "COSTCO WHOLESALE #1115",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 283340,
+   "INSPECTIONID": "4076401",
+   "RECORDID": "HFOOD-000041626",
+   "INSPECTIONDATE": 1778622142000,
+   "INSPECTIONRESULT": "Failed",
+   "WEBSITE_LINK": "https://plus.fairfaxcounty.gov/CitizenAccess/urlrouting.ashx?type=1001&ID1=20HS1&ID2=00000&ID3=002QL&agency=FFX&SeqNo=6573128",
+   "ESTABLISHMENT_NAME": "EAST WIND RESTAURANT",
+   "geometry": null
+  }
+ ],
+ "places": [
+  {
+   "OBJECTID": 40543,
+   "RECORDID": "HFOOD-000010976",
+   "PERMIT_ADDRESS": "6396 LINCOLNIA RD",
+   "PERMIT_CITY": "ALEXANDRIA",
+   "PERMIT_ZIP": "22312",
+   "geometry": {
+    "x": -77.15157383010943,
+    "y": 38.83187854792862
+   }
+  },
+  {
+   "OBJECTID": 41439,
+   "RECORDID": "HFOOD-000022859",
+   "PERMIT_ADDRESS": "7940 RICHMOND HWY",
+   "PERMIT_CITY": "ALEXANDRIA",
+   "PERMIT_ZIP": "22306",
+   "geometry": {
+    "x": -77.08719306742954,
+    "y": 38.74162232273567
+   }
+  },
+  {
+   "OBJECTID": 41473,
+   "RECORDID": "HFOOD-000023291",
+   "PERMIT_ADDRESS": "6168 ARLINGTON BLVD",
+   "PERMIT_CITY": "FALLS CHURCH",
+   "PERMIT_ZIP": "22044",
+   "geometry": {
+    "x": -77.14661095406048,
+    "y": 38.869864748531775
+   }
+  },
+  {
+   "OBJECTID": 54234,
+   "RECORDID": "HFOOD-000041626",
+   "PERMIT_ADDRESS": "10414 MAIN ST",
+   "PERMIT_CITY": "FAIRFAX",
+   "PERMIT_ZIP": "22030",
+   "geometry": {
+    "x": -77.3058934755572,
+    "y": 38.846293679267916
+   }
+  }
+ ]
+}

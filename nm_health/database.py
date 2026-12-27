@@ -11,9 +11,9 @@ from nm_health.identity import establishment_slug, normalized_address
 from nm_health.ingest.normalizer import normalize_address, normalize_establishment_name
 from nm_health.model import Inspection
 from nm_health.rebuild import Rebuilt, Report
+from nm_health.signals import is_red
 
 HEADLINE_PESTS = ("roaches", "rodents")  # what "pest history" means on the site and in the CLI
-RED_STATUS_WORDS = ("closure", "unsatisfactory")
 SQLITE_SIDE_FILES = ("-wal", "-shm")
 
 REFRESH_ESTABLISHMENTS = """
@@ -105,7 +105,6 @@ def _violation_count(inspection: Inspection) -> int:
 def _insert_inspection(conn: sqlite3.Connection, inspection: Inspection, report_id: int | None) -> None:
     establishment_id = _establishment_id(conn, inspection)
     has_pests = any(_headline_pests(v.tags) for v in inspection.violations)
-    is_red = any(word in inspection.status.lower() for word in RED_STATUS_WORDS)
     row = conn.execute(
         """INSERT INTO inspections (report_id, establishment_id, permit_id, inspection_id_num, inspection_date,
                                     inspection_type, inspection_status, detail_page, has_pest_violation,
@@ -121,7 +120,7 @@ def _insert_inspection(conn: sqlite3.Connection, inspection: Inspection, report_
             inspection.status,
             inspection.page,
             has_pests,
-            is_red or has_pests,
+            is_red(inspection) or has_pests,
             _violation_count(inspection),
         ),
     ).fetchone()

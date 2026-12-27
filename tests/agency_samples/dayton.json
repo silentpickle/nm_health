@@ -1,0 +1,64 @@
+{
+ "report-fd54945347720261020.json": [
+  {
+   "Pdf": "fd54945347720261020.pdf",
+   "Name": "SOSO CUISINE",
+   "Address": "1913 S ALEX RD",
+   "City": "WEST CARROLLTON",
+   "Zip": "45449",
+   "Kind": "Standard Critical Control Point (FSO)",
+   "Findings": [
+    {
+     "Code": "3717-1-04.5(D)",
+     "Text": "Nonfood-contact surfaces of equipment are to be cleaned at a frequency necessary to preclude accumulation of soil residues.",
+     "Note": "Observed buildup in the bottom and on the outside of the reach in coolers. Observed build up on the walls of the walk in cooler. Spoke to PIC about increasing cleaning frequency of coolers to avoid buildup.*",
+     "Serious": false
+    },
+    {
+     "Code": "3717-1-06.4(B)(1)",
+     "Text": "The physical facilities are to be cleaned as often as necessary to keep them clean.",
+     "Note": "Observed buildup and debris on floors under reach in coolers and around dish area. Spoke to PIC increasing cleaning frequency of floors under equipment.*",
+     "Serious": false
+    },
+    {
+     "Code": "3717-1-06.4(K)",
+     "Text": "The presence of insects, rodents, and other pests is to be controlled to minimize their presence on the premises.",
+     "Note": "Observed 2 live pest near dish area and 2 live pest in out of order reach in cooler. Spoke to PIC about having a licensed pest control company treat for pests.*",
+     "Serious": true
+    }
+   ],
+   "Said": []
+  }
+ ],
+ "report-fd42425478120261221.json": [
+  {
+   "Pdf": "fd42425478120261221.pdf",
+   "Name": "SARAH'S PIZZA AND SUBS",
+   "Address": "224 MARKET ST",
+   "City": "BROOKVILLE",
+   "Zip": "45309",
+   "Kind": "Standard",
+   "Findings": [
+    {
+     "Code": "3717-1-03.4(H)(1)",
+     "Text": "Ready-to-eat, time/temperature controlled for safety food is to be discarded by the date mark, discarded if not date marked or discarded when the date mark exceeds the required time/temperature combination.",
+     "Note": "Observed 2 packages of sliced deli meat past the 7 day date mark. PIC will discard. To prevent possible bacterial growth, open packs of deli meats are to be used/discarded within the date mark. Corrected on site.",
+     "Serious": true
+    }
+   ],
+   "Said": []
+  }
+ ],
+ "report-fd19905458020261214.json": [
+  {
+   "Pdf": "fd19905458020261214.pdf",
+   "Name": "COUSIN VINNY'S PIZZA",
+   "Address": "834 WATERTOWER LN",
+   "City": "WEST CARROLLTON",
+   "Zip": "45449",
+   "Kind": "Standard",
+   "Findings": [],
+   "Said": []
+  }
+ ]
+}

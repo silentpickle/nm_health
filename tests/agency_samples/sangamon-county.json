@@ -1,0 +1,81 @@
+{
+ "inspections": [
+  {
+   "Establishment Number Name": [
+    "167-28505",
+    "Antonio's Pizza North"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "2114 North Grand Ave E",
+    "Springfield IL 62702"
+   ],
+   "Inspection Type Establishment Type": [
+    "Spot Check",
+    "Restaurant"
+   ],
+   "Inspection Date": "12/22/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "",
+   "# Non-Compliant Good Retail Practices2": ""
+  },
+  {
+   "Establishment Number Name": [
+    "167-31809",
+    "Butch's"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "1247 N 19th",
+    "Springfield IL 62702"
+   ],
+   "Inspection Type Establishment Type": [
+    "Spot Check",
+    "Tavern"
+   ],
+   "Inspection Date": "12/22/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "",
+   "# Non-Compliant Good Retail Practices2": ""
+  },
+  {
+   "Establishment Number Name": [
+    "167-26770",
+    "Parkway Pub"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "315 N Dirksen Pkwy.",
+    "Springfield IL 62702"
+   ],
+   "Inspection Type Establishment Type": [
+    "Original",
+    "Bar"
+   ],
+   "Inspection Date": "12/18/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "1",
+   "# Non-Compliant Good Retail Practices2": "2"
+  }
+ ],
+ "violations": [
+  {
+   "Violation Code": "16",
+   "Description": "Food-contact surfaces; cleaned and sanitized.",
+   "Comments": "The rubber part of the soda gun holster was observed with dried debris. Discussed with the PIC and the holster was cleaned during the visit. Ensure that surfaces that come in contact with food are cleaned as frequent as necessary to prevent debris accumulation. 4-702.11 Before Use After Cleaning. UTENSILS and FOOD-CONTACT SURFACES of EQUIPMENT shall be SANITIZED before use after cleaning.",
+   "Key": "2026-12-18-167-26770-original-0-1-2",
+   "Link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowViolationTablePage.aspx?ESTABLISHMENT=8395&ESTTST_CTY=sJRNEgWYzzs%3d&VIOLATION_INSPECTION=916461&INSPECTION_NN=916461"
+  },
+  {
+   "Violation Code": "51",
+   "Description": "Plumbing installed; proper backflow devices.",
+   "Comments": "The pipe underneath the handwashing sink inside of the women’s restroom has a significant leak. There is a catch bucket underneath the sink to catch the leaking waste water. Ensure that plumbing is repaired and that the sink is in leak free condition. Will follow-up January 4, 2027 to see that plumbing has been repaired. 5-205.15(A) System Maintained in Good Repair. A plumbing system shall be: (A) Repaired according to LAW.",
+   "Key": "2026-12-18-167-26770-original-0-1-2",
+   "Link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowViolationTablePage.aspx?ESTABLISHMENT=8395&ESTTST_CTY=sJRNEgWYzzs%3d&VIOLATION_INSPECTION=916461&INSPECTION_NN=916461"
+  },
+  {
+   "Violation Code": "55",
+   "Description": "Physical facilities installed, maintained, and cleaned.",
+   "Comments": "The bottom portion of the wall inside of the men’s bathroom is missing, exposing wood, insulation, and other materials behind the surface layer. Discussed with PIC. Ensure that the exposed wall area is enclosed and is repaired so that wall is completely smooth, easily cleanable, and non absorbent. 6-101.11(A)(1) Surface Characteristics. (A) Except as specified in (B) of this section, materials for indoor floor, wall, and ceiling surfaces under conditions of normal use shall be: (1) SMOOTH, durable, and EASILY CLEANABLE for areas where FOOD ESTABLISHMENT operations are conducted.",
+   "Key": "2026-12-18-167-26770-original-0-1-2",
+   "Link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowViolationTablePage.aspx?ESTABLISHMENT=8395&ESTTST_CTY=sJRNEgWYzzs%3d&VIOLATION_INSPECTION=916461&INSPECTION_NN=916461"
+  }
+ ]
+}

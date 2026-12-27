@@ -16,6 +16,13 @@ DEFAULT_FEED_LOOKBACK_DAYS = 2200
 DEFAULT_SPOTCHECK_PLACES = 6
 DEFAULT_LONG_CLOSURE_DAYS = 14
 DEFAULT_JUDGE_TIMEOUT_SECONDS = 240
+DEFAULT_AGENCIES_USER_AGENT = "inspection-archiver/1.0"
+DEFAULT_AGENCIES_PAUSE = 0.5
+DEFAULT_AGENCIES_PORT = 8795
+DEFAULT_AGENCIES_QUIET_DAYS = 30
+DEFAULT_AGENCIES_UPDATE_HOURS = 20
+DEFAULT_AGENCIES_UPDATE_SERVERS = 8
+DEFAULT_AGENCIES_LEAST_SHARE = 0.7
 
 
 class SettingsError(ValueError):
@@ -57,6 +64,20 @@ class Settings:
     judge_command: str = "agy"
     judge_timeout_seconds: int = DEFAULT_JUDGE_TIMEOUT_SECONDS
     judge_cache: Path = ROOT / "data" / "judgements.json"
+    # Other agencies' inspections (nm-health agencies): their saved originals, and the database every agency shares.
+    agencies_raw_dir: Path = ROOT / "data" / "agencies"
+    agencies_db: Path = ROOT / "data" / "inspections.db"
+    agencies_user_agent: str = DEFAULT_AGENCIES_USER_AGENT
+    agencies_pause: float = DEFAULT_AGENCIES_PAUSE
+    agencies_port: int = DEFAULT_AGENCIES_PORT
+    # An agency's newest inspection older than this when we ask means its data has stopped moving.
+    agencies_quiet_days: int = DEFAULT_AGENCIES_QUIET_DAYS
+    # What `nm-health agencies update` passes over, how many servers it asks at once, and the least a load may leave.
+    agencies_update_hours: int = DEFAULT_AGENCIES_UPDATE_HOURS
+    agencies_update_servers: int = DEFAULT_AGENCIES_UPDATE_SERVERS
+    agencies_least_share: float = DEFAULT_AGENCIES_LEAST_SHARE
+    # The R2 bucket that keeps a copy of every download (nm-health agencies backup).
+    agencies_bucket: str = ""
     # News write-ups of the weekly reports (docs/news-links.md): one JSON line per article, and the sites allowed.
     news_links: Path = ROOT / "data" / "news" / "links.jsonl"
     news_hosts: tuple[str, ...] = ()
@@ -112,6 +133,16 @@ def load(path: Path = CONFIG_PATH) -> Settings:
         judge_command=str(data.get("judge", {}).get("command", "agy")),
         judge_timeout_seconds=int(data.get("judge", {}).get("timeout_seconds", DEFAULT_JUDGE_TIMEOUT_SECONDS)),
         judge_cache=base / str(data.get("judge", {}).get("cache", "data/judgements.json")),
+        agencies_raw_dir=base / str(data.get("agencies", {}).get("raw_dir", "data/agencies")),
+        agencies_db=base / str(data.get("agencies", {}).get("db", "data/inspections.db")),
+        agencies_user_agent=str(data.get("agencies", {}).get("user_agent", DEFAULT_AGENCIES_USER_AGENT)),
+        agencies_pause=float(data.get("agencies", {}).get("pause_seconds", DEFAULT_AGENCIES_PAUSE)),
+        agencies_port=int(data.get("agencies", {}).get("port", DEFAULT_AGENCIES_PORT)),
+        agencies_quiet_days=int(data.get("agencies", {}).get("quiet_days", DEFAULT_AGENCIES_QUIET_DAYS)),
+        agencies_update_hours=int(data.get("agencies", {}).get("update_hours", DEFAULT_AGENCIES_UPDATE_HOURS)),
+        agencies_update_servers=int(data.get("agencies", {}).get("update_servers", DEFAULT_AGENCIES_UPDATE_SERVERS)),
+        agencies_least_share=float(data.get("agencies", {}).get("least_share", DEFAULT_AGENCIES_LEAST_SHARE)),
+        agencies_bucket=str(data.get("agencies", {}).get("bucket", "")),
         news_links=base / str(data.get("news", {}).get("links", "data/news/links.jsonl")),
         news_hosts=tuple(str(host).lower() for host in data.get("news", {}).get("hosts", [])),
         news_outlets=tuple((str(k), str(v)) for k, v in data.get("news", {}).get("outlets", {}).items()),

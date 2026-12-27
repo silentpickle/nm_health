@@ -1,0 +1,50 @@
+{
+ "places.json": {
+  "started": "20261224T030000",
+  "since": "2025-12-24",
+  "places": {
+   "8214F345576BEE298625896000589817": {
+    "Place": "8214F345576BEE298625896000589817",
+    "Name": "BETO'S MEXICAN FOOD",
+    "Street": "2220 N. Hwy 89",
+    "City": "Harrisville",
+    "Zip": "84404",
+    "Stamp": "20261224T030000"
+   }
+  }
+ },
+ "inspection-030D5FF788D4345087258DE800703C78.json": [
+  {
+   "Inspection": "030D5FF788D4345087258DE800703C78",
+   "Kind": "Routine",
+   "Date": "2026-04-29",
+   "Place": "8214F345576BEE298625896000589817",
+   "Findings": [
+    {
+     "text": "FOOD shall be protected from cross contamination by (except when combined as ingredients), separating types of raw animal FOODS from each other such as beef, FISH, lamb, pork, and POULTRY during storage, preparation, holding, and display by: (a) Using separate EQUIPMENT for each type, or (b) Arranging each type of FOOD in EQUIPMENT so that cross contamination of one type with another is prevented, and (c) Preparing each type of FOOD at different times or in separate areas.",
+     "code": "3-302.11(A)(2)",
+     "note": "Raw eggs were observed stored on buckets containing lettuce and salsa.",
+     "serious": true
+    },
+    {
+     "text": "EQUIPMENT FOOD-CONTACT SURFACES and UTENSILS shall be clean to sight and touch.",
+     "code": "4-601.11(A)",
+     "note": "Dirty knives, peelers, wire cutter were observed stored on shelves.",
+     "serious": true
+    },
+    {
+     "text": "TIME/TEMPERATURE CONTROL FOR SAFETY FOOD shall be maintained: (1) At 57 C (135 F) or above, except that roasts cooked to a temperature and for a time specified in 3-401.11(B) or reheated as specified in 3-403.11(E) may be held at a temperature of 54 C (130 F) or above.",
+     "code": "3-501.16(A)(1)",
+     "note": "Refried beans were observed outside of warmer at 125 F, hot holding unit for potatoes was turned off and potatoes were at 80 F",
+     "serious": true
+    },
+    {
+     "text": "Eating, Drinking, or Using Tobacco. An EMPLOYEE shall eat, drink, or use any form of tobacco only in designated areas where the contamination of exposed FOOD; clean EQUIPMENT, UTENSILS, and LINENS; unwrapped SINGLE-SERVICE and SINGLE-USE ARTICLES; or other items needing protection can not result.",
+     "code": "2-401.11(A)",
+     "note": "Bowl with spoon that employee was eating from was in food preparation area.",
+     "serious": false
+    }
+   ]
+  }
+ ]
+}

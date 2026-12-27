@@ -5,6 +5,9 @@ Written 2026-11-14 for whoever adds a second city. It keeps what the multi-regio
 section says what was checked against the source on 2026-11-14 and what was not. Treat anything marked
 **(unverified)** as a lead, not a fact.
 
+**Newer:** [expansion-plan.md](expansion-plan.md) (2026-12-21) has the rollout order, and
+[inspection-sources.csv](inspection-sources.csv) lists 236 sources. Where they differ from this page, they are later.
+
 **In short**
 
 - Socrata portals are the easy case: Chicago, NYC, NY State, King County, San Francisco and Austin all publish current
@@ -16,8 +19,8 @@ section says what was checked against the source on 2026-11-14 and what was not.
   project exists to fix for Albuquerque.
 - No Socrata source gives a document per inspection, so a site that links every statement to a document
   (docs/assumptions.md) would have to link to a query or a lookup page instead.
-- MyHealthDepartment (Oregon, Orange County, Virginia, San Francisco's lookup) turns away scripts (HTTP 403 on
-  2026-11-14). Nothing about its API was confirmed.
+- MyHealthDepartment (Oregon, Orange County, Virginia, San Francisco's lookup) tells all bots to stay out in its
+  `robots.txt` (read 2026-12-21). Some requests get through, but we don't use it without permission.
 
 | Jurisdiction | Platform, ID | Newest inspection on 2026-11-14 | History kept | Inspector's words? |
 |---|---|---|---|---|
@@ -41,7 +44,8 @@ section says what was checked against the source on 2026-11-14 and what was not.
   [NMED FAQ](https://www.env.nm.gov/foodprogram/food-faqs/). The county program is confirmed only by a third-party
   directory (AFDO) **(unverified on a county page)**.
 - **NMED has no online inspection lookup.** A 2018 Santa Fe New Mexican report says the state dropped its planned
-  online results, and none was found on 2026-11-14. Records come by IPRA request (docs/ipra.md).
+  online results, and none was found on 2026-11-14 or 2026-12-21. Records come by IPRA request (docs/ipra.md).
+  NMED inspects Rio Rancho; its statuses and what adding it would take are in [status-flows.md](status-flows.md).
 - **The weekly PDF lags about a week.** The report live on 2026-11-14 covers Nov 1–7, 2026 and was created Nov 11,
   so an inspection reaches it 4 to 10 days later.
 - **The city's old open data were flat files, not Socrata.** `https://data.cabq.gov/business/foodinspections/`
@@ -283,11 +287,11 @@ claims; none of these was opened on 2026-11-14.
 | San Diego County | `sdfoodinfo.org` | ArcGIS |
 | Los Angeles County | `ehservices.publichealth.lacounty.gov/ezsearch` | Search form |
 | Maricopa County | `envapp.maricopa.gov/EnvironmentalHealth/FoodInspections` | Custom |
-| Pima County | `healthinspect.pima.gov/Portal/` | EnvisionConnect |
+| Pima County | `healthinspect.pima.gov/Portal/` | Hedgehog |
 | Anchorage | `anchorageonline.envisionconnect.com` | EnvisionConnect |
 | DC | `dc.healthinspections.us` | HealthSpace |
 | Illinois (outside Chicago), Iowa, South Dakota, Vermont | `{state}.safefoodinspection.com` | HealthSpace / SafeFoodInspection |
-| Rhode Island | `ri.healthinspections.us` | HealthSpace |
+| Rhode Island | `ri.healthinspections.us` | Its own feed, five places at a time |
 | North Carolina (Wake, Mecklenburg) | `public.cdpehs.com` | CDPEHS |
 | North Dakota, Arkansas | `PublicInspectionSearch.aspx` forms | ASP.NET form |
 | Wisconsin | `healthspace.com/Clients/WI/State` | HealthSpace |

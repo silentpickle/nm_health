@@ -1,0 +1,89 @@
+{
+ "inspections": [
+  {
+   "Establishment Number Name": [
+    "103-0413",
+    "OSF St. Katharine Medical Center"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "403 E First Street",
+    "Dixon IL 61021"
+   ],
+   "Inspection Type Establishment Type": [
+    ""
+   ],
+   "Inspection Date": "11/30/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "1",
+   "# Non-Compliant Good Retail Practices2": ""
+  },
+  {
+   "Establishment Number Name": [
+    "103-0407",
+    "Mom's"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "1101 N Galena Avenue",
+    "Dixon IL 61021"
+   ],
+   "Inspection Type Establishment Type": [
+    ""
+   ],
+   "Inspection Date": "11/25/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "1",
+   "# Non-Compliant Good Retail Practices2": ""
+  },
+  {
+   "Establishment Number Name": [
+    "103-0444",
+    "D & G Eats & Treats - MOBILE UNIT"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "1741 Industrial Drive",
+    "Commissary",
+    "IL"
+   ],
+   "Inspection Type Establishment Type": [
+    ""
+   ],
+   "Inspection Date": "11/13/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "1",
+   "# Non-Compliant Good Retail Practices2": ""
+  },
+  {
+   "Establishment Number Name": [
+    "103-0234",
+    "Parties on Pope"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "207 Pope Street",
+    "Nelson IL 61021"
+   ],
+   "Inspection Type Establishment Type": [
+    ""
+   ],
+   "Inspection Date": "11/30/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "",
+   "# Non-Compliant Good Retail Practices2": ""
+  }
+ ],
+ "violations": [
+  {
+   "Violation Code": "16",
+   "Description": "Food-contact surfaces; cleaned and sanitized.",
+   "Comments": "4-602.11(E) Equipment Food-Contact Surfaces and Utensils. (E) Except when dry cleaning methods are used as specified under § 4-603.11, surfaces of utensils and equipment contacting food that is not time/temperature control for safety food shall be cleaned: (1) At any time when contamination may have occurred; (2) At least every 24 hours for iced tea dispensers and consumer self service utensils such as tongs, scoops, or ladles; (3) Before restocking consumer self-service equipment and utensils such as condiment dispensers and display containers; and (4) In equipment such as ice bins and beverage dispensing nozzles and enclosed components of equipment such as ice makers, cooking oil storage tanks and distribution lines, beverage and syrup dispensing lines or tubes, coffee bean grinders, and water vending equipment: (a) At a frequency specified by the manufacturer, or (b) Absent manufacturer specifications, at a frequency necessary to preclude accumulation of soil or mold. Residue buildup inside soda fountain Ice chute in dining area. PIC cleaned during inspection.",
+   "Key": "2026-11-30-103-0413-0-1-0",
+   "Link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowViolationTablePage.aspx?ESTABLISHMENT=98137&ESTTST_CTY=773duOBtqQU%3d&VIOLATION_INSPECTION=830092&INSPECTION_NN=830092"
+  },
+  {
+   "Violation Code": "22",
+   "Description": "Proper cold holding temperatures.",
+   "Comments": "3-501.16(A)(2) Time/Temperature Control for Safety Food, Hot and Cold Holding. (A) Except during preparation, cooking, or cooling, or when time is used as the public health control as specified under §3-501.19, and except as specified under (B) and in (C) of this section, time/temperature control for safety food shall be maintained:(2) At 41°F or less. Cake Cooler 46 degrees at the time of inspection. Possibly due to door being left ajar for a short time. PIC removed all items during inspection and will closely monitor temperature through tomorrow to ensure it keeps temperature before storing any items inside.",
+   "Key": "2026-11-25-103-0407-0-1-0",
+   "Link": "https://public.cdpehs.com/ILENVPBL/ESTABLISHMENT/ShowViolationTablePage.aspx?ESTABLISHMENT=97080&ESTTST_CTY=773duOBtqQU%3d&VIOLATION_INSPECTION=829860&INSPECTION_NN=829860"
+  }
+ ]
+}

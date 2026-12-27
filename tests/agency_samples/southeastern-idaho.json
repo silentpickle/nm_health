@@ -1,0 +1,25 @@
+{
+ "places.json": {
+  "started": "20261224T030000",
+  "since": "2025-12-24",
+  "places": {
+   "B1BE24A664CC5D4E86257C1C004EE8A0": {
+    "Place": "B1BE24A664CC5D4E86257C1C004EE8A0",
+    "Name": "THE COLLEGE MARKET",
+    "Street": "604 S. 8TH ST",
+    "City": "POCATELLO",
+    "Zip": "83201",
+    "Stamp": "20261224T030000"
+   }
+  }
+ },
+ "inspection-B7E640647EE9420D86258ED6005A7011.json": [
+  {
+   "Inspection": "B7E640647EE9420D86258ED6005A7011",
+   "Kind": "Routine",
+   "Date": "2026-12-23",
+   "Place": "B1BE24A664CC5D4E86257C1C004EE8A0",
+   "Findings": []
+  }
+ ]
+}

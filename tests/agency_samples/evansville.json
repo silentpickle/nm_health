@@ -1,0 +1,66 @@
+{
+ "report-2026-12-week-all.json": [
+  {
+   "Kind": "inspections",
+   "From": "2026-11-29",
+   "To": "2026-12-05",
+   "Name": "APE Aquaponics",
+   "Address": "111 SE Third St",
+   "Date": "2026-12-04",
+   "Violations": "0",
+   "Url": "https://vanderburghhealth.org/wp-content/uploads/2026/12/Media-report-Nov.-29-Dec.-5-2026-all.pdf"
+  },
+  {
+   "Kind": "inspections",
+   "From": "2026-11-29",
+   "To": "2026-12-05",
+   "Name": "Covert Una Pizza",
+   "Address": "2950 Covert Ave",
+   "Date": "2026-12-03",
+   "Violations": "1",
+   "Url": "https://vanderburghhealth.org/wp-content/uploads/2026/12/Media-report-Nov.-29-Dec.-5-2026-all.pdf"
+  },
+  {
+   "Kind": "inspections",
+   "From": "2026-11-29",
+   "To": "2026-12-05",
+   "Name": "Firefly",
+   "Address": "12252 N HWY 41",
+   "Date": "2026-11-30",
+   "Violations": "2",
+   "Url": "https://vanderburghhealth.org/wp-content/uploads/2026/12/Media-report-Nov.-29-Dec.-5-2026-all.pdf"
+  }
+ ],
+ "report-2026-12-week-vio.json": [
+  {
+   "Kind": "violations",
+   "From": "2026-11-29",
+   "To": "2026-12-05",
+   "Name": "Covert Una Pizza",
+   "Address": "2950 Covert Ave",
+   "Type": "Pf",
+   "Observation": "Observed establishment does not have an in date certified food handler.",
+   "Url": "https://vanderburghhealth.org/wp-content/uploads/2026/12/Media-report-Nov.-29-Dec.-5-2026-vio.pdf"
+  },
+  {
+   "Kind": "violations",
+   "From": "2026-11-29",
+   "To": "2026-12-05",
+   "Name": "Firefly",
+   "Address": "12252 N HWY 41",
+   "Type": "Pf",
+   "Observation": "Observed establishment does not have a certified food handler.",
+   "Url": "https://vanderburghhealth.org/wp-content/uploads/2026/12/Media-report-Nov.-29-Dec.-5-2026-vio.pdf"
+  },
+  {
+   "Kind": "violations",
+   "From": "2026-11-29",
+   "To": "2026-12-05",
+   "Name": "Firefly",
+   "Address": "12252 N HWY 41",
+   "Type": "C",
+   "Observation": "Observed rodent activity under drink station in establishment",
+   "Url": "https://vanderburghhealth.org/wp-content/uploads/2026/12/Media-report-Nov.-29-Dec.-5-2026-vio.pdf"
+  }
+ ]
+}

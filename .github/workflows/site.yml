@@ -1,6 +1,8 @@
 # Rebuild the static site from every archived PDF and publish it to GitHub Pages.
 # Runs on pushes to main, by hand, and from collect.yml after it archives a new report (pushes made by a workflow's
-# own token don't start other workflows, so collect.yml calls this one directly).
+# own token don't start other workflows, so collect.yml calls this one directly, with data_only).
+# New code goes live only after ci.yml passes; new data goes live at once, built with the last code that passed
+# (docs/DESIGN.md#only-code-that-passed-goes-live).
 # A report (or one place in it) the build can't read is left off and the site still deploys; the `unreadable` job then
 # fails the run, naming it, so collect.yml's alert opens an issue (docs/DESIGN.md#one-bad-report-never-stops-the-site).
 name: site
@@ -9,15 +11,36 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_call:
+    inputs:
+      data_only:
+        description: Only data changed, so build with the last code that passed
+        type: boolean
+        default: false
 permissions:
   contents: read
+  deployments: read
   pages: write
   id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  checks:
+    if: ${{ !inputs.data_only }}
+    uses: ./.github/workflows/ci.yml
+  passed:
+    # Records this commit as code that passed (scripts/passed_code.sh reads it): naming an environment makes GitHub
+    # save a deployment with the commit.
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: passed-code
+    steps:
+      - run: echo "$GITHUB_SHA passed"
   build:
+    needs: checks
+    if: ${{ !cancelled() && (inputs.data_only || needs.checks.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -26,6 +49,17 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main # collect.yml's new commit, not the commit that started the run
+          fetch-depth: 0 # the code to build with can be an older commit
+      - name: Use code that passed, with main's newest data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATA_ONLY: ${{ inputs.data_only }}
+        run: |
+          code="$GITHUB_SHA"
+          if [ "$DATA_ONLY" = true ]; then code="$(scripts/passed_code.sh)"; fi
+          git checkout --quiet "${code:-origin/main}"
+          git checkout --quiet origin/main -- data
+          echo "Code: $(git rev-parse --short HEAD). Data: $(git rev-parse --short origin/main)."
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen --no-dev
       - run: uv run --no-dev nm-health site
@@ -41,6 +75,7 @@ jobs:
           path: site
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }} # the default skips this when `checks` was skipped
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -50,7 +85,7 @@ jobs:
         uses: actions/deploy-pages@v4
   unreadable:
     needs: [build, deploy]
-    if: needs.build.outputs.unreadable != ''
+    if: ${{ !cancelled() && needs.deploy.result == 'success' && needs.build.outputs.unreadable != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

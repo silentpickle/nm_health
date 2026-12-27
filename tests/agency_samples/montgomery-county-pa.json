@@ -1,0 +1,29 @@
+{
+ "places-00000.json": [
+  {
+   "id": "MQ==",
+   "name": "TEST CAFE",
+   "mapAddress": "1 MAIN ST \r\nAMBLER, PA 19002 ",
+   "columns": {
+    "0": "1 MAIN ST \r\nAMBLER, PA 19002 ",
+    "1": "Last Inspection Date: 12-09-2026"
+   }
+  }
+ ],
+ "inspections-MQ==-2026-12-09.json": [
+  {
+   "inspectionId": 1,
+   "facilityId": "MQ==",
+   "printablePath": "../_templates/629/inspection/_report_full.cfm?inspectionID=1&parentTableName=tblInspection&dsn=DHD_629&domainid=629&public=1",
+   "columns": {
+    "0": "Inspection Date: 12-09-2026"
+   },
+   "violations": {
+    "0": [
+     "47 - food & non-food contact surfaces cleanable, properly designed, constructed & used",
+     "Comments: Cutting board has deep grooves."
+    ]
+   }
+  }
+ ]
+}

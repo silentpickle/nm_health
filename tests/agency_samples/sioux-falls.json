@@ -1,0 +1,111 @@
+{
+ "restaurants": [
+  {
+   "OBJECTID": 171266,
+   "SITE_INV": "5166-1",
+   "SITE_NAME": "COCO'S MEXICAN FOOD (MOBILE)",
+   "SITE_TYPE_DESC": "Food Facility",
+   "FULL_ADDRESS": "731 N MONTGOMERY CRT",
+   "INSP_DATE1": 1786147200000,
+   "INSP_DATE2": 1781308800000,
+   "SCORE1": 91.0,
+   "SCORE2": 76.0,
+   "CONTROL1": 26000903.0,
+   "CONTROL2": 26000792.0,
+   "geometry": null
+  },
+  {
+   "OBJECTID": 171828,
+   "SITE_INV": "5178-1",
+   "SITE_NAME": "ROSCOE'S KITCHEN (MOBILE-TRAILER)",
+   "SITE_TYPE_DESC": "Food Facility",
+   "FULL_ADDRESS": "2633 S RICHIE DR",
+   "INSP_DATE1": 1786579200000,
+   "INSP_DATE2": 1775692800000,
+   "SCORE1": 100.0,
+   "SCORE2": 98.0,
+   "CONTROL1": 10007033.0,
+   "CONTROL2": 10006854.0,
+   "geometry": {
+    "x": -96.84749862688386,
+    "y": 43.5199108299419
+   }
+  }
+ ],
+ "groceries": [],
+ "restaurant-violations": [
+  {
+   "OBJECTID": 1354686,
+   "CONTROL": 26000792.0,
+   "CRITICAL": "Y",
+   "VIOLATION": "EMPLOYEE HYGIENE",
+   "DESCRIPTION": "Handwashing was not acomplished prior to begining food prep after being outside of the truck.",
+   "TXT_VCODE": "3",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 1354687,
+   "CONTROL": 26000792.0,
+   "CRITICAL": "Y",
+   "VIOLATION": "CROSS CONTAMINATION",
+   "DESCRIPTION": "Raw meat noted being stored above food not to be further cooked.  Raw pork being stored in the cooler amongst ready to eat food items such as lettuce.",
+   "TXT_VCODE": "8",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 1354688,
+   "CONTROL": 26000792.0,
+   "CRITICAL": "Y",
+   "VIOLATION": "COLD AND HOT STORAGE EQUIPMENT",
+   "DESCRIPTION": "Coolers in the facility being used for cold holding temp of 41 degrees F was not functioning adequately.  Due to the non-powered nature of the cooler and it's use of ice for cooling it is not able to maintain or recover back to 41 degrees or lower.",
+   "TXT_VCODE": "12",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 1354689,
+   "CONTROL": 26000792.0,
+   "CRITICAL": "Y",
+   "VIOLATION": "COOLING OF POTENTIALLY HAZARDOUS FOOD",
+   "DESCRIPTION": "Pork fresh dairy and cut vegetables noted not being adequately cooled to prevent the growth of harmful bacteria.  Observed temperatures ranging from 40F - 63F due to the non-powered nature of the cooler being used.  Pork was cooked immediately due to being out of proper cold holding temperatures.",
+   "TXT_VCODE": "16",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 1354690,
+   "CONTROL": 26000792.0,
+   "CRITICAL": "N",
+   "VIOLATION": "TEMPERATURE MEASURING DEVICES",
+   "DESCRIPTION": "Coolers noted with no thermometer.",
+   "TXT_VCODE": "26",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 1354691,
+   "CONTROL": 26000792.0,
+   "CRITICAL": "N",
+   "VIOLATION": "PLUMBING SYSTEM",
+   "DESCRIPTION": "Faucet noted to be connected to hot and cold water lines incorrectly.  Hot water on the cold handle and cold water on the hot handle.  WIth the faucet handle incorrectly connected and the hot water temperature above 120F the risk for scalding is very high.",
+   "TXT_VCODE": "35",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 1354692,
+   "CONTROL": 26000792.0,
+   "CRITICAL": "Y",
+   "VIOLATION": "HANDWASHING LAVATORIES AND SUPPLIES",
+   "DESCRIPTION": "Hand washing lavatory in kitchen noted blocked with a shelf and equipment.",
+   "TXT_VCODE": "37",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 1355210,
+   "CONTROL": 10006854.0,
+   "CRITICAL": "N",
+   "VIOLATION": "DISHWASHING FACILITIES",
+   "DESCRIPTION": null,
+   "TXT_VCODE": "27",
+   "geometry": null
+  }
+ ],
+ "grocery-violations": []
+}

@@ -1,0 +1,95 @@
+{
+ "places-2026-12-23.json": [
+  {
+   "Place": "LICFDD-2024-00207",
+   "Target": "ctl00$MainContent$LICFDD-2024-00207",
+   "Name": "Antlers Tavern",
+   "Address": "2202 W Broadway Madison, WI 53713",
+   "Street": "2202 W Broadway",
+   "City": "Madison",
+   "Zip": "53713",
+   "Type": "Establisment Type not defined"
+  },
+  {
+   "Place": "LICFDD-2023-00772",
+   "Target": "ctl00$MainContent$LICFDD-2023-00772",
+   "Name": "A8 China",
+   "Address": "608 University AVE Madison, WI 53715",
+   "Street": "608 University AVE",
+   "City": "Madison",
+   "Zip": "53715",
+   "Type": "Primarily Restaurant"
+  }
+ ],
+ "inspection-3809893.json": [
+  {
+   "Inspection": "3809893",
+   "Target": "ctl00$MainContent$3809893",
+   "Place": "LICFDD-2023-00772",
+   "Kind": "Re-Inspection",
+   "Date": "2026-08-25",
+   "Result": "No Reinspection Required",
+   "Findings": [
+    {
+     "Code": "WFC 4-501.11",
+     "Text": "GOOD REPAIR - EQUIPMENT - Not Corrected",
+     "Note": "Chest freezer in basement has a broken, warped lid.",
+     "Serious": false
+    }
+   ]
+  }
+ ],
+ "inspection-3835174.json": [
+  {
+   "Inspection": "3835174",
+   "Target": "ctl00$MainContent$3835174",
+   "Place": "LICFDD-2024-00207",
+   "Kind": "Routine Inspection",
+   "Date": "2026-09-08",
+   "Result": "Reinspection Required",
+   "Findings": [
+    {
+     "Code": "WFC 5-402.11",
+     "Text": "AIR GAP - DRAIN",
+     "Note": "The bar ice machine and large ice machine in rear room do not have proper air gaps between the drain and the sewage system.",
+     "Serious": false
+    },
+    {
+     "Code": "WFC 5-202.14",
+     "Text": "BACKFLOW PREVENTOR",
+     "Note": "Backflow preventer is missing on mop sink.",
+     "Serious": false
+    },
+    {
+     "Code": "WFC 4-602.11",
+     "Text": "CLEAN - FREQUENCY/CONTAMINATION",
+     "Note": "Pizza oven trays used with TCS food not cleaned at least every 4 hours or after being used. Action taken: Discussed importance of wash, rinse, sanitize cycle with operator. Operator made aware that all equipment and utensils in contact with TCS foods need to be be washed, rinsed, and sanitized at least once every 4 hours or when done with use.",
+     "Serious": true
+    },
+    {
+     "Code": "WFC 4-501.11, WFC 4-204.117",
+     "Text": "GOOD REPAIR - EQUIPMENT",
+     "Note": "Beer walk in cooler ambient air tempeture indicating 63F. No TCS food products are stored in this cooler. Low temp dish machine in bar is in disrepair. Unit does not have automatic sanitizing dispenser. Dish machine observed at 0ppm chlorine, and will not drain properly. Action taken: Operator to use 3 compartment sink to wash, rinse, and sanitize dishware until unit can be replaced or unit must be removed if only utilizing 3 compartment sink for ware washing. Repeat violation.",
+     "Serious": false
+    },
+    {
+     "Code": "WFC 6-501.11",
+     "Text": "PHYSICAL FACILITY - GOOD REPAIR",
+     "Note": "Several ceiling tiles in the back room are missing or in disrepair.",
+     "Serious": false
+    }
+   ]
+  }
+ ],
+ "inspection-3834340.json": [
+  {
+   "Inspection": "3834340",
+   "Target": "ctl00$MainContent$3834340",
+   "Place": "LICFDD-2024-00207",
+   "Kind": "Re-Inspection",
+   "Date": "2026-09-18",
+   "Result": "No Reinspection Required",
+   "Findings": []
+  }
+ ]
+}

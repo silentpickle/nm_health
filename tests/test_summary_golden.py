@@ -2,9 +2,10 @@
 """Pin the summary-table records of every archived report (characterization test).
 
 The summary table says which place and permit each inspection belongs to; this pins that reading for every report
-we hold, so a change to how place headers are found shows up as a diff here.
+with a snapshot, so a change to how place headers are found shows up as a diff here. The daily collector adds reports
+without one: that is new data, not a failure (docs/DESIGN.md#only-code-that-passed-goes-live).
 
-Regenerate only for a deliberate behaviour change, in that change's own commit:
+Snapshot new reports, or regenerate for a deliberate behaviour change (in that change's own commit):
     UPDATE_GOLDEN=1 uv run pytest tests/test_summary_golden.py
 """
 
@@ -19,7 +20,9 @@ from nm_health.ingest.parser import InspectionReportParser
 
 ARCHIVE = Path(__file__).resolve().parent.parent / "data" / "archive"
 GOLDEN = Path(__file__).resolve().parent / "golden" / "summary_records"
-REPORTS = sorted(path.name for path in ARCHIVE.glob("*.pdf"))
+PINNED = sorted(path.with_suffix(".pdf").name for path in GOLDEN.glob("*.json"))
+ON_FILE = sorted(path.name for path in ARCHIVE.glob("*.pdf"))
+REPORTS = ON_FILE if os.environ.get("UPDATE_GOLDEN") else PINNED
 SUMMARY_PAGE_LIMIT = 8  # parse() takes a page with the column headers as a summary page only below this index
 
 

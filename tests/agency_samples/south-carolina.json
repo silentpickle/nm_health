@@ -1,0 +1,74 @@
+{
+ "inspections": [
+  {
+   "OBJECTID": 35672126,
+   "PERMIT_ID": "50-204-03009",
+   "FACILITY": "jon n jesses snac shac",
+   "ADDRESS": "2715 Pond Branch Rd",
+   "CITY": "Leesville",
+   "ZIPCODE": "29070",
+   "POSTED_GRADE": "A  ",
+   "INSP_DATE": 1768574481000,
+   "AuditResultGlobalID": "000011d9-29aa-487f-8aa1-972560385a33",
+   "AuditTypeName": "COMPL",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 35672674,
+   "PERMIT_ID": "10-206-12276",
+   "FACILITY": "EL MOLINO DELI",
+   "ADDRESS": "1610 SAM RITTENBERG BLVD. #301",
+   "CITY": "CHARLESTON",
+   "ZIPCODE": "29407",
+   "POSTED_GRADE": "C  ",
+   "INSP_DATE": 1769080739000,
+   "AuditResultGlobalID": "00c76214-99c0-42b6-99e3-58bc78d06f5e",
+   "AuditTypeName": "Routine",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 35685597,
+   "PERMIT_ID": "36-206-01428",
+   "FACILITY": "MI CASA GRANDE",
+   "ADDRESS": "2041 WILSON RD",
+   "CITY": "NEWBERRY",
+   "ZIPCODE": "29108",
+   "POSTED_GRADE": "S  ",
+   "INSP_DATE": 1776425826000,
+   "AuditResultGlobalID": "26a5a74d-4ce4-4335-93e8-e940562f9c5f",
+   "AuditTypeName": "COMPL",
+   "geometry": null
+  },
+  {
+   "OBJECTID": 35712280,
+   "PERMIT_ID": "10-206-14520",
+   "FACILITY": "VIVI/TEA SEVEN INC",
+   "ADDRESS": "357 KING ST",
+   "CITY": "CHARLESTON",
+   "ZIPCODE": "29401",
+   "POSTED_GRADE": "B  ",
+   "INSP_DATE": 1791459799000,
+   "AuditResultGlobalID": "000b8ad4-73dc-48d1-8672-ddef3e2b3cae",
+   "AuditTypeName": "Follow Up",
+   "geometry": null
+  }
+ ],
+ "places": [
+  {
+   "OBJECTID": 6681507,
+   "PERMIT_ID": "10-206-12276",
+   "geometry": {
+    "x": -80.01036295172828,
+    "y": 32.80855409837041
+   }
+  },
+  {
+   "OBJECTID": 6686015,
+   "PERMIT_ID": "36-206-01428",
+   "geometry": {
+    "x": -81.60770832419544,
+    "y": 34.29505750385527
+   }
+  }
+ ]
+}

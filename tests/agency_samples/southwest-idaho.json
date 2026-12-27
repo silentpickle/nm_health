@@ -1,0 +1,153 @@
+{
+ "places.json": {
+  "result": [
+   {
+    "id": "06c15920-cdeb-4f87-abea-215788941b75",
+    "faxNumber": null,
+    "hazardScore": null,
+    "hazardRating": "INFO_REDACTED",
+    "hazardRatingColor": "FF90EE90",
+    "hazardRatingModelElementId": null,
+    "totalInfractions": 0,
+    "facilityType": "Mobile Full Service",
+    "lastInspectionDate": "2026-07-04T09:46:38.3174729-06:00",
+    "facilityName": "Andy Shaved Ice & Ice Cream",
+    "mailingAddress": null,
+    "riskRating": null,
+    "riskRatingColor": "FFFFFF00",
+    "community": null,
+    "website": null,
+    "siteAddress": "204 Boise St, Middleton ID 83644",
+    "facilityNumber": null,
+    "tags": null,
+    "emailAddress": null,
+    "operationsType": null,
+    "numberOfInspections": null,
+    "phoneNumber": null,
+    "closure": null,
+    "primaryOperator": null,
+    "capacity": null,
+    "latitude": 43.7025193,
+    "longitude": -116.6210446,
+    "outstandingCriticalInfractions": null,
+    "primaryOwner": null,
+    "outstandingNonCriticalInfractions": null,
+    "programAreaId": "00000000-0000-0000-0000-000000000000",
+    "siteNumber": null,
+    "parcelNumber": null
+   },
+   {
+    "id": "09401ed1-f87c-42e4-8bdc-5fd8836a828b",
+    "faxNumber": null,
+    "hazardScore": null,
+    "hazardRating": "INFO_REDACTED",
+    "hazardRatingColor": "FF90EE90",
+    "hazardRatingModelElementId": null,
+    "totalInfractions": 0,
+    "facilityType": "Restaurant - Full Service",
+    "lastInspectionDate": "2026-09-18T11:02:59.7988873-06:00",
+    "facilityName": "America's Rafting Company",
+    "mailingAddress": null,
+    "riskRating": null,
+    "riskRatingColor": "FFFFFF00",
+    "community": null,
+    "website": null,
+    "siteAddress": "85 Superior, Cambrige ID 83610",
+    "facilityNumber": null,
+    "tags": null,
+    "emailAddress": null,
+    "operationsType": null,
+    "numberOfInspections": null,
+    "phoneNumber": null,
+    "closure": null,
+    "primaryOperator": null,
+    "capacity": null,
+    "latitude": 44.570688,
+    "longitude": -116.67808,
+    "outstandingCriticalInfractions": null,
+    "primaryOwner": null,
+    "outstandingNonCriticalInfractions": null,
+    "programAreaId": "00000000-0000-0000-0000-000000000000",
+    "siteNumber": null,
+    "parcelNumber": null
+   }
+  ]
+ },
+ "inspections-06c15920-cdeb-4f87-abea-215788941b75-2026-07-04t09-46-38-3174729-06-00.json": [
+  {
+   "id": "c37afef9-2709-4761-8085-8e75c9768298",
+   "programAreaId": "f1dad0aa-20ce-47ee-b5da-7b4333b0282c",
+   "facilityName": null,
+   "closingComments": null,
+   "hasInfractions": null,
+   "inspectionDate": "2026-07-04T09:46:38.3174729-06:00",
+   "openingComments": null,
+   "inspectionType": "Standard Frequency Inspection",
+   "inspectionReason": " Routine",
+   "inspector": null,
+   "criticalInfractionCount": 1,
+   "inspectionNumber": "047651",
+   "nonCriticalInfractionCount": 0,
+   "hazardScore": null,
+   "hazardRating": "INFO_REDACTED",
+   "hazardRatingModelElementId": null,
+   "actionsTaken": null,
+   "actionsTakenList": null,
+   "showInspectionDisclaimer": false,
+   "inspectionDisclaimer": null,
+   "groupingOption": null,
+   "documentId": null
+  }
+ ],
+ "results-c37afef9-2709-4761-8085-8e75c9768298.json": [
+  {
+   "id": "43dcad33-9f6e-4f9b-88e1-1a4fab4cd272",
+   "description": "Toxic substances properly identified, stored, and used; held for retail sale, properly Stored",
+   "result": "Corrected During Inspection",
+   "isCritical": true,
+   "writtenComment": null,
+   "responseComment": null,
+   "category": {
+    "id": "dbc73f0a-1797-4068-81fd-3bd41add2ce8",
+    "description": "Food/Color Additives and Toxic Substances (3-302)"
+   },
+   "cannedComments": [
+    {
+     "id": "ccea3b6f-08c9-4fcc-a825-14a825e05b8a",
+     "description": "7-102.11 Working containers used for storing  POISONOUS  OR  TOXIC  MATERIALS  such as cleaners and SANITIZERS  taken from bulk  supplies shall be clearly and individually identified with the common name of the material.  ",
+     "severity": "Priority Foundation",
+     "locationComment": null,
+     "observationComment": null,
+     "responseComment": null,
+     "readings": null
+    }
+   ]
+  }
+ ],
+ "inspections-09401ed1-f87c-42e4-8bdc-5fd8836a828b-2026-09-18t11-02-59-7988873-06-00.json": [
+  {
+   "id": "e8f97351-8b53-4cae-b1e6-dae0f4d06335",
+   "programAreaId": "f1dad0aa-20ce-47ee-b5da-7b4333b0282c",
+   "facilityName": null,
+   "closingComments": null,
+   "hasInfractions": null,
+   "inspectionDate": "2026-09-18T11:02:59.7988873-06:00",
+   "openingComments": null,
+   "inspectionType": "Standard Frequency Inspection",
+   "inspectionReason": " Routine",
+   "inspector": null,
+   "criticalInfractionCount": 0,
+   "inspectionNumber": "048504",
+   "nonCriticalInfractionCount": 0,
+   "hazardScore": null,
+   "hazardRating": "INFO_REDACTED",
+   "hazardRatingModelElementId": null,
+   "actionsTaken": null,
+   "actionsTakenList": null,
+   "showInspectionDisclaimer": false,
+   "inspectionDisclaimer": null,
+   "groupingOption": null,
+   "documentId": null
+  }
+ ]
+}

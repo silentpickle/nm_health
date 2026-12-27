@@ -1,0 +1,58 @@
+{
+ "inspections": [
+  {
+   "Establishment Number Name": [
+    "1631286",
+    "ALEXANDERS BAR & GRILL"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "1201 E MAIN ST",
+    "BELLEVILLE IL 62220"
+   ],
+   "Inspection Type Establishment Type": [
+    "Routine",
+    "Tavern W/Food"
+   ],
+   "Inspection Date": "12/22/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "",
+   "# Non-Compliant Good Retail Practices2": ""
+  },
+  {
+   "Establishment Number Name": [
+    "163-0298",
+    "FANATICS SPORTS BAR & GRILL"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "9735 W MAIN ST",
+    "BELLEVILLE IL 62223"
+   ],
+   "Inspection Type Establishment Type": [
+    "Routine",
+    "Tavern W/Food"
+   ],
+   "Inspection Date": "12/22/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "2",
+   "# Non-Compliant Good Retail Practices2": "2"
+  },
+  {
+   "Establishment Number Name": [
+    "163-2346",
+    "HANGOVER SOCIAL"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "8201 W MAIN ST",
+    "BELLEVILLE IL 62223"
+   ],
+   "Inspection Type Establishment Type": [
+    "Routine",
+    "Restaurant"
+   ],
+   "Inspection Date": "12/22/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "",
+   "# Non-Compliant Good Retail Practices2": ""
+  }
+ ]
+}

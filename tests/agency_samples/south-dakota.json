@@ -1,0 +1,42 @@
+{
+ "inspections": [
+  {
+   "Name": "CALVARY LUTHERAN CHURCH",
+   "Address": "5311 Sheridan Lake RD  Rapid City, SD 57702",
+   "Place": "294363",
+   "Inspection": "74223",
+   "Most Recent Inspection": "12/16/2026",
+   "Inspection Type": "Routine",
+   "Score": "100",
+   "Jurisdiction": "SD Department of Health"
+  },
+  {
+   "Name": "MUDSLINGERS DRIVE-THRU COFFEE",
+   "Address": "4015 W 8th ST  Yankton, SD 57078",
+   "Place": "302398",
+   "Inspection": "74222",
+   "Most Recent Inspection": "12/16/2026",
+   "Inspection Type": "Routine",
+   "Score": "100",
+   "Jurisdiction": "SD Department of Health"
+  },
+  {
+   "Name": "TANDOOR BOCADO",
+   "Address": "514 SAINT JOSEPH ST  Rapid City, SD 57701",
+   "Place": "303858",
+   "Inspection": "74245",
+   "Most Recent Inspection": "12/16/2026",
+   "Inspection Type": "Routine",
+   "Score": "99",
+   "Jurisdiction": "SD Department of Health"
+  }
+ ],
+ "violations": [
+  {
+   "Code": "44:02:07:72",
+   "Rule": "Toilet facilities.",
+   "Comments": "Both Toilet rooms were not provided with a self closing door.",
+   "Key": "2026-12-16-74245"
+  }
+ ]
+}

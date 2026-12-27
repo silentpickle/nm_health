@@ -1,0 +1,58 @@
+{
+ "inspections": [
+  {
+   "Establishment Number Name": [
+    "143-4620",
+    "Beitin Market"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "3524 W Willow Knolls Rd",
+    "Peoria IL 61614"
+   ],
+   "Inspection Type Establishment Type": [
+    "Routine",
+    "RETAIL"
+   ],
+   "Inspection Date": "12/1/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "1",
+   "# Non-Compliant Good Retail Practices2": ""
+  },
+  {
+   "Establishment Number Name": [
+    "143-2193",
+    "Casey s General Store #2242 - Big Hollow"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "6203 N. Big Hollow Rd.",
+    "Peoria IL 61615-2566"
+   ],
+   "Inspection Type Establishment Type": [
+    "Complaint Investigation (non-FBI)",
+    "RETAIL"
+   ],
+   "Inspection Date": "12/1/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "",
+   "# Non-Compliant Good Retail Practices2": ""
+  },
+  {
+   "Establishment Number Name": [
+    "143-4686",
+    "Christ Orchard"
+   ],
+   "Establishment Address City / State / ZIP": [
+    "4317 N Texas Rd",
+    "Elmwood IL 61529"
+   ],
+   "Inspection Type Establishment Type": [
+    "Routine",
+    "RESTAURANT - SEASONAL"
+   ],
+   "Inspection Date": "12/1/2026",
+   "# Repeat Violations": "",
+   "# Risk Factor Interventions2": "",
+   "# Non-Compliant Good Retail Practices2": ""
+  }
+ ]
+}

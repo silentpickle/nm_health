@@ -1,0 +1,54 @@
+{
+ "county-01.json": [
+  {
+   "Name": "MAPCO #5155",
+   "Address": "41425 ALABAMA HWY 75 & 227",
+   "City": "GERALDINE",
+   "Zip": "35974",
+   "Score": "87",
+   "Inspected": "10/16/2026"
+  },
+  {
+   "Name": "TIENDA TIKAL RESTAURANT",
+   "Address": "1703 Gault Ave NE",
+   "City": "FORT PAYNE",
+   "Zip": "35967",
+   "Score": "63",
+   "Inspected": "7/22/2026"
+  },
+  {
+   "Name": "Sweetland Ice Cream Shop",
+   "Address": "124 S. Eufaula Ave",
+   "City": "Eufaula",
+   "Zip": "36027",
+   "Score": "82",
+   "Inspected": "11/17/2026"
+  }
+ ],
+ "closings-2026-12-24.json": [
+  {
+   "Name": "Mapco #5155",
+   "Address": "41425 Alabama Hwy 75 & 227",
+   "City": "Geraldine",
+   "Zip": "35974",
+   "Date": "12/18/2026",
+   "Purpose": "Purpose: Sewage backup into the kitchen and outside"
+  },
+  {
+   "Name": "Hawaii 777 (mobile food unit)",
+   "Address": "211 Taylor Road SE",
+   "City": "Madison",
+   "Zip": "35763",
+   "Date": "12/18/2026",
+   "Purpose": "Purpose: Complete lack of hot water"
+  },
+  {
+   "Name": "Pizza Hut #043093",
+   "Address": "1875 McFarland Boulevard N, Ste 150",
+   "City": "Tuscaloosa",
+   "Zip": "35406",
+   "Date": "",
+   "Purpose": "Purpose: Sewage backup into the parking lot"
+  }
+ ]
+}

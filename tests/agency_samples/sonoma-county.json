@@ -1,0 +1,182 @@
+{
+ "report-PR0028256-2026-09-18-2026-09-15-1.json": [
+  {
+   "Key": "PR0028256-2026-09-18-2026-09-15-1",
+   "Permit": "PR0028256",
+   "Listed": {
+    "Name": "BIRD, THE",
+    "Address": "4776 SONOMA HWY"
+   },
+   "Date": "2026-09-15",
+   "Result": "RED - Closed",
+   "Name": "Bird, The",
+   "Address": "4776 Sonoma Hwy",
+   "City": "Santa Rosa",
+   "Zip": "95409",
+   "Findings": [
+    {
+     "Code": "6",
+     "Text": "Adequate handwashing facilities supplied and accessible",
+     "Note": "Soap not dispensing at handwashing sink in kitchen. Repair/replace as needed for consistent dispensing.",
+     "Serious": true
+    },
+    {
+     "Code": "13",
+     "Text": "Food free from contamination and adulteration",
+     "Note": "Observed rodent droppings in contact with dry pasta. Discard. Inspect all packaging to ensure food is free from contamination due to rodent droppings, urine, and/or gnaw marks.",
+     "Serious": true
+    },
+    {
+     "Code": "23",
+     "Text": "No rodents, insects, birds, or animals inside the facility",
+     "Note": "Observed a live rodent on a glue trap in storage room with soda syrups, and a loose live rodent in storage room on lowest floor of facility. Two dead rodents were observed on/in traps in storage room with soda syrups. An additional dead rodent was observed on glue trap under prep table adjacent to steam table. Observed rodent droppings and urine stains in the following locations: -Storage closet adjacent to range: on containers, in open food, on equipment, on clean linens, on floor -Kitchen: on stored cutting board, on pan holding seasonings, on cart, on butcher block prep table, on shelf with spices, on counter under stand mixer, on plates wrapped in plastic, on floor -Lower levels: on floor in storage room, and on floor in-wall storage closet adjacent to stage Rodent droppings were also observed on back deck, between fence and metal wall, and on mancala board. Deep clean to remove all droppings, urine stains, and rodents. Sanitize any affected areas. Discard any packaging with gnaw marks or other evidence of contamination. Ensure employees wear proper PPE when cleaning.",
+     "Serious": true
+    },
+    {
+     "Code": "23",
+     "Text": "No rodents, insects, birds, or animals inside the facility",
+     "Note": "Observed approximately 10 small flies emerging from floor sink at bar. Clean, flush, and treat floor sinks as frequently as needed to halt life cycle and prevent further harborage of flies.",
+     "Serious": false
+    },
+    {
+     "Code": "44a",
+     "Text": "Premises kept free of debris and unnecessary equipment",
+     "Note": "Observed multiple pieces of unused equipment near dumpsters. Remove any unnecessary equipment to prevent harborage of vermin.",
+     "Serious": false
+    },
+    {
+     "Code": "44e",
+     "Text": "Facility is equipped to prevent vermin entrance/harborage",
+     "Note": "1. Observed heavy accumulation of grease and food debris on/around outdoor used oil containers. One container observed with open lid. Clean and properly store used oil as to prevent attracting vermin. 2. Observed ivy growing on outside wall of facility, and trees hanging over roof. Trim back vegetation as needed to prevent roof access. 3. Observed figs on ground outside under fig tree. Remove any fruit that drops and trim vegetation as needed to prevent attracting vermin.",
+     "Serious": false
+    }
+   ]
+  }
+ ],
+ "report-PR0030179-2026-02-16-2026-02-11-1.json": [
+  {
+   "Key": "PR0030179-2026-02-16-2026-02-11-1",
+   "Permit": "PR0030179",
+   "Listed": {
+    "Name": "BLACK BEAR DINER",
+    "Address": "201 W NAPA ST STE 34"
+   },
+   "Date": "2026-02-11",
+   "Result": "GREEN - Pass",
+   "Name": "Black Bear Diner",
+   "Address": "201 W Napa St Ste 34",
+   "City": "Sonoma",
+   "Zip": "95476",
+   "Findings": [
+    {
+     "Code": "35",
+     "Text": "Equipment and utensils approved and in good repair",
+     "Note": "Observed prep fridge at the cookline under the hood that was not being used to store any food. Ensure that equipment is fully operative and in good repair. If replacing the unit, ensure that it is properly installed and certified by NSF or equivalent. Repeat violation.",
+     "Serious": false
+    },
+    {
+     "Code": "45",
+     "Text": "Floors, walls, and ceilings are maintained and kept clean",
+     "Note": "Observed food and dust debris accumulating by the boxed soda area. Ensure that non-food contact surfaces are clean to sight and touch.",
+     "Serious": false
+    }
+   ]
+  }
+ ],
+ "report-PR0032754-2026-10-19-2026-10-14-1.json": [
+  {
+   "Key": "PR0032754-2026-10-19-2026-10-14-1",
+   "Permit": "PR0032754",
+   "Listed": {
+    "Name": "BOULEVARD FRUITS M F F",
+    "Address": "1096 PETALUMA BLVD N"
+   },
+   "Date": "2026-10-14",
+   "Result": "No overall result given",
+   "Name": "Boulevard Fruits M F F",
+   "Address": "",
+   "City": "",
+   "Zip": "",
+   "Findings": [
+    {
+     "Code": "6",
+     "Text": "Adequate handwashing facilities supplied and accessible",
+     "Note": "Ensure soap and paper towels are provided in dispensers.",
+     "Serious": false
+    },
+    {
+     "Code": "29",
+     "Text": "Warewashing facilities: installed, maintained, used; test strips",
+     "Note": "Provide test strips for the sanitizer.",
+     "Serious": false
+    },
+    {
+     "Code": "30",
+     "Text": "Thermometers provided and accurate",
+     "Note": "Provide thermometers inside each refrigerator and a probe thermometer to measure the internal temperature of PHF.",
+     "Serious": false
+    },
+    {
+     "Code": "40",
+     "Text": "Potable water and wastewater tanks installed/adequate, shut-off valves/cap(s) and tank overflow line(s) installed and in good repair",
+     "Note": "Add a valve and cap to the wastewater drain line on the MFF.",
+     "Serious": false
+    },
+    {
+     "Code": "43",
+     "Text": "Proper, unobstructed height and width of occupied areas 2 3",
+     "Note": "The unobstructed horizontal aisle space is 27.5 inches instead of the minimum of 30inches as required. The unobstructed ceiling height was 74.5 inches. Reinspection required.",
+     "Serious": false
+    },
+    {
+     "Code": "50",
+     "Text": "Compliance with safety requirements/first-aid kit/fire extinguisher/2nd exit/latches",
+     "Note": "The emergency exit measured 31 inches by 32 inches instead of 24 inches by 36 inches as required. You may either modify the existing emergency exit to meet this size requirement or you could potentially change out one of the windows to be an emergency exit. Reinspection required.",
+     "Serious": false
+    }
+   ]
+  }
+ ],
+ "report-PR0028033-2026-11-23-2026-11-18-1.json": [
+  {
+   "Key": "PR0028033-2026-11-23-2026-11-18-1",
+   "Permit": "PR0028033",
+   "Listed": {
+    "Name": "ANNAS SEAFOOD INC DBA ANNAS SEAFOOD",
+    "Address": "901 LAKEVILLE ST"
+   },
+   "Date": "2026-11-18",
+   "Result": "Placard not applicable at this time",
+   "Name": "Annas Seafood Inc dba Annas Seafood",
+   "Address": "901 Lakeville St",
+   "City": "Petaluma",
+   "Zip": "94952",
+   "Findings": [
+    {
+     "Code": "1a",
+     "Text": "Acceptable demonstration of food safety knowledge",
+     "Note": "Management does not have adequate training in HACCP for handling of raw fish.",
+     "Serious": false
+    },
+    {
+     "Code": "18",
+     "Text": "Compliance with HACCP plan or variance conditions [\"COS\"]",
+     "Note": "The food facility is performing special processes without an approved HACCP plan or is not following the approved HACCP plan. Facility found to vacuum package and cold hold raw fish without an approved HACCP plan from CDPH. Operator voluntarily discarded all raw ROP fish held under embargo by CDPH. Operator must discontinue all ROP until given approval by CDPH and/or EH. Corrected on site.",
+     "Serious": true
+    },
+    {
+     "Code": "35",
+     "Text": "Equipment and utensils approved and in good repair",
+     "Note": "Observed 3 rice cookers, household toaster oven, Vacuum sealer in main cutting area. Facility does not have approval to use these appliances under current permit.",
+     "Serious": false
+    },
+    {
+     "Code": "50",
+     "Text": "Other",
+     "Note": "Facility has sushi making equipment stored on site. Sushi production does not fall under moderate permit category. Submit plans to EH for the elevated change in food preparation.",
+     "Serious": false
+    }
+   ]
+  }
+ ]
+}

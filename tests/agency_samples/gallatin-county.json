@@ -1,0 +1,32 @@
+{
+ "places.json": {
+  "started": "20261224T030000",
+  "since": "2025-12-24",
+  "places": {
+   "FBD16CEA0E30FC0686258C5A007B4984": {
+    "Place": "FBD16CEA0E30FC0686258C5A007B4984",
+    "Name": "VIP Barber & Whiskey Lounge",
+    "Street": "11 W Main StUnit 103",
+    "City": "Belgrade",
+    "Zip": "59714",
+    "Stamp": "20261224T030000"
+   }
+  }
+ },
+ "inspection-EAB5EB862D3621DA86258E1B006A9EE3.json": [
+  {
+   "Inspection": "EAB5EB862D3621DA86258E1B006A9EE3",
+   "Kind": "Routine",
+   "Date": "2026-06-19",
+   "Place": "FBD16CEA0E30FC0686258C5A007B4984",
+   "Findings": [
+    {
+     "text": "Medicines improperly labeled or stored.",
+     "code": "7-207.11",
+     "note": "Observed medications for sale above food items for sale in the small retail space. Informed the person in charge that medications should not be stored above food items. Provide verification that the shelf has been rearranged to the email in this report within 3-days.",
+     "serious": true
+    }
+   ]
+  }
+ ]
+}

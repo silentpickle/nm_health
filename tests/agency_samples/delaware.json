@@ -1,0 +1,17 @@
+{
+ "violations": [
+  {
+   "restname": "3 Countries Pizzeria 2",
+   "restaddress": "3 South Orange Street",
+   "restcity": "Wilmington",
+   "restzip": "19801",
+   "insp_date": "2026-10-05T00:00:00.000",
+   "insp_type": "Routine",
+   "geocoded_column": {
+    "latitude": "39.73742",
+    "longitude": "-75.55492",
+    "human_address": "{\"address\": \"3 South Orange Street\", \"city\": \"Wilmington\", \"state\": \"DE\", \"zip\": \"19801\"}"
+   }
+  }
+ ]
+}
