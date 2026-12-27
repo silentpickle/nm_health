@@ -1,7 +1,7 @@
-# Picking up the downloads
+# Picking up the download
 
-The downloads were started again on 2026-12-26 at 2:09 pm.
-Delete this page, and `scripts/resume_downloads.sh`, once all of these are loaded.
+Philadelphia is the only one left. It was started again on 2026-12-26 at 2:16 pm.
+Delete this page, and `scripts/resume_downloads.sh`, once it is loaded.
 
 ## Start again
 
@@ -9,15 +9,14 @@ Delete this page, and `scripts/resume_downloads.sh`, once all of these are loade
 scripts/resume_downloads.sh
 ```
 
-It goes on where each download stopped, one request at a time per server, and keeps logs in
+It goes on where the download stopped, one request at a time per server, and keeps logs in
 `data/agencies/.work/logs/`. It can be stopped and started again at any time. It won't start by itself after a restart.
 
 | Server | Agencies, in this order | Saved by then |
 |---|---|---|
-| healthinspections.us | Philadelphia | 6,693 files |
-| Phoenix | Maricopa County | 35,450 files |
+| healthinspections.us | Philadelphia | 9,918 files (6:40 pm) |
 
-## When one finishes
+## When it finishes
 
 Load it, look for words it says it left out, compare with the source, back it up
 ([backups.md](backups.md)), and update [plan.md](plan.md), [attack-plan.md](attack-plan.md) and
@@ -25,8 +24,9 @@ Load it, look for words it says it left out, compare with the source, back it up
 
 - **Philadelphia:** the notes about closing were read on 2026-12-26 for the 6,700 files saved by then: only notes, no
   result to show. Look at what came after, and at cart names that are only a person's.
-- **Phoenix:** on 2026-12-26, 14 places (7 suspended) matched the county's pages. Compare a few of the newest, and count the reports that describe none of the violations they
-  count (`-silent-` in the file name; 2 so far).
+- **Phoenix** is loaded. 28 places compared with the county's pages matched. Of 40 more, one lacked an inspection posted
+  after we looked (each permit is asked once a month). 2 reports describe none of the violations they count, and the
+  county couldn't show 5; the next download asks for those again.
 - **San Bernardino** is loaded. 146 of 18,815 inspections show their result but not their violations, and 76 say the county
   posted a blank report. The next download reads or drops about 80 of the 146: their forms are known now.
 - **Brazos** is loaded. 16 of 2,035 reports show "couldn't be read": the county's own form lacks items its score counts. 65

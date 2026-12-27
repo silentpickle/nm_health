@@ -12,7 +12,7 @@ sources found are in [inspection-sources.csv](inspection-sources.csv).
 - **Iowa looks readable but needs a check first.**
 - **10 need a yes or a records request:** Alaska, Georgia, Hawaii, Kansas, Louisiana, Maine, New Hampshire, Oregon,
   Tennessee and West Virginia.
-- **Seven kinds of reader do most of the work.** Still downloading: Phoenix and Philadelphia.
+- **Seven kinds of reader do most of the work.** Still downloading: Philadelphia.
 
 ## Words used here
 
@@ -59,7 +59,7 @@ county was downloaded. Tacoma is on the same server as Boise. Whether to go on w
 | **Alaska** | [Whole state except Anchorage](https://dec.alaska.gov/eh/fss/inspections/) | Ask | Blocks scripts. Ask for a regular file. |
 |  | [Anchorage](https://www.muni.org/Departments/health/Admin/environment/FSS/Pages/default.aspx) | Ask | Its bot rules set conditions. Ask separately from the state. |
 | **Arizona** | [Tucson (Pima County)](https://healthinspect.pima.gov/Portal/) | Loaded | B. Ratings from Excellent to Fail, with inspector comments. Closures aren't shown. |
-|  | [Phoenix (Maricopa County)](https://envapp.maricopa.gov/EnvironmentalHealth/FoodInspections) | Reader written, downloading | H. Search by zip finds about 26,000 food permits; each has a plain page. Leave alone the map layer (any use accepts its terms) and the weekly report (a CAPTCHA). |
+|  | [Phoenix (Maricopa County)](https://envapp.maricopa.gov/EnvironmentalHealth/FoodInspections) | Loaded | H. 61,713 inspections, 102 of them suspensions. Search by zip finds about 26,000 food permits; each has a plain page. Leave alone the map layer (any use accepts its terms) and the weekly report (a CAPTCHA). |
 |  | [Pinal County](https://www.pinal.gov/885/Food-Safety-Program) | Ask | Blocks scripts |
 | **Arkansas** | [Whole state](https://foodserviceprod.adh.arkansas.gov/Web/inspection/publicinspectionsearch.aspx) | Loaded | D. 34,934 inspections in 12 months. What was found, with no overall result. |
 | **California** | Los Angeles, San Francisco, Santa Clara, Sacramento, Alameda and Marin counties | Loaded | A |

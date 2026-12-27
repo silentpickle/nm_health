@@ -3,14 +3,14 @@
 Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-26.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 89 agencies in 39 states and Washington, DC, are loaded on David's Mac: 857,782 inspections of
-537,240 places in the last 12 months. Only Albuquerque is on the public site.
+**Where we are:** 90 agencies in 39 states and Washington, DC, are loaded on David's Mac: 919,495 inspections of
+562,466 places in the last 12 months. Only Albuquerque is on the public site.
 
-**Downloads are running** again since 2026-12-26, 2:09 pm. If they stop: [resume.md](resume.md).
+**One download is still running:** Philadelphia. If it stops: [resume.md](resume.md).
 
 | Part | What it does | Steps | Now |
 |---|---|---|---|
-| **1. Collect** | Get each place's inspections into one database | 1 to 10 | All but steps 4, 6 and 8 are done. Steps 4 and 6 are downloading |
+| **1. Collect** | Get each place's inspections into one database | 1 to 10 | All but steps 4 and 8 are done. Step 4 is downloading |
 | **2. Publish** | Turn that database into the public site | 11 to 17 | Step 13 is done. The rest needs David's choices |
 | **3. Ask** | Get permission where a site keeps bots out | Alongside | Letters written, nothing sent. Needs David's yes |
 
@@ -25,7 +25,7 @@ One reader often serves many places, so each step is one kind of website. "Peopl
 | 3 | Pennsylvania, Arkansas, North Dakota, South Dakota, Vermont, Wyoming | 6.8M | **Done** 2026-12-23 |
 | 4 | Philadelphia, DC, Tulsa, Camden, Montgomery County PA, Fargo | 4.6M | **Downloading,** one after another. Only Philadelphia is left. Loaded: DC, Montgomery County, Tulsa, Camden and Fargo. Bucks County PA is out: nothing on its site since March 2026 |
 | 5 | Alabama | 2.1M | **Done** 2026-12-23 |
-| 6 | Phoenix | 4.7M | **Downloading**, about a day and a half |
+| 6 | Phoenix | 4.7M | **Done** 2026-12-26 |
 | 7 | Kansas City, Clay County MO, Ogden, Montana, eastern Idaho | 1.1M | **Done** 2026-12-25 |
 | 8 | Iowa | 1.3M | Waiting for David: do its terms allow this? |
 | 9 | Monmouth County NJ, Farmington Valley CT, Dayton, Youngstown and Greene County OH, Madison, Evansville | 2.3M | **Done** 2026-12-25. Nebraska and Porter County IN moved to the asks: their terms forbid it |
