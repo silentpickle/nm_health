@@ -110,6 +110,21 @@ def test_nameless_place_says_so(conn: sqlite3.Connection) -> None:
     assert column(conn, "SELECT name FROM places") == ["Name not given"]
 
 
+def test_email_is_not_a_name(conn: sqlite3.Connection) -> None:
+    """Some lists give an email where the name belongs: neither the name nor the address people see may hold it."""
+    places = [
+        visit("a", "2026-01-01", place_id="1", name="JO@CAFE.COM"),
+        visit("b", "2026-01-01", place_id="2", name="Jo's Cart 505-555-0100", address="1 Main St jo@cafe.com"),
+    ]
+    store.load(conn, agency(), places, FETCHED)
+    kept = [tuple(row) for row in conn.execute("SELECT name, slug, address FROM places ORDER BY id")]
+    assert kept == [
+        ("Name not given", "name-not-given-1", "1 Main St"),
+        ("Jo's Cart [phone removed]", "jo-s-cart-phone-removed-2", "1 Main St [email removed]"),
+    ]
+    assert "cafe.com" not in " ".join(str(search) for search in column(conn, "SELECT search FROM places"))
+
+
 def test_slug_names_place_once() -> None:
     """The name is added only when the agency's id doesn't already hold it."""
     assert store.slug_of(agency(), visit("a", "2026-01-01")) == "blue-cafe-7"

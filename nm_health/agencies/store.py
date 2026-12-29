@@ -14,7 +14,7 @@ from nm_health.agencies.collect import slugged
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.agencies.subjects import subject_of
 from nm_health.statuses import State, meaning, unlisted
-from nm_health.viewmodel import redact
+from nm_health.viewmodel import REDACTED_EMAIL, redact
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS agencies (
@@ -47,6 +47,7 @@ CREATE TABLE IF NOT EXISTS subjects (
 """
 TABLES = ("subjects", "findings", "inspections", "places", "agencies")
 RED_STATES = (State.CLOSED, State.FAILING)
+NAMELESS = "Name not given"
 
 
 class LoadError(Exception):
@@ -122,12 +123,18 @@ def _insert(conn: sqlite3.Connection, table: str, rows: list[tuple[object, ...]]
     conn.executemany(f"INSERT INTO {table} VALUES ({marks})", rows)  # noqa: S608 - table is one of TABLES
 
 
+def _public(visit: Visit) -> Visit:
+    """The visit without anyone's email or phone in its name or address; some lists give only an email as the name."""
+    name = redact(visit.name)
+    return replace(visit, name=NAMELESS if name in ("", REDACTED_EMAIL) else name, address=redact(visit.address))
+
+
 def _checked(agency: Agency, visits: Iterable[Visit]) -> tuple[list[Visit], dict[str, int]]:
     """Each different visit whose result the status table lists, and how many each other word left out."""
     found = list(dict.fromkeys(visits))  # some datasets repeat whole rows
     unknown = set(unlisted(agency.statuses, (v.result for v in found)))
     left_out = Counter(v.result for v in found if v.result in unknown)
-    kept = [replace(v, name=v.name or "Name not given") for v in found if v.result not in unknown]
+    kept = [_public(v) for v in found if v.result not in unknown]
     if not kept:
         msg = f"{agency.id}: no inspections to load"
         raise LoadError(msg)
