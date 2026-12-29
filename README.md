@@ -87,4 +87,7 @@ uv run nm-health agencies fetch austin   # other agencies, local only (docs/agen
 | `scripts/checks.sh` | The gate: ruff (all rules), mypy, complexity, shellcheck, ESLint/tsc/Prettier, pytest. Pre-commit and CI run it. |
 | `scripts/compare_pages.sh` | Lists the site pages this code changes, compared with `origin/main` or the commit you name. |
 
+Five open questions from the first full code review, with examples and how to recheck them:
+[docs/review-rechecks-2026-11-21.md](docs/review-rechecks-2026-11-21.md).
+
 Not affiliated with the City of Albuquerque.
