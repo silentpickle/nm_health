@@ -143,6 +143,7 @@ AGENCY = Agency(
     id="monmouth-county",
     name="Monmouth County Office of Public Health",
     area="Monmouth County, New Jersey; towns with their own health department aren't included",
+    state="NJ",
     page_url=SEARCH_URL,
     statuses=STATUSES,
     fetch=fetch,

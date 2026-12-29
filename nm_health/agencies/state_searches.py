@@ -259,13 +259,16 @@ def _key(row: Row) -> str:
     return f"{us_day(row, ON)}-{number}"
 
 
-def _agency(slug: str, area: str, name: str, search: Search, caution: str) -> Agency:
+def _agency(slug: str, covers: tuple[str, str], name: str, search: Search, caution: str) -> Agency:
+    area, state = covers
     return Agency(
         id=slug,
         name=name,
         area=area,
+        state=state,
         page_url=search.url,
         statuses=search.statuses,
+        undefined=(IN, OUT) if search.statuses is WYOMING else (),
         fetch=search.fetch,
         read=search.read,
         caution=caution,
@@ -282,14 +285,14 @@ WYOMING = status_table({IN: GOOD, OUT: Meaning(State.FIXES_OWED, Doors.UNKNOWN),
 AGENCIES = (
     _agency(
         "arkansas",
-        "Arkansas",
+        ("Arkansas", "AR"),
         "Arkansas Department of Health",
         Search(f"https://foodserviceprod.adh.arkansas.gov/Web/{SEARCH}", UNGRADED),
         f"The state publishes what each inspection found, with no overall result. {NO_CLOSURES}",
     ),
     _agency(
         "north-dakota",
-        "North Dakota, except places inspected by some cities and counties",
+        ("North Dakota, except places inspected by some cities and counties", "ND"),
         "North Dakota Health and Human Services",
         Search(f"https://fims.doh.nd.gov/Web/{SEARCH}", UNGRADED, other_rules=LODGING_RULES),
         "The state publishes what each inspection found, with no overall result, and promises only the two newest "
@@ -297,7 +300,7 @@ AGENCIES = (
     ),
     _agency(
         "pennsylvania",
-        "Pennsylvania, except places inspected by some cities and counties",
+        ("Pennsylvania, except places inspected by some cities and counties", "PA"),
         "Pennsylvania Department of Agriculture",
         Search(f"https://www.pafoodsafety.pa.gov/Web/{SEARCH}", PENNSYLVANIA),
         "A place in compliance may still have had violations, if the serious ones were corrected during the inspection. "
@@ -305,7 +308,7 @@ AGENCIES = (
     ),
     _agency(
         "south-dakota",
-        "South Dakota, except Sioux Falls",
+        ("South Dakota, except Sioux Falls", "SD"),
         "South Dakota Department of Health",
         Search(f"https://sddoh.safefoodinspection.com/{SEARCH}", UNGRADED, {"ddlClassification": "Food"}),
         "Scores start at 100 and lose points for violations. The state sets no passing score; below 80 it may inspect "
@@ -313,7 +316,7 @@ AGENCIES = (
     ),
     _agency(
         "vermont",
-        "Vermont",
+        ("Vermont", "VT"),
         "Vermont Department of Health",
         Search(f"https://vtdoh.safefoodinspection.com/{SEARCH}", SCORED, passing=PASSING),
         f"To pass, a place needs {PASSING} or more and every critical violation corrected; only the score is shown here. "
@@ -321,7 +324,7 @@ AGENCIES = (
     ),
     _agency(
         "wyoming",
-        "Wyoming, except places inspected by some cities and counties",
+        ("Wyoming, except places inspected by some cities and counties", "WY"),
         "Wyoming Department of Agriculture",
         Search(f"https://wda.safefoodinspection.com/{SEARCH}", WYOMING, other_rules=POOL_RULES),
         "The state doesn't say what puts a place out of compliance, and lists no follow-up visits, so a problem fixed "

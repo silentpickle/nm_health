@@ -59,6 +59,7 @@ AGENCY = Agency(
     id="south-carolina",
     name="South Carolina Department of Agriculture",
     area="South Carolina",
+    state="SC",
     page_url="https://agriculture.sc.gov/permits-and-inspections/retail-food-safety/understanding-restaurant-inspections/",
     statuses=STATUSES,
     fetch=fetch,

@@ -20,6 +20,7 @@ DEFAULT_AGENCIES_USER_AGENT = "inspection-archiver/1.0"
 DEFAULT_AGENCIES_PAUSE = 0.5
 DEFAULT_AGENCIES_PORT = 8795
 DEFAULT_AGENCIES_QUIET_DAYS = 30
+DEFAULT_AGENCIES_CLOSURE_FRESH_DAYS = 14
 DEFAULT_AGENCIES_UPDATE_HOURS = 20
 DEFAULT_AGENCIES_UPDATE_SERVERS = 8
 DEFAULT_AGENCIES_LEAST_SHARE = 0.7
@@ -72,6 +73,11 @@ class Settings:
     agencies_port: int = DEFAULT_AGENCIES_PORT
     # An agency's newest inspection older than this when we ask means its data has stopped moving.
     agencies_quiet_days: int = DEFAULT_AGENCIES_QUIET_DAYS
+    # A closure with nothing after it is greyed in lists once it is older than this.
+    agencies_closure_fresh_days: int = DEFAULT_AGENCIES_CLOSURE_FRESH_DAYS
+    # The 200 biggest metros and every source found: what the pages say of cities we don't have.
+    agencies_metros: Path = ROOT / "docs" / "coverage-200-metros.csv"
+    agencies_sources: Path = ROOT / "docs" / "inspection-sources.csv"
     # What `nm-health agencies update` passes over, how many servers it asks at once, and the least a load may leave.
     agencies_update_hours: int = DEFAULT_AGENCIES_UPDATE_HOURS
     agencies_update_servers: int = DEFAULT_AGENCIES_UPDATE_SERVERS
@@ -139,6 +145,11 @@ def load(path: Path = CONFIG_PATH) -> Settings:
         agencies_pause=float(data.get("agencies", {}).get("pause_seconds", DEFAULT_AGENCIES_PAUSE)),
         agencies_port=int(data.get("agencies", {}).get("port", DEFAULT_AGENCIES_PORT)),
         agencies_quiet_days=int(data.get("agencies", {}).get("quiet_days", DEFAULT_AGENCIES_QUIET_DAYS)),
+        agencies_closure_fresh_days=int(
+            data.get("agencies", {}).get("closure_fresh_days", DEFAULT_AGENCIES_CLOSURE_FRESH_DAYS)
+        ),
+        agencies_metros=base / str(data.get("agencies", {}).get("metros", "docs/coverage-200-metros.csv")),
+        agencies_sources=base / str(data.get("agencies", {}).get("sources", "docs/inspection-sources.csv")),
         agencies_update_hours=int(data.get("agencies", {}).get("update_hours", DEFAULT_AGENCIES_UPDATE_HOURS)),
         agencies_update_servers=int(data.get("agencies", {}).get("update_servers", DEFAULT_AGENCIES_UPDATE_SERVERS)),
         agencies_least_share=float(data.get("agencies", {}).get("least_share", DEFAULT_AGENCIES_LEAST_SHARE)),

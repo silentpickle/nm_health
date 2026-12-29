@@ -152,6 +152,7 @@ AGENCY = Agency(
     id="salt-lake-county",
     name="Salt Lake County Health Department",
     area="Salt Lake County, Utah",
+    state="UT",
     page_url="https://www.saltlakecounty.gov/health/inspection/",
     statuses=STATUSES,
     fetch=fetch,

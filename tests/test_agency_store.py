@@ -166,5 +166,7 @@ def test_places_counted_once_per_subject(conn: sqlite3.Connection) -> None:
     store.load(conn, agency("one"), visits, FETCHED)
     store.load(conn, agency("two"), [visit("a", "2026-01-01", place_id="8", findings=(HANDS,))], FETCHED)
     assert [tuple(row) for row in queries.subject_counts(conn, "one")] == [("Handwashing", 1)]
-    assert [row["id"] for row in queries.find_places(conn, "", "one", 0, "Handwashing")] == ["7"]
-    assert len(queries.find_places(conn, "", "one", 0)) == len(("7", "8"))
+    assert [row["id"] for row in queries.find_places(conn, queries.Wanted(agency="one", subject="Handwashing"), 0)] == [
+        "7"
+    ]
+    assert len(queries.find_places(conn, queries.Wanted(agency="one"), 0)) == len(("7", "8"))

@@ -77,6 +77,7 @@ AGENCY = Agency(
     id="marin-county",
     name="Marin County Environmental Health Services",
     area="Marin County, California",
+    state="CA",
     page_url="https://data.marincounty.gov/d/73zb-z5me",
     statuses=STATUSES,
     fetch=fetch,

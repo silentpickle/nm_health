@@ -62,6 +62,7 @@ AGENCY = Agency(
     id="minneapolis",
     name="Minneapolis Health Department",
     area="Minneapolis, Minnesota",
+    state="MN",
     page_url="https://opendata.minneapolismn.gov/",
     statuses=STATUSES,
     fetch=fetch,

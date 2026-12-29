@@ -57,6 +57,7 @@ AGENCY = Agency(
     id="anne-arundel-county",
     name="Anne Arundel County Department of Health",
     area="Anne Arundel County, Maryland",
+    state="MD",
     page_url="https://www.aahealth.org/",
     statuses=STATUSES,
     fetch=fetch,

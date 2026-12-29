@@ -167,6 +167,7 @@ AGENCY = Agency(
     id="farmington-valley-ct",
     name="Farmington Valley Health District",
     area="Ten towns in Connecticut's Farmington Valley",
+    state="CT",
     page_url=RATINGS_URL,
     statuses=STATUSES,
     fetch=fetch,

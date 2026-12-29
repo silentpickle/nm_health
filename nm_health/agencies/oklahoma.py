@@ -273,6 +273,7 @@ AGENCY = Agency(
     id="oklahoma",
     name="Oklahoma State Department of Health",
     area="Oklahoma outside Tulsa County",
+    state="OK",
     page_url=URL,
     statuses=STATUSES,
     fetch=fetch,

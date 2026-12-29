@@ -388,6 +388,7 @@ def _agency(slug: str, area: str, name: str, path: str, caution: str) -> Agency:
         id=slug,
         name=name,
         area=area,
+        state=path[: len("mo")].upper(),  # the address starts with it
         page_url=f"{site.base}/Search?OpenForm",
         statuses=STATUSES,
         fetch=site.fetch,

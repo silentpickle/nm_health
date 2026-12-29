@@ -300,6 +300,7 @@ AGENCY = Agency(
     id="baltimore-city",
     name="Baltimore City Health Department",
     area="Baltimore City, Maryland: closures only",
+    state="MD",
     page_url=URL,
     statuses=STATUSES,
     fetch=fetch,

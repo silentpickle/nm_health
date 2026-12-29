@@ -148,8 +148,10 @@ AGENCY = Agency(
     id="kentucky",
     name="Kentucky local health departments",
     area="Kentucky outside Louisville",
+    state="KY",
     page_url=f"{SITE}/{LIST}?COUNTY=34",
     statuses=STATUSES,
+    undefined=tuple(f"Grade {letter}" for letter in LETTERS),
     fetch=fetch,
     read=read,
     caution=(

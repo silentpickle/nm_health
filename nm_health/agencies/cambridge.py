@@ -52,6 +52,7 @@ AGENCY = Agency(
     id="cambridge",
     name="Cambridge Inspectional Services Department",
     area="Cambridge, Massachusetts",
+    state="MA",
     page_url="https://data.cambridgema.gov/d/ryb9-qzmw",
     statuses=STATUSES,
     fetch=fetch,

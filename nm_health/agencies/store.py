@@ -10,6 +10,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+from nm_health.agencies import towns
 from nm_health.agencies.collect import slugged
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.agencies.subjects import subject_of
@@ -23,11 +24,14 @@ CREATE TABLE IF NOT EXISTS agencies (
 );
 CREATE TABLE IF NOT EXISTS places (
     agency TEXT NOT NULL, id TEXT NOT NULL, slug TEXT NOT NULL, name TEXT NOT NULL, address TEXT NOT NULL,
-    city TEXT NOT NULL, zip TEXT NOT NULL, lat REAL, lng REAL, latest_day TEXT NOT NULL,
+    city TEXT NOT NULL, town TEXT NOT NULL, state_code TEXT NOT NULL, zip TEXT NOT NULL, lat REAL, lng REAL,
+    latest_day TEXT NOT NULL,
     latest_result TEXT NOT NULL, inspections INTEGER NOT NULL, search TEXT NOT NULL,
     PRIMARY KEY (agency, id), UNIQUE (agency, slug)
 );
 CREATE INDEX IF NOT EXISTS places_latest ON places (agency, latest_day);
+CREATE INDEX IF NOT EXISTS places_town ON places (town, state_code);
+CREATE INDEX IF NOT EXISTS places_state ON places (state_code, town, latest_day);
 CREATE TABLE IF NOT EXISTS inspections (
     agency TEXT NOT NULL, id TEXT NOT NULL, place_id TEXT NOT NULL, position INTEGER NOT NULL, day TEXT NOT NULL,
     kind TEXT NOT NULL, result TEXT NOT NULL, state TEXT NOT NULL, score TEXT NOT NULL, link TEXT NOT NULL,
@@ -98,11 +102,22 @@ def _by_place(visits: Iterable[Visit]) -> dict[str, list[Visit]]:
     return places
 
 
-def _place_row(agency: Agency, visits: list[Visit]) -> tuple[object, ...]:
-    latest = visits[0]
+def _with_towns(visits: list[Visit]) -> list[Visit]:
+    """The visits with each town written one way, read off the end of the address where the agency runs them together."""
+    reader = towns.Reader((v.address, v.zip) for v in visits if v.address and not v.city)
+    split = [(v.address, towns.tidy(v.city)) if v.city else reader.split(v.address, v.zip) for v in visits]
+    written = towns.one_writing(city for _, city in split)
+    return [
+        replace(v, address=address, city=written.get(towns.key(city), ""))
+        for v, (address, city) in zip(visits, split, strict=True)
+    ]
+
+
+def _place_row(agency: Agency, visits: list[Visit], latest: Visit) -> tuple[object, ...]:
+    """`latest` is the newest visit, with its town."""
     lat, lng = next(((v.lat, v.lng) for v in visits if v.lat is not None and v.lng is not None), (None, None))
-    search = f"{latest.name} {latest.address} {latest.city} {latest.zip}".lower()
-    where = (latest.address, latest.city, latest.zip, lat, lng)
+    search = towns.searchable(f"{latest.name} {latest.address} {latest.city} {latest.zip}")
+    where = (latest.address, latest.city, towns.key(latest.city), agency.state, latest.zip, lat, lng)
     summary = (latest.date, latest.result, len(visits), search)
     return (agency.id, latest.place_id, slug_of(agency, latest), latest.name, *where, *summary)
 
@@ -166,7 +181,8 @@ def load(conn: sqlite3.Connection, agency: Agency, visits: Iterable[Visit], fetc
         for table in TABLES:
             conn.execute(f"DELETE FROM {table} WHERE {'id' if table == 'agencies' else 'agency'} = ?", (agency.id,))  # noqa: S608
         _insert(conn, "agencies", [(agency.id, agency.name, agency.area, *summary)])
-        _insert(conn, "places", [_place_row(agency, found) for found in places])
+        newest = _with_towns([found[0] for found in places])
+        _insert(conn, "places", [_place_row(agency, *found) for found in zip(places, newest, strict=True)])
         _insert(conn, "inspections", [_inspection_row(agency, n, v) for found in places for n, v in enumerate(found)])
         _insert(
             conn,

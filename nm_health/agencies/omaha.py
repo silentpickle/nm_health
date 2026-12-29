@@ -68,6 +68,7 @@ AGENCY = Agency(
     id="omaha",
     name="Douglas County Health Department",
     area="Omaha and Douglas County, Nebraska",
+    state="NE",
     page_url=f"{SITE}/",
     statuses=STATUSES,
     fetch=fetch,

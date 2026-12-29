@@ -93,6 +93,7 @@ AGENCY = Agency(
     id="mississippi",
     name="Mississippi State Department of Health",
     area="Mississippi",
+    state="MS",
     page_url=f"{SITE}/default.aspx",
     statuses=STATUSES,
     fetch=fetch,

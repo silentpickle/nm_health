@@ -318,6 +318,7 @@ AGENCY = Agency(
     id="alabama",
     name="Alabama Department of Public Health",
     area="Alabama; scores leave out Jefferson and Mobile counties",
+    state="AL",
     page_url=SEARCH_URL,
     statuses=STATUSES,
     fetch=fetch,

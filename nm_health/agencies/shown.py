@@ -56,7 +56,7 @@ def closure_text(spell: ClosedSpell) -> str:
     """When a place was closed and what opened it again; no length, since an agency may not list every visit."""
     closed = nice_date(spell.start)
     if spell.end is None:
-        return f"Closed {closed}. No later result on file says it opened again."
+        return f"Closed {closed}. No later result on file; it may be open again."
     if spell.days == 0:
         return f"Closed {closed}, and open again the same day: {spell.end_status}."
     return f"Closed {closed}. Open again by {nice_date(spell.end)}: {spell.end_status}."

@@ -197,6 +197,7 @@ AGENCY = Agency(
     id="brazos-county",
     name="Brazos County Health District",
     area="Brazos County (Bryan and College Station), Texas",
+    state="TX",
     page_url=PAGE_URL,
     statuses=STATUSES,
     fetch=fetch,

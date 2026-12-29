@@ -243,6 +243,7 @@ AGENCY = Agency(
     id="fresno-county",
     name="Fresno County Department of Public Health, Environmental Health Division",
     area="Fresno County, California",
+    state="CA",
     page_url=HOME_URL,
     statuses=STATUSES,
     fetch=fetch,

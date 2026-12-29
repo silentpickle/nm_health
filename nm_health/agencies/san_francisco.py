@@ -64,6 +64,7 @@ AGENCY = Agency(
     id="san-francisco",
     name="San Francisco Department of Public Health",
     area="San Francisco, California",
+    state="CA",
     page_url="https://data.sf.gov/d/tvy3-wexg",
     statuses=STATUSES,
     fetch=fetch,

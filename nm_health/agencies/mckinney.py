@@ -92,6 +92,7 @@ AGENCY = Agency(
     id="mckinney",
     name="City of McKinney Health Compliance",
     area="McKinney, Texas",
+    state="TX",
     page_url="https://www.mckinneytexas.org/health",
     statuses=STATUSES,
     fetch=fetch,

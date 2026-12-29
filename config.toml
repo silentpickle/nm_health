@@ -96,6 +96,12 @@ pause_seconds = 0.5
 port = 8795
 # `nm-health agencies quiet` names an agency whose newest inspection was older than this when we asked.
 quiet_days = 30
+# A place whose newest result is a closure older than this shows it greyed, since it has probably reopened: of 4,477
+# closures with a reopening on file (2026-12-29), 87% had it within 14 days.
+closure_fresh_days = 14
+# What the pages say of cities we don't have: the 200 biggest metros, and who posts what for them.
+metros = "docs/coverage-200-metros.csv"
+sources = "docs/inspection-sources.csv"
 # `nm-health agencies update` passes over an agency fetched within this many hours, so a stopped run can start again.
 update_hours = 20
 # How many servers it asks at the same time; each server gets one request at a time.

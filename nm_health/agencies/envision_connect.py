@@ -350,11 +350,13 @@ def _decided(findings: tuple[Finding, ...]) -> tuple[str, str]:
 # ---------- The agencies ----------
 
 
-def _agency(slug: str, area: str, name: str, site: Site, caution: str) -> Agency:
+def _agency(slug: str, covers: tuple[str, str], name: str, site: Site, caution: str) -> Agency:
+    area, state = covers
     return Agency(
         id=slug,
         name=name,
         area=area,
+        state=state,
         page_url=f"{site.base}/#/{site.route}/search",
         statuses=site.statuses,
         fetch=site.fetch,
@@ -366,7 +368,7 @@ def _agency(slug: str, area: str, name: str, site: Site, caution: str) -> Agency
 AGENCIES = (
     _agency(
         "snohomish-county",
-        "Snohomish County, Washington (Everett)",
+        ("Snohomish County, Washington (Everett)", "WA"),
         "Snohomish County Health Department",
         Site("snohomishonline.envisionconnect.com", "0c75a5fa-3183-4b7c-b28e-a72200ed49a9", "pa1"),
         "Reports list violations with no overall result, and closures aren't marked. The county's violation "
@@ -374,7 +376,7 @@ AGENCIES = (
     ),
     _agency(
         "ventura-county",
-        "Ventura County, California",
+        ("Ventura County, California", "CA"),
         "Ventura County Environmental Health Division",
         VenturaSite(
             "eco.vcrma.org",

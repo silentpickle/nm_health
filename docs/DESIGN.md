@@ -349,6 +349,13 @@ turns database rows into those inspections, and the pages for every agency draw 
 - **No closure length for other agencies.** Albuquerque states one only when every day between is in a report on file.
   Other sources may not list every visit, so the page gives both dates and says the place may have opened sooner.
 - **Only a result that lets a place operate ends a closure.** A follow-up with no grade doesn't.
+- **An old closure is greyed in lists.** When a closure is a place's newest result and older than
+  `closure_fresh_days`, the agency's word turns grey and the row says the place may be open again. Of 4,477 closures with
+  a reopening on file, 87% had it within 14 days. Los Angeles County never publishes reopenings, so without this 364 of
+  its places would look closed for months. The strip and the place's page keep the closure on its day.
+- **Colours are explained where they are used.** One letter can mean different things: a B is good standing in
+  Mississippi and fixes owed in South Carolina. Each result says what its colour means, `/colors` compares the letters,
+  and a word its agency doesn't define (`Agency.undefined`) is marked as our reading.
 - **An empty week reads "No inspection on file",** since some agencies show only closures or only the latest score.
 - **No roaches-or-rodents marks for other agencies yet.** The reading was tuned on Albuquerque's notes, and a wrong one
   would accuse a place.
@@ -356,6 +363,35 @@ turns database rows into those inspections, and the pages for every agency draw 
   has. The hosted app will serve that build beside the pages it draws, rather than draw it again from the database.
 
 Sources: [shown](../nm_health/agencies/shown.py), [signals](../nm_health/signals.py), [pages](../nm_health/agencies/pages.py).
+
+## Places by state and town
+
+People look for a town, not an agency. So the pages for every agency go country, state, town, place, and every place
+has a state and nearly all a town. `states.py`, `towns.py`, `asked.py`, `elsewhere.py` and `national.py` do this.
+
+- **The state is the agency's,** not the address's. A Pittsburgh food truck inspected in New Jersey is listed in New
+  Jersey, where its results come from.
+- **A town is read off the address where the agency runs street and town together** (Pennsylvania, Phoenix, Arkansas and
+  six more). A town is the longest ending that, among the addresses of one zip, mostly follows the end of a street.
+  Tried on 224,000 addresses in eight sources that do name the town, it was right for 97 to 99%, wrong for 0.1 to 2.2%,
+  and gave none for the rest (2026-12-29).
+- **No town beats a wrong one.** When nothing shows where the street stops, the address stays whole and the place is
+  found by its words. Anne Arundel County and Evansville give no town at all.
+- **One key per town** (`towns.key`): "St. Louis", "ST LOUIS" and "Saint Louis" are one page, shown as most of its places
+  write it.
+- **A search ends in its town.** "waffle house charlotte nc" is a name, a town and a state. Only the end counts, so
+  "buffalo wild wings" stays a name. The town's places come first and the other matches follow, so a wrong guess hides
+  nothing. Two letters are a state only after one of its towns: "take me in" isn't Indiana.
+- **A big city we lack is named before any result,** with who inspects there and where to look. The 200 biggest metros
+  and their agencies come from the research tables in `docs/`, named in `config.toml`. A city is ours when a loaded area
+  names it or it has 50 places; fewer are usually food trucks from a county next door. What we say never suggests that
+  an agency hides anything ([no-results.md](no-results.md)).
+
+Rejected: a downloaded list of the country's towns. Mailing addresses use post offices' names, not the census's, and the
+addresses already show them. Rejected: showing only the town's places, since "Cafe Paris" may be a name.
+
+Sources: [towns](../nm_health/agencies/towns.py), [search](../nm_health/agencies/asked.py),
+[what we lack](../nm_health/agencies/elsewhere.py), [pages](../nm_health/agencies/national.py).
 
 ## Ventura's search finds letters anywhere in a name
 

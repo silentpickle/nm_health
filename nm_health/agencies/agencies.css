@@ -4,3 +4,34 @@
 .strip i.n2 {
   background: linear-gradient(var(--empty-cell) 30%, var(--muted) 30% 70%, var(--empty-cell) 70%);
 }
+
+/* States and towns, each with its number of places: as many columns as fit. */
+.states {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 4px 24px;
+}
+.states li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.states .data {
+  color: var(--muted);
+}
+
+/* A big city we don't have. Never a result's colour: it says nothing about any place. */
+.absent {
+  border-left: 3px solid var(--edge);
+  padding: 2px 0 2px 14px;
+  margin: 14px 0;
+}
+.absent h3,
+.absent p,
+.absent ul {
+  margin: 4px 0;
+}

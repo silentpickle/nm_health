@@ -67,6 +67,7 @@ AGENCY = Agency(
     id="king-county",
     name="Public Health - Seattle & King County",
     area="King County, Washington (Seattle)",
+    state="WA",
     page_url="https://data.kingcounty.gov/Health-Wellness/Food-Establishment-Inspection-Data/r878-4sxa",
     statuses=STATUSES,
     fetch=fetch,

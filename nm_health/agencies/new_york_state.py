@@ -60,6 +60,7 @@ AGENCY = Agency(
     id="new-york-state",
     name="New York State Department of Health",
     area="New York State outside New York City",
+    state="NY",
     page_url="https://health.data.ny.gov/d/2hcc-shji",
     statuses=STATUSES,
     fetch=fetch,

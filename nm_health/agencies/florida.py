@@ -108,6 +108,7 @@ AGENCY = Agency(
     id="florida",
     name="Florida Division of Hotels and Restaurants",
     area="Florida (restaurants)",
+    state="FL",
     page_url="https://www2.myfloridalicense.com/hotels-restaurants/public-records/",
     statuses=STATUSES,
     fetch=fetch,

@@ -17,6 +17,7 @@ AGENCY = Agency(
     id="southwest-idaho",
     name="Southwest District Health",
     area="Nampa, Caldwell and southwest Idaho",
+    state="ID",
     page_url=f"{PORTAL.site}/",
     statuses=status_table({NO_RESULT: NO_GRADE}),
     fetch=PORTAL.fetch,

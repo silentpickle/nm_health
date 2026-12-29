@@ -54,6 +54,7 @@ AGENCY = Agency(
     id="alameda-county",
     name="Alameda County Department of Environmental Health",
     area="Alameda County, California",
+    state="CA",
     page_url="https://deh.acgov.org/operations/food-safety.page",
     statuses=STATUSES,
     fetch=fetch,

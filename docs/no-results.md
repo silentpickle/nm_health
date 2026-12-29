@@ -1,6 +1,8 @@
 # When we don't have results: what to say, and how to get readers on our side
 
-Written 2026-12-23. A proposal: nothing here is built. The mock-up that goes with it is a separate HTML file.
+Written 2026-12-23 as a proposal. Since 2026-12-29 the pages for every agency name the gap first: a search for a big
+city we lack, or its state's page, says so and who inspects there ([how](DESIGN.md#places-by-state-and-town)). The rest
+is still a proposal: the request to copy, the line on each place page and the "Tell us" link.
 
 ## Recommendation
 
@@ -16,7 +18,7 @@ Written 2026-12-23. A proposal: nothing here is built. The mock-up that goes wit
 **To win readers over, start with help that costs nothing:** who holds the record, a request they can copy, and "ask the
 place to show you its last report". Leave emails, counters and photo uploads for later.
 
-**Do this first:** the search fixes and the Rio Rancho notice. They need no backend and no new data.
+**Do this first:** the search fixes (done) and the Rio Rancho notice (big cities done; Rio Rancho isn't one of the 200).
 
 ## What happens now
 

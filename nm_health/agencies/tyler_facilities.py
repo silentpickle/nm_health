@@ -516,11 +516,13 @@ def _asked(field: str, count: int, *more: tuple[str, str]) -> tuple[tuple[str, s
     return (*keywords, *searched, *more)
 
 
-def _agency(slug: str, area: str, name: str, site: Site, caution: str) -> Agency:
+def _agency(slug: str, covers: tuple[str, str], name: str, site: Site, caution: str) -> Agency:
+    area, state = covers
     return Agency(
         id=slug,
         name=name,
         area=area,
+        state=state,
         page_url=f"{site.url}/",
         statuses=site.statuses,
         fetch=site.fetch,
@@ -563,7 +565,7 @@ FARGO = Site(
 AGENCIES = (
     _agency(
         "philadelphia",
-        "Philadelphia",
+        ("Philadelphia", "PA"),
         "Philadelphia Department of Public Health",
         PHILADELPHIA,
         "The city publishes the inspector's notes for each item of its report form, with no overall result. It doesn't "
@@ -571,7 +573,7 @@ AGENCIES = (
     ),
     _agency(
         "camden-county",
-        "Camden County, New Jersey",
+        ("Camden County, New Jersey", "NJ"),
         "Camden County Department of Health and Human Services",
         CAMDEN,
         "Conditionally Satisfactory means violations to fix and another inspection; Unsatisfactory means the health "
@@ -579,7 +581,7 @@ AGENCIES = (
     ),
     _agency(
         "fargo",
-        "Fargo, West Fargo and nearby",
+        ("Fargo, West Fargo and nearby", "ND"),
         "Fargo Cass Public Health",
         FARGO,
         "Each inspection report lists what was found, with no overall result. It doesn't mark closures.",

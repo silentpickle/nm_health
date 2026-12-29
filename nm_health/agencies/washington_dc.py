@@ -334,6 +334,7 @@ AGENCY = Agency(
     id="washington-dc",
     name="DC Health",
     area="Washington, DC",
+    state="DC",
     page_url=SEARCH_PAGE,
     statuses=STATUSES,
     fetch=fetch,
