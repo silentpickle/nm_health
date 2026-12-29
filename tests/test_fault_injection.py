@@ -29,6 +29,8 @@ PAGES = 22  # the source report's page count, as its footers print it
 HALF = 2
 ZEROED_BYTES = 20_000  # enough to wipe the page tree in the middle of the file
 QUARTER_TURN = 90
+PAGE_WIDTH = b"/MediaBox[0.0 0.0 612.0"
+BROKEN_WIDTH = b"/MediaBox[0.0 0.0 /none"
 RENDER_SCALE = 1
 CLOUDFLARE_PAGE = b"<!DOCTYPE html><html><head><title>Just a moment...</title></head><body>Checking</body></html>"
 UNREADABLE_PDF = "not a readable PDF"
@@ -109,6 +111,11 @@ def _zeroed_middle() -> bytes:
     return bytes(data)
 
 
+def _page_size_broken() -> bytes:
+    """Opens, then fails when a page is read: each page's width is a name, not a number."""
+    return SOURCE.read_bytes().replace(PAGE_WIDTH, BROKEN_WIDTH)
+
+
 def _first_page_twice() -> bytes:
     document = pypdfium2.PdfDocument(SOURCE)
     document.import_pages(pypdfium2.PdfDocument(SOURCE), [0], index=1)
@@ -143,6 +150,7 @@ FAULTS: list[tuple[str, Damage, str]] = [
     ("F16_file_missing", lambda: None, FILE_MISSING),
     ("F17_resaved_pypdf", lambda: _rewritten(_no_edit), SAME),
     ("F18_resaved_pdfium", _resaved_by_pdfium, SAME),
+    ("F19_page_broken", _page_size_broken, UNREADABLE_PDF),
 ]
 
 

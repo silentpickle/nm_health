@@ -371,6 +371,10 @@ The city overwrites one URL weekly, so daily collection catches amendments as we
 `<week_start>_<week_end>_<sha256[:12]>.pdf` preserve amended copies beside originals, and `manifest.jsonl`
 retains where and when each file was seen.
 
+A report whose first page can't be read, or whose header prints a date that doesn't exist, is saved as
+`unknown-week_<day seen>_<sha256[:12]>.pdf`. Naming it can wait; the city's only copy is gone in a week. The build then
+names the file as unreadable, or lists it with its week not stated.
+
 Rebuild derived inspections from those sources, oldest report first. A later report wins for the same `(ID, date)`;
 old routine IDs reuse permit numbers, so ID alone is insufficient. Keep the first reported status in `amended_from`
 when a later report changes it. Derived database and site output are rebuildable, not committed sources.

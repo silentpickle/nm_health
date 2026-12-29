@@ -6,6 +6,7 @@ Why: docs/DESIGN.md#preserve-sources-before-interpreting-them
 
 import hashlib
 import json
+import logging
 import re
 import ssl
 import tempfile
@@ -15,7 +16,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-from nm_health.ingest.pdf_pages import page_texts
+from nm_health.ingest.pdf_pages import UnreadablePdfError, page_texts
 from nm_health.settings import Settings
 
 PDF_MAGIC = b"%PDF-"
@@ -23,6 +24,7 @@ SHA_PREFIX_LEN = 12
 ALLOWED_SCHEME = "https://"
 FIRST_PAGE = 1
 UNKNOWN_WEEK = "unknown-week"
+LOG = logging.getLogger(__name__)
 ARCHIVE_FILE_MODE = 0o644  # temp files start owner-only; archived reports are public record
 
 
@@ -100,14 +102,20 @@ def _dates_slashed(text: str) -> Week | None:
 WEEK_FORMATS: tuple[Callable[[str], Week | None], ...] = (_dates_long, _dates_slashed)
 
 
+def _real_week(parse: Callable[[str], Week | None], flat: str) -> Week | None:
+    """The week one format finds; None when the city printed a date that doesn't exist, such as February 30."""
+    try:
+        return parse(flat)
+    except ValueError as error:
+        LOG.warning("no such date in the report's header: %s", error)
+        return None
+
+
 def week_from_text(text: str) -> Week | None:
     """The report week stated in first-page text, trying each known format in turn."""
     flat = " ".join(text.split())
-    for parse in WEEK_FORMATS:
-        week = parse(flat)
-        if week is not None:
-            return week
-    return None
+    weeks = (_real_week(parse, flat) for parse in WEEK_FORMATS)
+    return next((week for week in weeks if week is not None), None)
 
 
 def amended_from_text(text: str) -> str | None:
@@ -125,9 +133,15 @@ def has_letterhead(text: str) -> bool:
 
 
 def first_page_text(pdf: Path) -> str:
-    """Text of page 1."""
-    (text,) = page_texts(pdf, [FIRST_PAGE])
-    return text
+    """Text of page 1; "" when it can't be read, so a damaged report is still kept.
+
+    Why: docs/DESIGN.md#preserve-sources-before-interpreting-them
+    """
+    try:
+        return "".join(page_texts(pdf, [FIRST_PAGE]))
+    except UnreadablePdfError as error:
+        LOG.warning("kept with no week: %s", error)
+        return ""
 
 
 def archive_name(week: Week | None, seen_at: datetime, sha256: str) -> str:

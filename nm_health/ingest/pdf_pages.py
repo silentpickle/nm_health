@@ -15,7 +15,7 @@ from typing import Any
 import pdfplumber
 from pdfplumber.page import Page
 from pdfplumber.pdf import PDF
-from pdfplumber.utils.exceptions import PdfminerException
+from pdfplumber.utils.exceptions import MalformedPDFException, PdfminerException
 
 ARTIFACT = "Artifact"  # the marked-content tag a PDF gives page decoration: running headers, footers, page numbers
 PARAGRAPH_GAP = 0.5  # a gap between two lines wider than this share of a line's height starts a new paragraph
@@ -23,6 +23,8 @@ TABLE_ROW = "TR"
 HYPHEN = "-"
 STRUCTURE_ROOT = "StructTreeRoot"  # the catalog entry a tagged PDF has
 PAGE_FOOTER_RE = re.compile(r"Page\s*(\d+)\s*of\s*(\d+)")  # "Page 3 of 22": the page's position, the total
+# A damaged file can fail when it is opened or only once a page is read.
+DAMAGED = (PdfminerException, MalformedPDFException)
 # pdfplumber's tag reader fails on some spec-valid trees with these (a TypeError on a null entry, its own asserts).
 TAG_READER_ERRORS = (TypeError, KeyError, AssertionError)
 
@@ -62,9 +64,12 @@ def _decoration(page: Page) -> str:
 def _open(pdf_path: Path, pages: Sequence[int] | None = None) -> PDF:
     try:
         return pdfplumber.open(pdf_path, pages=None if pages is None else list(pages))
-    except PdfminerException as error:
-        msg = f"{pdf_path.name}: not a readable PDF ({error})"
-        raise UnreadablePdfError(msg) from error
+    except DAMAGED as error:
+        raise _damaged(pdf_path, error) from error
+
+
+def _damaged(pdf_path: Path, error: Exception) -> UnreadablePdfError:
+    return UnreadablePdfError(f"{pdf_path.name}: not a readable PDF ({error})")
 
 
 def _version(pdf_path: Path) -> tuple[int, int]:
@@ -86,14 +91,21 @@ class _Reading:
     tagged: bool  # only a tagged PDF promises to mark its decoration
 
 
+def _read(pdf: PDF) -> _Reading:
+    return _Reading(
+        texts=tuple(page_text(page) for page in pdf.pages),
+        decorations=tuple(_decoration(page) for page in pdf.pages),
+        tagged=STRUCTURE_ROOT in pdf.doc.catalog,
+    )
+
+
 @cache
 def _reading(pdf_path: Path, _version: tuple[int, int], pages: tuple[int, ...] | None) -> _Reading:
-    with _open(pdf_path, pages) as pdf:
-        return _Reading(
-            texts=tuple(page_text(page) for page in pdf.pages),
-            decorations=tuple(_decoration(page) for page in pdf.pages),
-            tagged=STRUCTURE_ROOT in pdf.doc.catalog,
-        )
+    try:
+        with _open(pdf_path, pages) as pdf:  # closing goes through the pages again, so it can fail as well
+            return _read(pdf)
+    except DAMAGED as error:
+        raise _damaged(pdf_path, error) from error
 
 
 def page_texts(pdf_path: Path, pages: Sequence[int] | None = None) -> list[str]:

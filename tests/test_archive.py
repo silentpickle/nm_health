@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from nm_health import archive
 from nm_health.archive import (
     ArchiveError,
     Week,
@@ -23,6 +24,7 @@ SAMPLE_NAME = "2026-09-20_2026-09-26_4526d9bed974.pdf"
 SAMPLE_PDF = ROOT / "data" / "archive" / SAMPLE_NAME
 SEEN_AT = datetime(2026, 11, 9, 15, 0, tzinfo=UTC)
 FAKE_SHA = "abcdef0123456789" * 4
+DAMAGED_LENGTH = 20_000  # the start of a report, cut off as a broken download would leave it
 
 
 def make_settings(tmp_path: Path) -> Settings:
@@ -61,6 +63,8 @@ def make_settings(tmp_path: Path) -> Settings:
             id="slashed_format",
         ),
         pytest.param("no dates on this page", None, id="no_week"),
+        pytest.param("Week: January 32, 2026 to February 06, 2026", None, id="no_such_day"),
+        pytest.param("Inspections Performed 2/30/2026 - 3/6/2026", None, id="no_such_slashed_day"),
     ],
 )
 def test_week_from_text(text: str, expected: Week | None) -> None:
@@ -99,6 +103,42 @@ def test_same_pdf_archived_once(tmp_path: Path) -> None:
     lines = settings.manifest.read_text(encoding="utf-8").splitlines()
     assert [json.loads(line)["file"] for line in lines] == [SAMPLE_NAME]
     assert json.loads(lines[0])["week_start"] == "2026-09-20"
+
+
+def manifest_entry(settings: Settings) -> dict[str, object]:
+    """The one line the manifest holds."""
+    (line,) = settings.manifest.read_text(encoding="utf-8").splitlines()
+    entry: dict[str, object] = json.loads(line)
+    return entry
+
+
+def test_unreadable_report_kept(tmp_path: Path) -> None:
+    """A report whose first page can't be read is still saved, once, with no week: the city overwrites its only copy."""
+    settings = make_settings(tmp_path)
+    body = SAMPLE_PDF.read_bytes()[:DAMAGED_LENGTH]
+    saved = archive_bytes(body, "test", SEEN_AT, settings)
+    assert saved.is_new
+    assert not archive_bytes(body, "test", SEEN_AT, settings).is_new
+    assert [path.name for path in settings.archive_dir.iterdir()] == [saved.path.name]
+    assert saved.path.name.startswith("unknown-week_2026-11-09_")
+    assert saved.path.read_bytes() == body
+    entry = manifest_entry(settings)
+    assert (entry["file"], entry["week_start"], entry["week_end"]) == (saved.path.name, None, None)
+    assert (entry["amended_on"], entry["letterhead"]) == (None, False)
+
+
+def test_mistyped_week_report_kept(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A date that doesn't exist in the header leaves the report saved, with the rest of its header."""
+    header = "Environmental Health Department\nWeek: January 32, 2026 to February 06, 2026\nReport Amended on 2/7/2026"
+    monkeypatch.setattr(archive, "first_page_text", lambda _pdf: header)
+    settings = make_settings(tmp_path)
+    body = SAMPLE_PDF.read_bytes()
+    saved = archive_bytes(body, "test", SEEN_AT, settings)
+    assert saved.path.name.startswith("unknown-week_2026-11-09_")
+    assert saved.path.read_bytes() == body
+    entry = manifest_entry(settings)
+    assert (entry["week_start"], entry["week_end"]) == (None, None)
+    assert (entry["amended_on"], entry["letterhead"]) == ("2/7/2026", True)
 
 
 def test_download_refuses_http() -> None:
