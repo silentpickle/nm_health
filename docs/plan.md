@@ -12,7 +12,7 @@ When a step changes, change it here and nowhere else.
 | Part | What it does | Steps | Now |
 |---|---|---|---|
 | **1. Collect** | Get each place's inspections into one database | 1 to 10 | **Done,** all but step 8 (Iowa), which waits for David |
-| **2. Publish** | Turn that database into the public site | 11 to 17 | Step 13 is done. The rest needs David's choices |
+| **2. Publish** | Turn that database into the public site | 11 to 17 | Steps 11 and 13 are done. The rest needs David's choices |
 | **3. Ask** | Get permission where a site keeps bots out | Alongside | Letters written, nothing sent. Needs David's yes |
 
 ## Part 1: Collect
@@ -41,7 +41,7 @@ The live Albuquerque site stays where it is until step 14 matches it page for pa
 
 | Step | What | Now |
 |---|---|---|
-| 11 | Put this work on GitHub and merge it | On GitHub as a pull request. Waiting for David to merge it |
+| 11 | Put this work on GitHub and merge it | **Done** 2026-12-26 |
 | 12 | Choose the hosting (recommended: Render for the database and site, R2 for files), and whether data with no page per inspection may be published | Waiting for David |
 | 13 | Make the site's code work for any agency, with no change to Albuquerque's pages | **Done** 2026-12-25. Every agency's places show a year strip and their closures, by the live site's own rules. Albuquerque's 1,418 files came out identical ([how](DESIGN.md#one-set-of-rules-for-every-agency)). To see them: `nm-health agencies serve` |
 | 14 | Host the database and site with Albuquerque only, and compare with the live site | Not started |
@@ -57,10 +57,9 @@ start any time.
 
 ## What needs David
 
-1. Step 11: merge the pull request.
-2. Step 12: the hosting, and data with no page per inspection.
-3. Step 8: Iowa's terms.
-4. Part 3: which asks to send, and in whose name.
+1. Step 12: the hosting, and data with no page per inspection.
+2. Step 8: Iowa's terms.
+3. Part 3: which asks to send, and in whose name.
 
 ## Where the details are
 
