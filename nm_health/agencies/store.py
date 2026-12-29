@@ -128,7 +128,7 @@ def _inspection_row(agency: Agency, position: int, v: Visit) -> tuple[object, ..
 
 
 def _finding_row(agency: Agency, visit: Visit, position: int, f: Finding) -> tuple[object, ...]:
-    return (agency.id, visit.id, position, f.code, redact(f.text), redact(f.note), f.serious)
+    return (agency.id, visit.id, position, f.code, redact(f.text), redact(f.note), int(f.serious))
 
 
 def _insert(conn: sqlite3.Connection, table: str, rows: list[tuple[object, ...]]) -> None:

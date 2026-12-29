@@ -170,3 +170,11 @@ def test_places_counted_once_per_subject(conn: sqlite3.Connection) -> None:
         "7"
     ]
     assert len(queries.find_places(conn, queries.Wanted(agency="one"), 0)) == len(("7", "8"))
+
+
+def test_equal_rows_keep_one_order(conn: sqlite3.Connection) -> None:
+    """Closures of one place on one day, and results given equally often, come in an order any database would give."""
+    shut = [visit(name, "2026-01-01", "Shut", order=name) for name in ("a", "c", "b")]
+    store.load(conn, agency(), [*shut, *(visit(name, "2025-12-31") for name in ("x", "y", "z"))], FETCHED)
+    assert [row["id"] for row in queries.recent_closures(conn, "one")] == ["c", "b", "a"]
+    assert [row["result"] for row in queries.result_counts(conn, "one")] == ["Pass", "Shut"]

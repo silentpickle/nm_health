@@ -46,7 +46,7 @@ def result_counts(conn: sqlite3.Connection, agency_id: str) -> Rows:
     """How often the agency gave each result, most often first."""
     return conn.execute(
         "SELECT result, state, COUNT(*) AS count FROM inspections WHERE agency = ? "
-        "GROUP BY result, state ORDER BY count DESC",
+        "GROUP BY result, state ORDER BY count DESC, result",
         (agency_id,),
     ).fetchall()
 
@@ -80,7 +80,7 @@ def recent_closures(conn: sqlite3.Connection, agency_id: str) -> Rows:
         "FROM inspections i JOIN places p ON p.agency = i.agency AND p.id = i.place_id "
         "LEFT JOIN inspections later ON later.agency = i.agency AND later.place_id = i.place_id "
         "AND later.position = i.position - 1 "
-        "WHERE i.agency = ? AND i.state = ? ORDER BY i.day DESC, p.name LIMIT ?",
+        "WHERE i.agency = ? AND i.state = ? ORDER BY i.day DESC, p.name, i.position, i.id LIMIT ?",
         (agency_id, State.CLOSED.value, RECENT_CLOSURES),
     ).fetchall()
 
