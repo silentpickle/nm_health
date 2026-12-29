@@ -366,12 +366,6 @@ class LocalStore:  # noqa: D101
     def search_establishments(self, query: str = "", status: str = "", limit: int = 50) -> List[Dict[str, Any]]:  # noqa: D102, UP006
         with self.get_connection() as conn:
             params = []
-            where_clauses = []
-
-            if status:
-                where_clauses.append("e.latest_status LIKE ?")
-                params.append(f"%{status}%")
-
             if query:
                 clean_q = query.strip()
                 # Check if it's an FTS search
@@ -406,8 +400,9 @@ class LocalStore:  # noqa: D101
 
             # Fallback when query is empty but status or default listing
             sql = "SELECT e.* FROM establishments e"
-            if where_clauses:
-                sql += " WHERE " + " AND ".join(where_clauses)
+            if status:
+                sql += " WHERE e.latest_status LIKE ?"
+                params.append(f"%{status}%")
             sql += " ORDER BY e.latest_inspection_date DESC, e.id DESC LIMIT ?"
             params.append(limit)
             rows = conn.execute(sql, params).fetchall()
