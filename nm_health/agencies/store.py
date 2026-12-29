@@ -12,6 +12,7 @@ from pathlib import Path
 
 from nm_health.agencies.collect import slugged
 from nm_health.agencies.record import Agency, Finding, Visit
+from nm_health.agencies.subjects import subject_of
 from nm_health.statuses import State, meaning, unlisted
 from nm_health.viewmodel import redact
 
@@ -39,8 +40,12 @@ CREATE TABLE IF NOT EXISTS findings (
     text TEXT NOT NULL, note TEXT NOT NULL, serious INTEGER NOT NULL,
     PRIMARY KEY (agency, inspection_id, position)
 );
+CREATE TABLE IF NOT EXISTS subjects (
+    agency TEXT NOT NULL, code TEXT NOT NULL, text TEXT NOT NULL, subject TEXT NOT NULL,
+    PRIMARY KEY (agency, code, text)
+);
 """
-TABLES = ("findings", "inspections", "places", "agencies")
+TABLES = ("subjects", "findings", "inspections", "places", "agencies")
 RED_STATES = (State.CLOSED, State.FAILING)
 
 
@@ -129,6 +134,21 @@ def _checked(agency: Agency, visits: Iterable[Visit]) -> tuple[list[Visit], dict
     return kept, dict(left_out)
 
 
+def _sort_citations(conn: sqlite3.Connection, agency_id: str) -> None:
+    """Say what each different rule the agency cited is about; one we don't know gets no row."""
+    cited = conn.execute("SELECT DISTINCT code, text FROM findings WHERE agency = ?", (agency_id,)).fetchall()
+    sorted_out = ((row["code"], row["text"], subject_of(row["code"], row["text"])) for row in cited)
+    conn.execute("DELETE FROM subjects WHERE agency = ?", (agency_id,))
+    _insert(conn, "subjects", [(agency_id, code, text, subject.value) for code, text, subject in sorted_out if subject])
+
+
+def sort_again(conn: sqlite3.Connection) -> None:
+    """Sort every loaded citation by the subject rules as they are now, without loading anything again."""
+    with conn:
+        for row in conn.execute("SELECT id FROM agencies").fetchall():
+            _sort_citations(conn, row["id"])
+
+
 def load(conn: sqlite3.Connection, agency: Agency, visits: Iterable[Visit], fetched_at: str) -> Loaded:
     """Replace the agency's rows with these visits, in one transaction."""
     kept, left_out = _checked(agency, visits)
@@ -146,4 +166,5 @@ def load(conn: sqlite3.Connection, agency: Agency, visits: Iterable[Visit], fetc
             "findings",
             [_finding_row(agency, v, n, f) for v in kept for n, f in enumerate(v.findings) if f.text or f.note],
         )
+        _sort_citations(conn, agency.id)
     return Loaded(len(places), len(kept), max(days), left_out)

@@ -5,9 +5,11 @@ import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
 
+from nm_health.agencies.subjects import Subject
 from nm_health.statuses import State
 
 PAGE_SIZE = 50
+MOST_UNSORTED = 20
 RECENT_CLOSURES = 20
 Rows = list[sqlite3.Row]
 
@@ -48,6 +50,27 @@ def result_counts(conn: sqlite3.Connection, agency_id: str) -> Rows:
     ).fetchall()
 
 
+def subject_counts(conn: sqlite3.Connection, agency_id: str) -> Rows:
+    """How many places were cited under a rule about each subject, most first."""
+    return conn.execute(
+        "SELECT s.subject, COUNT(DISTINCT i.place_id) AS places "
+        "FROM findings f JOIN subjects s ON s.agency = f.agency AND s.code = f.code AND s.text = f.text "
+        "JOIN inspections i ON i.agency = f.agency AND i.id = f.inspection_id "
+        "WHERE f.agency = ? AND s.subject <> ? GROUP BY s.subject ORDER BY places DESC, s.subject",
+        (agency_id, Subject.NOT_STATED.value),
+    ).fetchall()
+
+
+def unsorted_citations(conn: sqlite3.Connection) -> Rows:
+    """The commonest rules cited that have no subject yet, with how often; for improving the subject rules."""
+    return conn.execute(
+        "SELECT f.agency, f.code, f.text, COUNT(*) AS count FROM findings f "
+        "LEFT JOIN subjects s ON s.agency = f.agency AND s.code = f.code AND s.text = f.text "
+        "WHERE s.subject IS NULL GROUP BY f.agency, f.code, f.text ORDER BY count DESC, f.agency, f.text LIMIT ?",
+        (MOST_UNSORTED,),
+    ).fetchall()
+
+
 def recent_closures(conn: sqlite3.Connection, agency_id: str) -> Rows:
     """The newest closures, each with the result that came after it, if one is on file."""
     return conn.execute(
@@ -67,11 +90,23 @@ def _like(word: str) -> str:
     return f"%{escaped}%"
 
 
-def find_places(conn: sqlite3.Connection, text: str, agency_id: str, page: int) -> Rows:
-    """Places whose name, address, city or zip hold every word, newest inspection first; one extra row means more."""
+CITED_ABOUT = (
+    "p.id IN (SELECT i.place_id FROM findings f "
+    "JOIN subjects s ON s.agency = f.agency AND s.code = f.code AND s.text = f.text "
+    "JOIN inspections i ON i.agency = f.agency AND i.id = f.inspection_id WHERE f.agency = ? AND s.subject = ?)"
+)
+
+
+def find_places(conn: sqlite3.Connection, text: str, agency_id: str, page: int, subject: str = "") -> Rows:
+    """Places whose name, address, city or zip hold every word, newest inspection first; one extra row means more.
+
+    With a subject, only the agency's places cited under a rule about it.
+    """
     words = text.lower().split()
     where = ["p.search LIKE ? ESCAPE '\\'"] * len(words) + ["p.agency = ?"] * bool(agency_id)
+    where += [CITED_ABOUT] * bool(subject)
     values = [_like(word) for word in words] + [agency_id] * bool(agency_id)
+    values += [agency_id, subject] * bool(subject)
     clause = f"WHERE {' AND '.join(where)}" if where else ""
     order = "ORDER BY p.latest_day DESC, p.name, p.slug"
     chosen = f"SELECT * FROM places p {clause} {order} LIMIT ? OFFSET ?"  # noqa: S608 - only our own text
@@ -107,7 +142,8 @@ def place_record(conn: sqlite3.Connection, agency_id: str, slug: str) -> PlaceRe
         "SELECT * FROM inspections WHERE agency = ? AND place_id = ? ORDER BY position", keys
     ).fetchall()
     found = conn.execute(
-        "SELECT f.* FROM findings f JOIN inspections i ON i.agency = f.agency AND i.id = f.inspection_id "
+        "SELECT f.*, s.subject FROM findings f JOIN inspections i ON i.agency = f.agency AND i.id = f.inspection_id "
+        "LEFT JOIN subjects s ON s.agency = f.agency AND s.code = f.code AND s.text = f.text "
         "WHERE i.agency = ? AND i.place_id = ? ORDER BY f.position",
         keys,
     ).fetchall()

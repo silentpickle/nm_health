@@ -2,6 +2,8 @@
 """The local pages, asked for as a browser would, over a database loaded from the samples."""
 
 import re
+from argparse import Namespace
+from contextlib import closing
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
@@ -12,8 +14,10 @@ import pytest
 
 from nm_health import settings as settings_module
 from nm_health.agencies import collect, commands, queries, store, web
+from nm_health.agencies.pages import Listing
 from nm_health.agencies.record import Finding, Visit
 from nm_health.agencies.registry import AGENCIES
+from nm_health.agencies.subjects import Subject
 from nm_health.settings import Settings
 from tests.agency_samples import saved_sample
 
@@ -140,3 +144,50 @@ def test_load_before_fetch_says_what_to_run(settings: Settings, tmp_path: Path) 
     empty = replace(settings, agencies_raw_dir=tmp_path)
     with pytest.raises(store.LoadError, match="agencies fetch austin"):
         commands.load(AGENCIES["austin"], empty, SINCE)
+
+
+def test_subject_leads_to_places_cited(settings: Settings) -> None:
+    """An agency's page counts the places cited about a subject; its link lists just those, and each says so."""
+    page = ask(settings, "/chicago/")[1]
+    link = re.search(r'href="/chicago/\?(about=[^"#]+)#places">([^<]+)</a> (\d+)</li>', page)
+    assert link
+    asked, subject, places = link.groups()
+    cited = ask(settings, "/chicago/", asked)[1]
+    assert f"Places cited: {subject}</h2>" in cited
+    assert '<input type="hidden" name="about"' in cited
+    found = set(re.findall(r'class="row" href="([^"]+)"', cited))
+    assert len(found) == int(places)
+    assert all(f'<span class="tag">{subject}</span>' in ask(settings, place)[1] for place in found)
+
+
+def test_unknown_subject_is_ignored(settings: Settings) -> None:
+    """A made-up subject shows every place, and never becomes HTML."""
+    assert ask(settings, "/chicago/", f"about={quote(NASTY)}")[1] == ask(settings, "/chicago/")[1]
+
+
+def test_pages_beside_keep_the_subject() -> None:
+    """Older and newer pages stay with the search and the subject."""
+    listing = Listing([], {}, "/chicago/", "cafe", 0, "Restrooms")
+    assert listing.link(1) == "/chicago/?q=cafe&about=Restrooms&page=1"
+    assert replace(listing, subject="").link(1) == "/chicago/?q=cafe&page=1"
+
+
+def test_agency_with_only_counts_shows_no_subjects(settings: Settings) -> None:
+    """Florida's data says how many violations, not which, so its page has no such list."""
+    assert "What was cited" not in ask(settings, "/florida/")[1]
+
+
+def test_sort_command_names_what_is_left(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The command sorts the loaded citations again and lists what has no subject, or says nothing is left."""
+    monkeypatch.setattr(settings_module, "load", lambda: settings)
+    monkeypatch.setattr(store, "subject_of", lambda _code, _text: None)
+    commands.cmd_sort(Namespace())
+    assert re.search(r"no subject:\n +\d+  [a-z-]+  ", capsys.readouterr().out)
+    monkeypatch.setattr(store, "subject_of", lambda _code, _text: Subject.PESTS)
+    commands.cmd_sort(Namespace())
+    assert capsys.readouterr().out == "sorted; every citation has a subject\n"
+    monkeypatch.undo()
+    with closing(store.connect(settings.agencies_db)) as conn:
+        store.sort_again(conn)

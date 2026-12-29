@@ -1,6 +1,6 @@
 # The plan, on one page
 
-Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-26.
+Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-29.
 When a step changes, change it here and nowhere else.
 
 **Where we are:** 91 agencies in 39 states and Washington, DC, are loaded on David's Mac: 933,828 inspections of
@@ -43,7 +43,7 @@ The live Albuquerque site stays where it is until step 14 matches it page for pa
 |---|---|---|
 | 11 | Put this work on GitHub and merge it | **Done** 2026-12-26 |
 | 12 | Choose the hosting (recommended: Render for the database and site, R2 for files), and whether data with no page per inspection may be published | Waiting for David |
-| 13 | Make the site's code work for any agency, with no change to Albuquerque's pages | **Done** 2026-12-25. Every agency's places show a year strip and their closures, by the live site's own rules. Albuquerque's 1,418 files came out identical ([how](DESIGN.md#one-set-of-rules-for-every-agency)). To see them: `nm-health agencies serve` |
+| 13 | Make the site's code work for any agency, with no change to Albuquerque's pages | **Done** 2026-12-25. Every agency's places show a year strip and their closures, by the live site's own rules. Albuquerque's 1,418 files came out identical ([how](DESIGN.md#one-set-of-rules-for-every-agency)). To see them: `nm-health agencies serve`. Since 2026-12-29 violations are sorted into the same 16 subjects everywhere ([how](DESIGN.md#every-citation-gets-one-plain-subject)) |
 | 14 | Host the database and site with Albuquerque only, and compare with the live site | Not started |
 | 15 | Add South Carolina, then Florida, which tests the size. Say plainly what we don't have ([no-results.md](no-results.md)) | Not started |
 | 16 | Add the other agencies in groups. A person compares some pages of each with the source, and every closure in them, including those told only in an inspector's notes (`nm-health agencies told` lists them) | Not started |

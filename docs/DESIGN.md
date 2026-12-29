@@ -166,6 +166,36 @@ and in code the type checker covers it.
 Sources: [status tables](../nm_health/statuses.py), [signals](../nm_health/signals.py),
 [report gate](../nm_health/rebuild.py).
 
+## Every citation gets one plain subject
+
+`nm_health/agencies/subjects.py` says what each rule an agency cites is about: 16 subjects such as pests, handwashing
+and food temperatures, or "not stated". Agencies print about 14,000 different wordings, but nearly all come from the
+national Food Code or the checklist made from it. The pages show the subject beside the agency's own words, never
+instead of them.
+
+- **The rule's number decides first.** Most states keep the Food Code's section numbers. California's code has its own
+  table, for Marin County, which prints numbers only.
+- **Then the wording, by what it names first.** "Floors, walls, ceilings; removal of pests" is about the building. One
+  subject each keeps the counts simple, and a dirty floor never counts as pests.
+- **The rule, not the note.** A subject says what the rule covers, not what the inspector saw. The pest rules also cover
+  door gaps, and the page says so. Inspectors' notes are not searched: "no roaches seen" would count as roaches.
+- **Unknown stays unknown.** A wording no rule fits gets no subject, and `nm-health agencies sort` lists the commonest.
+  Florida gives only counts, so its citations are "not stated".
+- **Subjects are kept apart from the citations,** one row per different rule, so changed rules are applied to
+  everything in seconds without loading any agency again.
+
+Checked 2026-12-29 against 200 citations drawn at random and labelled without seeing the rules' answer: 96% agreed. Of
+200 rare wordings, 82% did, before the mistakes found were fixed. The wordings used 100 times or more (94% of citations)
+were read through and are pinned in `tests/golden/violation_subjects.tsv`.
+
+The live site's own tags ([tags.py](../nm_health/tags.py)) stay as they are. They read Albuquerque's notes and tell
+roaches from rodents.
+
+Rejected: asking a language model for each wording. The answer couldn't be explained or repeated, and a new wording
+would wait for a model.
+
+Sources: [subject rules](../nm_health/agencies/subjects.py), [where they are kept](../nm_health/agencies/store.py).
+
 ## Many agencies, one database
 
 `nm_health/agencies/` loads other agencies' published data into one SQLite file and serves pages from it on this

@@ -1,5 +1,5 @@
 # Copyright (c) 2026 nm_health contributors
-"""``nm-health agencies fetch|load|update|quiet|told|serve|backup|restore``: collect each agency, load it, and keep a copy."""
+"""``nm-health agencies fetch|load|update|sort|quiet|told|serve|backup|restore``: collect agencies, load, keep a copy."""
 
 import argparse
 import re
@@ -22,6 +22,8 @@ from nm_health.settings import Settings
 MADE_UP = re.compile(
     r"\btest (facility|parcel|pool|food & pool|m \d)|\bback office test\b|^zz test\b|^\d a test$", re.IGNORECASE
 )
+
+MOST_SHOWN = 100  # characters of a rule, in a list of rules
 
 
 def _say(line: str) -> None:
@@ -174,6 +176,17 @@ def cmd_quiet(_args: argparse.Namespace) -> None:
         _say(line)
 
 
+def cmd_sort(_args: argparse.Namespace) -> None:
+    """Sort every loaded citation by subject again, after the rules change, and list the commonest left unsorted."""
+    settings = settings_module.load()
+    with closing(store.connect(settings.agencies_db)) as conn:
+        store.sort_again(conn)
+        left = queries.unsorted_citations(conn)
+    _say("sorted; the commonest with no subject:" if left else "sorted; every citation has a subject")
+    for row in left:
+        _say(f"{row['count']:>6,}  {row['agency']}  {row['code']}  {row['text'][:MOST_SHOWN]}")
+
+
 def cmd_told(_args: argparse.Namespace) -> None:
     """List closings told only in notes, one line each, tab-separated for a spreadsheet."""
     settings = settings_module.load()
@@ -206,6 +219,10 @@ def add_commands(subparsers: "argparse._SubParsersAction[argparse.ArgumentParser
         command.set_defaults(func=run)
         if run is cmd_load:
             command.add_argument("--anyway", action="store_true", help="even if most inspections are gone")
+    p_sort = commands.add_parser(
+        "sort", help="Sort loaded citations by subject again, after changing the subject rules"
+    )
+    p_sort.set_defaults(func=cmd_sort)
     p_quiet = commands.add_parser("quiet", help="Name the agencies whose data has stopped moving")
     p_quiet.set_defaults(func=cmd_quiet)
     p_told = commands.add_parser("told", help="List closings told only in inspectors' notes, for a person to check")

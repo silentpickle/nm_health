@@ -10,6 +10,7 @@ from nm_health.agencies import shown
 from nm_health.agencies.queries import PAGE_SIZE, PlaceRecord, Rows
 from nm_health.agencies.record import Agency
 from nm_health.agencies.registry import AGENCIES
+from nm_health.agencies.subjects import Subject
 from nm_health.model import Inspection
 from nm_health.signals import closed_spells
 from nm_health.site_html import (
@@ -30,6 +31,10 @@ from nm_health.viewmodel import LEVEL_BY_STATE, nice_date, plural
 FOOTER = (
     "Results are each agency's own words, from its published data, with email addresses and phone numbers removed. "
     "A result says what an inspector found that day, not how the place is now. Not affiliated with any agency."
+)
+ABOUT_SUBJECTS = (
+    "How many places were cited under a rule about each subject. The agency's rules are its own; the subjects are ours. "
+    "A rule about pests also covers gaps that could let them in, so a citation doesn't mean any were seen."
 )
 CLOSURES = "Closures on file"
 OUTSIDE = 'target="_blank" rel="noopener noreferrer"'
@@ -52,6 +57,12 @@ class Listing:
     action: str
     text: str
     number: int
+    subject: str = ""  # only places cited under a rule about it
+
+    def link(self, number: int) -> str:
+        """Another page of the same places."""
+        asked = {"q": self.text} | ({"about": self.subject} if self.subject else {})
+        return f"{self.action}?{urlencode({**asked, 'page': number})}"
 
 
 def page(site_name: str, title: str, body: str) -> str:
@@ -94,10 +105,11 @@ def _where(row: sqlite3.Row) -> str:
     return ", ".join(part for part in (row["address"], row["city"]) if part)
 
 
-def search_form(action: str, text: str, label: str) -> str:
+def search_form(action: str, text: str, label: str, subject: str = "") -> str:
     """A search box that works without scripts."""
+    kept = f'<input type="hidden" name="about" value="{esc(subject)}">' if subject else ""
     return (
-        f'<form class="search" role="search" action="{esc(action)}">'
+        f'<form class="search" role="search" action="{esc(action)}">{kept}'
         f'<input type="search" name="q" value="{esc(text)}" aria-label="{esc(label)}" placeholder="{esc(label)}">'
         "</form>"
     )
@@ -142,10 +154,7 @@ def results(found: Listing, span: Span) -> str:
     )
     number = found.number
     links = [("Newer", number - 1)] * (number > 0) + [("Older", number + 1)] * (len(found.places) > PAGE_SIZE)
-    paging = " ".join(
-        f'<a href="{esc(found.action)}?{esc(urlencode({"q": found.text, "page": n}))}">{label}</a>'
-        for label, n in links
-    )
+    paging = " ".join(f'<a href="{esc(found.link(n))}">{label}</a>' for label, n in links)
     axis = rows_axis_html(span.today, span.weeks)
     return f'{axis}<ul class="rows">{rows}</ul><p class="more">{paging}</p>'
 
@@ -177,8 +186,33 @@ def _closure(agency_id: str, row: sqlite3.Row) -> str:
     )
 
 
+def subjects(agency_id: str, counts: Rows) -> str:
+    """What places were cited for, each subject leading to those places; nothing for an agency that doesn't say."""
+    if not counts:
+        return ""
+    rows = "".join(
+        f'<li><a href="{cited_url(agency_id, row["subject"])}">{esc(row["subject"])}</a> {row["places"]:,}</li>'
+        for row in counts
+    )
+    return f'<h2>What was cited</h2><p class="quiet">{esc(ABOUT_SUBJECTS)}</p><ul class="reports">{rows}</ul>'
+
+
+def cited_url(agency_id: str, subject: str) -> str:
+    """The agency's places cited under a rule about the subject."""
+    return f"/{quote(agency_id)}/?{esc(urlencode({'about': subject}))}#places"
+
+
+def places_heading(agency_id: str, subject: str) -> str:
+    """Over the list of places: all of them, or those cited about one subject and the way back."""
+    if not subject:
+        return '<h2 id="places">Places</h2>'
+    return (
+        f'<h2 id="places">Places cited: {esc(subject)}</h2><p><a href="/{quote(agency_id)}/#places">All places</a></p>'
+    )
+
+
 def agency(about: Agency, row: sqlite3.Row, counts: Rows, closures: Rows, listing: str) -> str:
-    """One agency: what its data covers, its results, newest closures, then its places."""
+    """One agency: what its data covers, its results, newest closures, then what was cited and its places."""
     caution = f'<p class="note">{esc(about.caution)}</p>' if about.caution else ""
     tally = "".join(f"<li>{chip(c['result'], c['state'])} {c['count']:,}</li>" for c in counts)
     shut = "".join(_closure(about.id, c) for c in closures)
@@ -188,7 +222,7 @@ def agency(about: Agency, row: sqlite3.Row, counts: Rows, closures: Rows, listin
         f'<h1 class="view">{esc(about.area)}</h1>'
         f'<p class="eyebrow">{row["inspections"]:,} inspections of {row["places"]:,} places, {esc(days)}</p>'
         f'<p class="src">Source: <a href="{esc(about.page_url)}" {OUTSIDE}>{esc(about.name)}</a></p>'
-        f'{caution}<h2>Results</h2><ul class="reports">{tally}</ul>{lead}<h2>Places</h2>{listing}'
+        f'{caution}<h2>Results</h2><ul class="reports">{tally}</ul>{lead}{listing}'
     )
 
 
@@ -196,7 +230,9 @@ def _finding(row: sqlite3.Row) -> str:
     serious = '<span class="tag hot">serious</span> ' if row["serious"] else ""
     code = f' <span class="vc">{esc(row["code"])}</span>' if row["code"] else ""
     note = f'<blockquote class="obs">{esc(row["note"])}</blockquote>' if row["note"] else ""
-    return f'<li>{serious}<span class="vt">{esc(row["text"])}</span>{code}{note}</li>'
+    known = row["subject"] and row["subject"] != Subject.NOT_STATED
+    subject = f' <span class="tag">{esc(row["subject"])}</span>' if known else ""
+    return f'<li>{serious}<span class="vt">{esc(row["text"])}</span>{code}{subject}{note}</li>'
 
 
 def _inspection(row: sqlite3.Row, found: Rows) -> str:

@@ -8,6 +8,7 @@ published, and the live Albuquerque site doesn't use it. Why it works this way:
 uv run nm-health agencies fetch            # download every agency (name some to do only those: fetch austin chicago)
 uv run nm-health agencies load             # read the downloads into data/inspections.db
 uv run nm-health agencies serve            # pages at http://localhost:8795
+uv run nm-health agencies sort             # after changing subjects.py: sort every citation again, list what's left
 uv run --env-file secrets.env nm-health agencies backup    # copy finished downloads to R2 (backups.md)
 ```
 
@@ -116,6 +117,8 @@ them before publishing.
 5. Compare the count and a few inspections with the source.
 6. Add a few real rows to `tests/agency_samples/<id>.json`, run `uv run python -m tests.test_agency_readers`, and read
    the new part of `tests/golden/agency_visits.json`.
+7. Run `sort`. If a common wording of the new agency has no subject, add its words to `subjects.py`
+   ([how it decides](DESIGN.md#every-citation-gets-one-plain-subject)).
 
 ## Loose ends
 

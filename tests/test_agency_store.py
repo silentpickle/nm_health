@@ -7,9 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from nm_health.agencies import store
+from nm_health.agencies import queries, store
 from nm_health.agencies.record import Agency, Finding, Visit
 from nm_health.agencies.registry import AGENCIES
+from nm_health.agencies.subjects import Subject
 from nm_health.statuses import CLOSED, GOOD, status_table
 
 FETCHED = "2026-12-20T00:00:00+00:00"
@@ -113,3 +114,42 @@ def test_slug_names_place_once() -> None:
     """The name is added only when the agency's id doesn't already hold it."""
     assert store.slug_of(agency(), visit("a", "2026-01-01")) == "blue-cafe-7"
     assert store.slug_of(agency(), visit("a", "2026-01-01", place_id="blue-cafe-1-main-st")) == "blue-cafe-1-main-st"
+
+
+HANDS = Finding("Hands clean and properly washed", "8")
+ODD = Finding("Zzz")
+
+
+def test_citations_sorted_on_load(conn: sqlite3.Connection) -> None:
+    """Each different rule cited gets its subject once, and a wording nobody knows gets none."""
+    visits = [visit("a", "2026-01-01", findings=(HANDS, ODD)), visit("b", "2026-02-01", findings=(HANDS,))]
+    store.load(conn, agency(), visits, FETCHED)
+    assert [tuple(row) for row in conn.execute("SELECT * FROM subjects")] == [("one", "8", HANDS.text, "Handwashing")]
+    assert [tuple(row) for row in queries.unsorted_citations(conn)] == [("one", "", "Zzz", 1)]
+
+
+def test_sorted_again_after_rules_change(conn: sqlite3.Connection, monkeypatch: pytest.MonkeyPatch) -> None:
+    """New rules replace every agency's subjects, and touch nothing else."""
+    for agency_id in ("one", "two"):
+        store.load(conn, agency(agency_id), [visit("a", "2026-01-01", findings=(HANDS, ODD))], FETCHED)
+    before = column(conn, "SELECT text FROM findings")
+    monkeypatch.setattr(store, "subject_of", lambda _code, text: Subject.PESTS if text == ODD.text else None)
+    store.sort_again(conn)
+    found = conn.execute("SELECT agency, text, subject FROM subjects ORDER BY agency").fetchall()
+    assert [tuple(row) for row in found] == [(name, "Zzz", "Pests and animals") for name in ("one", "two")]
+    assert column(conn, "SELECT text FROM findings") == before
+
+
+def test_places_counted_once_per_subject(conn: sqlite3.Connection) -> None:
+    """A place cited twice about hands counts once, a bare count of violations never, and another agency's not at all."""
+    count_only = Finding("Basic violations: 3")
+    visits = [
+        visit("a", "2026-01-01", findings=(HANDS, count_only)),
+        visit("b", "2026-02-01", findings=(HANDS,)),
+        visit("c", "2026-02-01", place_id="8", findings=(count_only,)),
+    ]
+    store.load(conn, agency("one"), visits, FETCHED)
+    store.load(conn, agency("two"), [visit("a", "2026-01-01", place_id="8", findings=(HANDS,))], FETCHED)
+    assert [tuple(row) for row in queries.subject_counts(conn, "one")] == [("Handwashing", 1)]
+    assert [row["id"] for row in queries.find_places(conn, "", "one", 0, "Handwashing")] == ["7"]
+    assert len(queries.find_places(conn, "", "one", 0)) == len(("7", "8"))

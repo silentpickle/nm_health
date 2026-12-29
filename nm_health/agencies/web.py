@@ -14,6 +14,7 @@ from wsgiref.types import StartResponse, WSGIApplication, WSGIEnvironment
 
 from nm_health.agencies import pages, queries
 from nm_health.agencies.registry import AGENCIES
+from nm_health.agencies.subjects import Subject
 from nm_health.feed import today_utc
 from nm_health.settings import Settings
 
@@ -31,11 +32,12 @@ class Request:
     text: str
     page: int
     span: pages.Span
+    subject: str = ""
 
     def listing(self, action: str, places: queries.Rows) -> pages.Listing:
         """The places found, with their histories."""
         shown = places[: queries.PAGE_SIZE]
-        return pages.Listing(places, queries.histories(self.conn, shown), action, self.text, self.page)
+        return pages.Listing(places, queries.histories(self.conn, shown), action, self.text, self.page, self.subject)
 
 
 @dataclass(frozen=True)
@@ -59,10 +61,13 @@ def _agency(request: Request, agency_id: str) -> Answer | None:
     row = queries.agency(request.conn, agency_id)
     if row is None or agency_id not in AGENCIES:
         return None
-    about = AGENCIES[agency_id]
-    found = queries.find_places(request.conn, request.text, agency_id, request.page)
-    listing = pages.search_form(f"/{agency_id}/", request.text, f"Search {about.area}") + pages.results(
-        request.listing(f"/{agency_id}/", found), request.span
+    about, action = AGENCIES[agency_id], f"/{agency_id}/"
+    found = queries.find_places(request.conn, request.text, agency_id, request.page, request.subject)
+    listing = (
+        pages.subjects(agency_id, queries.subject_counts(request.conn, agency_id))
+        + pages.places_heading(agency_id, request.subject)
+        + pages.search_form(action, request.text, f"Search {about.area}", request.subject)
+        + pages.results(request.listing(action, found), request.span)
     )
     counts, closures = queries.result_counts(request.conn, agency_id), queries.recent_closures(request.conn, agency_id)
     return Answer(about.area, pages.agency(about, row, counts, closures, listing))
@@ -95,6 +100,10 @@ def _page_number(text: str) -> int:
     return min(int(text), MAX_PAGE) if text.isascii() and text.isdigit() else 0
 
 
+def _subject(text: str) -> str:
+    return text if text in set(Subject) else ""
+
+
 def app(settings: Settings) -> WSGIApplication:
     """The web app over the settings' database."""
 
@@ -105,9 +114,9 @@ def app(settings: Settings) -> WSGIApplication:
             return [STYLES[path].read_bytes()]
         query = parse_qs(environ.get("QUERY_STRING", ""))
         text, number = query.get("q", [""])[0].strip(), _page_number(query.get("page", ["0"])[0])
-        span = pages.Span(today_utc().date(), settings.strip_weeks)
+        span, subject = pages.Span(today_utc().date(), settings.strip_weeks), _subject(query.get("about", [""])[0])
         with closing(queries.open_read_only(settings.agencies_db)) as conn:
-            answer = _answer(path, Request(conn, text, number, span))
+            answer = _answer(path, Request(conn, text, number, span, subject))
         status = HTTPStatus.OK if answer else HTTPStatus.NOT_FOUND
         shown = answer or Answer("Not found", '<h1 class="view">Nothing here</h1><p><a href="/">All areas</a></p>')
         start(f"{status.value} {status.phrase}", [("Content-Type", HTML)])
