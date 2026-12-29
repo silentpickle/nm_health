@@ -384,7 +384,8 @@ has a state and nearly all a town. `states.py`, `towns.py`, `asked.py`, `elsewhe
   nothing. Two letters are a state only after one of its towns: "take me in" isn't Indiana.
 - **A big city we lack is named before any result,** with who inspects there and where to look. The 200 biggest metros
   and their agencies come from the research tables in `docs/`, named in `config.toml`. A city is ours when a loaded area
-  names it or it has 50 places; fewer are usually food trucks from a county next door. What we say never suggests that
+  names it or it has 20 places; fewer are food trucks from a county next door (Boise has 9, while Kiryas Joel, a village
+  that is ours, has 32). What we say never suggests that
   an agency hides anything ([no-results.md](no-results.md)).
 
 Rejected: a downloaded list of the country's towns. Mailing addresses use post offices' names, not the census's, and the

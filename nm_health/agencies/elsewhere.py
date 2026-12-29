@@ -13,7 +13,7 @@ from pathlib import Path
 
 from nm_health.agencies import towns
 
-FEWEST = 50  # places of a big city below which we don't have it: a county next door may list a few of its food trucks
+FEWEST = 20  # places of a big city below which we don't have it: a county next door may list a few of its food trucks
 SHARE = re.compile(r"(.+?) \(\d+%, [^)]+\)(?:; |$)")  # "Houston Health Department (30%, ask first); ..."
 NOTHING_FOUND = "nothing found yet"
 # Census names that aren't what people call the city, and city names that hold the hyphen it puts between cities.
