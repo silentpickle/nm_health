@@ -7054,8 +7054,8 @@
    "link": "https://data.sf.gov/resource/tvy3-wexg.json?permit_number=106612",
    "findings": [
     {
-     "text": "114057, 114057.1, 114417.6, 114419 - Provide an approved HACCP plan from the California Department of Public Health Food and Drug Branch for all potentially hazardous food (PHF) products that are packaged for using reduced-oxygen packaging (ROP) for 48 hours or more when the smoking of food is used as a method of preservation or when PHF's are cured.",
-     "code": "",
+     "text": "Provide an approved HACCP plan from the California Department of Public Health Food and Drug Branch for all potentially hazardous food (PHF) products that are packaged for using reduced-oxygen packaging (ROP) for 48 hours or more when the smoking of food is used as a method of preservation or when PHF's are cured.",
+     "code": "114057, 114057.1, 114417.6, 114419",
      "note": "",
      "serious": false
     }
@@ -7078,7 +7078,7 @@
    "link": "https://data.sf.gov/resource/tvy3-wexg.json?permit_number=06746151",
    "findings": [
     {
-     "text": "- Submit additional documents as instructed.",
+     "text": "Submit additional documents as instructed.",
      "code": "",
      "note": "",
      "serious": false
@@ -7102,8 +7102,8 @@
    "link": "https://data.sf.gov/resource/tvy3-wexg.json?permit_number=75412",
    "findings": [
     {
-     "text": "114067(h), 114123, 114143(a, b), 114256-114256.2, 114256.4, 114257-114257.1, 114259, 114259.2-114259.3, 114279, 114281, 114282 - Keep clean and free of litter or rubbish the premises of each food facility; non-food items shall be stored and displayed separate from food and food-contact surfaces; the facility shall be kept vermin proof; open-air barbecues shall be operated in an approved manner.",
-     "code": "",
+     "text": "Keep clean and free of litter or rubbish the premises of each food facility; non-food items shall be stored and displayed separate from food and food-contact surfaces; the facility shall be kept vermin proof; open-air barbecues shall be operated in an approved manner.",
+     "code": "114067(h), 114123, 114143(a, b), 114256-114256.2, 114256.4, 114257-114257.1, 114259, 114259.2-114259.3, 114279, 114281, 114282",
      "note": "",
      "serious": false
     }

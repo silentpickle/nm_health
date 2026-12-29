@@ -1,6 +1,7 @@
 # Copyright (c) 2026 nm_health contributors
-"""San Francisco: one row per inspection."""
+"""San Francisco: one row per inspection, with everything it cited run together in one column."""
 
+import re
 from collections.abc import Iterator
 from datetime import date
 from pathlib import Path
@@ -15,6 +16,9 @@ COLUMNS = (
     "permit_number,dba,street_address,inspection_date,inspection_type,facility_rating_status,violation_codes,"
     "latitude,longitude"
 )
+# Before each violation the city prints the state's section numbers and a dash: "114259, 114259.1 - Eliminate the ...".
+# Some have the dash alone.
+CITED = re.compile(r"(?:^|, )(?:Section )?((?:1\d{4,6}[\d.,()\[\] a-zA-Z-]*?)?) ?- (?=[A-Z])")
 STATUSES = status_table({"Pass": GOOD, "Conditional Pass": FIXES_OWED, "Closure": CLOSED})
 
 
@@ -29,9 +33,17 @@ def read(folder: Path) -> Iterator[Visit]:
         yield _visit(position, row)
 
 
+def findings(cited: str) -> tuple[Finding, ...]:
+    """Each violation apart, its section numbers as the code; the whole text as one when it isn't printed that way."""
+    starts = list(CITED.finditer(cited))
+    if not starts or starts[0].start() != 0:
+        return (Finding(cited),) if cited else ()
+    ends = [match.start() for match in starts[1:]] + [len(cited)]
+    return tuple(Finding(cited[match.end() : end], match[1]) for match, end in zip(starts, ends, strict=True))
+
+
 def _visit(position: int, row: Row) -> Visit:
     permit, on = text(row, "permit_number"), day(row, "inspection_date")
-    cited = text(row, "violation_codes")
     return Visit(
         id=f"{permit}/{on}/{position}",
         place_id=permit,
@@ -44,7 +56,7 @@ def _visit(position: int, row: Row) -> Visit:
         kind=text(row, "inspection_type"),
         result=text(row, "facility_rating_status"),
         link=f"{RESOURCE}?permit_number={permit}",
-        findings=(Finding(cited),) if cited else (),
+        findings=findings(text(row, "violation_codes")),
     )
 
 
