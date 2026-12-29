@@ -11,7 +11,7 @@ from urllib.error import HTTPError
 
 import pytest
 
-from nm_health.agencies import collect, michigan_counties
+from nm_health.agencies import collect, florida, michigan_counties
 from nm_health.agencies.hedgehog import Portal
 from nm_health.agencies.tyler_portal import PAUSE_SECONDS, RHODE_ISLAND
 
@@ -244,3 +244,18 @@ def test_rhode_island_pauses_two_seconds(saver: collect.Saver, monkeypatch: pyte
     monkeypatch.setattr(time, "sleep", waited.append)
     RHODE_ISLAND.fetch(saver, SINCE)
     assert waited == [PAUSE_SECONDS]
+
+
+@pytest.mark.parametrize(
+    ("since", "today", "years"),
+    [
+        (date(2025, 12, 29), date(2026, 12, 29), ["2526"]),
+        (date(2025, 6, 30), date(2026, 6, 30), ["2425"]),
+        (date(2025, 7, 1), date(2026, 7, 1), ["2526"]),
+        (date(2026, 7, 1), date(2027, 6, 30), []),
+        (date(2024, 12, 1), date(2026, 12, 1), ["2425", "2526"]),
+    ],
+)
+def test_florida_years_before_this_one(since: date, today: date, years: list[str]) -> None:
+    """The district files start over on July 1, so every finished year the window touches comes from its workbook."""
+    assert florida.past_years(since, today) == years
