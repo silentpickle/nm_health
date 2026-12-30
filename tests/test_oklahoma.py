@@ -246,6 +246,29 @@ def test_stopped_fetch_continues_later(saver: collect.Saver, monkeypatch: pytest
     assert len(_visits(again)) == len(NAMES)
 
 
+def test_finished_county_keeps_its_places(
+    saver: collect.Saver, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """A fetch stopped after a county was finished takes its places along, and doesn't ask for them again."""
+    _site(monkeypatch, _replies(TWO_PAGES))
+    oklahoma.fetch(saver, SINCE)
+    (saver.folder / f"{oklahoma.WINDOW}.gz").unlink()  # as if it stopped at the next county
+    asked = _site(monkeypatch, _replies(TWO_PAGES))
+    again = collect.start(tmp_path / "oklahoma", "test", 1, 0)
+    oklahoma.fetch(again, SINCE)
+    assert asked == ["home"]
+    assert len(_visits(again)) == len(NAMES)
+
+
+def test_county_short_of_places_stops_load(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A download that lost some of a county's places is never read as if they had closed."""
+    _site(monkeypatch, _replies(TWO_PAGES))
+    oklahoma.fetch(saver, SINCE)
+    next(saver.folder.glob(f"{oklahoma.PLACE}-*")).unlink()
+    with pytest.raises(SourceError, match=f"got {len(NAMES) - 1} rows and the site says {len(NAMES)}"):
+        _visits(saver)
+
+
 def test_next_fetch_asks_again(saver: collect.Saver, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     """After a finished fetch, a later day asks for every place anew."""
     _site(monkeypatch, _replies(_one_page("TEST CAFE")))

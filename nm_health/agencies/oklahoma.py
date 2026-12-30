@@ -45,10 +45,27 @@ def fetch(saver: Saver, since: date) -> None:
     started = _started(saver)
     home = session.ask(URL, check=_expect_form)
     for number, county in _counties(home):
-        name = f"{COUNTY}-{number}-{started}.json"
-        forms.once(saver, name, URL, partial(_county, session, home, number, county, started))
+        if not _carry_county(saver, number, started):
+            rows = _county(session, home, number, county, started)
+            saver.keep(json.dumps(rows).encode(), _summary(number, started), URL)
     window = [{"Started": started, "Since": since.isoformat()}]
     saver.keep(json.dumps(window).encode(), WINDOW, URL)
+
+
+def _summary(number: str, started: str) -> str:
+    return f"{COUNTY}-{number}-{started}.json"
+
+
+def _carry_county(saver: Saver, number: str, started: str) -> bool:
+    """Take along a county that a stopped fetch had finished: every one of its places, then its count of them."""
+    summary = _summary(number, started)
+    for folder in saver.earlier:
+        places = [path.name.removesuffix(".gz") for path in folder.glob(f"{PLACE}-{number}-*-{started}.json.gz")]
+        if (folder / f"{summary}.gz").exists() and len(places) == saved_json(folder, summary)[0]["Places"]:
+            for name in (*sorted(places), summary):
+                saver.reuse(URL, name)
+            return True
+    return False
 
 
 def _started(saver: Saver) -> str:
@@ -242,8 +259,17 @@ def _finding(row: HtmlElement) -> Row:
     return {"Text": words(violation), "Note": redact(words(note)), "Serious": serious}
 
 
+def _expect_every_place(folder: Path) -> None:
+    """Each county's count of its places against those saved."""
+    saved = Counter(path.name.split("-")[1] for path in folder.glob(f"{PLACE}-*.json.gz"))
+    for path in folder.glob(f"{COUNTY}-*.json.gz"):
+        [county] = saved_json(folder, path.name.removesuffix(".gz"))
+        forms.expect_all(f"{county['County']} County", saved[path.name.split("-")[1]], county["Places"])
+
+
 def read(folder: Path) -> Iterator[Visit]:
     """One visit per dated inspection since the fetch's first day."""
+    _expect_every_place(folder)
     since = saved_json(folder, WINDOW)[0]["Since"]
     different = {json.dumps(row, sort_keys=True): row for row in saved_rows(folder, PLACE)}
     ids: Counter[str] = Counter()  # two places may be printed alike, and one place inspected twice a day
