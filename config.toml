@@ -104,6 +104,8 @@ metros = "docs/coverage-200-metros.csv"
 sources = "docs/inspection-sources.csv"
 # `nm-health agencies update` passes over an agency fetched within this many hours, so a stopped run can start again.
 update_hours = 20
+# The same for the two that take most of a day to ask, since their sites can't be asked for what is new: once a week.
+slow_hours = { oklahoma = 160, ventura-county = 160 }
 # How many servers it asks at the same time; each server gets one request at a time.
 update_servers = 8
 # A load that would leave less than this share of an agency's inspections is refused, unless told --anyway.

@@ -16,7 +16,7 @@ from nm_health.agencies.cdp import SITE, Cells, Page, Session
 from nm_health.agencies.collect import Row, Saver, SourceError, number, saved_rows, slugged, text, us_day
 from nm_health.agencies.forms import words
 from nm_health.agencies.not_food import KENTUCKY_FOOD_FORM, OTHER_NAMES
-from nm_health.agencies.record import Agency, Finding, Visit
+from nm_health.agencies.record import Agency, Finding, Visit, always
 from nm_health.feed import today_utc
 from nm_health.statuses import FIXES_OWED, GOOD, NO_GRADE, Doors, Meaning, State, status_table
 
@@ -154,6 +154,7 @@ AGENCY = Agency(
     undefined=tuple(f"Grade {letter}" for letter in LETTERS),
     fetch=fetch,
     read=read,
+    rolls_off=always,  # a place's newer inspection takes the older one's place in the list
     caution=(
         "Only each place's latest inspection and its follow-up. The state's list doesn't show closures. It mixes in "
         "pools, hotels and other places without food; we leave out those we can tell, so a hotel here may serve none."

@@ -35,3 +35,9 @@ Another project already had a bucket in this account. Nothing here touches it.
 
 The lock has no end date. To delete, open the bucket's settings in Cloudflare, remove the rule `keep-everything`, delete
 the file, and put the rule back: no prefix, kept indefinitely.
+
+## How fast it grows
+
+A backup of every agency is about 1 GB (measured 2026-12-30), and nothing in the bucket can be deleted. Weekly backups add
+about 50 GB a year, under $1 a month by the end of it. Daily ones would add 365 GB, about $6.50 a month and growing. So
+back up weekly, and after any first download.

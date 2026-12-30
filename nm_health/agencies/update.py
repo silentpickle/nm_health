@@ -7,7 +7,7 @@ Why: docs/DESIGN.md#the-update-run
 import json
 import subprocess
 import sys
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -23,6 +23,18 @@ SAID_LENGTH = 300
 Run = Callable[[str, str], tuple[bool, str]]
 
 
+@dataclass(frozen=True)
+class Wait:
+    """How many hours to leave an agency alone after a fetch: longer for those that take most of a day to ask."""
+
+    hours: int
+    slow: Mapping[str, int] = field(default_factory=dict)  # hours by agency id, where it isn't `hours`
+
+    def is_over(self, agency_id: str, fetched: str, now: datetime) -> bool:
+        """Whether the agency may be asked again."""
+        return datetime.fromisoformat(fetched) <= now - timedelta(hours=self.slow.get(agency_id, self.hours))
+
+
 @dataclass
 class Outcome:
     """What became of each agency, by id."""
@@ -31,11 +43,10 @@ class Outcome:
     failed: dict[str, str] = field(default_factory=dict)  # with what the last try said
 
 
-def due(agencies: Iterable[Agency], raw_dir: Path, now: datetime, after_hours: int) -> list[Agency]:
-    """The agencies not fetched for this many hours, the longest ago first; one never fetched comes before all."""
+def due(agencies: Iterable[Agency], raw_dir: Path, now: datetime, wait: Wait) -> list[Agency]:
+    """The agencies not fetched for their hours, the longest ago first; one never fetched comes before all."""
     asked = [(collect.fetched_at(raw_dir / agency.id), agency) for agency in agencies]
-    oldest_fresh = now - timedelta(hours=after_hours)
-    late = [(when, agency) for when, agency in asked if not when or datetime.fromisoformat(when) <= oldest_fresh]
+    late = [(when, agency) for when, agency in asked if not when or wait.is_over(agency.id, when, now)]
     return [agency for _, agency in sorted(late, key=lambda found: found[0])]
 
 

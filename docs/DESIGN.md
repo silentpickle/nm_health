@@ -276,11 +276,12 @@ computer. Nothing in it touches the live site or its daily job.
 - **A place is its agency's number, unless the number is a stand-in.** Four Michigan counties type "PENDING", "555555"
   or nothing before a license is issued. A license seen with places that differ in both name and address joins
   nothing; those places are known by name and address, so one may appear twice once its real license arrives.
-- **What vanishes from a source is kept only where the source forgets.** Six sites show only the latest or recent
+- **What vanishes from a source is kept only where the source forgets.** Eight sites show only the latest or recent
   inspections, and Salt Lake County's list of closures drops them. There, `history.py` carries what is gone into the new
   download, inside its folder so backups hold it too, and the page says the agency no longer lists it. Everywhere else
   an inspection that vanishes was withdrawn or corrected, so ours goes with it. Each agency says which it is
-  (`rolls_off`).
+  (`rolls_off`). A second download shows which kind a source is: in Kentucky, 231 inspections of one week's 331 gone had
+  a newer one at the same place.
 - **A source that stops moving is named, not hidden.** `nm-health agencies quiet` lists those whose newest inspection
   was more than `quiet_days` old when we asked.
 - **Shared software, separate agencies.** Two portals share the Hedgehog reader and four counties the Sword Solutions
@@ -331,7 +332,17 @@ command with no schedule of its own, so a Mac, a server or a person can run it.
 - **Longest ago first,** and those just fetched are passed over, so a stopped run goes on where it was.
 - **A sudden loss is refused.** A broken source can answer politely with almost nothing. A load that would leave less
   than `least_share` of an agency's inspections stops, the old ones stay, and a person decides (`load --anyway`).
+- **The two slowest wait a week** (`slow_hours`). Ventura County takes 13 hours and Oklahoma about 14, since neither can
+  be asked for what is new.
 - **One download per agency at a time,** held by a file lock: a second would move the first one's files away.
+
+Run in full for the first time on 2026-12-29, on this Mac: 89 of 90 agencies updated in 14 hours, 57 of them in under
+10 minutes each and all but Ventura County within 6 hours, the most a GitHub Actions job may take. It found three faults
+that one download couldn't show. Oklahoma's fetch, stopped by a server error and resumed, had lost 54 of 76 counties: the
+sudden-loss check kept the old ones, the fetch now takes a finished county's places along, and a county short of its own
+count is never read. Kentucky and Beaumont replace a place's older inspection with its newer one, so they now count
+among the sources that forget. After a change to a fetch, compare each agency's count of older inspections with the
+one before: a small loss passes the check.
 
 Rejected: threads in one process, because PDF readers would compete for one core and a crash would end the run.
 

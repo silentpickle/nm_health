@@ -80,6 +80,9 @@ class Settings:
     agencies_sources: Path = ROOT / "docs" / "inspection-sources.csv"
     # What `nm-health agencies update` passes over, how many servers it asks at once, and the least a load may leave.
     agencies_update_hours: int = DEFAULT_AGENCIES_UPDATE_HOURS
+    agencies_slow_hours: tuple[
+        tuple[str, int], ...
+    ] = ()  # agency id and its own hours, where asking takes most of a day
     agencies_update_servers: int = DEFAULT_AGENCIES_UPDATE_SERVERS
     agencies_least_share: float = DEFAULT_AGENCIES_LEAST_SHARE
     # The R2 bucket that keeps a copy of every download (nm-health agencies backup).
@@ -151,6 +154,9 @@ def load(path: Path = CONFIG_PATH) -> Settings:
         agencies_metros=base / str(data.get("agencies", {}).get("metros", "docs/coverage-200-metros.csv")),
         agencies_sources=base / str(data.get("agencies", {}).get("sources", "docs/inspection-sources.csv")),
         agencies_update_hours=int(data.get("agencies", {}).get("update_hours", DEFAULT_AGENCIES_UPDATE_HOURS)),
+        agencies_slow_hours=tuple(
+            (agency, int(hours)) for agency, hours in data.get("agencies", {}).get("slow_hours", {}).items()
+        ),
         agencies_update_servers=int(data.get("agencies", {}).get("update_servers", DEFAULT_AGENCIES_UPDATE_SERVERS)),
         agencies_least_share=float(data.get("agencies", {}).get("least_share", DEFAULT_AGENCIES_LEAST_SHARE)),
         agencies_bucket=str(data.get("agencies", {}).get("bucket", "")),

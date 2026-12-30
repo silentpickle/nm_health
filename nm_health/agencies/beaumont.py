@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 
 from nm_health.agencies.collect import Row, Saver, groups, local_day, number, save_arcgis, saved_rows, slugged, text
-from nm_health.agencies.record import Agency, Visit
+from nm_health.agencies.record import Agency, Visit, always
 from nm_health.statuses import CLOSED, GOOD, Doors, Meaning, State, status_table
 
 LAYER = "https://gis.beaumonttexas.gov/arcgis/rest/services/FoodEstablishmentInspections/MapServer/0"
@@ -65,5 +65,6 @@ AGENCY = Agency(
     undefined=("Grade A", "Grade B", "Grade C"),
     fetch=fetch,
     read=read,
+    rolls_off=always,  # a new case takes the older one's place in the layer
     caution="The city's data gives no address or place number, so places are matched by name and map point.",
 )
