@@ -2568,6 +2568,83 @@
      "serious": false
     }
    ]
+  },
+  {
+   "id": "10871872",
+   "place_id": "8306337",
+   "name": "HAVANA FUSION INC",
+   "address": "5546 MAIN ST",
+   "date": "2026-06-30",
+   "result": "Warning Issued",
+   "kind": "Routine - Food",
+   "city": "New Port Richey",
+   "zip": "34652",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "1316386-001",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=10871872&id=8306337",
+   "findings": [
+    {
+     "text": "Intermediate violations: 2",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "13725453",
+   "place_id": "2510213",
+   "name": "MR LEE'S CHINESE RESTAURANT",
+   "address": "6560 NW 186 ST",
+   "date": "2026-06-30",
+   "result": "Emergency order recommended",
+   "kind": "Complaint Full",
+   "city": "Miami Lakes",
+   "zip": "33015",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3701438-001",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=13725453&id=2510213",
+   "findings": [
+    {
+     "text": "High Priority violations: 5",
+     "code": "",
+     "note": "",
+     "serious": true
+    },
+    {
+     "text": "Intermediate violations: 2",
+     "code": "",
+     "note": "",
+     "serious": false
+    },
+    {
+     "text": "Basic violations: 11",
+     "code": "",
+     "note": "",
+     "serious": false
+    }
+   ]
+  },
+  {
+   "id": "13724719",
+   "place_id": "9614185",
+   "name": "ANTHONY'S COAL FIRED PIZZA",
+   "address": "1912 W BRANDON BLVD",
+   "date": "2026-06-30",
+   "result": "Emergency Order Callback Complied",
+   "kind": "Complaint Partial",
+   "city": "Brandon",
+   "zip": "33511",
+   "lat": null,
+   "lng": null,
+   "score": "",
+   "order": "3701336-002",
+   "link": "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID=13724719&id=9614185",
+   "findings": []
   }
  ],
  "kansas-city": [

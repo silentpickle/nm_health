@@ -59,6 +59,7 @@ AGENCY = Agency(
     id="austin",
     name="Austin Public Health",
     area="Austin and Travis County, Texas",
+    state="TX",
     page_url="https://data.austintexas.gov/d/ecmv-9xxi",
     statuses=STATUSES,
     fetch=fetch,

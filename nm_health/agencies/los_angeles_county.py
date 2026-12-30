@@ -73,6 +73,7 @@ AGENCY = Agency(
     id="los-angeles-county",
     name="Los Angeles County Department of Public Health",
     area="Los Angeles County, California, except Long Beach, Pasadena and Vernon",
+    state="CA",
     page_url="http://publichealth.lacounty.gov/eh/i-want-to/view-inspection-results.htm",
     statuses=STATUSES,
     fetch=fetch,

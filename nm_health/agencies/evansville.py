@@ -302,6 +302,7 @@ AGENCY = Agency(
     id="evansville",
     name="Vanderburgh County Health Department",
     area="Restaurants in Vanderburgh County (Evansville), Indiana, since September 2026",
+    state="IN",
     page_url=LIST_URL,
     statuses=STATUSES,
     fetch=fetch,

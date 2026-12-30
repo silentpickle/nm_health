@@ -55,6 +55,7 @@ AGENCY = Agency(
     id="louisville",
     name="Louisville Metro Department of Public Health and Wellness",
     area="Louisville and Jefferson County, Kentucky",
+    state="KY",
     page_url="https://catalog.data.gov/dataset/louisville-metro-ky-inspection-results-food-service-establishments",
     statuses=STATUSES,
     fetch=fetch,

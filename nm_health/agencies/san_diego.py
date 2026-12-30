@@ -171,6 +171,7 @@ AGENCY = Agency(
     id="san-diego-county",
     name="San Diego County Department of Environmental Health and Quality",
     area="San Diego County, California",
+    state="CA",
     page_url=f"{SITE}/list_restaurants.html",
     statuses=STATUSES,
     fetch=fetch,

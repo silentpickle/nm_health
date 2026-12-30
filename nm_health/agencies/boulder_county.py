@@ -60,6 +60,7 @@ AGENCY = Agency(
     id="boulder-county",
     name="Boulder County Public Health",
     area="Boulder County, Colorado",
+    state="CO",
     page_url="https://bouldercounty.gov/families/food/restaurant-inspection-data/",
     statuses=STATUSES,
     fetch=fetch,

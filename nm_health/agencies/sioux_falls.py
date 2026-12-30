@@ -69,6 +69,7 @@ AGENCY = Agency(
     id="sioux-falls",
     name="City of Sioux Falls Health Department",
     area="Sioux Falls, South Dakota",
+    state="SD",
     page_url="https://www.siouxfalls.gov/government/departments/inspections-food-service",
     statuses=STATUSES,
     fetch=fetch,

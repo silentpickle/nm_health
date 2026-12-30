@@ -84,6 +84,7 @@ AGENCY = Agency(
     id="long-beach",
     name="Long Beach Department of Health and Human Services",
     area="Long Beach, California",
+    state="CA",
     page_url=URL,
     statuses=STATUSES,
     fetch=fetch,

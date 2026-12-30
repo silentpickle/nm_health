@@ -50,6 +50,7 @@ Every agency's page shows its own caution. These matter most:
 | Arkansas, North Dakota | No overall result. North Dakota mixes in hotels and campgrounds, and promises only each place's two newest inspections |
 | Salt Lake County | The score counts violation points, so lower is better. Its list of closures drops a place six months after it closed, or two weeks after it reopened. So a report that suspends the permit (rule 7.4.4) is shown closed too: the county's brochure says a suspended place must stop operating |
 | North Carolina, Kentucky, Salt Lake County, the Illinois counties; Delaware County, Pennsylvania | All on one server: fetch them one after another. A first fetch of the counties and Salt Lake takes hours; later ones ask only for what is new |
+| Florida | Seven district files hold the year since July 1; each year before is one workbook, posted some time after it ends. For the first weeks of July the fetch may fail on a workbook that isn't there yet, and what is loaded stays |
 | Mississippi | Letter grades only: no violations or closures |
 | Sioux Falls | Each place's two newest scores only |
 | Alabama | Each place's latest score only, with no violations. Closures come from the state's own list of the last 90 days, which says most places reopen within hours. A score below 60 isn't shown as closed: the rule closes such a place, but the score doesn't say this one shut. Scores leave out Jefferson and Mobile counties; the closings don't say their county |
@@ -76,14 +77,14 @@ Every agency's page shows its own caution. These matter most:
 | Greene County, Ohio | Lists a place's variance papers ("HACCP plan on premises") among its violations; they are shown as printed |
 | Mahoning County (Youngstown), Ohio | Its site shows only about the last six months, though it says since 2019. A closure is told only in the inspector's notes ("the operator voluntarily closed"), so it is shown there and not as a result |
 | Madison, Wisconsin | Says only whether the department will come back. "No Reinspection Required" isn't defined and can come with an uncorrected violation, so it isn't shown as a pass. "Immediate Suspension" is shown closed: the department says a place with a suspended license must stop at once. Three inspections that ordered a place closed say so only in the notes, under "Reinspection Required" |
-| Alabama, Farmington Valley, Evansville, Long Beach, Monmouth and Mahoning counties | Their sites drop or replace older inspections. A new download keeps ours and marks them as no longer listed. The same goes for Salt Lake County's closings and reopenings |
+| Alabama, Kentucky, Beaumont, Farmington Valley, Evansville, Long Beach, Monmouth and Mahoning counties | Their sites drop or replace older inspections. A new download keeps ours and marks them as no longer listed. The same goes for Salt Lake County's closings and reopenings |
 | Los Angeles County | More than 700 inspections, 11 of them with an A, cite item 52, "Permit suspended, revoked, or modified", and are shown closed that day. The county's [inspection guide](http://publichealth.lacounty.gov/eh/inspection/retail-food-inspection-guide.htm) marks it when a permit was suspended or revoked, or a place closed for having none; 93% of them have a violation of 11 points or more, against 5% of other B and C grades. The county's site refuses scripts, so the guide was read in a search engine's copy: open it before publishing. Visits that reopen a place aren't in the data |
 | Minneapolis | Seven inspections cite the rule on closing a place at once. The file doesn't say whether the place closed |
 | St. Louis, Los Angeles County, Clark County | No link to the single inspection, only to the dataset or lookup |
 
-Result words mapped without the agency's own definition: Tulsa, Madison's reinspection words, Maricopa County's re-inspection words, Cincinnati, Fairfax County, Beaumont, Detroit, St. Louis, Wyoming, and the letters
-some Kentucky counties add to a score. Ask
-them before publishing.
+Where an agency doesn't define a result word, its module lists the word in `undefined` and the pages mark its meaning as
+our reading: Tulsa, Madison, Maricopa and Pima counties, Cincinnati, Fairfax County, Beaumont, Detroit, St. Louis, Wyoming,
+Livingston County, and the letters some Kentucky counties add to a score. Ask them before publishing.
 
 ## Tried and passed over, 2026-12-22 and 23
 
@@ -113,8 +114,10 @@ them before publishing.
    fetch, leaving out owners, phone numbers and inspectors. Give every visit a link to its source.
 3. Look up what each result word means and link the agency's own page. If it doesn't say whether a place may open, use
    `Doors.UNKNOWN`.
+   List words it doesn't define in `undefined`.
 4. List it in `registry.py`, then `fetch` and `load`. Read what `load` says it left out.
 5. Compare the count and a few inspections with the source.
+   Set its `state`. If the agency gives no town of its own, look at the towns read from its addresses.
 6. Add a few real rows to `tests/agency_samples/<id>.json`, run `uv run python -m tests.test_agency_readers`, and read
    the new part of `tests/golden/agency_visits.json`.
 7. Run `sort`. If a common wording of the new agency has no subject, add its words to `subjects.py`

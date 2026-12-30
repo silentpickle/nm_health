@@ -53,6 +53,7 @@ AGENCY = Agency(
     id="delaware",
     name="Delaware Division of Public Health",
     area="Delaware",
+    state="DE",
     page_url="https://data.delaware.gov/d/384s-wygj",
     statuses=STATUSES,
     fetch=fetch,

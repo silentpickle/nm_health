@@ -113,6 +113,7 @@ class Portal:
     """One place's copy of the app."""
 
     area: str  # for people, and in error messages
+    state: str
     site: str
     folder: str  # the app's folder on the site
     list_end: str  # what follows the page number in the list's address
@@ -208,6 +209,7 @@ def _agency(slug: str, name: str, portal: Portal, page_url: str, caution: str) -
         id=slug,
         name=name,
         area=portal.area,
+        state=portal.state,
         page_url=page_url,
         statuses=STATUSES,
         fetch=portal.fetch,
@@ -218,6 +220,7 @@ def _agency(slug: str, name: str, portal: Portal, page_url: str, caution: str) -
 
 RHODE_ISLAND = Portal(
     "Rhode Island",
+    "RI",
     "https://ri.healthinspections.us",
     "ri",
     "/0",
@@ -226,6 +229,7 @@ RHODE_ISLAND = Portal(
 )
 MONTGOMERY = Portal(
     "Montgomery County, Pennsylvania",
+    "PA",
     "https://pa.healthinspections.us",
     "montgomery",
     "",

@@ -27,6 +27,7 @@ from urllib.error import HTTPError, URLError
 from zoneinfo import ZoneInfo
 
 import certifi
+from python_calamine import CalamineWorkbook
 
 from nm_health.archive import download
 
@@ -250,6 +251,20 @@ def saved_csv(folder: Path, name: str) -> Iterator[Row]:
             msg = f"{name} line {rows.line_num}: {len(row)} cells, not {len(header)}"
             raise SourceError(msg)
         yield dict(zip(header, row, strict=True))
+
+
+def saved_sheet(folder: Path, name: str) -> Iterator[Row]:
+    """Every row of a saved workbook's first sheet, by its header."""
+    body = io.BytesIO(gzip.decompress((folder / f"{name}.gz").read_bytes()))
+    rows = CalamineWorkbook.from_filelike(body).get_sheet_by_index(0, load_merged_cells=False).iter_rows()
+    header = [str(column).strip() for column in next(rows)]
+    for row in rows:
+        yield dict(zip(header, map(_whole, row), strict=True))
+
+
+def _whole(value: object) -> object:
+    """A workbook keeps every number as a decimal: 3785930.0 is 3785930."""
+    return int(value) if isinstance(value, float) and value.is_integer() else value
 
 
 def saved_names(folder: Path, name: str) -> list[str]:

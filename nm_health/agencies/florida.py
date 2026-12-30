@@ -1,19 +1,43 @@
 # Copyright (c) 2026 nm_health contributors
-"""Florida Division of Hotels and Restaurants: restaurant inspections statewide since July 1 (its fiscal year)."""
+"""Florida Division of Hotels and Restaurants: restaurant inspections statewide.
+
+Seven district files hold the fiscal year so far, from July 1. One workbook holds each year before.
+"""
 
 from collections.abc import Iterator
 from datetime import date
 from pathlib import Path
 
-from nm_health.agencies.collect import Row, Saver, saved_csv, text, us_day
+from nm_health.agencies.collect import Row, Saver, saved_csv, saved_sheet, text, us_day
 from nm_health.agencies.record import Agency, Finding, Visit
+from nm_health.feed import today_utc
 from nm_health.statuses import CLOSED, FAILING, FIXES_OWED, GOOD, Doors, Meaning, State, status_table
 
 DISTRICTS = range(1, 8)
 EXTRACT = "https://www2.myfloridalicense.com/sto/file_download/extracts/{}fdinspi.csv"
+PAST_YEAR = "https://www2.myfloridalicense.com/hr/inspections/fdinspi_{}.xlsx"
+YEAR_START = 7  # July
+CENTURY = 100
 DETAIL = "https://www.myfloridalicense.com/inspectionDetail.asp?InspVisitID={}&id={}"
 ZIP_DIGITS = 5
 PRIORITIES = ("High Priority", "Intermediate", "Basic")
+# The workbooks' names for the district files' columns.
+COLUMNS = {
+    "INSP_VST_ID": "Inspection Visit ID",
+    "LIC_ID": "License ID",
+    "DBA_NAME": "Business (DBA-Does Business As) Name",
+    "LOC_ADDRESS": "Location Address",
+    "LOC_CITY": "Location City",
+    "LOC_ZIP": "Location Zip Code",
+    "INSP_DATE": "Inspection Date",
+    "INSP_NO": "Inspection Number",
+    "VISIT_NO": "Visit Number",
+    "INSPTYPE": "Inspection Type",
+    "DISPOSITION": "Inspection Disposition",
+    "HIGH_VIOL": "Number of High Priority Violations",
+    "INTERMED_VIOL": "Number of Intermediate Violations",
+    "BASIC_VIOL": "Number of Basic Violations",
+}
 # The division sorts its own words into these groups: .../hotels-restaurants/inspections/inspection-dispositions/
 STATUSES = status_table(
     {
@@ -34,17 +58,27 @@ STATUSES = status_table(
 )
 
 
-def fetch(saver: Saver, _since: date) -> None:
-    """Save the seven district files."""
+def fetch(saver: Saver, since: date) -> None:
+    """Save the seven district files, and the workbook of each finished year since the date."""
     for district in DISTRICTS:
         saver.get(EXTRACT.format(district), f"district-{district}.csv")
+    for years in past_years(since, today_utc().date()):
+        saver.once(PAST_YEAR.format(years), f"year-{years}.xlsx")
+
+
+def past_years(since: date, today: date) -> list[str]:
+    """'2526' for the year from July 2025 to June 2026: each one finished by today, from the one `since` falls in."""
+    first, current = (day.year - (day.month < YEAR_START) for day in (since, today))
+    return [f"{year % CENTURY:02d}{(year + 1) % CENTURY:02d}" for year in range(first, current)]
 
 
 def read(folder: Path) -> Iterator[Visit]:
     """One visit per row."""
     for district in DISTRICTS:
-        for row in saved_csv(folder, f"district-{district}.csv"):
-            yield _visit(row)
+        yield from map(_visit, saved_csv(folder, f"district-{district}.csv"))
+    for saved in sorted(folder.glob("year-*.xlsx.gz")):
+        rows = saved_sheet(folder, saved.name.removesuffix(".gz"))
+        yield from (_visit({name: row[column] for column, name in COLUMNS.items()}) for row in rows)
 
 
 def _visit(row: Row) -> Visit:
@@ -74,9 +108,10 @@ AGENCY = Agency(
     id="florida",
     name="Florida Division of Hotels and Restaurants",
     area="Florida (restaurants)",
+    state="FL",
     page_url="https://www2.myfloridalicense.com/hotels-restaurants/public-records/",
     statuses=STATUSES,
     fetch=fetch,
     read=read,
-    caution="Starts July 1, 2026. The file counts violations; each inspection's own page has the inspector's notes.",
+    caution="The files count violations; each inspection's own page has the inspector's notes.",
 )

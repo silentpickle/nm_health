@@ -1,13 +1,12 @@
 # The plan, on one page
 
-Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-29.
+Every step from "one city" to "the whole country", and where each stands. Updated 2026-12-30.
 When a step changes, change it here and nowhere else.
 
-**Where we are:** 91 agencies in 39 states and Washington, DC, are loaded on David's Mac: 933,828 inspections of
-571,780 places in the last 12 months. Only Albuquerque is on the public site.
+**Where we are:** 91 agencies in 39 states and Washington, DC, are loaded on David's Mac: about 1 million inspections of
+588,000 places in the last 12 months. Only Albuquerque is on the public site.
 
-**No download is running.** Everything loaded is backed up. What is still unread or unclear in a few of them:
-[loose ends](agencies.md#loose-ends).
+What is still unread or unclear in a few of them: [loose ends](agencies.md#loose-ends).
 
 | Part | What it does | Steps | Now |
 |---|---|---|---|
@@ -42,12 +41,12 @@ The live Albuquerque site stays where it is until step 14 matches it page for pa
 | Step | What | Now |
 |---|---|---|
 | 11 | Put this work on GitHub and merge it | **Done** 2026-12-26 |
-| 12 | Choose the hosting (recommended: Render for the database and site, R2 for files), and whether data with no page per inspection may be published | Waiting for David |
-| 13 | Make the site's code work for any agency, with no change to Albuquerque's pages | **Done** 2026-12-25. Every agency's places show a year strip and their closures, by the live site's own rules. Albuquerque's 1,418 files came out identical ([how](DESIGN.md#one-set-of-rules-for-every-agency)). To see them: `nm-health agencies serve`. Since 2026-12-29 violations are sorted into the same 16 subjects everywhere ([how](DESIGN.md#every-citation-gets-one-plain-subject)) |
+| 12 | Choose the hosting (recommended: Render for the database and site, R2 for files), and whether data with no page per inspection may be published | Waiting for David. Rehearsed on this Mac 2026-12-29: Postgres gives the same pages ([results](expansion-plan.md#hosting)) |
+| 13 | Make the site's code work for any agency, with no change to Albuquerque's pages | **Done** 2026-12-25. Every agency's places show a year strip and their closures, by the live site's own rules. Albuquerque's 1,418 files came out identical ([how](DESIGN.md#one-set-of-rules-for-every-agency)). To see them: `nm-health agencies serve`. Since 2026-12-29 violations are sorted into the same 16 subjects everywhere ([how](DESIGN.md#every-citation-gets-one-plain-subject)), and the pages go by state and town and say which big cities we lack ([how](DESIGN.md#places-by-state-and-town)) |
 | 14 | Host the database and site with Albuquerque only, and compare with the live site | Not started |
 | 15 | Add South Carolina, then Florida, which tests the size. Say plainly what we don't have ([no-results.md](no-results.md)) | Not started |
 | 16 | Add the other agencies in groups. A person compares some pages of each with the source, and every closure in them, including those told only in an inspector's notes (`nm-health agencies told` lists them) | Not started |
-| 17 | Update every agency daily, asking only for what is new; keep inspections a source has since dropped; back up each download; warn when a source goes quiet | **Mostly built.** `nm-health agencies update` refreshes every agency in one go, refuses a load that lost most of its inspections, and names what failed or went quiet ([how](DESIGN.md#the-update-run)). Backups work, by hand. Running it daily waits for the hosting |
+| 17 | Update every agency daily, asking only for what is new; keep inspections a source has since dropped; back up each download; warn when a source goes quiet | **Mostly built.** `nm-health agencies update` refreshes every agency in one go, refuses a load that lost most of its inspections, and names what failed or went quiet ([how](DESIGN.md#the-update-run)). Backups work, by hand. Its first full run (2026-12-29) updated 89 of 90 agencies, and found and fixed what a second download can lose ([results](DESIGN.md#the-update-run)). Running it daily waits for the hosting |
 
 ## Part 3: Ask
 

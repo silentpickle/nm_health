@@ -110,6 +110,16 @@ Sources: [GitHub file and repository limits](https://docs.github.com/en/reposito
 the first 10 GB, then $0.0185 per GB a month from January 1, 2027, so 1 TB is about $18. Database rows for waves 1 to 6 should add roughly 2 to 3 GB
 a year. Reports are far bigger: South Carolina's PDFs carry photos and the few opened ran from 59 KB to 1.6 MB each.
 
+**Rehearsed on this Mac, 2026-12-29,** with a throwaway Postgres 17 given 1 GB of memory:
+
+- The app drew 302 pages (every state and agency, searches, towns, places) from Postgres and from SQLite, and all came
+  out identical once ties were given a fixed order.
+- The whole database is 1.2 GB there: 588,000 places, 1 million inspections, 1.6 million violations. The typical place
+  opens in 7 ms and a search over the country in 50 ms. The slowest page, an agency's, took a third of a second.
+- The project's own load code works against it. Florida, the biggest agency, reloads in 20 seconds and needs 1.3 GB of
+  memory, so loads belong in the daily job, not in the web app.
+- What moving still needs: a small adapter, since the code talks to SQLite (its `?` marks and its connection).
+
 **Not chosen**
 
 - *Supabase.* The first pick here until report files were sized. It bundles sign-in and other features this site doesn't

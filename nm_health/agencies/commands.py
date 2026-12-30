@@ -119,7 +119,8 @@ def cmd_update(args: argparse.Namespace) -> None:
     """Fetch and load the agencies not asked lately, then name those that failed and those gone quiet."""
     settings = settings_module.load()
     raw_dir = settings.agencies_raw_dir
-    late = update.due(chosen(args.agency), raw_dir, datetime.now(tz=UTC), settings.agencies_update_hours)
+    wait = update.Wait(settings.agencies_update_hours, dict(settings.agencies_slow_hours))
+    late = update.due(chosen(args.agency), raw_dir, datetime.now(tz=UTC), wait)
     groups = update.lines(late, raw_dir)
     _say(f"{len(late)} agencies to update, on {len(groups)} servers")
     outcome = update.run(groups, settings.agencies_update_servers, update.command, _say)

@@ -83,6 +83,7 @@ AGENCY = Agency(
     id="montgomery-county",
     name="Montgomery County Licensure and Regulatory Services",
     area="Montgomery County, Maryland",
+    state="MD",
     page_url="https://data.montgomerycountymd.gov/d/dkrp-gr48",
     statuses=STATUSES,
     fetch=fetch,

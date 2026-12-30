@@ -226,6 +226,7 @@ AGENCY = Agency(
     id="sonoma-county",
     name="Sonoma County Environmental Health",
     area="Sonoma County, California",
+    state="CA",
     page_url=PAGE_URL,
     statuses=STATUSES,
     fetch=fetch,

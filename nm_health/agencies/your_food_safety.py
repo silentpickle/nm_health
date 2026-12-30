@@ -336,6 +336,7 @@ def _agency(agency_id: str, county: County, area: str, name: str, rolls_off: Cal
         id=agency_id,
         name=name,
         area=area,
+        state="OH",
         page_url=county.page_url,
         statuses=STATUSES,
         fetch=county.fetch,

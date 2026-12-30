@@ -160,12 +160,13 @@ def _finding(row: Row) -> Finding:
     return Finding(text(row, ITEM), code, text(row, "Comments"), serious=code.isdigit() and int(code) <= LAST_RISK_ITEM)
 
 
-def _agency(slug: str, name: str, area: str, key: str) -> Agency:
+def _agency(slug: str, name: str, area: str, key: str, state: str = "IL") -> Agency:
     county = County(key)
     return Agency(
         id=slug,
         name=name,
         area=area,
+        state=state,
         page_url=f"{SITE}/{county.path}",
         statuses=STATUSES,
         fetch=county.fetch,
@@ -180,6 +181,7 @@ AGENCIES = (
         "Delaware County Health Department",
         "Delaware County, Pennsylvania",
         "np3R3XE8q8w%3d",
+        "PA",
     ),
     _agency("madison-county", "Madison County Health Department", "Madison County, Illinois", "%2b%2fDlrHDHYEY%3d"),
     _agency("mclean-county", "McLean County Health Department", "McLean County, Illinois", "a0ov9k8JLuw%3d"),

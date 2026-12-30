@@ -61,6 +61,7 @@ AGENCY = Agency(
     id="allegheny-county",
     name="Allegheny County Health Department",
     area="Allegheny County, Pennsylvania (Pittsburgh)",
+    state="PA",
     page_url=f"{SITE}/dataset/allegheny-county-restaurant-food-facility-inspection-violations",
     statuses=STATUSES,
     fetch=fetch,

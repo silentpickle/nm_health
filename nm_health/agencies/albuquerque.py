@@ -62,6 +62,7 @@ AGENCY = Agency(
     id="albuquerque",
     name="City of Albuquerque Environmental Health Department",
     area="Albuquerque, New Mexico",
+    state="NM",
     page_url="https://www.cabq.gov/environmentalhealth/food-safety",
     statuses=ALBUQUERQUE,
     fetch=fetch,

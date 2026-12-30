@@ -87,6 +87,7 @@ AGENCY = Agency(
     id="southern-nevada",
     name="Southern Nevada Health District",
     area="Clark County, Nevada (Las Vegas)",
+    state="NV",
     page_url="https://www.southernnevadahealthdistrict.org/permits-and-regulations/restaurant-inspections/",
     statuses=STATUSES,
     fetch=fetch,

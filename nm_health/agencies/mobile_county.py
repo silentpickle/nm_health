@@ -63,6 +63,7 @@ AGENCY = Agency(
     id="mobile-county",
     name="Mobile County Health Department",
     area="Mobile County, Alabama",
+    state="AL",
     page_url="https://mchd.org/",
     statuses=STATUSES,
     fetch=fetch,

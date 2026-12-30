@@ -72,6 +72,7 @@ AGENCY = Agency(
     id="sacramento-county",
     name="Sacramento County Environmental Management Department",
     area="Sacramento County, California",
+    state="CA",
     page_url="https://emd.saccounty.gov/us/en/environmental-health/retail-food-protection-program.html",
     statuses=STATUSES,
     fetch=fetch,

@@ -94,6 +94,7 @@ AGENCY = Agency(
     id="new-york-city",
     name="New York City Department of Health and Mental Hygiene",
     area="New York City",
+    state="NY",
     page_url="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j",
     statuses=STATUSES,
     fetch=fetch,

@@ -123,6 +123,7 @@ AGENCY = Agency(
     id="north-carolina",
     name="North Carolina county health departments",
     area="North Carolina",
+    state="NC",
     page_url=f"{SITE}/{LIST}?ESTTST_CTY=60",
     statuses=STATUSES,
     fetch=fetch,

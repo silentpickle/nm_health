@@ -58,10 +58,12 @@ class Agency:
     id: str  # its folder and address, e.g. "south-carolina"
     name: str
     area: str  # what it covers, for people
+    state: str  # its postal code (states.py)
     page_url: str  # the agency's own page for people
     statuses: StatusTable
     fetch: Callable[[Saver, date], None]  # save the originals for inspections since the date
     read: Callable[[Path], Iterable[Visit]]  # read the saved originals
     ids_are_slugs: bool = False  # its place ids already read like "acapulco-taco-840-san-mateo-blvd-se"
     caution: str = ""  # what this agency's data does not say
+    undefined: tuple[str, ...] = ()  # result words it doesn't define, so what `statuses` says of them is our reading
     rolls_off: Callable[[Visit], bool] = never  # whether its site stops showing such an inspection after a while

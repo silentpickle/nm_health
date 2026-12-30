@@ -375,6 +375,7 @@ AGENCY = Agency(
     id="san-bernardino-county",
     name="San Bernardino County Environmental Health Services",
     area="San Bernardino County, California",
+    state="CA",
     page_url=PAGE_URL,
     statuses=STATUSES,
     fetch=fetch,

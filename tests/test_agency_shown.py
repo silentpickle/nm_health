@@ -45,8 +45,8 @@ def _load(made: Settings, *results: tuple[str, str]) -> None:
     [
         ([("2026-03-02", SHUT), ("2026-03-04", REOPENED)], f"Closed Mar 2, 2026. Open again by Mar 4, 2026: {REOPENED}."),
         ([("2026-03-02", SHUT), ("2026-03-02", REOPENED)], f"Closed Mar 2, 2026, and open again the same day: {REOPENED}."),
-        ([("2026-03-02", SHUT), ("2026-03-04", UNGRADED)], "Closed Mar 2, 2026. No later result on file says it opened"),
-        ([("2026-03-02", "A"), ("2026-03-02", SHUT)], "Closed Mar 2, 2026. No later result on file says it opened"),
+        ([("2026-03-02", SHUT), ("2026-03-04", UNGRADED)], "Closed Mar 2, 2026. No later result on file; it may be open again."),
+        ([("2026-03-02", "A"), ("2026-03-02", SHUT)], "Closed Mar 2, 2026. No later result on file; it may be open again."),
     ],
     ids=["reopened_later", "reopened_same_day", "ungraded_visit_after", "closed_after_a_pass"],
 )  # fmt: skip

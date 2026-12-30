@@ -231,6 +231,7 @@ AGENCY = Agency(
     id="dayton",
     name="Public Health - Dayton & Montgomery County",
     area="Montgomery County (Dayton), Ohio",
+    state="OH",
     page_url=FORM_URL,
     statuses=STATUSES,
     fetch=fetch,

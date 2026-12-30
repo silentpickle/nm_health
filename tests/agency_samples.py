@@ -8,7 +8,9 @@ import json
 import zipfile
 from pathlib import Path
 from typing import Any
+from xml.sax.saxutils import escape
 
+SPREADSHEET = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 SAMPLES = Path(__file__).parent / "agency_samples"
 
 
@@ -26,9 +28,37 @@ def _zip_bytes(members: dict[str, str]) -> bytes:
     return packed.getvalue()
 
 
+WORKBOOK = {
+    "[Content_Types].xml": '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>',
+    "_rels/.rels": '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    '<Relationship Id="r1" Target="xl/workbook.xml" '
+    'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"/></Relationships>',
+    "xl/_rels/workbook.xml.rels": '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    '<Relationship Id="r1" Target="worksheets/sheet1.xml" '
+    'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"/></Relationships>',
+    "xl/workbook.xml": f'<workbook xmlns="{SPREADSHEET}" '
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+    '<sheets><sheet name="Sheet1" sheetId="1" r:id="r1"/></sheets></workbook>',
+}
+
+
+def _cell(value: str | int) -> str:
+    if isinstance(value, int):
+        return f"<c><v>{value}</v></c>"
+    return f'<c t="inlineStr"><is><t>{escape(value)}</t></is></c>'
+
+
+def _workbook_bytes(rows: list[list[str | int]]) -> bytes:
+    lines = "".join(f"<row>{''.join(map(_cell, row))}</row>" for row in rows)
+    sheet = f'<worksheet xmlns="{SPREADSHEET}"><sheetData>{lines}</sheetData></worksheet>'
+    return _zip_bytes({**WORKBOOK, "xl/worksheets/sheet1.xml": sheet})
+
+
 def _file(name: str, content: Any) -> tuple[str, bytes]:  # noqa: ANN401 - a sample is any JSON
     if name.endswith(".zip"):
         return name, _zip_bytes(content)
+    if name.endswith(".xlsx"):
+        return name, _workbook_bytes(content)
     if name.endswith(".csv"):
         return name, _csv_bytes(content)
     if name.endswith(".html"):

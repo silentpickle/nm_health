@@ -17,7 +17,9 @@ from nm_health.agencies import collect, commands, queries, store, web
 from nm_health.agencies.pages import Listing
 from nm_health.agencies.record import Finding, Visit
 from nm_health.agencies.registry import AGENCIES
+from nm_health.agencies.states import STATES
 from nm_health.agencies.subjects import Subject
+from nm_health.agencies.towns import searchable
 from nm_health.settings import Settings
 from tests.agency_samples import saved_sample
 
@@ -54,11 +56,13 @@ def ask(settings: Settings, path: str, query: str = "") -> tuple[str, str]:
     return said[0], body.decode()
 
 
-def test_home_lists_every_agency(settings: Settings) -> None:
-    """The first page links to every loaded agency."""
+def test_home_leads_to_every_agency(settings: Settings) -> None:
+    """The first page links to every state, those with nothing too, and each state's page to its agencies."""
     status, page = ask(settings, "/")
     assert status == OK
-    assert all(f'href="/{agency_id}/"' in page for agency_id in AGENCIES)
+    assert all(f'href="/in/{code.lower()}/"' in page for code in STATES)
+    listed = {code: ask(settings, f"/in/{code.lower()}/")[1] for code in STATES}
+    assert all(f'href="/{about.id}/"' in listed[about.state] for about in AGENCIES.values())
 
 
 @pytest.mark.parametrize("agency_id", AGENCIES)
@@ -91,8 +95,8 @@ def test_every_search_word_must_match(settings: Settings) -> None:
 def test_search_signs_are_plain_text(settings: Settings, text: str) -> None:
     """SQL's wildcards and quotes are searched for as themselves."""
     conn = queries.open_read_only(settings.agencies_db)
-    found = queries.find_places(conn, text, "", 0)
-    assert all(text.lower().split()[0] in row["search"] for row in found)
+    found = queries.find_places(conn, queries.Wanted(text), 0)
+    assert all(searchable(text).split()[0] in row["search"] for row in found)
 
 
 def test_page_number_nonsense_is_first_page(settings: Settings) -> None:

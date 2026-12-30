@@ -67,6 +67,7 @@ AGENCY = Agency(
     id="santa-clara-county",
     name="Santa Clara County Department of Environmental Health",
     area="Santa Clara County, California (San Jose)",
+    state="CA",
     page_url="https://data.sccgov.org/d/2u2d-8jej",
     statuses=STATUSES,
     fetch=fetch,

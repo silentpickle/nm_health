@@ -10,6 +10,7 @@ from nm_health.agencies import shown
 from nm_health.agencies.queries import PAGE_SIZE, PlaceRecord, Rows
 from nm_health.agencies.record import Agency
 from nm_health.agencies.registry import AGENCIES
+from nm_health.agencies.shown import STATE_LABEL
 from nm_health.agencies.subjects import Subject
 from nm_health.model import Inspection
 from nm_health.signals import closed_spells
@@ -37,15 +38,20 @@ ABOUT_SUBJECTS = (
     "A rule about pests also covers gaps that could let them in, so a citation doesn't mean any were seen."
 )
 CLOSURES = "Closures on file"
+NOTHING_SINCE = "No later result on file; it may be open again"
+OUR_READING = "our reading"
+UNDEFINED = f'<p class="quiet">The agency doesn\'t define the words marked "{OUR_READING}".</p>'
+COLORS = '<p class="quiet"><a href="/colors">What the colors mean</a></p>'
 OUTSIDE = 'target="_blank" rel="noopener noreferrer"'
 
 
 @dataclass(frozen=True)
 class Span:
-    """What a strip covers: the weeks up to today."""
+    """Today, and how far back things count."""
 
     today: date
     weeks: int
+    closure_fresh_days: int  # after this long, a closure with nothing after it no longer says how the place is
 
 
 @dataclass(frozen=True)
@@ -58,6 +64,7 @@ class Listing:
     text: str
     number: int
     subject: str = ""  # only places cited under a rule about it
+    many_areas: bool = False  # so each place names its own
 
     def link(self, number: int) -> str:
         """Another page of the same places."""
@@ -115,22 +122,17 @@ def search_form(action: str, text: str, label: str, subject: str = "") -> str:
     )
 
 
-def home(agencies: Rows) -> str:
-    """Search, then every agency."""
-    places, inspections = (sum(row[column] for row in agencies) for column in ("places", "inspections"))
-    rows = "".join(
-        f'<tr><td><a href="/{quote(row["id"])}/">{esc(row["area"])}</a></td><td>{esc(row["name"])}</td>'
-        f"<td>{row['places']:,}</td><td>{row['inspections']:,}</td><td>{esc(nice_date(row['last_day']))}</td></tr>"
-        for row in agencies
-    )
-    return (
-        '<h1 class="view">Food inspections by area</h1>'
-        f'<p class="eyebrow">{inspections:,} inspections of {places:,} places in the last 12 months</p>'
-        f"{search_form('/search', '', 'Name, street, city or zip')}"
-        f"{heading('Agencies', len(agencies))}"
-        '<div class="tablewrap"><table class="datatable"><thead><tr><th>Area</th><th>Inspected by</th><th>Places</th>'
-        f"<th>Inspections</th><th>Newest</th></tr></thead><tbody>{rows}</tbody></table></div>"
-    )
+def _is_old(day: str, span: Span) -> bool:
+    """Whether a closure is old enough that the place has probably reopened."""
+    return (span.today - date.fromisoformat(day)).days > span.closure_fresh_days
+
+
+def _latest(row: sqlite3.Row, span: Span) -> str:
+    """The newest result and its day. An old closure with nothing after it is greyed: it isn't how the place is now."""
+    day = f"<span>{esc(nice_date(row['latest_day']))}</span>"
+    if row["state"] == State.CLOSED and _is_old(row["latest_day"], span):
+        return f"{chip(row['latest_result'], State.NO_GRADE)}{day}<span>{NOTHING_SINCE}</span>"
+    return f"{chip(row['latest_result'], row['state'])}{day}"
 
 
 def _place_row(row: sqlite3.Row, history: tuple[Inspection, ...], span: Span, *, with_area: bool) -> str:
@@ -138,7 +140,7 @@ def _place_row(row: sqlite3.Row, history: tuple[Inspection, ...], span: Span, *,
     return (
         f'<li><a class="row" href="{_place_url(row["agency"], row["slug"])}"><div class="info">'
         f'<div class="nm">{esc(row["name"])}</div><div class="meta"><span class="data">{esc(_where(row))}</span>'
-        f"{chip(row['latest_result'], row['state'])}<span>{esc(nice_date(row['latest_day']))}</span>{area}"
+        f"{_latest(row, span)}{area}"
         f"<span>{esc(plural(row['inspections'], 'inspection', 'inspections'))}</span></div></div>"
         f"{strip_html(history, span.today, span.weeks)}</a></li>"
     )
@@ -149,7 +151,7 @@ def results(found: Listing, span: Span) -> str:
     if not found.places:
         return '<p class="quiet">No places found.</p>'
     rows = "".join(
-        _place_row(row, _history(row, found.histories), span, with_area=found.action == "/search")
+        _place_row(row, _history(row, found.histories), span, with_area=found.many_areas)
         for row in found.places[:PAGE_SIZE]
     )
     number = found.number
@@ -161,14 +163,6 @@ def results(found: Listing, span: Span) -> str:
 
 def _history(row: sqlite3.Row, histories: dict[tuple[str, str], Rows]) -> tuple[Inspection, ...]:
     return shown.inspections(AGENCIES[row["agency"]], histories[row["agency"], row["id"]])
-
-
-def search(found: Listing, span: Span) -> str:
-    """Search over every agency."""
-    return (
-        '<h1 class="view">Search every area</h1>'
-        f"{search_form('/search', found.text, 'Name, street, city or zip')}{results(found, span)}"
-    )
 
 
 def _closure(agency_id: str, row: sqlite3.Row) -> str:
@@ -211,10 +205,21 @@ def places_heading(agency_id: str, subject: str) -> str:
     )
 
 
+def _result(about: Agency, counted: sqlite3.Row) -> str:
+    """A result word, how often it was given and what its colour says."""
+    label = STATE_LABEL[State(counted["state"])]
+    ours = f" ({OUR_READING})" if counted["result"] in about.undefined else ""
+    return (
+        f"<li>{chip(counted['result'], counted['state'])} {counted['count']:,} "
+        f'<span class="quiet">{esc(label + ours)}</span></li>'
+    )
+
+
 def agency(about: Agency, row: sqlite3.Row, counts: Rows, closures: Rows, listing: str) -> str:
     """One agency: what its data covers, its results, newest closures, then what was cited and its places."""
     caution = f'<p class="note">{esc(about.caution)}</p>' if about.caution else ""
-    tally = "".join(f"<li>{chip(c['result'], c['state'])} {c['count']:,}</li>" for c in counts)
+    tally = "".join(_result(about, row) for row in counts)
+    undefined = UNDEFINED if any(row["result"] in about.undefined for row in counts) else ""
     shut = "".join(_closure(about.id, c) for c in closures)
     lead = f"{heading('Newest closures', len(closures))}<div class='lead'>{shut}</div>" if closures else ""
     days = f"{nice_date(row['first_day'])} {EN_DASH} {nice_date(row['last_day'])}"
@@ -222,7 +227,7 @@ def agency(about: Agency, row: sqlite3.Row, counts: Rows, closures: Rows, listin
         f'<h1 class="view">{esc(about.area)}</h1>'
         f'<p class="eyebrow">{row["inspections"]:,} inspections of {row["places"]:,} places, {esc(days)}</p>'
         f'<p class="src">Source: <a href="{esc(about.page_url)}" {OUTSIDE}>{esc(about.name)}</a></p>'
-        f'{caution}<h2>Results</h2><ul class="reports">{tally}</ul>{lead}{listing}'
+        f'{caution}<h2>Results</h2>{COLORS}<ul class="reports">{tally}</ul>{undefined}{lead}{listing}'
     )
 
 
@@ -255,7 +260,7 @@ def _record(about: Agency, history: tuple[Inspection, ...], span: Span) -> str:
     return (
         f'<section class="record" aria-label="The year at a glance">{strip_axis_html(span.today, span.weeks)}'
         f"{strip_html(history, span.today, span.weeks, big=True)}{months_html(span.today, span.weeks)}"
-        f"{legend_html(shown.legend(about))}{facts}</section>"
+        f"{legend_html(shown.legend(about))}{COLORS}{facts}</section>"
     )
 
 

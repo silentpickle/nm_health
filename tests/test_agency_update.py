@@ -41,7 +41,28 @@ def test_longest_ago_first_and_recent_passed_over(tmp_path: Path) -> None:
     _fetched(tmp_path, "older", limit - timedelta(days=1))
     _fetched(tmp_path, "recent", limit + timedelta(minutes=1))
     agencies = [_agency(name) for name in ("recent", "at_limit", "older", "never")]
-    assert [agency.id for agency in update.due(agencies, tmp_path, NOW, HOURS)] == ["never", "older", "at_limit"]
+    assert [agency.id for agency in update.due(agencies, tmp_path, NOW, update.Wait(HOURS))] == [
+        "never",
+        "older",
+        "at_limit",
+    ]
+
+
+def test_slow_agency_waits_its_own_hours(tmp_path: Path) -> None:
+    """An agency that takes most of a day to ask is asked once a week, while the others are asked daily."""
+    for name in ("daily", "weekly"):
+        _fetched(tmp_path, name, NOW - timedelta(hours=HOURS))
+    agencies = [_agency(name) for name in ("daily", "weekly")]
+    wait = update.Wait(HOURS, {"weekly": HOURS + 1})
+    assert [agency.id for agency in update.due(agencies, tmp_path, NOW, wait)] == ["daily"]
+    assert len(update.due(agencies, tmp_path, NOW + timedelta(hours=1), wait)) == len(agencies)
+
+
+def test_slow_agencies_are_real_ones() -> None:
+    """Every agency given its own hours in config.toml is one we have, and waits longer than the rest."""
+    settings = settings_module.load()
+    assert dict(settings.agencies_slow_hours).keys() <= AGENCIES.keys()
+    assert all(hours > settings.agencies_update_hours for _, hours in settings.agencies_slow_hours)
 
 
 def test_agencies_on_one_server_share_a_line(tmp_path: Path) -> None:

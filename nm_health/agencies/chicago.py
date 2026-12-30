@@ -71,6 +71,7 @@ AGENCY = Agency(
     id="chicago",
     name="Chicago Department of Public Health",
     area="Chicago, Illinois",
+    state="IL",
     page_url="https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5",
     statuses=STATUSES,
     fetch=fetch,

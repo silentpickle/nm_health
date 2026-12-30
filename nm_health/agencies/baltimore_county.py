@@ -52,6 +52,7 @@ AGENCY = Agency(
     id="baltimore-county",
     name="Baltimore County Department of Health",
     area="Baltimore County, Maryland",
+    state="MD",
     page_url="https://www.baltimorecountymd.gov/departments/health",
     statuses=STATUSES,
     fetch=fetch,
